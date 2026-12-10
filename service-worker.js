@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v4";
+const CACHE_NAME="aaramora-support-v5";
 const CORE=[
 "/","/index.html","/get-help.html","/offline.html","/site.css","/site.js","/favicon.svg","/manifest.webmanifest",
 "/assets/reading-library-book-still-life.webp",

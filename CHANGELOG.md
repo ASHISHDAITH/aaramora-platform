@@ -111,3 +111,13 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added two local skills, two Codex reviewers and a 12-repository supplementary search discovery section. No upstream audio or puzzle code was installed.
 - Added the Quiet Space route to Tools and Gentle Activities, bumped the service worker cache to v4 and added regression tests.
 - Existing static-site, non-clinical, privacy and human-support boundaries remain unchanged.
+
+## 11 December 2026 · Quiet Space rotating word puzzle
+
+- Replaced the fixed PAUSE board with a ten-word puzzle bank and a newly generated 5×5 letter grid on each fresh page load.
+- Added a **New puzzle** action that chooses a different target from the current one and builds another connected path. **Reset puzzle** clears only the current selection; **Reveal the path** highlights a valid solution.
+- Kept all paths to five distinct neighbouring cells, allowing horizontal, vertical and diagonal moves. The game remains optional and has no timer, points, streaks, play-history storage or analytics.
+- Changed mobile puzzle actions to a two-column layout, collapsing to one column on very narrow screens.
+- Bumped the service-worker cache from v4 to v5 so returning visitors receive the updated puzzle assets.
+- Added regression checks for the rotating word bank, fresh board generation, reset/reveal/new-puzzle controls and the no-persistent-history boundary.
+- GitHub Actions run 48648139236 passed: 147 website/content tests, 6 retrieval tests, JavaScript syntax, approved-only corpus build and catalogue validation. Manual browser and keyboard QA remains pending.

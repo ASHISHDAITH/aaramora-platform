@@ -187,9 +187,14 @@ body[data-theme="tonight"].quiet-space-page .qs-summary-item{
  .quiet-space-page .qs-panel{padding:17px}
  .quiet-space-page .qs-volume{grid-template-columns:1fr;gap:6px}
  .quiet-space-page .qs-puzzle-grid{gap:5px}
+ .quiet-space-page .qs-puzzle-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quiet-space-page .qs-puzzle-actions>*{width:100%;min-width:0}
  .quiet-space-page .qs-letter{border-radius:9px}
  .quiet-space-page .qs-audio-controls>*,
  .quiet-space-page .qs-reflection-actions>*{flex:0 0 auto}
+}
+@media(max-width:360px){
+ .quiet-space-page .qs-puzzle-actions{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
  .quiet-space-page *{scroll-behavior:auto;transition:none!important;animation:none!important}

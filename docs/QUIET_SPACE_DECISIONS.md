@@ -1,17 +1,23 @@
 # Quiet Space: product, evidence and privacy decisions
 
 **Date:** 11 December 2026  
-**Status:** Implemented in the static feature branch; GitHub Actions CI passed on 11 December 2026 (run 48645671538); manual browser and accessibility review pending.
+**Status:** Implemented in the static feature branch; GitHub Actions CI passed on 11 December 2026 (run 48648139236); manual browser and accessibility review pending.
 
 ## Product decision
 
 Quiet Space is an optional page within AARAMORA. It contains three separate activities:
 
 1. An original ambient musical loop synthesized in the visitor's browser after an explicit Start action. Controls provide pause, stop and volume.
-2. A five-letter word puzzle with keyboard-operable letter buttons, no timer, no points, no streaks and a reveal/reset option.
+2. A rotating five-letter word puzzle with ten curated target words, a fresh random letter grid on each page load, a New puzzle control, and separate reveal/reset actions. Letter buttons are keyboard-operable; there is no timer, score, streak or saved play history.
 3. A four-step guided reflection worksheet. Notes stay in the current page's memory, are not sent or saved, and can be cleared.
 
 The activities can be skipped. The site does not evaluate whether a visitor is calm, healthy, safe or ready to act.
+
+## Changing word puzzle
+
+The Quiet Space word game selects one of ten curated five-letter words at random on each fresh page load. The letter board is also generated afresh: a randomized, connected five-cell path receives the target letters, and the remaining cells receive distractor letters. The path generator allows horizontal, vertical and diagonal neighbours and never repeats a cell. The New puzzle button selects a different target word from the current one and generates a new board. Reset puzzle clears only the current selection; Reveal highlights one valid path.
+
+No puzzle history, completion state, points, streaks, time limit, account, analytics or persistent storage is used. Because no play history is stored, the site does not promise to remember or compare puzzles across visits. The randomized selection is for variety, not a measure of skill or wellbeing.
 
 ## Audio evidence and claims
 
@@ -60,6 +66,6 @@ Each review card provides an answer-specific edit control. Returning to a step p
 
 ## QA and release gates
 
-The automated quiet-space tests check the page, controls, links, privacy boundary, always-available human-support note, per-answer editing, answer preservation and clear behavior, no-chatbot behavior, puzzle, reflection steps and service-worker cache. The feature-branch CI run 48645671538 passed the complete content-check workflow, including the Python suite, Quiet Space JavaScript syntax, approved-only corpus build, lexical retrieval checks and catalogue validation. This does not replace manual browser or accessibility QA.
+The automated quiet-space tests check the page, controls, links, privacy boundary, always-available human-support note, per-answer editing, answer preservation and clear behavior, no-chatbot behavior, rotating puzzle-bank and fresh-grid structure, no-play-history boundary, puzzle controls, reflection steps and service-worker cache. GitHub Actions run 48648139236 passed all 147 website/content tests, all 6 retrieval tests, the Quiet Space JavaScript syntax check, the empty approved-only corpus build and catalogue validation. The feature-branch CI run 48645671538 passed the complete content-check workflow, including the Python suite, Quiet Space JavaScript syntax, approved-only corpus build, lexical retrieval checks and catalogue validation. This does not replace manual browser or accessibility QA.
 
 A human should still verify the visual layout, sound level and playback behavior, keyboard interaction, mobile reflow, screen-reader announcements and service-worker offline behavior in actual browsers. Automated tests do not establish clinical, safeguarding or accessibility certification.
