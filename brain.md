@@ -1,6 +1,6 @@
 # AARAMORA — Project Memory
 
-**Last updated:** 10 December 2026  
+**Last updated:** 11 December 2026  
 **Current state:** Static website prototype; chatbot and model integration disabled.
 
 ## 1. Mission
@@ -374,3 +374,14 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Researched and recorded 50 related skills, agent, accessibility, testing and framework repositories in `docs/AGENT_SKILLS_RESEARCH.md`. The ranking is by AARAMORA project fit, not GitHub stars. Reference-only items are not installed or endorsed.
 - Added `.agents/README.md`, agent governance instructions, upstream license/provenance records and regression tests for Agent Skills metadata, Codex agent profiles and the 50-entry catalogue.
 - No global install, package dependency, browser binary, MCP server, agent runtime, API, database, tracking, account or site runtime change was added. Existing static HTML/CSS/JavaScript and wellbeing privacy boundaries remain in force.
+
+
+## 25. Wellbeing and relationship skills and reviewer layer · 11 December 2026
+
+- Added seven original AARAMORA skills for self-compassion/self-care, trauma-informed content, healthy relationships and communication, autonomy-supportive motivation, emotional-regulation education, grief/loss content and peer support/human connection.
+- Added seven project-scoped, read-only Codex reviewer profiles for those content areas. They inherit parent permissions and do not act as clinicians, counsellors, crisis responders or legal reviewers.
+- Added docs/WELLBEING_SKILLS_RESEARCH.md with 50 ranked GitHub repository candidates selected by AARAMORA project fit. It explicitly distinguishes discovered candidates from fully audited resources and records why potentially useful upstream skills were not copied.
+- Source framing references WHO's Doing What Matters in Times of Stress (2020), WHO psychological self-help implementation manual (2026), WHO Psychological First Aid, SAMHSA trauma-informed principles, UK Government trauma-informed practice guidance and NHS grief information.
+- No external therapy/relationship skill pack was copied or bulk-installed. Several inspected repositories instruct agents to act as counsellors, include optional memory/database/network features, have internal-use-only or unclear licensing, or contain region-specific crisis details. Those remain reference-only.
+- Added scripts/Test-AgentResources.ps1 so a Windows PowerShell 5.1 environment can validate skills, agent profiles and the 50-entry catalogue without Python. The existing Python unit test remains in CI.
+- No website runtime, route, content, storage, API, account, tracker, chatbot, MCP server, package or backend was added. Tele-MANAS 14416 and emergency 112 remain unchanged.
