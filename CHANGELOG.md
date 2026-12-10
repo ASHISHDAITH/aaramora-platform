@@ -79,3 +79,14 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Replaced the mailto problem-report link with an internal “Send feedback” link to the privacy contact section and added the site-team / non-helpline note.
 - Added a privacy contact explanation that the static prototype has no feedback inbox or online form and does not send messages. Urgent support routes remain visible.
 - Preserved existing footer disclaimers and page-specific notes verbatim; added automated checks for footer groups, feedback route, review badge, responsive layout and preserved text.
+
+
+## 11 December 2026 · Agent skills and specialist review layer
+
+- Expanded the project-local skills library to 11 entries: five upstream skill packages (including the two existing design skills) and six AARAMORA-authored skills.
+- Added MIT-licensed accessibility, TDD and systematic-debugging source skills with license files, supporting references, pinned provenance and local adaptation notes.
+- Added six AARAMORA skills for skill governance, static architecture, privacy/security, wellbeing content safety, India support-source verification and release QA.
+- Added seven project-scoped Codex reviewer profiles for design, accessibility, privacy/security, wellbeing content, source verification, testing and documentation.
+- Added a dated top-50 repository shortlist ranked by AARAMORA fit, plus install governance and attribution documentation. Reference-only repositories were not cloned or executed.
+- Added regression coverage for skill metadata, license/support files, Codex agent definitions and the 50-repository catalogue.
+- No package, runtime dependency, global CLI, browser binary, MCP server, cloud agent runtime, account, API, tracking or backend was added. The static site architecture and safety boundaries are unchanged.
