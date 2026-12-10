@@ -160,3 +160,10 @@ The homepage has been brought into line with the simple-first direction above:
 - The images are optimized WebP files at approximately 1440 × 810 and are lazy-loaded. They are added to the service-worker core cache; the cache version is bumped so returning visitors receive the new assets.
 - The relaxation card links to Gentle Activities. The encouragement card links to the existing source-linked Reading Library. Copy avoids promising emotional or clinical outcomes.
 - Both cards support desktop, tablet, mobile and Tonight mode. Existing page styles remain unaffected.
+
+
+## Shared navigation implementation · 10 December 2026
+
+The header now has three direct destinations and a More control. More groups eight secondary destinations: Relationship Corner, Reading Library, Trust, Yoga & Breath, Gentle activities, Research, Community and Access Map. Desktop uses the native details/summary dropdown. On mobile, opening the hamburger menu opens the group as a flat grid separated by a divider; the summary itself is visually hidden at that breakpoint. Active-page indication remains on the matching destination.
+
+Keyboard behaviour: Enter/Space uses native summary behaviour on desktop; Escape closes the dropdown and returns focus to its summary. On mobile, Escape closes the full menu and returns focus to the menu button. Clicking outside the dropdown closes it. The shared controller updates the summary's `aria-expanded` value.

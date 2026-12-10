@@ -13,9 +13,13 @@ class RelationshipSupportTests(unittest.TestCase):
         self.assertIn('href="tel:112"',PAGE)
     def test_mental_health_support_route_uses_14416(self):
         self.assertIn('href="tel:14416"',PAGE)
-    def test_shared_navigation_has_six_primary_items(self):
+    def test_shared_navigation_has_three_primary_items_and_more_group(self):
         nav=PAGE.split('<nav class="main-nav"',1)[1].split("</nav>",1)[0]
-        self.assertEqual(nav.count("<a "),6)
+        primary=nav.split('<div class="main-nav-primary">',1)[1].split("</div>",1)[0]
+        more=nav.split('<div class="nav-more-panel"',1)[1].split("</div>",1)[0]
+        self.assertEqual(primary.count("<a "),3)
+        self.assertEqual(more.count("<a "),8)
+        self.assertIn('href="relationships.html" aria-current="page"',more)
     def test_support_numbers_have_verification_date(self):
         self.assertIn("Last verified 24 November 2026",PAGE)
 if __name__=="__main__":

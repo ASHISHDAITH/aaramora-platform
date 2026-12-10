@@ -1,12 +1,46 @@
 (()=>{"use strict";
 const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
 if(menu&&nav){
- const closeMenu=()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="Menu";};
- const openMenu=()=>{nav.classList.add("open");menu.setAttribute("aria-expanded","true");menu.textContent="Close";};
+ const more=nav.querySelector(".nav-more");
+ const moreSummary=more?.querySelector("summary");
+ const isMobileMenu=()=>window.matchMedia?.("(max-width: 820px)").matches??false;
+ const syncMoreState=()=>{if(more&&moreSummary)moreSummary.setAttribute("aria-expanded",String(more.open));};
+ if(more&&moreSummary){
+  more.addEventListener("toggle",syncMoreState);
+  syncMoreState();
+ }
+ const closeMore=()=>{if(more)more.open=false;syncMoreState();};
+ const closeMenu=()=>{
+  nav.classList.remove("open");
+  menu.setAttribute("aria-expanded","false");
+  menu.textContent="Menu";
+  closeMore();
+ };
+ const openMenu=()=>{
+  nav.classList.add("open");
+  menu.setAttribute("aria-expanded","true");
+  menu.textContent="Close";
+  if(more&&isMobileMenu())more.open=true;
+  syncMoreState();
+ };
  menu.addEventListener("click",()=>nav.classList.contains("open")?closeMenu():openMenu());
  nav.addEventListener("click",event=>{if(event.target.closest("a"))closeMenu();});
- document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus();}});
- document.addEventListener("click",event=>{if(nav.classList.contains("open")&&!event.target.closest(".header-inner"))closeMenu();});
+ document.addEventListener("keydown",event=>{
+  if(event.key!=="Escape")return;
+  if(more?.open&&!isMobileMenu()){
+   closeMore();
+   moreSummary?.focus();
+   return;
+  }
+  if(nav.classList.contains("open")){
+   closeMenu();
+   menu.focus();
+  }
+ });
+ document.addEventListener("click",event=>{
+  if(more?.open&&!event.target.closest(".nav-more"))closeMore();
+  if(nav.classList.contains("open")&&!event.target.closest(".header-inner"))closeMenu();
+ });
 }
 const night=document.getElementById("tonight-toggle");
 if(night){
