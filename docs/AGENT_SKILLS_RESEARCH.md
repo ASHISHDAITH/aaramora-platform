@@ -5,7 +5,7 @@
 
 The candidate set was gathered from official publisher repositories, community catalogues and security/accessibility-focused directories, then checked for a resolvable public GitHub repository. The list deliberately mixes reusable skills, skills catalogues, accessibility/test tooling and agent runtimes. Those are different resource types and are not interchangeable.
 
-**Installed now:** ranks 1–4, 18 as project-specific adaptations (see installed skill inventory). Items labelled reference-only remain links. They were not cloned or executed.
+**Installed now:** selected skills from ranks 1–4, plus six AARAMORA-authored skills and seven project-scoped Codex reviewer profiles (see the installed inventory). Rank 18 and the other entries remain reference-only. The repositories themselves were not bulk-cloned or executed.
 
 ## Ranked repositories
 
