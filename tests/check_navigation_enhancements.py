@@ -57,6 +57,15 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
             nav = self.main_nav(self.read(filename))
             self.assertIn('href="' + target + '" aria-current="page"', nav)
 
+    def test_more_panel_is_a_flat_group_on_mobile(self):
+        stylesheet = self.read("site.css")
+        script = self.read("site.js")
+        self.assertIn("@media(max-width:820px)", stylesheet)
+        self.assertIn(".nav-more>summary{display:none}", stylesheet)
+        self.assertIn(".nav-more-panel{position:static", stylesheet)
+        self.assertIn(".nav-more::before{content:\"More\"", stylesheet)
+        self.assertIn('if(more&&isMobileMenu())more.open=true;', script)
+
     def test_shared_menu_supports_escape_and_updates_expanded_state(self):
         script = self.read("site.js")
         self.assertIn('event.key==="Escape"', script)
