@@ -446,3 +446,28 @@ The PMOS and midlife cognition section reports the 2024 CARDIA paper as an obser
 Viral “hormone balance” claims are explicitly checked: regular activity and a balanced eating pattern may support general/metabolic health, but no single food, tea, seed or supplement is presented as a PMOS cure or hormone-balancing treatment.
 
 This entire area is draft educational content, not a clinical service. Before publication it requires a qualified women's-health clinician, language review (English/Hindi/Marathi/Romanised Hindi), source revalidation and testing of urgent-care wording. Full evidence notes live in `WOMENS_HEALTH_RESEARCH.md`.
+
+## 14. Homepage comparative references · 10 December 2026
+
+The following references informed the homepage hierarchy and presentation. Their layouts and brand assets are not copied.
+
+### NHS Every Mind Matters
+The NHS page begins with a plain-language statement, offers a small set of recognisable need-based routes (including sleep, unhelpful thoughts and everyday worries), and keeps urgent support visible as a distinct destination. AARAMORA uses the same general principle of task-first routes, while keeping its own India-specific support content and service boundary.
+- https://www.nhs.uk/every-mind-matters/
+
+### Headspace homepage redesign case study
+Portable describes how Headspace used research, clickable wireframes and visitor testing to make the homepage a launch point for different audience needs and content paths. The useful lesson is to test whether people can identify their next step quickly, not to copy Headspace's visual identity, mascot, colours or brand language.
+- https://portable.com.au/work/case-studies/headspace-homepage-redesign
+
+### Peer-reviewed mental-health website engagement study
+A 2024 mixed-methods study involving 57 college students and 11 university clinic websites reported that clear service details, plain language, useful imagery, clear organisation and interactive navigation affected participants' interest and trust. The sample and setting are specific, so these findings are design considerations rather than proof that a particular homepage layout will work for AARAMORA.
+- https://link.springer.com/article/10.1186/s12913-024-11652-2
+
+### Decisions for AARAMORA
+- Put two clear actions ahead of secondary exploration links.
+- Use the approved, locally hosted 16:9 brand film with native controls and no autoplay.
+- Keep the human-support route visible and separate from AARAMORA's own role.
+- Use simple pathway cards, then place Relationships and Reading Library below them.
+- Retain visible boundaries, the Quick exit control and the Trust Ledger.
+- Do not add mood scores, forced self-assessments, chatbots, testimonials, autoplay, streaks or engagement loops.
+- Validate the hierarchy with people arriving on mobile devices and with assistive technology before calling the redesign complete.
