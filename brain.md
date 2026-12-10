@@ -297,3 +297,11 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - The design references are NHS Every Mind Matters, the Portable/Headspace homepage redesign case study and a 2024 peer-reviewed study of student responses to mental-health clinic websites. Do not copy competitor assets or brand identity.
 - No account system, chatbot, analytics, external font service, tracking, backend or data collection was added.
 - Automated CI and local/preview visual checks must pass before considering release. Mobile, keyboard, screen-reader, clinical/safeguarding, and language review remain separate checks.
+
+
+## 16. Homepage relaxation and motivation photos · 10 December 2026
+
+- Two original AI-generated illustrative WebP photos are being added under `assets/home/`: `relaxation.webp` and `encouragement.webp`.
+- The relaxation image supports an optional link to `gentle-activities.html`; the encouragement image links to the existing source-linked `reading-library.html`.
+- The cards are labelled illustrative, not actual AARAMORA users or service providers. Both images are lazy-loaded and included in the service-worker core cache.
+- This is a static content/design addition only. No mental-health claims, accounts, tracking or remote image hosts are added.
