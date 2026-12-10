@@ -21,15 +21,23 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
             self.assertIn('id="site-nav"', page, path.name)
             self.assertIn('src="/site.js"', page, path.name)
 
-    def test_main_navigation_contains_relationship_and_reading_destinations(self):
+    def test_main_navigation_has_three_primary_links_and_eight_more_destinations(self):
+        destinations = (
+            "relationships.html", "reading-library.html", "trust.html", "yoga-and-breath.html",
+            "gentle-activities.html", "research.html", "community.html", "access-map.html",
+        )
         for path in ROOT.glob("*.html"):
             page = self.read(path.name)
             if 'class="menu-toggle"' not in page:
                 continue
             nav = self.main_nav(page)
-            self.assertEqual(6, nav.count("<a "), path.name)
-            self.assertIn('href="relationships.html"', nav, path.name)
-            self.assertIn('href="reading-library.html"', nav, path.name)
+            primary = nav.split('<div class="main-nav-primary">', 1)[1].split("</div>", 1)[0]
+            more = nav.split('<div class="nav-more-panel"', 1)[1].split("</div>", 1)[0]
+            self.assertEqual(3, primary.count("<a "), path.name)
+            self.assertIn('<summary aria-haspopup="true"', nav, path.name)
+            self.assertEqual(8, more.count("<a "), path.name)
+            for target in destinations:
+                self.assertIn('href="' + target + '"', more, path.name)
 
     def test_current_navigation_destination_is_identified(self):
         targets = {
@@ -39,6 +47,11 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
             "tools.html": "tools.html",
             "trust.html": "trust.html",
             "wellbeing.html": "wellbeing.html",
+            "yoga-and-breath.html": "yoga-and-breath.html",
+            "gentle-activities.html": "gentle-activities.html",
+            "research.html": "research.html",
+            "community.html": "community.html",
+            "access-map.html": "access-map.html",
         }
         for filename, target in targets.items():
             nav = self.main_nav(self.read(filename))
@@ -51,6 +64,9 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         self.assertIn('menu.setAttribute("aria-expanded","false")', script)
         self.assertIn('menu.textContent="Close"', script)
         self.assertIn('menu.textContent="Menu"', script)
+        self.assertIn('more.open=true', script)
+        self.assertIn('moreSummary?.focus()', script)
+        self.assertIn('moreSummary.setAttribute("aria-expanded",String(more.open))', script)
 
     def test_homepage_exposes_both_existing_learning_destinations(self):
         home = self.read("index.html")
