@@ -90,3 +90,13 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added a dated top-50 repository shortlist ranked by AARAMORA fit, plus install governance and attribution documentation. Reference-only repositories were not cloned or executed.
 - Added regression coverage for skill metadata, license/support files, Codex agent definitions and the 50-repository catalogue.
 - No package, runtime dependency, global CLI, browser binary, MCP server, cloud agent runtime, account, API, tracking or backend was added. The static site architecture and safety boundaries are unchanged.
+
+
+## Wellbeing skills and specialist reviewers · 11 December 2026
+
+- Added seven AARAMORA-authored skills for self-compassion/self-care, trauma-informed content, healthy relationships and communication, autonomy-supportive motivation, emotional regulation, grief/loss and peer support.
+- Added seven read-only Codex reviewers for the matching editorial and safety domains. They inherit parent permissions and cannot provide clinical, legal or crisis-service approval.
+- Added a 50-repository wellbeing and relationship research shortlist ranked by AARAMORA project fit, with explicit reference-only and non-audited status.
+- Reviewed selected upstream relationship and emotional-support skill packs. Did not copy packs that adopt counselling roles, include memory/database/network capabilities, have internal-use-only or unclear license status, or publish unverified regional support contacts.
+- Added a Windows PowerShell 5.1 resource validator so skills, agents and research-catalogue counts can be checked without the Python launcher.
+- No site runtime or user-data behaviour changed. The site remains static and non-clinical, with the existing 14416 and 112 support references preserved.
