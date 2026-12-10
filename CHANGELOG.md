@@ -52,3 +52,11 @@ The following content was **restyled only** (no wording, number, link or date ch
 ## Tasks remaining (see `.kiro/specs/aaramora-visual-refresh/tasks.md`)
 
 Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "More" panel, homepage hero redesign, wavy section dividers, card polish and trust badges, footer redesign, language switcher, breadcrumbs, access-map filters, tonight-mode full CSS pass, and accessibility/responsive QA.
+
+
+## 11 December 2026 · Homepage wavy section dividers
+
+- Added two decorative inline SVG waves between the homepage hero/support and support/pathways sections.
+- The fill uses the scoped `--parchment` custom property and matches the destination section in both Day and Tonight themes.
+- Kept both SVGs hidden from assistive technology and outside the four semantic section landmarks. Removed only the straight border edges that would conflict with the wave joins.
+- Added an automated homepage regression test. No content, service links, crisis numbers, runtime scripts, external assets or dependencies changed.

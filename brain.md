@@ -333,3 +333,12 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - The site architecture remains static HTML/CSS/JavaScript. The skills add no site dependencies, frameworks, runtime scripts or external assets.
 - AARAMORA's established design and safety principles take precedence: maintain support information, crisis wording, 112 and 14416, the disclaimer, privacy boundaries, reduced motion, no autoplay and no unreviewed clinical claims.
 - Source revisions and license notes are recorded in `docs/THIRD_PARTY_SKILLS.md`.
+
+
+## 21. Design-system Task 7 · wavy homepage section dividers · 11 December 2026
+
+- Added two decorative inline SVG wave dividers on the homepage: between the hero and human-support section, and between human support and the main pathways section.
+- The waves bridge the existing section colours rather than introducing new page panels. Each SVG path uses `fill="var(--parchment)"`; its scoped value matches the destination section in Day and Tonight modes.
+- Both SVGs carry `aria-hidden="true"` and `focusable="false"`, sit outside the four `<section>` landmarks, and add no headings or interaction.
+- Removed the straight border edges that would have crossed the new wave transitions. No support copy, CTA, service route, crisis number, footer disclaimer, image, JavaScript or site architecture was changed.
+- No animation is used, so there is no additional motion to manage. Added an automated regression check for the divider count, hidden SVGs, token fills, theme variants and preserved section count.

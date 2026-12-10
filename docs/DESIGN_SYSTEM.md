@@ -182,3 +182,8 @@ Keyboard behaviour: Enter/Space uses native summary behaviour on desktop; Escape
 ## Design agent skills
 
 Project-local skill snapshots are available in `.agents/skills/frontend-design/` and `.agents/skills/web-design-guidelines/`. The first guides visual direction and design critique; the second audits UI implementation against a pinned web-interface guideline snapshot. Read `.kiro/steering/premium-design-workflow.md` for AARAMORA-specific constraints and `docs/THIRD_PARTY_SKILLS.md` for revision and license provenance. The site remains static HTML/CSS/JavaScript with no added runtime dependencies.
+
+
+## Homepage section dividers · 11 December 2026
+
+The homepage uses two inline SVG waves to transition between the editorial hero and the sage human-support band, then from the support band into the pathways surface. The wave path fill is supplied by the scoped `--parchment` value, so it matches the next section in both Day and Tonight themes. The SVGs are decorative (`aria-hidden`, non-focusable), sit between semantic sections, and do not add headings or alter the four-section structure. The existing support content and navigation remain unchanged.

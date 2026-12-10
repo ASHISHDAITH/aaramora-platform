@@ -179,5 +179,22 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('href="about:blank"',page)
         self.assertIn("Quick Exit",page)
 
+
+    def test_homepage_has_decorative_wavy_section_dividers(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        dividers = re.findall(r'<div class="section-divider[^"]*">.*?</div>', home, re.S)
+        self.assertEqual(2, len(dividers))
+        for divider in dividers:
+            self.assertIn('aria-hidden="true"', divider)
+            self.assertIn('focusable="false"', divider)
+            self.assertIn('fill="var(--parchment)"', divider)
+        self.assertEqual(4, home.count("<section"))
+        self.assertIn(".home-page .section-divider svg", stylesheet)
+        self.assertIn(".home-page .section-divider--sage", stylesheet)
+        self.assertIn(".home-page .section-divider--paper", stylesheet)
+        self.assertIn('body.home-page[data-theme="tonight"] .section-divider--sage', stylesheet)
+        self.assertIn('body.home-page[data-theme="tonight"] .section-divider--paper', stylesheet)
+
 if __name__ == "__main__":
     unittest.main()

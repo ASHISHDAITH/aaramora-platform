@@ -10,7 +10,7 @@ Track implementation progress here. Check off each task when done and verified.
 - [x] **Task 4: Persistent help pill** — Add `.help-pill` CSS to `site.css`; add `<a class="help-pill">` to all pages; hide on `get-help.html`
 - [x] **Task 5: Quick exit upgrade** — `location.replace()`, Esc×2, one-time tooltip (done in `site.js`)
 - [x] **Task 6: Homepage hero redesign** — Use a 55/45 asymmetric copy/art grid from 768px upward; position the decorative Kiran glow near the film; add an aria-hidden radial SVG wash; retain and test both primary CTAs and user-initiated film playback
-- [ ] **Task 7: Wavy SVG section dividers** — Add `.section-divider` SVGs between sections on `index.html`; add CSS
+- [x] **Task 7: Wavy SVG section dividers** — Add `.section-divider` SVGs between sections on `index.html`; add CSS
 - [ ] **Task 8: Card polish + trust badges** — Hover lift CSS on cards; tint classes on 3 pathway cards; convert trust strip text to `.trust-badge` pills with icons
 - [ ] **Task 9: Footer redesign** — Grouped columns, top-curve wave SVG, Women's health review badge, feedback link with note
 - [ ] **Task 10: Language switcher placeholder** — Add `.lang-switcher` select to all pages; EN active, HI/MR disabled
@@ -30,4 +30,6 @@ Track implementation progress here. Check off each task when done and verified.
 
 **Task 6:** Implemented — the homepage uses a 55/45 asymmetric copy/film grid above 768px, a decorative Kiran motif near the art, and a radial SVG wash behind the film. Existing CTA destinations and `preload="none"` video behaviour are retained.
 
-**Remaining:** Tasks 7, 8, 9, 10, 11, 12, 14, 15
+**Task 7:** Implemented — two decorative inline SVG waves bridge the hero-to-support and support-to-pathways colour bands. Their fills match the destination section in Day and Tonight modes; SVGs are hidden from assistive technology and remain outside the four section landmarks.
+
+**Remaining:** Tasks 8, 9, 10, 11, 12, 14, 15
