@@ -54,7 +54,7 @@ class QuietSpaceTests(unittest.TestCase):
         for phrase in ("no timer", "no score", "no streak"):
             self.assertIn(phrase, PAGE.lower())
         self.assertIn("there is no timer", PAGE.lower())
-        self.assertIn("there is no score", PAGE.lower())
+        self.assertIn("no score or streak", PAGE.lower())
 
     def test_puzzle_rotates_words_and_builds_a_fresh_connected_grid(self):
         words = re.findall(r'word:"([A-Z]{5})",hint:"[^"]+"', SCRIPT)
