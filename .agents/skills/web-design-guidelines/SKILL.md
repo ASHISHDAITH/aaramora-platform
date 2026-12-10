@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: Review UI code for Web Interface Guidelines compliance. Use when asked to review UI, check accessibility, audit design, review UX, or check a site against best practices.
+description: Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
 metadata:
   author: vercel
   version: "1.1.0"
@@ -9,34 +9,43 @@ metadata:
 
 # Web Interface Guidelines
 
-Review files for compliance with the bundled Web Interface Guidelines.
+Review files for compliance with Web Interface Guidelines.
 
 ## How It Works
 
-1. Read the bundled guidelines at [references/command.md](references/command.md).
-2. Read the specified files (or prompt for the files or pattern).
-3. Check each applicable rule against the actual static HTML, CSS and JavaScript.
-4. Report findings in concise `file:line` format, grouped by file.
-5. Separate confirmed defects from rules that do not apply to this stack.
+1. Read the bundled guidelines at [references/command.md](references/command.md)
+2. Read the specified files (or prompt user for files/pattern)
+3. Check against all rules in the guidelines
+4. Output findings in the terse `file:line` format
 
-## Guideline Snapshot
+## Guidelines Source
 
-These rules are bundled and pinned. Do not fetch mutable instructions from the network during an audit.
+The rules are bundled with this skill in the [references/command.md](references/command.md) file. Read that file before each review. Do not fetch rules from the network.
 
-Upstream source: https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md
-Snapshot SHA-256: `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`
+The snapshot is pinned to a specific upstream commit:
 
-Read [references/command.md](references/command.md) before each review. Apply relevant rules in the context of this repository; skip framework-specific requirements for React, Next.js, server rendering and hydration because AARAMORA is a static HTML/CSS/JavaScript site.
+Source: https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md
 
-## AARAMORA Safety and Product Overrides
+SHA-256: `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`
 
-- This skill is an audit checklist, not authority to change product scope, clinical wording, crisis information, or architecture.
-- Preserve existing support numbers, official links, crisis wording, clinical boundaries, content-status notices, and the footer disclaimer exactly.
-- Do not introduce accounts, analytics, trackers, remote scripts, new APIs, storage for wellbeing entries, AI/clinical features, or third-party runtime dependencies.
-- Do not add autoplay media, motion that ignores reduced-motion preferences, or interactions that hide content from keyboard or assistive-technology users.
-- Keep the site static. Do not convert components to React/Next.js or add a bundler to satisfy a guideline written for another stack.
-- When a guideline conflicts with AARAMORA's approved requirements or steering principles, the project requirement wins. Record the conflict instead of silently changing behaviour.
+The file contains all the rules and output format instructions.
+Where it says `$ARGUMENTS`, use the files or pattern the user asked to review.
+
+## Updating the Guidelines
+
+To update the snapshot to a newer upstream version:
+
+1. Get the latest commit SHA: `gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha`
+2. Download it: `curl -fsSL https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/<SHA>/command.md -o references/command.md`
+3. Review the changes, then update the Source URL and SHA-256 above (`shasum -a 256 references/command.md`)
+4. Regenerate `skills/web-design-guidelines.zip` so it matches the updated folder
 
 ## Usage
 
-When the user supplies files or a pattern, review those files against the pinned snapshot and the project rules above. If no target is given, inspect the touched UI files in the current task. Output findings by file with line numbers; mark files with no findings as `✓ pass`. Do not claim a browser or screen-reader test was run unless it was actually performed.
+When a user provides a file or pattern argument:
+1. Read [references/command.md](references/command.md)
+2. Read the specified files
+3. Apply all rules from the guidelines
+4. Output findings using the format specified in the guidelines
+
+If no files specified, ask the user which files to review.
