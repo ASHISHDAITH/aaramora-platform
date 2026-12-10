@@ -148,8 +148,8 @@ class AgentResourceTests(unittest.TestCase):
             ".agents/skills/emotional-regulation-education/SKILL.md": ("optional", "stop the practice", "14416"),
             ".agents/skills/grief-and-loss-content/SKILL.md": ("a deadline", "14416", "112"),
             ".agents/skills/peer-support-and-human-connection/SKILL.md": ("cannot receive a visitor's message", "14416", "112"),
-            ".agents/skills/quiet-space-experience/SKILL.md": ("Audio must start only after", "no external audio stream", "No diagnosis"),
-            ".agents/skills/guided-reflection-and-puzzle/SKILL.md": ("No free-form chatbot", "No diagnosis", "No storage"),
+            ".agents/skills/quiet-space-experience/SKILL.md": ("Audio must start only after", "no external audio stream", "Do not market 432"),
+            ".agents/skills/guided-reflection-and-puzzle/SKILL.md": ("does not create an AI chatbot", "diagnostic assistant", "No free-form chatbot"),
         }
         for relative, phrases in checks.items():
             content = (ROOT / relative).read_text(encoding="utf-8").lower()
