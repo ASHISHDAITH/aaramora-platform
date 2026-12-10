@@ -34,7 +34,7 @@ class QuietSpaceTests(unittest.TestCase):
 
     def test_sound_is_not_marketed_as_a_frequency_treatment(self):
         self.assertIn("healing frequency", PAGE.lower())
-        self.assertIn("not a treatment", PAGE.lower())
+        self.assertIn("not therapy or treatment", PAGE.lower())
         self.assertIn("binaural beats", PAGE.lower())
         for claim in ("cures anxiety", "heals trauma", "resets brainwaves", "treats insomnia"):
             self.assertNotIn(claim, PAGE.lower())
@@ -42,7 +42,7 @@ class QuietSpaceTests(unittest.TestCase):
     def test_puzzle_is_no_score_keyboard_operable_and_has_reset_and_reveal(self):
         self.assertEqual(len(re.findall(r'class="qs-letter"', PAGE)), 25)
         self.assertIn("PAUSE", PAGE)
-        tile_matches = re.findall(r'data-row="(\\d+)" data-col="(\\d+)"[^>]*>([A-Z])</button>', PAGE)
+        tile_matches = re.findall(r'data-row="(\d+)" data-col="(\d+)"[^>]*>([A-Z])</button>', PAGE)
         by_coordinate = {(int(row), int(col)): letter for row, col, letter in tile_matches}
         self.assertEqual("PAUSE", "".join(by_coordinate[position] for position in ((0, 0), (1, 1), (2, 2), (3, 3), (4, 4))))
         self.assertIn('id="puzzle-reset"', PAGE)
