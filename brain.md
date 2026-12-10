@@ -305,3 +305,13 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - The relaxation image supports an optional link to `gentle-activities.html`; the encouragement image links to the existing source-linked `reading-library.html`.
 - The cards are labelled illustrative, not actual AARAMORA users or service providers. Both images are lazy-loaded and included in the service-worker core cache.
 - This is a static content/design addition only. No mental-health claims, accounts, tracking or remote image hosts are added.
+
+
+## 18. Design-system Task 3 · navigation grouping · 10 December 2026
+
+- The shared header now exposes three direct destinations (Get help now, Understand, Tools) and a fourth More control.
+- The More group contains Relationship Corner, Reading Library, Trust, Yoga & Breath, Gentle activities, Research, Community and Access Map.
+- Desktop uses a native details/summary dropdown. The mobile hamburger opens a flat secondary-link grid separated by a divider.
+- Active-page indication is retained for direct and secondary destinations. Summary exposes `aria-haspopup` and synchronized `aria-expanded`.
+- Shared `site.js` closes the panel on outside click, closes the dropdown on Escape and returns focus to its summary; Escape closes the mobile menu and returns focus to the menu button.
+- Offline fallback and the standalone research visual report do not have the shared header and were left unchanged.
