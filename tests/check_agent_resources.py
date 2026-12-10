@@ -104,7 +104,7 @@ class AgentResourceTests(unittest.TestCase):
         self.assertEqual([str(i) for i in range(1, 51)], ranks)
         self.assertIn("project-fit shortlist", content.lower())
         self.assertIn("reference-only", content.lower())
-        self.assertIn("not a full source-code", content.lower())
+        self.assertIn("full source-code, clinical-evidence", content.lower())
         self.assertIn("No external mental-health or relationship skill repository", content)
 
     def test_windows_powershell_validator_is_dependency_free(self):
@@ -142,7 +142,7 @@ class AgentResourceTests(unittest.TestCase):
             ".agents/skills/healthy-relationships-and-communication/SKILL.md": ("coercive control", "112", "Do not diagnose"),
             ".agents/skills/autonomy-supportive-motivation/SKILL.md": ("not psychotherapy", "avoid", "declined"),
             ".agents/skills/emotional-regulation-education/SKILL.md": ("optional", "stop the practice", "14416"),
-            ".agents/skills/grief-and-loss-content/SKILL.md": ("no deadline", "14416", "112"),
+            ".agents/skills/grief-and-loss-content/SKILL.md": ("a deadline", "14416", "112"),
             ".agents/skills/peer-support-and-human-connection/SKILL.md": ("cannot receive a visitor's message", "14416", "112"),
         }
         for relative, phrases in checks.items():
