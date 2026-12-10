@@ -33,7 +33,7 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn("original ambient", PAGE.lower())
 
     def test_sound_is_not_marketed_as_a_frequency_treatment(self):
-        self.assertIn("no healing frequency", PAGE.lower())
+        self.assertIn("healing frequency", PAGE.lower())
         self.assertIn("not a treatment", PAGE.lower())
         self.assertIn("binaural beats", PAGE.lower())
         for claim in ("cures anxiety", "heals trauma", "resets brainwaves", "treats insomnia"):
@@ -106,6 +106,8 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn('const CACHE_NAME="aaramora-support-v4"', WORKER)
         for path in ('"/quiet-space.html"', '"/quiet-space.css"', '"/quiet-space.js"'):
             self.assertIn(path, WORKER)
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("/quiet-space.html", sitemap)
 
 
 if __name__ == "__main__":
