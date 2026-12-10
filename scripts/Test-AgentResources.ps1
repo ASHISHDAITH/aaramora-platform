@@ -72,18 +72,33 @@ foreach ($name in $expectedAgents) {
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
         throw "Missing Codex agent profile: $file"
     }
-    $content = Get-Content -LiteralPath $file -Raw
-    foreach ($field in @("name", "description")) {
-        $fieldPattern = '(?m)^' + [regex]::Escape($field) + '\s*=\s*".+"$'
-        if ($content -notmatch $fieldPattern) {
-            throw "Missing TOML $field in $name"
-        }
+
+    # Read individual lines. Get-Content removes CR/LF terminators, avoiding
+    # end-of-line regex problems in Windows PowerShell 5.1 with CRLF files.
+    $lines = @(Get-Content -LiteralPath $file)
+    $expectedName = [System.IO.Path]::GetFileNameWithoutExtension($name)
+
+    $nameLine = $lines | Where-Object { $_ -match '^\s*name\s*=\s*"[^"]+"\s*$' } | Select-Object -First 1
+    if (-not $nameLine) {
+        throw "Missing TOML name in $name"
     }
-    $instructionsPattern = '(?m)^developer_instructions\s*=\s*"""'
-    if ($content -notmatch $instructionsPattern) {
+    $nameMatch = [regex]::Match($nameLine, '^\s*name\s*=\s*"([^"]+)"\s*$')
+    if (-not $nameMatch.Success -or $nameMatch.Groups[1].Value -ne $expectedName) {
+        throw "TOML name does not match filename in $name"
+    }
+
+    $descriptionLine = $lines | Where-Object { $_ -match '^\s*description\s*=\s*"[^"]+"\s*$' } | Select-Object -First 1
+    if (-not $descriptionLine) {
+        throw "Missing TOML description in $name"
+    }
+
+    $instructionsLine = $lines | Where-Object { $_ -match '^\s*developer_instructions\s*=\s*"""\s*$' } | Select-Object -First 1
+    if (-not $instructionsLine) {
         throw "Missing developer_instructions in $name"
     }
-    if ($content -match '(?m)^(sandbox_mode|approval_policy)\s*=') {
+
+    $permissionLine = $lines | Where-Object { $_ -match '^\s*(sandbox_mode|approval_policy)\s*=' } | Select-Object -First 1
+    if ($permissionLine) {
         throw "Agent profile must inherit parent permissions: $name"
     }
 }
