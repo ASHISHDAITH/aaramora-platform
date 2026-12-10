@@ -1,0 +1,54 @@
+# AARAMORA — Visual Refresh Changelog
+
+This file records every visual and UX change made in the design-system foundation batch. It is maintained alongside the spec in `.kiro/specs/aaramora-visual-refresh/`.
+
+---
+
+## Foundation batch — design system, fonts, tonight persistence, help pill, quick exit
+
+### New files
+- **`tokens.css`** — Single CSS custom-property file for colour, typography, spacing, shape, shadow and motion. Imported before `site.css` on every page. Defines day-mode tokens in `:root` and tonight-mode overrides on `body[data-theme="tonight"]`. Also zeroes all durations under `prefers-reduced-motion: reduce`.
+- **`.kiro/steering/design-principles.md`** — Workspace steering document codifying non-negotiables, design system, art direction and UX principles. Active as a Kiro workspace rule.
+- **`.kiro/specs/aaramora-visual-refresh/requirements.md`** — 15 implementation requirements (REQ-01 through REQ-15).
+- **`.kiro/specs/aaramora-visual-refresh/design.md`** — Token map, typography scale, component anatomy, motion spec, responsive breakpoints, tonight-mode colour map.
+- **`.kiro/specs/aaramora-visual-refresh/tasks.md`** — 15 implementation tasks with completion status.
+
+### All HTML pages (16 files)
+Every page `<head>` now includes:
+1. **Inline theme-restore script** (2 lines, before any stylesheet) — reads `localStorage('aaramora-theme')` and sets `document.documentElement.data-theme` before first paint, preventing a flash of wrong theme.
+2. **Google Fonts preconnect** to `fonts.googleapis.com` and `fonts.gstatic.com`.
+3. **Google Fonts stylesheet** — Fraunces (variable opsz, wght 400/500/700, italic 400) + Inter (wght 400/600/700/800), `display=swap`.
+4. **`<link rel="stylesheet" href="/tokens.css">`** — before `site.css`.
+
+### `site.css`
+- **Font references updated** — `:root` and `body` font-family now use `var(--font-sans)`. All heading rules (`h1`, `.page-title`, `.section-title`, `.support-card h3`, `.content-panel h2/h3`, `.pathway h3`, `.discovery-card h3`, `.guide h3`, etc.) use `var(--font-serif, Georgia, serif)` instead of bare `Georgia,serif`.
+- **`.help-pill`** — New fixed/inline "Get help" pill. Mobile: `position:fixed; bottom:76px; right:20px`. Desktop (≥820px): static inline in header. Terracotta background (`var(--terracotta, #D98F6B)`), white text, min 44px, `border-radius: var(--radius-pill)`. Hidden on `.page-get-help` body. Tonight-mode override included.
+- **`.qe-tooltip`** — Tooltip style for the Quick Exit one-time focus message. `position:absolute`, dark background, fade-in animation.
+- **`@keyframes qe-fade-in`** — Fade + rise animation for the QE tooltip.
+- **`.header-inner { position: relative }`** — Positioning context for the tooltip.
+
+### `site.js`
+- **Tonight mode localStorage persistence** — Toggle now saves choice to `localStorage('aaramora-theme')` and restores label on page load. Sets theme on both `document.documentElement` and `document.body` for compatibility with both the inline head script and the existing `body[data-theme]` CSS selectors.
+- **Quick exit upgrade** — Click handler now calls `location.replace('https://www.bbc.co.uk/weather/1275339')` instead of relying on `href="about:blank"`. Esc×2 within 2 seconds triggers the same replacement (only when no nav panel or modal is open). One-time tooltip on first focus per session (`sessionStorage` key `aaramora-qe-seen`).
+
+### Help pill added to all pages
+`<a class="help-pill" href="get-help.html" aria-label="Get help now">🤝 Get help</a>` added before the tonight toggle on every page. `page-get-help` class added to `<body>` on `get-help.html` so the pill hides on that page.
+
+---
+
+## What was deliberately NOT changed
+
+The following content was **restyled only** (no wording, number, link or date changed):
+- Tele-MANAS number (14416), source links, "last verified" / "source checked" dates
+- Emergency number (112), source links
+- Postpartum psychosis guidance text on index.html, get-help.html and offline.html
+- Footer disclaimer: "AARAMORA is an information and help-navigation prototype, not therapy, diagnosis or emergency response" and the Hindi/Marathi pending-review sentence
+- All `.verify` text and official-source citations
+- Women's health and research draft banners
+- Trust Ledger content
+
+---
+
+## Tasks remaining (see `.kiro/specs/aaramora-visual-refresh/tasks.md`)
+
+Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "More" panel, homepage hero redesign, wavy section dividers, card polish and trust badges, footer redesign, language switcher, breadcrumbs, access-map filters, tonight-mode full CSS pass, and accessibility/responsive QA.

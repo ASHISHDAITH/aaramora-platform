@@ -9,7 +9,47 @@ if(menu&&nav){
  document.addEventListener("click",event=>{if(nav.classList.contains("open")&&!event.target.closest(".header-inner"))closeMenu();});
 }
 const night=document.getElementById("tonight-toggle");
-if(night)night.addEventListener("click",()=>{const on=document.body.dataset.theme!=="tonight";document.body.dataset.theme=on?"tonight":"day";night.setAttribute("aria-pressed",String(on));night.textContent=on?"☀ Day mode":"☾ Tonight mode";});
+if(night){
+  // Sync label on load with stored theme
+  const stored=localStorage.getItem('aaramora-theme');
+  if(stored==='tonight'){document.body.dataset.theme='tonight';night.setAttribute('aria-pressed','true');night.textContent='☀ Day mode';}
+  night.addEventListener('click',()=>{
+    const on=document.body.dataset.theme!=='tonight';
+    const val=on?'tonight':'day';
+    document.documentElement.dataset.theme=val;
+    document.body.dataset.theme=val;
+    night.setAttribute('aria-pressed',String(on));
+    night.textContent=on?'☀ Day mode':'☾ Tonight mode';
+    try{localStorage.setItem('aaramora-theme',val);}catch(e){}
+  });
+}
+// Quick exit upgrade
+const qe=document.querySelector('.quick-exit');
+if(qe){
+  qe.addEventListener('click',e=>{e.preventDefault();try{history.go(-(history.length));}catch(ex){}location.replace('https://www.bbc.co.uk/weather/1275339');});
+  // Esc × 2 within 2 s
+  let escCount=0,escTimer;
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!document.querySelector('[open]')&&!document.querySelector('.main-nav.open')){
+      escCount++;clearTimeout(escTimer);
+      if(escCount>=2){location.replace('https://www.bbc.co.uk/weather/1275339');return;}
+      escTimer=setTimeout(()=>{escCount=0;},2000);
+    }
+  });
+  // One-time tooltip on first focus
+  if(!sessionStorage.getItem('aaramora-qe-seen')){
+    qe.addEventListener('focus',function onFocus(){
+      qe.removeEventListener('focus',onFocus);
+      sessionStorage.setItem('aaramora-qe-seen','1');
+      const tip=document.createElement('span');
+      tip.className='qe-tooltip';tip.textContent='Press to leave this page instantly';
+      tip.setAttribute('role','tooltip');tip.id='qe-tip';
+      qe.setAttribute('aria-describedby','qe-tip');
+      qe.parentNode.insertBefore(tip,qe.nextSibling);
+      setTimeout(()=>{tip.remove();qe.removeAttribute('aria-describedby');},4000);
+    },{once:true});
+  }
+}
 const lang=document.getElementById("support-language");
 if(lang){const note=document.getElementById("language-note"),translations={
 hi:{tele:"मानसिक स्वास्थ्य सहायता के लिए Tele-MANAS: 14416 पर कॉल करें।",emergency:"तत्काल खतरे या आपात स्थिति में 112 पर कॉल करें।",after:"बच्चे के जन्म के बाद अचानक गंभीर भ्रम, ऐसी चीज़ें देखना या आवाज़ें सुनना जो दूसरों को महसूस न हों, या बहुत कम नींद के साथ असामान्य ऊर्जा हो तो तुरंत चिकित्सा सहायता लें। 112 पर कॉल करें या आपातकालीन विभाग जाएँ।"},

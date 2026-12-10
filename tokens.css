@@ -1,0 +1,93 @@
+/* AARAMORA Design Tokens
+   Single source of truth for colour, typography, spacing, shape, shadow and motion.
+   Import this file before site.css in every <head>.
+   See .kiro/steering/design-principles.md for the full design system. */
+
+:root {
+  /* ── Backgrounds ── */
+  --cream:       #F8F1E5;
+  --parchment:   #F1E6D3;
+  --soft-white:  #FFFCF7;
+  --paper:       #F6F1E7;   /* primary page background — matches existing */
+  --surface:     #FFFEFA;   /* card/panel surface */
+
+  /* ── Text ── */
+  --ink:           #2E2A26;  /* warm charcoal, never pure black */
+  --ink-secondary: #52645A;
+  --muted:         #607067;
+
+  /* ── Brand ── */
+  --forest:      #3F6B63;   /* primary actions, links */
+  --sage:        #E4EADF;
+  --sage-mid:    #C8D9CC;
+  --turmeric:    #D7A12C;   /* Kiran glow, accent */
+  --amber:       #F0D9A6;
+  --terracotta:  #D98F6B;   /* help pill, secondary CTA */
+  --lavender:    #B9AACB;   /* tertiary accent */
+  --rust:        #865047;
+
+  /* ── UI ── */
+  --line:        #D8DFD4;
+  --focus:       #17608C;
+
+  /* ── Typography ── */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans:  'Inter', 'Source Sans 3', Arial, 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-size-base:           17px;
+  --line-height-base:         1.65;
+  --line-height-devanagari:   1.75;
+  --measure:                  68ch; /* max line length for reading blocks */
+
+  /* ── Spacing (8px scale) ── */
+  --sp-1:   8px;
+  --sp-2:  16px;
+  --sp-3:  24px;
+  --sp-4:  32px;
+  --sp-5:  40px;
+  --sp-6:  48px;
+  --sp-8:  64px;
+  --sp-10: 80px;
+
+  /* ── Shape ── */
+  --radius-sm:   12px;
+  --radius:      20px;
+  --radius-lg:   28px;
+  --radius-pill: 999px;
+
+  /* ── Shadow ── */
+  --shadow-sm:         0 2px 8px rgba(46,42,38,.07);
+  --shadow:            0 6px 20px rgba(46,42,38,.09);
+  --shadow-lg:         0 12px 36px rgba(46,42,38,.12);
+  --shadow-card-hover: 0 16px 40px rgba(46,42,38,.15);
+
+  /* ── Motion ── */
+  --ease-out:      cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration:      240ms;
+  --duration-slow: 380ms;
+}
+
+/* ── Tonight mode overrides ── */
+body[data-theme="tonight"] {
+  --paper:         #1B2923;
+  --parchment:     #182420;
+  --soft-white:    #27372F;
+  --surface:       #27372F;
+  --ink:           #F6F0E1;
+  --ink-secondary: #D6D0C2;
+  --muted:         #A8B8AE;
+  --forest:        #4E9A7A;
+  --line:          #48564C;
+  --turmeric:      #F0B84D;
+  --terracotta:    #E8A07A;
+  --focus:         #6BB8E0;
+}
+
+/* ── Respect reduced-motion preference ── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration:      0ms;
+    --duration-slow: 0ms;
+  }
+}

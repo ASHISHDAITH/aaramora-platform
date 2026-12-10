@@ -1,0 +1,29 @@
+# Tasks — AARAMORA Visual Refresh
+
+Track implementation progress here. Check off each task when done and verified.
+
+---
+
+- [x] **Task 1: tokens.css** — Create `tokens.css` with all design tokens; link from every HTML `<head>` before `site.css`
+- [x] **Task 2: Web fonts** — Add Google Fonts preconnect + Fraunces/Inter stylesheet to every `<head>`; update `:root` and `body` font-family in `site.css` to use `var(--font-sans)` / `var(--font-serif)`
+- [ ] **Task 3: 4-item nav + "More" panel** — Reduce visible nav to 4 items; implement "More" panel/bottom-sheet; update `site.js` for panel keyboard behaviour
+- [x] **Task 4: Persistent help pill** — Add `.help-pill` CSS to `site.css`; add `<a class="help-pill">` to all pages; hide on `get-help.html`
+- [x] **Task 5: Quick exit upgrade** — `location.replace()`, Esc×2, one-time tooltip (done in `site.js`)
+- [ ] **Task 6: Homepage hero redesign** — Asymmetric grid, Kiran glow positioned near art, gradient wash SVG, verify two CTAs
+- [ ] **Task 7: Wavy SVG section dividers** — Add `.section-divider` SVGs between sections on `index.html`; add CSS
+- [ ] **Task 8: Card polish + trust badges** — Hover lift CSS on cards; tint classes on 3 pathway cards; convert trust strip text to `.trust-badge` pills with icons
+- [ ] **Task 9: Footer redesign** — Grouped columns, top-curve wave SVG, Women's health review badge, feedback link with note
+- [ ] **Task 10: Language switcher placeholder** — Add `.lang-switcher` select to all pages; EN active, HI/MR disabled
+- [ ] **Task 11: Breadcrumbs + "Back to calm"** — `<nav aria-label="Breadcrumb">` on all non-index pages; `.back-calm` link on deep pages
+- [ ] **Task 12: Access-map cost/language filters** — Add cost and language `<select>` filters; add `data-cost`/`data-language` to service cards; "last checked" label above results
+- [x] **Task 13: Tonight mode localStorage persistence** — Save to `localStorage('aaramora-theme')`; restore via inline head script (done in `site.js` and HTML heads)
+- [ ] **Task 14: Tonight mode full CSS pass** — Verify all pages render correctly in tonight mode; fix any remaining hardcoded light values
+- [ ] **Task 15: Accessibility + responsive QA; CHANGELOG.md** — Contrast check, keyboard path, landmarks, skip link, breadcrumb structure; write `CHANGELOG.md`
+
+---
+
+## Status summary
+
+**Foundation batch (Tasks 1, 2, 4, 5, 13):** Implemented — `tokens.css` created, fonts added to all heads, `site.css` font references updated, help pill CSS + anchors added to all pages, `site.js` tonight persistence + quick exit upgrade complete, inline theme-restore script in all heads.
+
+**Remaining:** Tasks 3, 6, 7, 8, 9, 10, 11, 12, 14, 15
