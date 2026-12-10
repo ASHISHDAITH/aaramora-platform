@@ -42,3 +42,12 @@ Implement in small, reviewable changes. Preserve existing content and destinatio
 - Review the full upstream skill, referenced files, executable scripts, license and exact revision before copying. Keep unreviewed or incompatible resources reference-only.
 - Do not install global skills, packages, browser binaries, MCP servers or agent runtimes as part of repository work unless that separate environment change is explicitly approved.
 - Codex custom agents are stored in `.codex/agents/*.toml`. They load only when the repository is trusted and inherit parent permissions; role instructions do not replace parent supervision.
+
+
+## Wellbeing, self-support and relationship content
+
+For work on self-compassion, trauma-informed content, healthy relationships, motivation, emotional regulation, grief or peer support, read the matching skill under .agents/skills/ and the general wellbeing-content-safety and India-source-verification skills. Use the relevant read-only Codex reviewer profile under .codex/agents/ when a focused second review is useful.
+
+These skills and reviewers are editorial quality controls. They are not clinicians, counsellors, crisis responders or legal reviewers. Do not create trauma-processing exercises, clinical motivational-interviewing sessions, diagnoses, treatment plans, partner predictions, relationship manipulation scripts or AI companion behaviour. For violence, coercion, self-harm, child safety or immediate danger, stop ordinary content optimization and require appropriate human review and safe, current support signposting.
+
+Use docs/WELLBEING_SKILLS_RESEARCH.md as a discovery shortlist, not approval to clone or install the listed repositories. Preserve the existing static architecture, privacy boundaries, support routes and disclaimers.
