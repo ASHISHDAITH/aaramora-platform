@@ -150,3 +150,13 @@ The homepage has been brought into line with the simple-first direction above:
 - Relationship Corner, Reading Library, the human-support details, Quick exit and Trust Ledger remain on the homepage.
 - Homepage-only styling is scoped under `.home-page`; other page templates keep their existing layout. Desktop, tablet, mobile and Tonight mode rules are included.
 - No tracking, accounts, third-party media hosts, new frameworks or server-side features were added.
+
+
+## Homepage relaxation and encouragement photography · 10 December 2026
+
+- Added two original AI-generated illustrative photographs to the homepage: a quiet reading nook for optional rest activities, and a sunrise hillside walk for the Reading Library encouragement route.
+- Both cards are optional, image-led pathways below the three main destinations. They do not replace existing navigation, support information, or tools.
+- The images are labelled as illustrative and do not depict real AARAMORA users, clinicians, reviewers or service providers.
+- The images are optimized WebP files at approximately 1440 × 810 and are lazy-loaded. They are added to the service-worker core cache; the cache version is bumped so returning visitors receive the new assets.
+- The relaxation card links to Gentle Activities. The encouragement card links to the existing source-linked Reading Library. Copy avoids promising emotional or clinical outcomes.
+- Both cards support desktop, tablet, mobile and Tonight mode. Existing page styles remain unaffected.
