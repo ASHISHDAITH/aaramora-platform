@@ -37,6 +37,15 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
         self.assertIn("body.home-page[data-theme=\"tonight\"]", stylesheet)
 
+    def test_homepage_photo_cards_appear_before_main_pathway_cards(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        section = home.split('<section class="pathways"', 1)[1].split("</section>", 1)[0]
+        self.assertLess(section.index('id="moment-title"'), section.index('class="pathway-grid"'))
+        self.assertLess(section.index('src="/assets/home/relaxation.webp"'), section.index('class="pathway-grid"'))
+        self.assertLess(section.index('src="/assets/home/encouragement.webp"'), section.index('class="pathway-grid"'))
+        self.assertIn("Where would you like to begin?", section)
+        self.assertIn("Find a person", section)
+
     def test_homepage_has_relaxation_and_motivation_photo_cards(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         for route, asset, copy in (
