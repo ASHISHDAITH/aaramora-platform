@@ -9,7 +9,7 @@
 - Added a distinct New puzzle action that selects a different target word from the current one; Reset clears only the current board selection, while Reveal highlights one valid solution.
 - Kept the game keyboard-operable and free of timers, scores, streaks, accounts, play-history storage and analytics.
 - Updated mobile actions to a two-column button grid, collapsing to one column on narrow screens; bumped the service-worker cache to v5 so updated assets replace cached files.
-- Added regression checks for word-bank variety, path/grid generation, fresh puzzle selection, no play-history persistence and the service-worker version. CI and browser QA remain separate release gates.
+- Added regression checks for word-bank variety, path/grid generation, fresh puzzle selection, no play-history persistence and the service-worker version. GitHub Actions run 48648139236 passed 147 website/content tests, 6 retrieval tests, JavaScript syntax, the approved-only corpus build and catalogue validation. Manual browser, keyboard and mobile QA remain open.
 
 ## Quiet Space reflection safety and usability polish · 11 December 2026
 
