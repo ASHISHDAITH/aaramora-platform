@@ -164,7 +164,7 @@ class HomepageReleaseTests(unittest.TestCase):
             page = (ROOT / filename).read_text(encoding="utf-8")
             footer = page.split("<footer", 1)[1].split("</footer>", 1)[0]
             self.assertIn('class="footer-wave" aria-hidden="true" focusable="false"', footer, filename)
-            self.assertEqual(4, len(re.findall(r'<section class="footer-group [^"]+"', footer)), filename)
+            self.assertEqual(4, len(re.findall(r'<div class="footer-group [^"]+" role="group"', footer)), filename)
             self.assertIn('href="privacy.html#contact">Send feedback</a>', footer, filename)
             self.assertIn("Your message goes to the site team, not a helpline.", footer, filename)
             self.assertNotIn("mailto:", footer, filename)
