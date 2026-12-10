@@ -385,3 +385,17 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - No external therapy/relationship skill pack was copied or bulk-installed. Several inspected repositories instruct agents to act as counsellors, include optional memory/database/network features, have internal-use-only or unclear licensing, or contain region-specific crisis details. Those remain reference-only.
 - Added scripts/Test-AgentResources.ps1 so a Windows PowerShell 5.1 environment can validate skills, agent profiles and the 50-entry catalogue without Python. The existing Python unit test remains in CI.
 - No website runtime, route, content, storage, API, account, tracker, chatbot, MCP server, package or backend was added. Tele-MANAS 14416 and emergency 112 remain unchanged.
+
+
+## 26. Quiet Space and final interaction polish · 11 December 2026
+
+- Added quiet-space.html as an optional, browser-only page reachable from Tools and Gentle Activities.
+- Added an original musical soundscape synthesized locally through Web Audio after an explicit user action. Start, pause, stop and volume controls are available; no autoplay, audio URL, recording, external music asset or media API is used.
+- Avoided unsupported "brain relief" and healing-frequency claims. The page explains that binaural-beat evidence is mixed and links to the 2023 and 2025 systematic reviews. WHO's public stress guide is linked as a separate resource.
+- Added a five-letter PAUSE word puzzle with keyboard-operable buttons, accessible labels, no timer, no points, and reveal/reset controls.
+- Added a four-step guided reflection worksheet with optional answers, back/edit/reset controls and a clear privacy note. The notes remain in the open page only and are not sent or stored.
+- Did not add a free-form chatbot, AI model, therapist persona, diagnosis, crisis automation, server, database, API, account, tracking or new wellbeing-data persistence.
+- Added quiet-space-experience and guided-reflection-and-puzzle skills with quiet-space-reviewer and reflection-safety-reviewer profiles.
+- Added docs/QUIET_SPACE_DECISIONS.md and a supplementary audio/puzzle discovery section in docs/WELLBEING_SKILLS_RESEARCH.md. GitHub search matches are labelled leads, not endorsements or audits. No upstream audio, puzzle or therapy code was copied.
+- Bumped the service-worker cache to v4 and precached the Quiet Space page, CSS and JavaScript for offline use after installation.
+- Added tests/check_quiet_space.py and extended tests/check_agent_resources.py. Automated tests do not replace real-browser, audio, assistive-technology, clinical, safeguarding or security review.
