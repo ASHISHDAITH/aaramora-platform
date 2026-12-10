@@ -18,6 +18,7 @@ Read this file before any design or CSS change.
 5. **WCAG 2.2 AA minimum.** Text contrast ≥4.5:1; large text and UI ≥3:1; focus rings visible (3px solid `--focus`); touch targets ≥44px; semantic landmarks (`<header>`, `<main>`, `<nav>`, `<footer>`); skip link present and functional; `prefers-reduced-motion` honoured.
 
 6. **Performance budget.** Mobile-first. LCP < 2.5 s on slow 4G (India-realistic). WebP/AVIF images with width/height set, `loading="lazy"`. No heavy JS libraries (no jQuery, no React, no bundlers). Video loads only on press play (`preload="none"`).
+7. **Standalone Yoga & Breath page.** `yoga-and-breath.html` remains free of remote runtime assets, including remote font hosts. It uses its local/system font stack. Shared pages may use the design-system web fonts described in REQ-02.
 
 7. **Hindi/Marathi not published.** Devanagari-safe fonts and `line-height: 1.75` prepared. Translations must not appear in production until native-speaker review is complete and signed off.
 
