@@ -100,7 +100,7 @@ class AgentResourceTests(unittest.TestCase):
         path = ROOT / "docs" / "WELLBEING_SKILLS_RESEARCH.md"
         self.assertTrue(path.is_file())
         content = path.read_text(encoding="utf-8")
-        ranks = re.findall(r"(?m)^\\|\\s*(\\d+)\\s*\\|", content)
+        ranks = re.findall(r"(?m)^\|\s*(\d+)\s*\|", content)
         self.assertEqual([str(i) for i in range(1, 51)], ranks)
         self.assertIn("project-fit shortlist", content.lower())
         self.assertIn("reference-only", content.lower())
