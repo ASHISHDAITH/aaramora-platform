@@ -342,3 +342,13 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Both SVGs carry `aria-hidden="true"` and `focusable="false"`, sit outside the four `<section>` landmarks, and add no headings or interaction.
 - Removed the straight border edges that would have crossed the new wave transitions. No support copy, CTA, service route, crisis number, footer disclaimer, image, JavaScript or site architecture was changed.
 - No animation is used, so there is no additional motion to manage. Added an automated regression check for the divider count, hidden SVGs, token fills, theme variants and preserved section count.
+
+
+## 22. Design-system Task 8 · card polish and trust badges · 11 December 2026
+
+- Standardized hover and keyboard-focus lift/shadow states for `.quick-card`, `.pathway`, `.discovery-card` and `.support-card` using the shared `--duration`, `--ease-out` and `--shadow-card-hover` tokens.
+- Discovery and support articles respond to focus within, so keyboard focus on their inner links gives a visible card-level cue. Reduced-motion users do not receive the vertical lift.
+- Added distinct, low-saturation sage, apricot and lavender tints to the three homepage pathway links, with separate Tonight-mode values.
+- Converted the existing “Evidence-aware”, “Culturally considered” and “Privacy-conscious” line into three text-labelled pill badges with inline decorative SVG icons. Existing “No scores or labels”, “Source links shown” and “Review status stated” trust points remain.
+- Added regression checks for each tint and theme, badge count/content and decorative SVG attributes, shared card interaction tokens, reduced motion and the existing trust points.
+- No route, support wording, crisis number, CTA destination, footer disclaimer, external asset, dependency or JavaScript behaviour was changed.

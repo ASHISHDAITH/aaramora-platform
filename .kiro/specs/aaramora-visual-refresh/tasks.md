@@ -11,7 +11,7 @@ Track implementation progress here. Check off each task when done and verified.
 - [x] **Task 5: Quick exit upgrade** — `location.replace()`, Esc×2, one-time tooltip (done in `site.js`)
 - [x] **Task 6: Homepage hero redesign** — Use a 55/45 asymmetric copy/art grid from 768px upward; position the decorative Kiran glow near the film; add an aria-hidden radial SVG wash; retain and test both primary CTAs and user-initiated film playback
 - [x] **Task 7: Wavy SVG section dividers** — Add `.section-divider` SVGs between sections on `index.html`; add CSS
-- [ ] **Task 8: Card polish + trust badges** — Hover lift CSS on cards; tint classes on 3 pathway cards; convert trust strip text to `.trust-badge` pills with icons
+- [x] **Task 8: Card polish + trust badges** — Hover lift CSS on cards; tint classes on 3 pathway cards; convert trust strip text to `.trust-badge` pills with icons
 - [ ] **Task 9: Footer redesign** — Grouped columns, top-curve wave SVG, Women's health review badge, feedback link with note
 - [ ] **Task 10: Language switcher placeholder** — Add `.lang-switcher` select to all pages; EN active, HI/MR disabled
 - [ ] **Task 11: Breadcrumbs + "Back to calm"** — `<nav aria-label="Breadcrumb">` on all non-index pages; `.back-calm` link on deep pages
@@ -32,4 +32,6 @@ Track implementation progress here. Check off each task when done and verified.
 
 **Task 7:** Implemented — two decorative inline SVG waves bridge the hero-to-support and support-to-pathways colour bands. Their fills match the destination section in Day and Tonight modes; SVGs are hidden from assistive technology and remain outside the four section landmarks.
 
-**Remaining:** Tasks 8, 9, 10, 11, 12, 14, 15
+**Task 8:** Implemented — quick, pathway, discovery and support cards share token-based lift/shadow interaction states. The three main homepage pathways use sage, apricot and lavender tints with Tonight-mode equivalents. The three trust principles are displayed as icon-led pill badges; existing secondary trust points remain.
+
+**Remaining:** Tasks 9, 10, 11, 12, 14, 15
