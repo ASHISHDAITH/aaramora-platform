@@ -182,3 +182,15 @@ Keyboard behaviour: Enter/Space uses native summary behaviour on desktop; Escape
 ## Design agent skills
 
 Project-local skill snapshots are available in `.agents/skills/frontend-design/` and `.agents/skills/web-design-guidelines/`. The first guides visual direction and design critique; the second audits UI implementation against a pinned web-interface guideline snapshot. Read `.kiro/steering/premium-design-workflow.md` for AARAMORA-specific constraints and `docs/THIRD_PARTY_SKILLS.md` for revision and license provenance. The site remains static HTML/CSS/JavaScript with no added runtime dependencies.
+
+
+## Homepage section dividers · 11 December 2026
+
+The homepage uses two inline SVG waves to transition between the editorial hero and the sage human-support band, then from the support band into the pathways surface. The wave path fill is supplied by the scoped `--parchment` value, so it matches the next section in both Day and Tonight themes. The SVGs are decorative (`aria-hidden`, non-focusable), sit between semantic sections, and do not add headings or alter the four-section structure. The existing support content and navigation remain unchanged.
+
+
+## Homepage card polish and trust badges · 11 December 2026
+
+Card interactions use shared design tokens: quick, pathway, discovery and support cards lift by 4px and use `--shadow-card-hover` on hover. Keyboard focus is represented on direct-link cards and through `:focus-within` on article cards containing links. Reduced-motion users retain the shadow/focus cue without the vertical translation.
+
+The three primary homepage pathways use quiet, distinct sage, apricot and lavender surface tints. Tonight mode uses darker, muted equivalents while preserving text contrast and the established forest palette. The trust strip presents “Evidence-aware”, “Culturally considered” and “Privacy-conscious” as three text-labelled icon pills; their icons are decorative. The separate points (“No scores or labels”, “Source links shown”, “Review status stated”) remain visible and unchanged.

@@ -179,5 +179,58 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('href="about:blank"',page)
         self.assertIn("Quick Exit",page)
 
+
+    def test_homepage_has_decorative_wavy_section_dividers(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        dividers = re.findall(r'<div class="section-divider[^"]*">.*?</div>', home, re.S)
+        self.assertEqual(2, len(dividers))
+        for divider in dividers:
+            self.assertIn('aria-hidden="true"', divider)
+            self.assertIn('focusable="false"', divider)
+            self.assertIn('fill="var(--parchment)"', divider)
+        self.assertEqual(4, home.count("<section"))
+        self.assertIn(".home-page .section-divider svg", stylesheet)
+        self.assertIn(".home-page .section-divider--sage", stylesheet)
+        self.assertIn(".home-page .section-divider--paper", stylesheet)
+        self.assertIn('body.home-page[data-theme="tonight"] .section-divider--sage', stylesheet)
+        self.assertIn('body.home-page[data-theme="tonight"] .section-divider--paper', stylesheet)
+
+
+    def test_homepage_pathway_cards_have_three_distinct_tints(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        for tint, route in (
+            ("tint-sage", "wellbeing.html"),
+            ("tint-apricot", "tools.html"),
+            ("tint-lavender", "access-map.html"),
+        ):
+            self.assertIn(f'class="pathway {tint}" href="{route}"', home)
+            self.assertIn(f".home-page .pathway.{tint}", stylesheet)
+            self.assertIn(f'body.home-page[data-theme="tonight"] .pathway.{tint}', stylesheet)
+
+    def test_homepage_trust_principles_are_icon_badges(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        trust = home.split('<section class="trust-summary"', 1)[1].split("</section>", 1)[0]
+        badges = re.findall(r'<span class="trust-badge">', trust)
+        self.assertEqual(3, len(badges))
+        for phrase in ("Evidence-aware", "Culturally considered", "Privacy-conscious"):
+            self.assertIn(f"<span>{phrase}</span>", trust)
+        self.assertEqual(3, trust.count('aria-hidden="true" focusable="false"'))
+        self.assertIn('aria-label="AARAMORA principles"', trust)
+        self.assertIn("No scores or labels", trust)
+        self.assertIn("Source links shown", trust)
+        self.assertIn("Review status stated", trust)
+
+    def test_card_hover_and_keyboard_focus_use_shared_motion_tokens(self):
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        for selector in (".quick-card", ".pathway", ".discovery-card", ".support-card"):
+            self.assertIn(selector, stylesheet)
+        self.assertIn("transition:transform var(--duration) var(--ease-out),box-shadow var(--duration) var(--ease-out)", stylesheet)
+        self.assertIn("transform:translateY(-4px)", stylesheet)
+        self.assertIn("box-shadow:var(--shadow-card-hover)", stylesheet)
+        self.assertIn(".home-page .pathway:hover,.home-page .pathway:focus-visible", stylesheet)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
+
 if __name__ == "__main__":
     unittest.main()
