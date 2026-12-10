@@ -44,4 +44,4 @@ Do not label a theoretical concern as a vulnerability without a concrete boundar
 - Do not run destructive commands, mutate deployments or expose secrets.
 - A source review is not a complete security audit or penetration test.
 
-Always preserve official help links, crisis wording, privacy disclosures and the static architecture.
+Always preserve official help links, crisis wording, privacy disclosures and the static architecture. Keep the currently approved national support routes Tele-MANAS 14416 and emergency response 112 intact during unrelated work. Do not change their labels, source URLs or verification dates without a separate official-source verification task.

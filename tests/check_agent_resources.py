@@ -88,7 +88,7 @@ class AgentResourceTests(unittest.TestCase):
         for term in ("accessibility", "test-driven-development", "systematic-debugging",
                      "privacy-security-review", "wellbeing-content-safety",
                      "india-support-source-verification", "release-qa", "reference-only",
-                     "static HTML/CSS/JavaScript"):
+                     "static HTML/CSS/JS"):
             self.assertIn(term.lower(), content.lower())
         self.assertIn("No plugin, MCP server, browser binary, package, SDK, server or agent runtime", content)
 
