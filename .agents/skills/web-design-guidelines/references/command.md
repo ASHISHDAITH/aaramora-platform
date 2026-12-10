@@ -20,7 +20,7 @@ Read files, check against rules below. Output concise but comprehensive—sacrif
 - Images need `alt` (or `alt=""` if decorative)
 - Decorative icons need `aria-hidden="true"`
 - Async updates (toasts, validation) need `aria-live="polite"`
-- Use semantic HTML before ARIA
+- Use semantic HTML (`<button>`, `<a>`, `<label>`, `<table>`) before ARIA
 - Headings hierarchical `<h1>`–`<h6>`; include skip link for main content
 - `scroll-margin-top` on heading anchors
 - Meaningful media needs captions, transcripts, or descriptions as applicable
@@ -28,109 +28,164 @@ Read files, check against rules below. Output concise but comprehensive—sacrif
 
 ### Focus States
 
-- Interactive elements need visible focus
-- Never remove outlines without a visible focus replacement
-- Use `:focus-visible` where appropriate
+- Interactive elements need visible focus: `focus-visible:ring-*` or equivalent
+- Never `outline-none` / `outline: none` without focus replacement
+- Use `:focus-visible` over `:focus` (avoid focus ring on click)
 - Group focus with `:focus-within` for compound controls
-- Sticky headers, footers and overlays must not cover the focused element
+- Sticky headers/footers/overlays must not cover the focused element
 
 ### Forms
 
 - Inputs need `autocomplete` and meaningful `name`
-- Use correct input types and input modes
-- Never block paste
-- Labels must be clickable and associated with controls
-- Checkboxes/radios need one combined label and hit target
-- Keep submit behaviour clear; show inline errors and focus the first error
-- Avoid placeholders as a substitute for labels
-- Warn before leaving with unsaved changes where appropriate, but do not collect or persist private wellbeing entries
+- Use correct `type` (`email`, `tel`, `url`, `number`) and `inputmode`
+- Never block paste (`onPaste` + `preventDefault`)
+- Labels clickable (`htmlFor` or wrapping control)
+- Disable spellcheck on emails, codes, usernames (`spellCheck={false}`)
+- Checkboxes/radios: label + control share single hit target (no dead zones)
+- Submit button stays enabled until request starts; spinner during request
+- Errors inline next to fields; focus first error on submit
+- Placeholders end with `…` and show example pattern
+- `autocomplete="off"` on non-auth fields to avoid password manager triggers
+- Warn before navigation with unsaved changes (`beforeunload` or router guard)
 
 ### Animation
 
-- Honour `prefers-reduced-motion`
-- Prefer `transform` and `opacity` for animation
-- Never use `transition: all`; list properties explicitly
-- Keep animations interruptible
-- Autoplay motion alongside content needs controls; AARAMORA policy prohibits autoplay media
+- Honor `prefers-reduced-motion` (provide reduced variant or disable)
+- Animate `transform`/`opacity` only (compositor-friendly)
+- Never `transition: all`—list properties explicitly
+- Set correct `transform-origin`
+- SVG: transforms on `<g>` wrapper with `transform-box: fill-box; transform-origin: center`
+- Animations interruptible—respond to user input mid-animation
+- Autoplay motion >5 seconds alongside other content needs pause, stop, or hide controls
+- Muted decorative loops must stop under `prefers-reduced-motion`
 
 ### Typography
 
-- Prefer the single ellipsis character `…` over three periods
-- Use typographic quotation marks where appropriate
-- Use non-breaking spaces for units where needed
-- Use `font-variant-numeric: tabular-nums` for number columns and comparisons
-- Use `text-wrap: balance` or `text-wrap: pretty` on headings where supported
+- `…` not `...`
+- Curly quotes `“` `”` not straight `"`
+- Non-breaking spaces: `10&nbsp;MB`, `⌘&nbsp;K`, brand names
+- Loading states end with `…`: `"Loading…"`, `"Saving…"`
+- `font-variant-numeric: tabular-nums` for number columns/comparisons
+- Use `text-wrap: balance` or `text-pretty` on headings (prevents widows)
 
 ### Content Handling
 
-- Long text must wrap or be constrained without clipping
-- Flex children need `min-width: 0` where required
-- Handle empty states and unusually long user-provided text
+- Text containers handle long content: `truncate`, `line-clamp-*`, or `break-words`
+- Flex children need `min-w-0` to allow text truncation
+- Handle empty states—don't render broken UI for empty strings/arrays
+- User-generated content: anticipate short, average, and very long inputs
 
 ### Images
 
-- Images need explicit dimensions to reduce layout shift
-- Below-fold images should use `loading="lazy"`
-- Above-fold critical images should not be lazy-loaded
-- Decorative images need empty alt text or assistive-technology hiding
+- `<img>` needs explicit `width` and `height` (prevents CLS)
+- Below-fold images: `loading="lazy"`
+- Above-fold critical images: `priority` or `fetchpriority="high"`
 
 ### Performance
 
-- Large lists need a deliberate rendering strategy
-- Avoid repeated layout reads and writes
-- Add preconnect only for essential asset domains
-- Critical fonts should use preload only when self-hosted and justified, with `font-display: swap`
-- Keep assets compressed and first-party where practical
-- Avoid remote runtime assets and heavy JavaScript dependencies
+- Large lists (>50 items): virtualize (`virtua`, `content-visibility: auto`)
+- No layout reads in render (`getBoundingClientRect`, `offsetHeight`, `offsetWidth`, `scrollTop`)
+- Batch DOM reads/writes; avoid interleaving
+- Prefer uncontrolled inputs; controlled inputs must be cheap per keystroke
+- Add `<link rel="preconnect">` for CDN/asset domains
+- Critical fonts: `<link rel="preload" as="font">` with `font-display: swap`
+- Prefer `<video autoplay muted loop playsinline>` over animated GIF; provide a still alternative
+- Short non-essential loops: Safari H.264 MP4 `<picture>` source, `prefers-reduced-motion` media condition, and still fallback
 
-### Navigation and State
+### Navigation & State
 
-- Stateful controls should expose their state and preserve usable navigation
-- Links must use anchors so open-in-new-tab and middle-click continue to work
-- Destructive actions need confirmation or undo where appropriate
-- Keyboard interaction must be complete and visible
+- URL reflects state—filters, tabs, pagination, expanded panels in query params
+- Links use `<a>`/`<Link>` (Cmd/Ctrl+click, middle-click support)
+- Deep-link all stateful UI (if uses `useState`, consider URL sync via nuqs or similar)
+- Destructive actions need confirmation modal or undo window—never immediate
 
-### Touch and Interaction
+### Touch & Interaction
 
-- Touch targets should be comfortably large
-- Set `touch-action: manipulation` where appropriate
-- Drawers and modal surfaces should contain their own overscroll
-- Gestures require tap/click and keyboard alternatives
-- Use autofocus sparingly and never steal focus unexpectedly on mobile
+- `touch-action: manipulation` (prevents double-tap zoom delay)
+- `-webkit-tap-highlight-color` set intentionally
+- `overscroll-behavior: contain` in modals/drawers/sheets
+- Page rubber-band suppression: `overscroll-behavior: none` on `<html>` inside `@media (pointer: fine)`; keep coarse-pointer page defaults for pull-to-refresh. Test hybrid touch devices: `pointer` describes the primary input, and `none` also disables scroll chaining and native swipe navigation
+- During drag: disable text selection, `inert` on dragged elements
+- Drag/swipe/pinch/path gestures need tap/click and keyboard alternatives unless essential
+- `autoFocus` sparingly—desktop only, single primary input; avoid on mobile
 
-### Safe Areas and Layout
+### Safe Areas & Layout
 
-- Full-bleed layouts need safe-area insets where appropriate
-- Fix horizontal overflow at its source
-- Prefer CSS grid and flexbox over JavaScript layout measurements
+- Full-bleed layouts need `env(safe-area-inset-*)` for notches
+- Avoid unwanted scrollbars: `overflow-x-hidden` on containers, fix content overflow
+- Flex/grid over JS measurement for layout
 
-### Dark Mode and Theming
+### Dark Mode & Theming
 
-- Theme controls need accurate accessible state
-- Native controls need explicit background and text colours in dark themes
-- Page theme colour and browser colour scheme should remain consistent
+- `color-scheme: dark` on `<html>` for dark themes (fixes scrollbar, inputs)
+- `<meta name="theme-color">` matches page background
+- Native `<select>`: explicit `background-color` and `color` (Windows dark mode)
 
-### Locale and Internationalisation
+### Locale & i18n
 
-- Use locale-aware dates, times, numbers and currency where they are user-facing
-- Do not infer language from IP address
-- Do not publish unreviewed translations
+- Dates/times: use `Intl.DateTimeFormat` not hardcoded formats
+- Numbers/currency: use `Intl.NumberFormat` not hardcoded formats
+- Detect language via `Accept-Language` / `navigator.languages`, not IP
+- Brand names, code tokens, identifiers: wrap with `translate="no"` to prevent garbled auto-translation
 
-### Hover and Interactive States
+### Hydration Safety
 
-- Buttons and links need visible hover and active states
-- Interactive state contrast should be stronger than resting state
+- Inputs with `value` need `onChange` (or use `defaultValue` for uncontrolled)
+- Date/time rendering: guard against hydration mismatch (server vs client)
+- `suppressHydrationWarning` only where truly needed
 
-### Content and Copy
+### Hover & Interactive States
 
-- Prefer active voice and specific action labels
-- Error messages should say what happened and the next useful step
-- Use plain, user-centred language
+- Buttons/links need `hover:` state (visual feedback)
+- Interactive states increase contrast: hover/active/focus more prominent than rest
 
-### Anti-patterns
+### Content & Copy
 
-Flag zoom restrictions, paste blocking, `transition: all`, missing focus treatment, clickable non-semantic elements, images without dimensions, unlabeled form controls, icon-only buttons without names, hardcoded locale formatting, autoplay without controls, gesture-only interactions, and horizontal overflow.
+- Active voice: "Install the CLI" not "The CLI will be installed"
+- Title Case for headings/buttons (Chicago style)
+- Numerals for counts: "8 deployments" not "eight"
+- Specific button labels: "Save API Key" not "Continue"
+- Error messages include fix/next step, not just problem
+- Second person; avoid first person
+- `&` over "and" where space-constrained
+
+### Anti-patterns (flag these)
+
+- `user-scalable=no` or `maximum-scale=1` disabling zoom
+- `onPaste` with `preventDefault`
+- `transition: all`
+- `outline-none` without focus-visible replacement
+- Inline `onClick` navigation without `<a>`
+- `<div>` or `<span>` with click handlers (should be `<button>`)
+- Images without dimensions
+- Large arrays `.map()` without virtualization
+- Form inputs without labels
+- Icon buttons without `aria-label`
+- Hardcoded date/number formats (use `Intl.*`)
+- `autoFocus` without clear justification
+- Animated GIF when compressed video is suitable
+- Gesture-only action without tap/click and keyboard alternative
 
 ## Output Format
 
-Group by file. Use VS Code-friendly `file:line` format. State the issue and location. Skip explanation unless the fix is not obvious. Mark clean files with `✓ pass`.
+Group by file. Use `file:line` format (VS Code clickable). Terse findings.
+
+```text
+## src/Button.tsx
+
+src/Button.tsx:42 - icon button missing aria-label
+src/Button.tsx:18 - input lacks label
+src/Button.tsx:55 - animation missing prefers-reduced-motion
+src/Button.tsx:67 - transition: all → list properties
+
+## src/Modal.tsx
+
+src/Modal.tsx:12 - missing overscroll-behavior: contain
+src/Modal.tsx:34 - "..." → "…"
+
+## src/Card.tsx
+
+✓ pass
+```
+
+State issue + location. Skip explanation unless fix non-obvious. No preamble.
