@@ -91,7 +91,7 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn("cannot contact anyone for you", support)
 
         self.assertIn("not send these notes to a server", PAGE)
-        self.assertIn("not save them in browser storage", PAGE)
+        self.assertIn("or save them in browser storage", PAGE)
         self.assertIn("until you clear them or close or reload the page", PAGE)
         self.assertIn("Anyone with access to your screen may be able to see them", PAGE)
         self.assertNotIn("stored in your browser", PAGE)
