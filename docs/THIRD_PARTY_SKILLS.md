@@ -91,3 +91,10 @@ Selected source checks and decisions:
 - YUICHIROOKAMURA/psychological-first-aid: inspected README is minimal and a root LICENSE was not found at the inspected path; WHO's primary guide is preferred.
 
 The catalogue is a discovery shortlist. It does not claim that all 50 repositories had their full code, dependencies, licenses or clinical claims audited. No upstream skill text, code, scripts, MCP server, AI therapy runtime, memory store, dataset or package was installed from these candidates.
+
+
+## Quiet Space discovery: no upstream audio or puzzle pack imported
+
+The supplementary research section in docs/WELLBEING_SKILLS_RESEARCH.md records GitHub discovery candidates for browser music synthesis, ambient sound, meditation apps, reflective journaling and mindful puzzles. Search results were treated as leads only, not as verified quality or license evidence.
+
+AARAMORA's Quiet Space audio is synthesized locally by the browser after the visitor chooses Start. No third-party music recording, sample or remote audio stream is used. The puzzle and reflection code are original AARAMORA implementation. Product and evidence decisions are in docs/QUIET_SPACE_DECISIONS.md.
