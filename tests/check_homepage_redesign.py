@@ -37,6 +37,24 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
         self.assertIn("body.home-page[data-theme=\"tonight\"]", stylesheet)
 
+    def test_homepage_has_relaxation_and_motivation_photo_cards(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        for route, asset, copy in (
+            ("gentle-activities.html", "assets/home/relaxation.webp", "Rest &amp; relaxation"),
+            ("reading-library.html", "assets/home/encouragement.webp", "Encouragement"),
+        ):
+            self.assertIn(route, home)
+            self.assertIn(asset, home)
+            self.assertIn(copy, home)
+            self.assertTrue((ROOT / asset).is_file())
+        self.assertIn("Illustrative images", home)
+        self.assertIn('loading="lazy" decoding="async"', home)
+
+    def test_homepage_photos_are_cached_for_repeat_and_offline_visits(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        for asset in ('"/assets/home/relaxation.webp"', '"/assets/home/encouragement.webp"'):
+            self.assertIn(asset, worker)
+
     def test_homepage_assets_are_first_party_and_original(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('src="https://', home)
