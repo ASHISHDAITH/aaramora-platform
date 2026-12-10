@@ -315,3 +315,12 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Active-page indication is retained for direct and secondary destinations. Summary exposes `aria-haspopup` and synchronized `aria-expanded`.
 - Shared `site.js` closes the panel on outside click, closes the dropdown on Escape and returns focus to its summary; Escape closes the mobile menu and returns focus to the menu button.
 - Offline fallback and the standalone research visual report do not have the shared header and were left unchanged.
+
+
+## 19. Design-system Task 6 · homepage hero art direction · 10 December 2026
+
+- The home hero copy/art grid is now asymmetric 55/45 at 768px and above, stacking below that breakpoint.
+- Added a decorative, aria-hidden Kiran glow near the hero film and an aria-hidden radial SVG wash behind it.
+- Preserved the existing headline, two primary route destinations, About link, fictional Kiran disclaimer, and approved 16:9 brand film.
+- Film controls remain native, with `preload="none"` and no autoplay. The new decoration is inline SVG/CSS and has no external runtime dependency.
+- Added day/tonight styling and responsive checks; this is a home-page-scoped change.

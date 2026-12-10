@@ -26,6 +26,20 @@ class HomepageReleaseTests(unittest.TestCase):
         for target in ("get-help.html", "wellbeing.html", "tools.html", "relationships.html", "reading-library.html", "trust.html"):
             self.assertIn(target, nav)
 
+    def test_homepage_hero_uses_asymmetric_grid_and_decorative_kiran_wash(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        hero = home.split('<section class="hero"', 1)[1].split("</section>", 1)[0]
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn('class="hero-gradient-wash"', hero)
+        self.assertIn('aria-hidden="true" focusable="false"', hero)
+        self.assertIn('class="kiran-glow hero-kiran" aria-hidden="true"', hero)
+        self.assertIn("grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)", stylesheet)
+        self.assertIn("@media(min-width:768px)", stylesheet)
+        self.assertIn("@media(max-width:767px)", stylesheet)
+        self.assertIn("body.home-page[data-theme=\"tonight\"] .hero-kiran", stylesheet)
+        self.assertIn('href="wellbeing.html">Explore the guides', hero)
+        self.assertIn('href="get-help.html">Find human support', hero)
+
     def test_homepage_hero_film_is_user_initiated_and_first_party(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('controls preload="none" playsinline', home)

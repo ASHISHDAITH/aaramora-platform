@@ -167,3 +167,13 @@ The homepage has been brought into line with the simple-first direction above:
 The header now has three direct destinations and a More control. More groups eight secondary destinations: Relationship Corner, Reading Library, Trust, Yoga & Breath, Gentle activities, Research, Community and Access Map. Desktop uses the native details/summary dropdown. On mobile, opening the hamburger menu opens the group as a flat grid separated by a divider; the summary itself is visually hidden at that breakpoint. Active-page indication remains on the matching destination.
 
 Keyboard behaviour: Enter/Space uses native summary behaviour on desktop; Escape closes the dropdown and returns focus to its summary. On mobile, Escape closes the full menu and returns focus to the menu button. Clicking outside the dropdown closes it. The shared controller updates the summary's `aria-expanded` value.
+
+
+## Homepage hero art direction · 10 December 2026
+
+- At viewport widths of 768px and above, the homepage hero uses an asymmetric 55/45 copy-to-film grid. Below 768px, the copy and film stack.
+- A decorative Kiran motif sits near the film artwork. It is marked `aria-hidden` and is not interactive or presented as an assistant.
+- A radial SVG wash sits behind the film artwork. It is decorative, uses no external asset, and is hidden from assistive technology.
+- Both existing primary actions remain: Explore the guides → `wellbeing.html`; Find human support → `get-help.html`.
+- The approved brand film remains native-control, user-initiated and `preload="none"`. No autoplay or remote media is added.
+- Day and Tonight mode styles are included; reduced-motion preference is respected.
