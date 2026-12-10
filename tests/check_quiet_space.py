@@ -54,7 +54,7 @@ class QuietSpaceTests(unittest.TestCase):
         for phrase in ("no timer", "no score", "no streak"):
             self.assertIn(phrase, PAGE.lower())
         self.assertIn("there is no timer", PAGE.lower())
-        self.assertIn("no score or streak", PAGE.lower())
+        self.assertIn("no score and no streak", PAGE.lower())
 
     def test_puzzle_rotates_words_and_builds_a_fresh_connected_grid(self):
         words = re.findall(r'word:"([A-Z]{5})",hint:"[^"]+"', SCRIPT)
@@ -63,6 +63,9 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn("function makePath()", SCRIPT)
         self.assertIn("function renderPuzzle()", SCRIPT)
         self.assertIn("function startNewPuzzle()", SCRIPT)
+        self.assertIn("let answerRevealed=false;", SCRIPT)
+        self.assertIn("if(answerRevealed)clearSelection();", SCRIPT)
+        self.assertIn("answerRevealed=true;", SCRIPT)
         self.assertIn("const choices=puzzleBank.map((puzzle,index)=>index)", SCRIPT)
         self.assertIn(".filter(index=>index!==currentPuzzleIndex)", SCRIPT)
         self.assertIn("puzzleGrid.replaceChildren()", SCRIPT)
