@@ -146,7 +146,7 @@ if(puzzleGrid){
   clearSelection();
   answer.forEach(([row,col])=>{
    const tile=tiles.find(item=>Number(item.dataset.row)===row&&Number(item.dataset.col)===col);
-   if(tile)tile.classList.add("is-answer");
+   if(tile){tile.classList.add("is-answer");tile.setAttribute("aria-pressed","true");}
   });
   status.textContent="One possible path is highlighted. You can reset it or leave the puzzle here.";
  }
@@ -187,12 +187,14 @@ if(puzzleGrid){
  document.getElementById("puzzle-hint")?.addEventListener("click",()=>{
   hint.hidden=!hint.hidden;
   document.getElementById("puzzle-hint").textContent=hint.hidden?"Show a hint":"Hide hint";
+  document.getElementById("puzzle-hint").setAttribute("aria-expanded",String(!hint.hidden));
  });
  document.getElementById("puzzle-reveal")?.addEventListener("click",showAnswer);
  document.getElementById("puzzle-reset")?.addEventListener("click",()=>{
   clearSelection();
   hint.hidden=true;
   document.getElementById("puzzle-hint").textContent="Show a hint";
+  document.getElementById("puzzle-hint").setAttribute("aria-expanded","false");
   status.textContent="Puzzle reset. Choose a letter whenever you are ready.";
  });
 }
