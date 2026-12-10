@@ -673,3 +673,9 @@ body.home-page[data-theme="tonight"] .pathway.tint-lavender{background:#302E3D;b
   transform:none;
  }
 }
+
+/* Ensure homepage pathway hover/focus shadow uses the shared elevation token. */
+.home-page .pathway:hover,.home-page .pathway:focus-visible{
+ transform:translateY(-4px);
+ box-shadow:var(--shadow-card-hover);
+}

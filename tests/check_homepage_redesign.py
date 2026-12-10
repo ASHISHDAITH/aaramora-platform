@@ -229,6 +229,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("transition:transform var(--duration) var(--ease-out),box-shadow var(--duration) var(--ease-out)", stylesheet)
         self.assertIn("transform:translateY(-4px)", stylesheet)
         self.assertIn("box-shadow:var(--shadow-card-hover)", stylesheet)
+        self.assertIn(".home-page .pathway:hover,.home-page .pathway:focus-visible", stylesheet)
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
 
 if __name__ == "__main__":
