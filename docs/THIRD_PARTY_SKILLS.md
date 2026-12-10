@@ -27,3 +27,50 @@ Pinned copies are stored under `.agents/skills/`. They are instruction files and
 The Vercel skill is pinned to a bundled snapshot and does not fetch mutable instructions at review time. Its static-site instructions are adapted to exclude React/Next.js-only rules. AARAMORA safety, content and architecture rules override generic guidelines. The Anthropic skill is stored as an upstream snapshot; AARAMORA-specific precedence and quality gates are in `.kiro/steering/premium-design-workflow.md` and `AGENTS.md`.
 
 Review upstream terms before redistributing these files outside this project.
+
+
+## Additional pinned upstream skills · 11 December 2026
+
+### KreerC · Accessibility
+
+- Repository: https://github.com/KreerC/ACCESSIBILITY.md
+- Skill path: `accessibility/SKILL.md`
+- Source revision: `2bf8ddcf87e09dd0caac609abb979cc19aca2555`
+- Source blob: `d275eb036e93453c6174ef8d64b206ca989a5063`
+- Destination: `.agents/skills/accessibility/`
+- License: MIT; upstream `LICENSE.md` is included.
+- The upstream skill is retained, with project-specific boundaries in `AARAMORA-ADAPTATION.md`.
+
+### obra · Test-Driven Development
+
+- Repository: https://github.com/obra/superpowers
+- Skill path: `skills/test-driven-development/`
+- Source revision: `22f0b463e7a5e579904dd6211a520321035526f7`
+- Skill source blob: `46838cc9e893c06259e3bdad0fc2425b36242f15`
+- Supporting source: `writing-good-tests.md`, blob `d3c4482fd30b4f9084bb61545fe73939a7502c28`
+- Destination: `.agents/skills/test-driven-development/`
+- License: MIT; upstream `LICENSE` is included.
+- The AARAMORA adaptation maps the workflow to existing Python `unittest` conventions and static HTML/CSS/JS work.
+
+### obra · Systematic Debugging
+
+- Repository: https://github.com/obra/superpowers
+- Skill path: `skills/systematic-debugging/`
+- Source revision: `22f0b463e7a5e579904dd6211a520321035526f7`
+- Original skill source blob: `62fc752aaef59a8bbed5d305f4cadc60f8ae07ed`
+- Included supporting files: `root-cause-tracing.md`, `defense-in-depth.md`, `condition-based-waiting.md` and the TypeScript example.
+- Destination: `.agents/skills/systematic-debugging/`
+- License: MIT; upstream `LICENSE` is included.
+- Two cross-skill references were adapted to this repository's TDD and release-QA skills. PowerShell/static-site guidance is documented in `AARAMORA-ADAPTATION.md`. The optional upstream shell helper was not copied or executed.
+
+## AARAMORA-authored skills and Codex agents
+
+Six original project skills are maintained under `.agents/skills/`: `skill-authoring-quality`, `static-site-architecture`, `privacy-security-review`, `wellbeing-content-safety`, `india-support-source-verification` and `release-qa`.
+
+Seven project-scoped Codex reviewer profiles are maintained in `.codex/agents/`. They are bounded review roles, inherit parent permissions, and add no runtime.
+
+## Reference-only resources
+
+The research shortlist links to Cloudflare Security Audit, Trail of Bits, Vercel Agent Browser, Playwright, Axe, Pa11y and other repositories. Their complete packs were not copied because they require additional scripts, browser/tool runtimes, platform-specific infrastructure or further per-component license review.
+
+No third-party installer was run. No package, global CLI, browser binary, MCP server, cloud service or agent runtime was added.

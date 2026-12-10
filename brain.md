@@ -364,3 +364,13 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Preserved every existing non-feedback footer note and disclaimer verbatim, including the homepage disclaimer, access-map source note, get-help limitations and tools privacy note.
 - Added responsive, theme-aware footer styles and regression checks for the four groups, wave accessibility, non-linked review badge, feedback destination and preserved notes.
 - No forms, accounts, tracking, mail services, backend routes, new dependencies or external assets were added.
+
+
+## 24. Agent skills and specialist review layer · 11 December 2026
+
+- Expanded the project-local Agent Skills library to 11 skills. Existing Anthropic Frontend Design and Vercel Web Design Guidelines remain; added accessibility, test-driven development and systematic debugging from MIT-licensed upstream sources with their license files, pinned source revisions and AARAMORA adaptation notes.
+- Added six AARAMORA-authored skills: skill authoring/quality, static-site architecture, privacy/security review, wellbeing-content safety, India support-source verification and release QA.
+- Added seven project-scoped Codex reviewer profiles for design, accessibility, privacy/security, wellbeing content, source verification, testing and documentation. Profiles are read-only by instruction and inherit parent permissions.
+- Researched and recorded 50 related skills, agent, accessibility, testing and framework repositories in `docs/AGENT_SKILLS_RESEARCH.md`. The ranking is by AARAMORA project fit, not GitHub stars. Reference-only items are not installed or endorsed.
+- Added `.agents/README.md`, agent governance instructions, upstream license/provenance records and regression tests for Agent Skills metadata, Codex agent profiles and the 50-entry catalogue.
+- No global install, package dependency, browser binary, MCP server, agent runtime, API, database, tracking, account or site runtime change was added. Existing static HTML/CSS/JavaScript and wellbeing privacy boundaries remain in force.

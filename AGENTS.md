@@ -10,8 +10,12 @@ Read these project files before changing the visual interface:
 4. `brain.md` and `docs/DESIGN_SYSTEM.md`
 5. `.agents/skills/frontend-design/SKILL.md` for design direction, composition, typography and critique
 6. `.agents/skills/web-design-guidelines/SKILL.md` plus its bundled `references/command.md` for UI audits
+7. `.agents/skills/accessibility/SKILL.md` and its AARAMORA adaptation note
+8. `.agents/skills/test-driven-development/SKILL.md` before feature or bug-fix implementation
+9. `.agents/skills/systematic-debugging/SKILL.md` before investigating unexpected behaviour
+10. `.agents/README.md` for the skill inventory, precedence and update policy
 
-Use the two skills for different jobs. Frontend Design sets the art direction; Web Design Guidelines audits the implementation. Neither overrides AARAMORA's product requirements, safety boundaries, approved content or accessibility commitments.
+Use the design skills for their separate jobs. Frontend Design sets art direction; Web Design Guidelines audits implementation. Load the privacy/security, wellbeing-content-safety and India-source-verification skills for the corresponding work. Project-specific Codex reviewer profiles live in `.codex/agents/`; they are read-only by instruction and must not be described as having run unless explicitly invoked. None of these resources overrides AARAMORA's product requirements, safety boundaries, approved content or accessibility commitments.
 
 ## Architecture and safety constraints
 
@@ -28,3 +32,13 @@ Use the two skills for different jobs. Frontend Design sets the art direction; W
 For a design task, first write a short, subject-specific design plan: audience and page job, visual idea, palette, typography, layout, imagery, interaction and accessibility. Compare it with the existing AARAMORA design system and explain which choices are deliberately retained or changed. Do not start by adding generic cards, gradients, pills, shadows or decorative labels.
 
 Implement in small, reviewable changes. Preserve existing content and destinations. Check the result at desktop, tablet and narrow mobile widths, inspect keyboard/focus states, test Tonight mode, and run the relevant tests. Update `brain.md`, `docs/DESIGN_SYSTEM.md`, and Kiro task/spec records when decisions or progress change. Never claim a browser, screen-reader, performance or CI check passed unless it actually ran.
+
+
+## Agent resource governance
+
+- Follow `.agents/README.md` for the installed skill inventory, precedence and update rules.
+- Use `docs/AGENT_SKILLS_RESEARCH.md` as a discovery shortlist, not as approval to install every listed repository.
+- Use `.agents/skills/skill-authoring-quality/SKILL.md` before importing or authoring a skill.
+- Review the full upstream skill, referenced files, executable scripts, license and exact revision before copying. Keep unreviewed or incompatible resources reference-only.
+- Do not install global skills, packages, browser binaries, MCP servers or agent runtimes as part of repository work unless that separate environment change is explicitly approved.
+- Codex custom agents are stored in `.codex/agents/*.toml`. They load only when the repository is trusted and inherit parent permissions; role instructions do not replace parent supervision.
