@@ -52,7 +52,134 @@ foreach ($name in $expectedSkills) {
     if (-not $content.StartsWith("---")) {
         throw "Missing YAML frontmatter: $file"
     }
-    if ($content -notmatch "(?m)^name:\s*['"]?$([regex]::Escape($name))['"]?\s*$") {
+    $namePattern = '(?m)^name:\s*["'']?' + [regex]::Escape($name) + '["'']?\s*
+    if ($content -notmatch "(?m)^description:\s*.+$") {
+        throw "Skill description is missing: $name"
+    }
+}
+
+$agentRoot = Join-Path $root ".codex\agents"
+foreach ($name in $expectedAgents) {
+    $file = Join-Path $agentRoot $name
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+        throw "Missing Codex agent profile: $file"
+    }
+    $content = Get-Content -LiteralPath $file -Raw
+    foreach ($field in @("name", "description")) {
+        $fieldPattern = '(?m)^' + [regex]::Escape($field) + '\s*=\s*["''].+["'']\s*
+    }
+    if ($content -notmatch '(?m)^developer_instructions\s*=\s*"""') {
+        throw "Missing developer_instructions in $name"
+    }
+    if ($content -match '(?m)^(sandbox_mode|approval_policy)\s*=') {
+        throw "Agent profile must inherit parent permissions: $name"
+    }
+}
+
+$researchPath = Join-Path (Join-Path $root "docs") "WELLBEING_SKILLS_RESEARCH.md"
+if (-not (Test-Path -LiteralPath $researchPath -PathType Leaf)) {
+    throw "Missing wellbeing research catalogue: $researchPath"
+}
+$research = Get-Content -LiteralPath $researchPath -Raw
+$ranks = [regex]::Matches($research, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { $_.Groups[1].Value }
+$expectedRanks = 1..50 | ForEach-Object { [string]$_ }
+if (($ranks -join ",") -ne ($expectedRanks -join ",")) {
+    throw "Research catalogue must contain ranked rows 1 through 50 exactly once."
+}
+if ($research -notmatch "project-fit shortlist" -or $research -notmatch "reference-only") {
+    throw "Research catalogue must explain project-fit ranking and reference-only status."
+}
+
+Write-Host ""
+Write-Host "AARAMORA agent resource checks passed." -ForegroundColor Green
+Write-Host ("Skills: {0}" -f $expectedSkills.Count)
+Write-Host ("Codex reviewer profiles: {0}" -f $expectedAgents.Count)
+Write-Host ("Wellbeing/relationship repository candidates: {0}" -f $ranks.Count)
+Write-Host "No files were modified."
+
+    if ($content -notmatch $namePattern) {
+        throw "Skill name does not match its folder: $name"
+    }
+    if ($content -notmatch "(?m)^description:\s*.+$") {
+        throw "Skill description is missing: $name"
+    }
+}
+
+$agentRoot = Join-Path $root ".codex\agents"
+foreach ($name in $expectedAgents) {
+    $file = Join-Path $agentRoot $name
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+        throw "Missing Codex agent profile: $file"
+    }
+    $content = Get-Content -LiteralPath $file -Raw
+    foreach ($field in @("name", "description")) {
+        if ($content -notmatch "(?m)^$field\s*=\s*['"].+['"]\s*$") {
+            throw "Missing TOML $field in $name"
+        }
+    }
+    if ($content -notmatch '(?m)^developer_instructions\s*=\s*"""') {
+        throw "Missing developer_instructions in $name"
+    }
+    if ($content -match '(?m)^(sandbox_mode|approval_policy)\s*=') {
+        throw "Agent profile must inherit parent permissions: $name"
+    }
+}
+
+$researchPath = Join-Path (Join-Path $root "docs") "WELLBEING_SKILLS_RESEARCH.md"
+if (-not (Test-Path -LiteralPath $researchPath -PathType Leaf)) {
+    throw "Missing wellbeing research catalogue: $researchPath"
+}
+$research = Get-Content -LiteralPath $researchPath -Raw
+$ranks = [regex]::Matches($research, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { $_.Groups[1].Value }
+$expectedRanks = 1..50 | ForEach-Object { [string]$_ }
+if (($ranks -join ",") -ne ($expectedRanks -join ",")) {
+    throw "Research catalogue must contain ranked rows 1 through 50 exactly once."
+}
+if ($research -notmatch "project-fit shortlist" -or $research -notmatch "reference-only") {
+    throw "Research catalogue must explain project-fit ranking and reference-only status."
+}
+
+Write-Host ""
+Write-Host "AARAMORA agent resource checks passed." -ForegroundColor Green
+Write-Host ("Skills: {0}" -f $expectedSkills.Count)
+Write-Host ("Codex reviewer profiles: {0}" -f $expectedAgents.Count)
+Write-Host ("Wellbeing/relationship repository candidates: {0}" -f $ranks.Count)
+Write-Host "No files were modified."
+
+        if ($content -notmatch $fieldPattern) {
+            throw "Missing TOML $field in $name"
+        }
+    }
+    if ($content -notmatch '(?m)^developer_instructions\s*=\s*"""') {
+        throw "Missing developer_instructions in $name"
+    }
+    if ($content -match '(?m)^(sandbox_mode|approval_policy)\s*=') {
+        throw "Agent profile must inherit parent permissions: $name"
+    }
+}
+
+$researchPath = Join-Path (Join-Path $root "docs") "WELLBEING_SKILLS_RESEARCH.md"
+if (-not (Test-Path -LiteralPath $researchPath -PathType Leaf)) {
+    throw "Missing wellbeing research catalogue: $researchPath"
+}
+$research = Get-Content -LiteralPath $researchPath -Raw
+$ranks = [regex]::Matches($research, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { $_.Groups[1].Value }
+$expectedRanks = 1..50 | ForEach-Object { [string]$_ }
+if (($ranks -join ",") -ne ($expectedRanks -join ",")) {
+    throw "Research catalogue must contain ranked rows 1 through 50 exactly once."
+}
+if ($research -notmatch "project-fit shortlist" -or $research -notmatch "reference-only") {
+    throw "Research catalogue must explain project-fit ranking and reference-only status."
+}
+
+Write-Host ""
+Write-Host "AARAMORA agent resource checks passed." -ForegroundColor Green
+Write-Host ("Skills: {0}" -f $expectedSkills.Count)
+Write-Host ("Codex reviewer profiles: {0}" -f $expectedAgents.Count)
+Write-Host ("Wellbeing/relationship repository candidates: {0}" -f $ranks.Count)
+Write-Host "No files were modified."
+
+    if ($content -notmatch $namePattern) {
         throw "Skill name does not match its folder: $name"
     }
     if ($content -notmatch "(?m)^description:\s*.+$") {
