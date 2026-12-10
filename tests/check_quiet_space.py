@@ -36,6 +36,8 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn("healing frequency", PAGE.lower())
         self.assertIn("not therapy or treatment", PAGE.lower())
         self.assertIn("binaural beats", PAGE.lower())
+        self.assertIn("2026 review of 10 trials", PAGE.lower())
+        self.assertIn("10.1017/neu.2026.10057", PAGE.lower())
         for claim in ("cures anxiety", "heals trauma", "resets brainwaves", "treats insomnia"):
             self.assertNotIn(claim, PAGE.lower())
 
