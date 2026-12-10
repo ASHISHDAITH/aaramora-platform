@@ -34,4 +34,6 @@ Track implementation progress here. Check off each task when done and verified.
 
 **Task 8:** Implemented — quick, pathway, discovery and support cards share token-based lift/shadow interaction states. The three main homepage pathways use sage, apricot and lavender tints with Tonight-mode equivalents. The three trust principles are displayed as icon-led pill badges; existing secondary trust points remain.
 
-**Task 9:** Implemented — all active pages now share a four-group footer with a decorative top wave, a non-linked Women’s health review badge, and an internal feedback-information route. The existing page disclaimers and notes are retained; the privacy page explains that this static prototype does not currently send feedback.\n\n**Remaining:** Tasks 10, 11, 12, 14, 15
+**Task 9:** Implemented — all active pages now share a four-group footer with a decorative top wave, a non-linked Women’s health review badge, and an internal feedback-information route. The existing page disclaimers and notes are retained; the privacy page explains that this static prototype does not currently send feedback.
+
+**Remaining:** Tasks 10, 11, 12, 14, 15
