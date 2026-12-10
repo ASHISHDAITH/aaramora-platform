@@ -88,3 +88,18 @@ Repository candidates reviewed or discovered include:
 - YUICHIROOKAMURA/psychological-first-aid: minimal README inspected; root LICENSE not found at the inspected path. Prefer WHO's primary PFA guide.
 
 The remaining shortlist entries are discovery leads, not full audits. No upstream install script, package, MCP server, memory store, network service, database, chatbot, therapy tool or research dataset was added.
+
+
+## Quiet Space resources · 11 December 2026
+
+Two additional skills are original AARAMORA-authored guidance, not imported upstream code:
+
+- quiet-space-experience
+- guided-reflection-and-puzzle
+
+Two matching Codex reviewer profiles are also original project files:
+
+- quiet-space-reviewer
+- reflection-safety-reviewer
+
+Discovery searches surfaced StillFlow, random-music-js, ambient-music-generator, aeon-generative-soundscape, stillwater, mindful-tiles, zen-match and journaling projects. They remain search-only references; no upstream source, audio recording, asset, script, dataset or package was copied. See docs/WELLBEING_SKILLS_RESEARCH.md and docs/QUIET_SPACE_DECISIONS.md.

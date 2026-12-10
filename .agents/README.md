@@ -71,3 +71,13 @@ These seven original AARAMORA skills extend editorial review across self-compass
 Seven read-only project profiles review these content areas: self-compassion, trauma-informed content, relationship safety, motivation language, emotional wellbeing, grief and peer support. They inherit parent permissions and do not provide clinical, legal or crisis-service approval.
 
 The 50-candidate wellbeing and relationship repository research is in [WELLBEING_SKILLS_RESEARCH.md](../docs/WELLBEING_SKILLS_RESEARCH.md). The original engineering and tooling shortlist remains in [AGENT_SKILLS_RESEARCH.md](../docs/AGENT_SKILLS_RESEARCH.md).
+
+
+## Quiet Space resources
+
+The static Quiet Space page uses two AARAMORA-authored skills:
+
+- quiet-space-experience: optional browser-generated sound, low-pressure puzzles, accessible controls and truthful audio claims.
+- guided-reflection-and-puzzle: private, non-chatbot reflection prompts and no-score puzzle boundaries.
+
+Two read-only Codex reviewers support these areas: quiet-space-reviewer and reflection-safety-reviewer. They do not provide clinical approval or operate a visitor-facing support service. See docs/QUIET_SPACE_DECISIONS.md for evidence, product scope and privacy decisions.

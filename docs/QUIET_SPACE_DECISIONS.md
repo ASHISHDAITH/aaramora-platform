@@ -1,0 +1,57 @@
+# Quiet Space: product, evidence and privacy decisions
+
+**Date:** 11 December 2026  
+**Status:** Implemented in the static feature branch; automated CI review pending.
+
+## Product decision
+
+Quiet Space is an optional page within AARAMORA. It contains three separate activities:
+
+1. An original ambient musical loop synthesized in the visitor's browser after an explicit Start action. Controls provide pause, stop and volume.
+2. A five-letter word puzzle with keyboard-operable letter buttons, no timer, no points, no streaks and a reveal/reset option.
+3. A four-step guided reflection worksheet. Notes stay in the current page's memory, are not sent or saved, and can be cleared.
+
+The activities can be skipped. The site does not evaluate whether a visitor is calm, healthy, safe or ready to act.
+
+## Audio evidence and claims
+
+The audio is ordinary optional music, not a claimed brainwave intervention. It is not labelled 432 Hz, 528 Hz, alpha, theta or delta, and no healing or treatment effect is promised.
+
+Research reviewed:
+
+- Elnazer, H. Y. (2026), *Music and binaural beat interventions for young adults: A systematic review of effects on anxiety, sleep, and cognition*, Acta Neuropsychiatrica, 38(e15). The review screened 122 abstracts and included 10 trials involving young adults (19–24). It reported possible small-to-moderate benefits in some outcomes, but emphasized heterogeneity, small sample sizes and limits to certainty. It does not establish a universal frequency, listening schedule or treatment for an individual. https://doi.org/10.1017/neu.2026.10057
+- Platt, J. & Hammond, L. (2025), *Is non-clinical, personal use of binaural beats audio an effective stress-management strategy? A systematic review of randomised control trials*, Advances in Mental Health, 23(2), 258-286. The review included 12 studies and reported equivocal results, methodological heterogeneity and no established optimum frequency or schedule. https://www.tandfonline.com/doi/full/10.1080/18387357.2024.2374759
+- Ingendoh et al. (2023), *Binaural beats to entrain the brain? A systematic review of the effects of binaural beat stimulation on brain oscillatory activity*. Fourteen studies were reviewed: five supported the entrainment hypothesis, eight contradicted it and one reported mixed results. The review concluded that evidence was inconsistent and methods heterogeneous. https://pubmed.ncbi.nlm.nih.gov/37205669/
+- Calamassi & Pomponi (2019), *Music Tuned to 440 Hz Versus 432 Hz and the Health Effects: A Double-blind Cross-over Pilot Study*. This small pilot involved 33 volunteers; the authors themselves called for larger randomized trials. It does not establish a "healing frequency". https://pubmed.ncbi.nlm.nih.gov/31031095/
+
+These findings do not show that a particular consumer tone is a treatment for anxiety, trauma, insomnia, depression or brain injury. AARAMORA does not offer binaural beats as therapy.
+
+The locally synthesized loop uses a short chord-and-melody sequence. The note frequencies are musical parameters only, not prescribed brain frequencies. No external song, sample, audio URL, stock music or third-party recording is used.
+
+## Public source
+
+WHO's *Doing What Matters in Times of Stress: An Illustrated Guide* (29 April 2020) is a public stress-management guide with accompanying audio exercises. AARAMORA links to the WHO publication rather than copying its text or audio. https://www.who.int/publications/i/item/9789240003927
+
+WHO's 2026 implementation manual discusses structured guided and unguided psychological self-help interventions. It is service/programme implementation guidance, not approval for AARAMORA to become an AI counsellor or deliver a clinical programme. https://www.who.int/publications/i/item/9789240120785
+
+## Why no chatbot
+
+AARAMORA remains a static information and human-support navigation prototype. A chatbot that invites unrestricted mental-health disclosure and promises tailored solutions would require a different product, privacy, clinical, safeguarding, crisis-response and operating model. That is not being added to this release.
+
+Instead, the private guided reflection gives the visitor neutral prompts to organize one concern, distinguish known facts from uncertainty, consider what may be influenced, and identify possible human or practical support. It does not generate a diagnosis, interpret the user's answers, or choose a solution for them.
+
+## Privacy and safety contract
+
+- No account, model, API, backend, remote form, analytics, tracker, database or AI companion is added.
+- No reflection answer is written to localStorage, sessionStorage, IndexedDB, cookies or network requests.
+- No human or service receives the notes. The visitor can clear them or close the page.
+- Audio is off by default and begins only after a user click. Pause, stop and volume are available.
+- Puzzle completion is optional; no score, leaderboard, streak, countdown or penalty exists.
+- Tele-MANAS 14416 and Emergency 112 remain visible. Urgent help is never gated by completion of a tool.
+- No diagnosis, medication advice, clinical triage, promise of recovery or frequency-based health claim is made.
+
+## QA and release gates
+
+The automated quiet-space tests check the page, controls, links, privacy boundary, no-chatbot behavior, puzzle, reflection steps and service-worker cache. Agent-resource tests check the new skill and reviewer definitions. CI must pass before the branch can be marked ready.
+
+A human should still verify the visual layout, sound level and playback behavior, keyboard interaction, mobile reflow, screen-reader announcements and service-worker offline behavior in actual browsers. Automated tests do not establish clinical, safeguarding or accessibility certification.

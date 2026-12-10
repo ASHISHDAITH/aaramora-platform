@@ -16,7 +16,7 @@ python -m http.server 8000
 
 Then visit http://localhost:8000.
 
-No npm install, database, account, remote fonts, analytics, AI API or backend is required for this prototype.
+No npm install, database, account, analytics, AI API or backend is required for this prototype.
 
 ## Visual direction
 
@@ -33,6 +33,7 @@ See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for color tokens, typography,
 - Yoga & Breath guide with four study-specific evidence summaries, optional low-intensity practices, safety boundaries and four expandable Hindi/Marathi transcript drafts; no audio has been recorded, and native-language, clinical and qualified yoga-professional review remain pending.
 - Relationships corner with 40 searchable concepts, three optional non-diagnostic reflections, a non-scored safety check and practical guidance for different sides of a relationship cycle.
 - Check-ins page with a non-scored guide finder, local-only Problem Bench worksheet (not therapy or a clinical service), on-page women's-health appointment planner and printable original two-cycle symptom log.
+- Quiet Space with a user-started original browser-synthesized ambient loop, no-score word puzzle and private guided reflection worksheet; no chatbot or saved reflection notes.
 - Women's-health corner with eight topic areas and the shared “how it may feel / what may help / when to seek support” structure.
 - Expanded Reading Library with 49 linked catalogue records across books, videos, audiobooks, audio, articles, blogs and images, alongside the original static shelves. It covers mental-health workbooks, relationships and attachment learning, Hindu/Sikh/Islamic/Christian/Buddhist/Jain sources, regional-language literature, public-domain classics and scholarly discovery indexes. Client-side filters combine format, language, tradition, access, rights and reading level without sending queries to a server.
 - Resource shelf and future community concept (not a live forum).

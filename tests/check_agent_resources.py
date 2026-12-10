@@ -23,6 +23,8 @@ EXPECTED_SKILLS = (
     "emotional-regulation-education",
     "grief-and-loss-content",
     "peer-support-and-human-connection",
+    "quiet-space-experience",
+    "guided-reflection-and-puzzle",
 )
 
 CODEX_AGENTS = (
@@ -40,6 +42,8 @@ CODEX_AGENTS = (
     "emotional-wellbeing-reviewer.toml",
     "grief-support-reviewer.toml",
     "peer-support-reviewer.toml",
+    "quiet-space-reviewer.toml",
+    "reflection-safety-reviewer.toml",
 )
 
 class AgentResourceTests(unittest.TestCase):
@@ -126,7 +130,7 @@ class AgentResourceTests(unittest.TestCase):
                      "self-compassion-and-self-care", "trauma-informed-content",
                      "healthy-relationships-and-communication", "autonomy-supportive-motivation",
                      "emotional-regulation-education", "grief-and-loss-content",
-                     "peer-support-and-human-connection", "static HTML/CSS/JS"):
+                     "peer-support-and-human-connection", "quiet-space-experience", "guided-reflection-and-puzzle", "static HTML/CSS/JS"):
             self.assertIn(term.lower(), content.lower())
         self.assertIn("No plugin, MCP server, browser binary, package, SDK, server or agent runtime", content)
 
@@ -144,6 +148,8 @@ class AgentResourceTests(unittest.TestCase):
             ".agents/skills/emotional-regulation-education/SKILL.md": ("optional", "stop the practice", "14416"),
             ".agents/skills/grief-and-loss-content/SKILL.md": ("a deadline", "14416", "112"),
             ".agents/skills/peer-support-and-human-connection/SKILL.md": ("cannot receive a visitor's message", "14416", "112"),
+            ".agents/skills/quiet-space-experience/SKILL.md": ("Audio must start only after", "no external audio stream", "Do not market 432"),
+            ".agents/skills/guided-reflection-and-puzzle/SKILL.md": ("does not create an AI chatbot", "diagnostic assistant", "No free-form chatbot"),
         }
         for relative, phrases in checks.items():
             content = (ROOT / relative).read_text(encoding="utf-8").lower()
@@ -158,6 +164,11 @@ class AgentResourceTests(unittest.TestCase):
             ".codex/agents/README.md",
             "docs/WELLBEING_SKILLS_RESEARCH.md",
             "scripts/Test-AgentResources.ps1",
+            "docs/QUIET_SPACE_DECISIONS.md",
+            "tests/check_quiet_space.py",
+            "quiet-space.html",
+            "quiet-space.js",
+            "quiet-space.css",
             "AGENTS.md",
             "brain.md",
             "CHANGELOG.md",

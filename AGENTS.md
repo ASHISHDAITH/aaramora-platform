@@ -51,3 +51,10 @@ For work on self-compassion, trauma-informed content, healthy relationships, mot
 These skills and reviewers are editorial quality controls. They are not clinicians, counsellors, crisis responders or legal reviewers. Do not create trauma-processing exercises, clinical motivational-interviewing sessions, diagnoses, treatment plans, partner predictions, relationship manipulation scripts or AI companion behaviour. For violence, coercion, self-harm, child safety or immediate danger, stop ordinary content optimization and require appropriate human review and safe, current support signposting.
 
 Use docs/WELLBEING_SKILLS_RESEARCH.md as a discovery shortlist, not approval to clone or install the listed repositories. Preserve the existing static architecture, privacy boundaries, support routes and disclaimers.
+
+
+## Quiet Space and private reflection
+
+For changes to quiet-space.html, quiet-space.js or quiet-space.css, read the quiet-space-experience and guided-reflection-and-puzzle skills, plus the quiet-space-reviewer and reflection-safety-reviewer profiles when a focused review is needed.
+
+Audio must remain user-started with pause, stop and volume controls. Do not claim a brain-relief/healing frequency or medical effect. Keep the puzzle no-score and optional. Guided reflection must remain a local static worksheet, not a chatbot; no free-text answers may be stored or transmitted. Preserve Tele-MANAS 14416 and Emergency 112. Use docs/QUIET_SPACE_DECISIONS.md for the evidence and privacy rationale.

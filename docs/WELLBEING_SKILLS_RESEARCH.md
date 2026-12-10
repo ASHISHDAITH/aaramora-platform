@@ -93,3 +93,29 @@ These sources provide general information and frameworks. They do not constitute
 ## Mandatory project boundary
 
 AARAMORA remains a static HTML/CSS/JavaScript information and human-support navigation prototype. Do not add therapy, diagnosis, AI companion/chatbot behaviour, screening, accounts, trackers, remote forms, databases, analytics, new storage of wellbeing entries, or network transmission of personal wellbeing data. Preserve the current Tele-MANAS 14416 and emergency 112 content. Hindi/Marathi crisis wording and condition-specific health material still require qualified human review.
+
+
+## Supplement: quiet-space, audio and puzzle discovery · 11 December 2026
+
+Additional GitHub searches covered mindfulness apps, calming activities, ambient-music synthesis, generative soundscapes, reflective journaling and mindful puzzle games. These are **search candidates**, not a second 50-item ranking. Search matching is a weak signal; the repositories below were not audited line by line, and none was copied or installed.
+
+| Repository | Search area | Disposition |
+|---|---|---|
+| [13rac1/StillFlow](https://github.com/13rac1/StillFlow) | Meditation app and audio | Discovery-only. Check license, audio rights, storage, accessibility and claims before reuse. |
+| [innermost47/random-music-js](https://github.com/innermost47/random-music-js) | JavaScript generative music | Discovery-only. No source code or generated composition was copied. |
+| [worldcup1962/ambient-music-generator](https://github.com/worldcup1962/ambient-music-generator) | Ambient music generator | Discovery-only. Inspect code, licensing and audio output before use. |
+| [saintdoresh/soulful-space-ambient](https://github.com/saintdoresh/soulful-space-ambient) | Ambient music project | Discovery-only. No track was imported. |
+| [Grigoriy-V/drift-synth](https://github.com/Grigoriy-V/drift-synth) | Generative synthesizer | Discovery-only. Review dependencies and audio safety before reuse. |
+| [aswanims2808/Lo_fi](https://github.com/aswanims2808/Lo_fi) | Lo-fi music project | Discovery-only. No third-party recording or composition was copied. |
+| [FlorinAndrei/aeon-generative-soundscape](https://github.com/FlorinAndrei/aeon-generative-soundscape) | Generative soundscape | Discovery-only. A candidate reference for local synthesis; no code imported. |
+| [RuHRabin/stillwater](https://github.com/RuHRabin/stillwater) | Soundscape / calm interaction | Discovery-only. Verify actual project scope, license and data flows before reuse. |
+| [8yn58wp9wz-coder/mindful-tiles](https://github.com/8yn58wp9wz-coder/mindful-tiles) | Mindful tile puzzle | Discovery-only. Check if it is a game, cognitive test or treatment claim before reuse. |
+| [g-shudy/zen-match](https://github.com/g-shudy/zen-match) | Zen-themed matching game | Discovery-only. No scoring, mechanics or code copied. |
+| [hellorashid/arkive](https://github.com/hellorashid/arkive) | Reflective journaling | Discovery-only. Review local persistence, sync and privacy behavior before reuse. |
+| [DL508/neuro-feedback](https://github.com/DL508/neuro-feedback) | Neurofeedback-related project | Not suitable for installation without qualified clinical, device and safety review. Search match does not establish validity. |
+
+### AARAMORA implementation decision
+
+AARAMORA's Quiet Space is implemented locally rather than importing a third-party mental-health or audio application. The soundscape is synthesized by the browser after an explicit user action; the puzzle is a keyboard-operable, no-score word search; and reflection notes remain in the current page only. No upstream repository, audio recording, dataset or package was copied.
+
+The original 50-repository wellbeing and relationship shortlist remains the main project-fit research catalogue. This supplement expands discovery into audio and puzzles without pretending that search ranking is a safety, rights or clinical audit.
