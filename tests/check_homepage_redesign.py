@@ -152,14 +152,54 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn("window.print()", script)
 
-    def test_feedback_link_is_untracked_and_discloses_mailto_limit(self):
-        for filename in ("index.html","get-help.html","access-map.html","tools.html","trust.html","privacy.html"):
-            page=(ROOT/filename).read_text(encoding="utf-8")
-            self.assertIn("Was this helpful? Report a problem",page,filename)
-            self.assertIn("mailto:?subject=AARAMORA%20problem%20report",page,filename)
-        trust=(ROOT/"trust.html").read_text(encoding="utf-8")
-        self.assertIn("public recipient address is not configured",trust.lower())
 
+    def test_shared_footer_has_four_groups_safe_feedback_and_review_badge(self):
+        pages = (
+            "about.html", "access-map.html", "check-ins.html", "community.html",
+            "gentle-activities.html", "get-help.html", "index.html", "privacy.html",
+            "reading-library.html", "relationships.html", "research.html", "tools.html",
+            "trust.html", "wellbeing.html", "womens-health.html", "yoga-and-breath.html",
+        )
+        for filename in pages:
+            page = (ROOT / filename).read_text(encoding="utf-8")
+            footer = page.split("<footer", 1)[1].split("</footer>", 1)[0]
+            self.assertIn('class="footer-wave" aria-hidden="true" focusable="false"', footer, filename)
+            self.assertEqual(4, len(re.findall(r'<div class="footer-group [^"]+" role="group"', footer)), filename)
+            self.assertIn('href="privacy.html#contact">Send feedback</a>', footer, filename)
+            self.assertIn("Your message goes to the site team, not a helpline.", footer, filename)
+            self.assertNotIn("mailto:", footer, filename)
+            self.assertNotRegex(footer, r'<a[^>]+href=["\'][^"\']*womens-health\.html')
+            self.assertIn('<span class="badge-review">Women’s health · In review</span>', footer, filename)
+
+        privacy = (ROOT / "privacy.html").read_text(encoding="utf-8")
+        contact = privacy.split('id="contact"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("does not submit or deliver a message", contact)
+        self.assertIn('href="get-help.html"', contact)
+        self.assertIn('href="tel:112"', contact)
+
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn("grid-template-columns:repeat(4,minmax(0,1fr))", stylesheet)
+        self.assertIn("@media(min-width:768px)", stylesheet)
+        self.assertIn("@media(max-width:767px)", stylesheet)
+        self.assertIn("body[data-theme=\"tonight\"] .footer-surface", stylesheet)
+
+    def test_footer_disclaimer_and_page_notes_are_preserved(self):
+        disclaimer = ("AARAMORA is an information and help-navigation prototype, not therapy, diagnosis or "
+                      "emergency response. Last updated 24 November 2026. Hindi and Marathi crisis wording "
+                      "remains unpublished until qualified native-speaker review is complete.")
+        for filename in ("index.html", "check-ins.html", "reading-library.html", "relationships.html",
+                         "wellbeing.html", "yoga-and-breath.html"):
+            page = (ROOT / filename).read_text(encoding="utf-8")
+            self.assertIn(f'<p class="footer-note">{disclaimer}</p>', page, filename)
+
+        expected_notes = {
+            "access-map.html": "Source check: 24 November 2026. No direct appointment or quality verification is implied. Confirm with the provider before travelling.",
+            "get-help.html": "AARAMORA is not therapy, medical care or emergency dispatch. Hindi and Marathi translations remain drafts.",
+            "tools.html": "Tools are browser-only. There is no account, server-side form submission or saved personal record.",
+        }
+        for filename, note in expected_notes.items():
+            page = (ROOT / filename).read_text(encoding="utf-8")
+            self.assertIn(f'<p class="footer-note">{note}</p>', page, filename)
     def test_skip_links_target_a_real_main_landmark_on_every_page(self):
         for path in ROOT.glob("*.html"):
             page=path.read_text(encoding="utf-8")

@@ -12,7 +12,7 @@ Track implementation progress here. Check off each task when done and verified.
 - [x] **Task 6: Homepage hero redesign** — Use a 55/45 asymmetric copy/art grid from 768px upward; position the decorative Kiran glow near the film; add an aria-hidden radial SVG wash; retain and test both primary CTAs and user-initiated film playback
 - [x] **Task 7: Wavy SVG section dividers** — Add `.section-divider` SVGs between sections on `index.html`; add CSS
 - [x] **Task 8: Card polish + trust badges** — Hover lift CSS on cards; tint classes on 3 pathway cards; convert trust strip text to `.trust-badge` pills with icons
-- [ ] **Task 9: Footer redesign** — Grouped columns, top-curve wave SVG, Women's health review badge, feedback link with note
+- [x] **Task 9: Footer redesign** — Grouped columns, top-curve wave SVG, Women's health review badge, feedback link with note
 - [ ] **Task 10: Language switcher placeholder** — Add `.lang-switcher` select to all pages; EN active, HI/MR disabled
 - [ ] **Task 11: Breadcrumbs + "Back to calm"** — `<nav aria-label="Breadcrumb">` on all non-index pages; `.back-calm` link on deep pages
 - [ ] **Task 12: Access-map cost/language filters** — Add cost and language `<select>` filters; add `data-cost`/`data-language` to service cards; "last checked" label above results
@@ -34,4 +34,6 @@ Track implementation progress here. Check off each task when done and verified.
 
 **Task 8:** Implemented — quick, pathway, discovery and support cards share token-based lift/shadow interaction states. The three main homepage pathways use sage, apricot and lavender tints with Tonight-mode equivalents. The three trust principles are displayed as icon-led pill badges; existing secondary trust points remain.
 
-**Remaining:** Tasks 9, 10, 11, 12, 14, 15
+**Task 9:** Implemented — all active pages now share a four-group footer with a decorative top wave, a non-linked Women’s health review badge, and an internal feedback-information route. The existing page disclaimers and notes are retained; the privacy page explains that this static prototype does not currently send feedback.
+
+**Remaining:** Tasks 10, 11, 12, 14, 15

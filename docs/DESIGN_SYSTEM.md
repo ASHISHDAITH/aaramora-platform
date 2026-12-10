@@ -194,3 +194,12 @@ The homepage uses two inline SVG waves to transition between the editorial hero 
 Card interactions use shared design tokens: quick, pathway, discovery and support cards lift by 4px and use `--shadow-card-hover` on hover. Keyboard focus is represented on direct-link cards and through `:focus-within` on article cards containing links. Reduced-motion users retain the shadow/focus cue without the vertical translation.
 
 The three primary homepage pathways use quiet, distinct sage, apricot and lavender surface tints. Tonight mode uses darker, muted equivalents while preserving text contrast and the established forest palette. The trust strip presents “Evidence-aware”, “Culturally considered” and “Privacy-conscious” as three text-labelled icon pills; their icons are decorative. The separate points (“No scores or labels”, “Source links shown”, “Review status stated”) remain visible and unchanged.
+
+
+## Shared footer redesign · 11 December 2026
+
+All 16 active HTML pages use the same four-group footer: Help, Explore, About and Legal. The footer has a decorative SVG wave at its top; the SVG is hidden from assistive technology. At 768px and above the four groups sit in four columns, then reduce to two columns and one column at narrower widths.
+
+The footer no longer links to the unpublished Women’s health draft page. It shows a non-interactive “Women’s health · In review” badge instead. “Send feedback” links to the privacy page’s contact section, with a clear note that feedback is for the site team, not a helpline. That section explains that the current static prototype has no feedback inbox or submission form, so the link does not transmit a message. It points urgent support needs to the existing help page and emergency number.
+
+Existing page-specific footer notes and disclaimers are retained verbatim. The footer remains static HTML/CSS; no form, mail service, account, tracking or backend has been introduced.

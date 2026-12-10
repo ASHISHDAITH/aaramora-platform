@@ -10,7 +10,9 @@ class HealthTopicPlacementTests(unittest.TestCase):
     def test_homepage_has_no_unreviewed_womens_health_or_research_sections(self):
         self.assertNotIn('id="womens-health"',HOME)
         self.assertNotIn("evidence-note",HOME)
-        self.assertIn('href="womens-health.html"',HOME)
+        footer=HOME.split("<footer",1)[1].split("</footer>",1)[0]
+        self.assertNotIn('href="womens-health.html"',footer)
+        self.assertIn('<span class="badge-review">Women’s health · In review</span>',footer)
         self.assertIn('href="research.html"',HOME)
     def test_womens_health_page_is_prominently_marked_draft(self):
         self.assertIn("DRAFT · NOT YET REVIEWED BY A QUALIFIED WOMEN'S-HEALTH CLINICIAN",WOMEN)
