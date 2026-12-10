@@ -26,3 +26,11 @@ Codex reads project-scoped agents only when the repository is trusted. Do not co
 - peer-support-reviewer: peer-role boundaries, privacy and actual service availability.
 
 All roles are read-only by instruction, inherit the parent session's permissions and are not clinicians, counsellors, crisis workers or legal reviewers. They must not be reported as having run unless explicitly invoked.
+
+
+## Quiet Space reviewers
+
+- quiet-space-reviewer: local soundscape controls, audio claims, puzzle accessibility and no-pressure interactions.
+- reflection-safety-reviewer: static guided-reflection flow, answer privacy, chatbot boundary and human-support routes.
+
+These are read-only reviewer roles. They do not act as clinicians, counsellors, crisis responders or a service receiving visitor notes.
