@@ -68,7 +68,7 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
 
     def test_shared_menu_supports_escape_and_updates_expanded_state(self):
         script = self.read("site.js")
-        self.assertIn('event.key==="Escape"', script)
+        self.assertIn('if(event.key!=="Escape")return;', script)
         self.assertIn('menu.setAttribute("aria-expanded","true")', script)
         self.assertIn('menu.setAttribute("aria-expanded","false")', script)
         self.assertIn('menu.textContent="Close"', script)
