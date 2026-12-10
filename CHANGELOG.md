@@ -120,3 +120,4 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Changed mobile puzzle actions to a two-column layout, collapsing to one column on very narrow screens.
 - Bumped the service-worker cache from v4 to v5 so returning visitors receive the updated puzzle assets.
 - Added regression checks for the rotating word bank, fresh board generation, reset/reveal/new-puzzle controls and the no-persistent-history boundary.
+- GitHub Actions run 48648139236 passed: 147 website/content tests, 6 retrieval tests, JavaScript syntax, approved-only corpus build and catalogue validation. Manual browser and keyboard QA remains pending.
