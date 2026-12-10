@@ -177,3 +177,8 @@ Keyboard behaviour: Enter/Space uses native summary behaviour on desktop; Escape
 - Both existing primary actions remain: Explore the guides → `wellbeing.html`; Find human support → `get-help.html`.
 - The approved brand film remains native-control, user-initiated and `preload="none"`. No autoplay or remote media is added.
 - Day and Tonight mode styles are included; reduced-motion preference is respected.
+
+
+## Design agent skills
+
+Project-local skill snapshots are available in `.agents/skills/frontend-design/` and `.agents/skills/web-design-guidelines/`. The first guides visual direction and design critique; the second audits UI implementation against a pinned web-interface guideline snapshot. Read `.kiro/steering/premium-design-workflow.md` for AARAMORA-specific constraints and `docs/THIRD_PARTY_SKILLS.md` for revision and license provenance. The site remains static HTML/CSS/JavaScript with no added runtime dependencies.
