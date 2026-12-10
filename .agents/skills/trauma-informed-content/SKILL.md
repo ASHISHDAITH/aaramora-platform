@@ -26,6 +26,8 @@ https://www.gov.uk/government/publications/working-definition-of-trauma-informed
 These are organizational and service-design principles, not a treatment recipe or a certificate that content is trauma-safe.
 
 ## Editorial and UX requirements
+
+This review explicitly checks for retraumatization risks: content should not pressure readers to revisit, describe or relive distressing events.
 1. Tell readers what a page contains before presenting potentially distressing material.
 2. Let readers skip, pause, leave or choose a different route without penalty.
 3. Do not require disclosure of trauma, relationship violence, sexual history or personal details to access general information.
