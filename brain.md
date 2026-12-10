@@ -352,3 +352,15 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Converted the existing “Evidence-aware”, “Culturally considered” and “Privacy-conscious” line into three text-labelled pill badges with inline decorative SVG icons. Existing “No scores or labels”, “Source links shown” and “Review status stated” trust points remain.
 - Added regression checks for each tint and theme, badge count/content and decorative SVG attributes, shared card interaction tokens, reduced motion and the existing trust points.
 - No route, support wording, crisis number, CTA destination, footer disclaimer, external asset, dependency or JavaScript behaviour was changed.
+
+
+## 23. Design-system Task 9 · shared footer redesign · 11 December 2026
+
+- Standardized the footer on all 16 active HTML pages as four groups: Help, Explore, About and Legal. The offline fallback remains intentionally standalone.
+- Added a decorative top-curve SVG wave that is hidden from assistive technology, with responsive four-column, two-column and single-column layouts.
+- Replaced the Women’s health draft destination with a non-linked “Women’s health · In review” badge. The draft content page remains unpublished from footer navigation.
+- Replaced the unconfigured mailto problem-report link with “Send feedback” pointing to the privacy page’s contact section. The footer explains that feedback is for the site team, not a helpline.
+- The privacy contact section explicitly states that this static prototype has no feedback inbox or online submission form and does not deliver messages. It directs urgent support needs to the existing help page and emergency number.
+- Preserved every existing non-feedback footer note and disclaimer verbatim, including the homepage disclaimer, access-map source note, get-help limitations and tools privacy note.
+- Added responsive, theme-aware footer styles and regression checks for the four groups, wave accessibility, non-linked review badge, feedback destination and preserved notes.
+- No forms, accounts, tracking, mail services, backend routes, new dependencies or external assets were added.

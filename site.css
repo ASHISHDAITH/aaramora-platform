@@ -679,3 +679,126 @@ body.home-page[data-theme="tonight"] .pathway.tint-lavender{background:#302E3D;b
  transform:translateY(-4px);
  box-shadow:var(--shadow-card-hover);
 }
+
+/* Kiro Task 9: shared four-group footer and decorative top wave */
+.site-footer{
+ padding:0;
+ background:transparent;
+ color:#536359;
+ font-size:.9rem;
+}
+.footer-wave{
+ height:64px;
+ overflow:hidden;
+ color:#EAE9E1;
+ line-height:0;
+}
+.footer-wave svg{
+ display:block;
+ width:100%;
+ height:64px;
+}
+.footer-surface{
+ background:#EAE9E1;
+ padding:18px 0 28px;
+}
+.footer-brand-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px 24px;
+ padding:0 0 20px;
+ border-bottom:1px solid rgba(37,72,58,.16);
+}
+.footer-kicker{
+ margin:0;
+ color:#607067;
+ font-size:.82rem;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:26px 22px;
+ padding:24px 0 28px;
+}
+.footer-group h2{
+ margin:0 0 11px;
+ color:#385244;
+ font-size:.76rem;
+ font-weight:850;
+ letter-spacing:.12em;
+ text-transform:uppercase;
+}
+.footer-group nav{
+ display:grid;
+ justify-items:start;
+ gap:9px;
+}
+.footer-group nav a{
+ color:#25483A;
+ font-size:.88rem;
+ font-weight:700;
+ line-height:1.45;
+ text-decoration:none;
+ text-underline-offset:4px;
+}
+.footer-group nav a:hover{
+ text-decoration:underline;
+}
+.footer-feedback small{
+ display:block;
+ max-width:220px;
+ margin-top:4px;
+ color:#607067;
+ font-size:.72rem;
+ line-height:1.45;
+}
+.badge-review{
+ display:inline-flex;
+ align-items:center;
+ width:max-content;
+ max-width:100%;
+ padding:5px 9px;
+ border:1px solid #C7B69B;
+ border-radius:999px;
+ background:#F4EBDD;
+ color:#5B4C3B;
+ font-size:.75rem;
+ font-weight:750;
+ line-height:1.35;
+}
+.footer-bottom{
+ padding-top:15px;
+ border-top:1px solid rgba(37,72,58,.16);
+}
+.footer-bottom .footer-note{
+ margin:10px 0 0;
+ color:#536359;
+ font-size:.78rem;
+ line-height:1.6;
+}
+.footer-bottom .footer-note:first-child{margin-top:0}
+@media(min-width:768px){
+ .footer-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+}
+@media(max-width:767px){
+ .footer-brand-row{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+ .footer-grid{grid-template-columns:1fr;gap:20px}
+}
+body[data-theme="tonight"] .site-footer{color:#D7E4DB}
+body[data-theme="tonight"] .footer-wave{color:#1B2923}
+body[data-theme="tonight"] .footer-surface{background:#1B2923}
+body[data-theme="tonight"] .footer-brand-row{border-color:rgba(215,228,219,.18)}
+body[data-theme="tonight"] .footer-kicker,
+body[data-theme="tonight"] .footer-feedback small{color:#B6C8BE}
+body[data-theme="tonight"] .footer-group h2{color:#E8D7AD}
+body[data-theme="tonight"] .footer-group nav a{color:#C6E0D0}
+body[data-theme="tonight"] .badge-review{
+ border-color:#665C49;
+ background:#39362D;
+ color:#F0DFB7;
+}
+body[data-theme="tonight"] .footer-bottom{border-color:rgba(215,228,219,.18)}
+body[data-theme="tonight"] .footer-bottom .footer-note{color:#B6C8BE}

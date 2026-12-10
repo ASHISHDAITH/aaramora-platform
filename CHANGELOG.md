@@ -69,3 +69,13 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Applied sage, apricot and lavender tints to the three homepage pathway cards, including Tonight-mode equivalents.
 - Replaced the tagline's separator-delimited trust text with three icon-led, text-labelled badges. All wording is retained, and the existing secondary trust points remain.
 - Added automated checks for tints, theme styles, badge content and icons, card interaction styles and reduced motion.
+
+
+## 11 December 2026 · Shared footer redesign
+
+- Replaced the inconsistent page footers with four grouped columns: Help, Explore, About and Legal, using a responsive four/two/one-column layout.
+- Added a decorative SVG curve across the top of the footer. It is hidden from assistive technology and uses CSS colour values for Day and Tonight themes.
+- Replaced the Women’s health draft link with a non-linked “Women’s health · In review” badge.
+- Replaced the mailto problem-report link with an internal “Send feedback” link to the privacy contact section and added the site-team / non-helpline note.
+- Added a privacy contact explanation that the static prototype has no feedback inbox or online form and does not send messages. Urgent support routes remain visible.
+- Preserved existing footer disclaimers and page-specific notes verbatim; added automated checks for footer groups, feedback route, review badge, responsive layout and preserved text.
