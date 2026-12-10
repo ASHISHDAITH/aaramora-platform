@@ -137,3 +137,16 @@ Include the PMOS and midlife cognition research spotlight with the observational
 ## Shared navigation and discovery refinements · 24 November 2026
 
 The shared six-link navigation keeps Relationship Corner and Reading Library directly accessible while retaining Get help now, Understand, Tools and Trust. Its mobile panel is keyboard-operable, exposes expanded state, closes on Escape and outside click, and marks the current destination. The homepage adds two non-destructive discovery cards for relationship learning and reading. Reading Library format chips display live counts across Book, Video, Audiobook, Audio, Article, Blog and Image; counts overlap because a source may have multiple types. Existing reading shelves and the 49-record catalogue remain intact. Menu behavior is centralized in `site.js`; pages with a menu must load that shared controller.
+
+
+## Homepage implementation alignment · 10 December 2026
+
+The homepage has been brought into line with the simple-first direction above:
+
+- The hero now leads with the promise “You don't have to figure everything out today.”
+- Two primary choices are shown: Explore the guides and Find human support. “See how AARAMORA works” remains a quieter text link.
+- The 16:9 AARAMORA master film is user-initiated, uses native controls, has a poster image and uses `preload="none"`. It does not autoplay.
+- The first pathway row keeps Understand, Try something small and Find a person. Gentle activities and Tonight mode remain available as quieter secondary routes.
+- Relationship Corner, Reading Library, the human-support details, Quick exit and Trust Ledger remain on the homepage.
+- Homepage-only styling is scoped under `.home-page`; other page templates keep their existing layout. Desktop, tablet, mobile and Tonight mode rules are included.
+- No tracking, accounts, third-party media hosts, new frameworks or server-side features were added.

@@ -1,6 +1,6 @@
 # AARAMORA — Project Memory
 
-**Last updated:** 24 November 2026  
+**Last updated:** 10 December 2026  
 **Current state:** Static website prototype; chatbot and model integration disabled.
 
 ## 1. Mission
@@ -286,3 +286,14 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Added a regression assertion in `tests/check_navigation_enhancements.py`.
 - This source correction does not claim a human screen-reader or browser test. CI will provide the automated result for the commit.
 - No page content, relationship concept, quiz, guide, shelf, catalogue record, service entry, support route or media asset was removed.
+
+
+## 15. Homepage visual refresh · 10 December 2026
+
+- Homepage visual refresh is being developed on `design/homepage-visual-refresh`, based on the existing static HTML/CSS/JavaScript architecture.
+- The old four-card hero choice grid is replaced by a clear editorial headline, two primary links, a quieter About link and the approved user-initiated 16:9 brand film.
+- The three first-party pathway illustrations, human-support cards, postpartum urgent note, Relationships and Reading Library discovery cards, Trust Ledger, footer, Quick exit and Tonight mode remain.
+- Homepage CSS is scoped under `.home-page`; all other page templates retain their current styling.
+- The design references are NHS Every Mind Matters, the Portable/Headspace homepage redesign case study and a 2024 peer-reviewed study of student responses to mental-health clinic websites. Do not copy competitor assets or brand identity.
+- No account system, chatbot, analytics, external font service, tracking, backend or data collection was added.
+- Automated CI and local/preview visual checks must pass before considering release. Mobile, keyboard, screen-reader, clinical/safeguarding, and language review remain separate checks.

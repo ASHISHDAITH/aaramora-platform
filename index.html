@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AARAMORA | A gentler place for your mind"><meta name="twitter:description" content="A private, gentle place to understand feelings and find human support."><meta name="twitter:image" content="https://aaramora-platform.vercel.app/assets/reading-library-book-still-life.webp">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body data-theme="day">
+<body class="home-page" data-theme="day">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true">✺</span><span>AARAMORA</span></a>
@@ -19,22 +19,33 @@
 <a class="quick-exit" href="about:blank" aria-label="Quick exit to blank page">Quick exit</a>
 </div></header>
 <main id="main-content">
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow">Mental wellbeing · relationships · everyday life</div>
-<h1>A gentler place for your mind.</h1>
-<p class="hero-copy">Understand what you may be feeling, try a small optional practice, or find a real person who can help. You can read, pause or leave whenever you choose.</p>
-<div class="hero-choices" id="hero-choices" aria-labelledby="quick-start-title">
-<h2 class="section-title" id="quick-start-title">What would help right now?</h2>
-<div class="quick-grid">
-<a class="quick-card" href="gentle-activities.html"><span class="quick-icon" aria-hidden="true">◌</span><strong>I feel overwhelmed</strong><span>Try an optional pause, or skip it.</span></a>
-<a class="quick-card" href="tools.html#tonight-mode"><span class="quick-icon" aria-hidden="true">☾</span><strong>I'm having a difficult night</strong><span>Open Tonight mode and a safety plan.</span></a>
-<a class="quick-card" href="wellbeing.html"><span class="quick-icon" aria-hidden="true">♡</span><strong>I want to understand my feelings</strong><span>Read plain-language guides.</span></a>
-<a class="quick-card" href="get-help.html"><span class="quick-icon" aria-hidden="true">⌂</span><strong>I need to talk to someone</strong><span>See support routes and urgent help.</span></a>
-</div></div>
-<p class="hero-foot"><span class="kiran-glow" aria-hidden="true">✦</span> Kiran is a fictional little light, not a chatbot or a person who remembers you.</p>
-<a class="button secondary" href="about.html">Watch our short film →</a></div>
-<div class="hero-art"><img src="/assets/reading-library-book-still-life.webp" alt="An open book and flower on a quiet reading table, with a warm glow" width="900" height="900" fetchpriority="high"></div>
-</div></section>
+<section class="hero" aria-labelledby="home-title">
+<div class="wrap hero-grid">
+<div class="hero-copy-block">
+<div class="eyebrow hero-eyebrow">A gentle place to begin again</div>
+<h1 id="home-title">You don't have to figure everything out today.</h1>
+<p class="hero-copy">A quiet place to understand what you're feeling, find one small next step, and connect with real people when you need to. Start anywhere. Skip anything.</p>
+<div class="hero-actions" id="hero-actions">
+<a class="button hero-primary" href="wellbeing.html">Explore the guides <span aria-hidden="true">→</span></a>
+<a class="button secondary hero-secondary" href="get-help.html">Find human support</a>
+</div>
+<a class="hero-text-link" href="about.html">See how AARAMORA works <span aria-hidden="true">→</span></a>
+<p class="home-hero-note"><span aria-hidden="true">✦</span> Kiran is a fictional little light, not a chatbot or a person who remembers you.</p>
+</div>
+<figure class="hero-film">
+<div class="hero-film-frame">
+<video controls preload="none" playsinline poster="/assets/reading-library-book-still-life.webp" aria-label="AARAMORA's short brand film">
+<source src="/assets/brand-film/aaramora-master-16x9.mp4" type="video/mp4">
+Your browser does not support HTML video.
+</video>
+</div>
+<figcaption id="hero-film-caption">
+<span class="hero-film-mark" aria-hidden="true">✦</span>
+<span class="hero-film-caption-copy"><strong>A little light along the way</strong><small>A 33-second introduction to AARAMORA. The film only loads when you press play.</small></span>
+</figcaption>
+</figure>
+</div>
+</section>
 
 <section class="support-section" id="support"><div class="wrap">
 <div class="eyebrow">Get help now</div><h2 class="section-title">Support from real people.</h2>
@@ -51,12 +62,19 @@
 <p>Sudden confusion, hallucinations, delusions, severe agitation or unusually high/manic behaviour after birth need urgent in-person medical assessment. Do not wait for a routine appointment. In an immediate emergency in India, call <a href="tel:112">112</a>.</p>
 <a href="get-help.html#postpartum-psychosis">Read urgent support guidance →</a></div>
 </div></section>
-<section class="pathways"><div class="wrap"><h2 class="section-title">Choose where to go next.</h2>
+<section class="pathways" aria-labelledby="pathways-title"><div class="wrap">
+<div class="pathways-intro"><div class="eyebrow">Choose what feels useful</div><h2 class="section-title" id="pathways-title">Where would you like to begin?</h2>
+<p>There is no set order. Start with information, try a small activity, or look for support from a person.</p></div>
 <div class="pathway-grid">
 <a class="pathway" href="wellbeing.html"><div class="pathway-art"><img src="/assets/illustrations/journal.svg" alt="" loading="lazy"></div><h3>Understand</h3><p>Clear, evidence-aware guides on mental health, stress, sleep, relationships and life changes.</p><span class="go">Explore topics →</span></a>
 <a class="pathway" href="tools.html"><div class="pathway-art"><img src="/assets/illustrations/garden.svg" alt="" loading="lazy"></div><h3>Try something small</h3><p>No-score tools, gentle activities, a printable safety plan and an appointment summary.</p><span class="go">Explore tools →</span></a>
 <a class="pathway" href="access-map.html"><div class="pathway-art"><img src="/assets/illustrations/appointment.svg" alt="" loading="lazy"></div><h3>Find a person</h3><p>Browse 25 Pune service listings with official sources and clear access notes.</p><span class="go">Find support →</span></a>
 </div>
+<nav class="extra-start-links" aria-label="More ways to begin">
+<span>A smaller first step</span>
+<a href="gentle-activities.html">Try a gentle activity →</a>
+<a href="tools.html#tonight-mode">Open Tonight mode →</a>
+</nav>
 <div class="discovery-heading"><div class="eyebrow">A little deeper</div><h3>Two more places to explore at your own pace.</h3></div>
 <div class="discovery-links">
 <article class="discovery-card">
