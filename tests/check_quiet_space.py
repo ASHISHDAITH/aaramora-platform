@@ -42,6 +42,9 @@ class QuietSpaceTests(unittest.TestCase):
     def test_puzzle_is_no_score_keyboard_operable_and_has_reset_and_reveal(self):
         self.assertEqual(len(re.findall(r'class="qs-letter"', PAGE)), 25)
         self.assertIn("PAUSE", PAGE)
+        tile_matches = re.findall(r'data-row="(\\d+)" data-col="(\\d+)"[^>]*>([A-Z])</button>', PAGE)
+        by_coordinate = {(int(row), int(col)): letter for row, col, letter in tile_matches}
+        self.assertEqual("PAUSE", "".join(by_coordinate[position] for position in ((0, 0), (1, 1), (2, 2), (3, 3), (4, 4))))
         self.assertIn('id="puzzle-reset"', PAGE)
         self.assertIn('id="puzzle-reveal"', PAGE)
         self.assertIn('role="group"', PAGE)
