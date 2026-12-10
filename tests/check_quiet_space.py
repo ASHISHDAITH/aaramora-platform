@@ -42,18 +42,41 @@ class QuietSpaceTests(unittest.TestCase):
             self.assertNotIn(claim, PAGE.lower())
 
     def test_puzzle_is_no_score_keyboard_operable_and_has_reset_and_reveal(self):
-        self.assertEqual(len(re.findall(r'class="qs-letter"', PAGE)), 25)
-        self.assertIn("PAUSE", PAGE)
-        tile_matches = re.findall(r'data-row="(\d+)" data-col="(\d+)"[^>]*>([A-Z])</button>', PAGE)
-        by_coordinate = {(int(row), int(col)): letter for row, col, letter in tile_matches}
-        self.assertEqual("PAUSE", "".join(by_coordinate[position] for position in ((0, 0), (1, 1), (2, 2), (3, 3), (4, 4))))
+        self.assertIn('id="puzzle-grid"', PAGE)
+        self.assertNotIn('class="qs-letter"', PAGE)
         self.assertIn('id="puzzle-reset"', PAGE)
         self.assertIn('id="puzzle-reveal"', PAGE)
+        self.assertIn('id="puzzle-new"', PAGE)
         self.assertIn('role="group"', PAGE)
-        self.assertIn("aria-pressed", PAGE)
-        for phrase in ("no timer", "no score"):
+        self.assertIn("aria-pressed", SCRIPT)
+        self.assertIn('tile.type="button"', SCRIPT)
+        self.assertIn('tile.setAttribute("aria-label","Row "+(row+1)+", column "+(col+1)+", letter "+letter)', SCRIPT)
+        for phrase in ("no timer", "no score", "no streak"):
             self.assertIn(phrase, PAGE.lower())
-        self.assertIn("You found PAUSE", SCRIPT)
+        self.assertIn("there is no timer", PAGE.lower())
+        self.assertIn("there is no score", PAGE.lower())
+
+    def test_puzzle_rotates_words_and_builds_a_fresh_connected_grid(self):
+        words = re.findall(r'word:"([A-Z]{5})",hint:"[^"]+"', SCRIPT)
+        self.assertGreaterEqual(len(words), 8)
+        self.assertEqual(len(words), len(set(words)))
+        self.assertIn("function makePath()", SCRIPT)
+        self.assertIn("function renderPuzzle()", SCRIPT)
+        self.assertIn("function startNewPuzzle()", SCRIPT)
+        self.assertIn("const choices=puzzleBank.map((puzzle,index)=>index)", SCRIPT)
+        self.assertIn(".filter(index=>index!==currentPuzzleIndex)", SCRIPT)
+        self.assertIn("puzzleGrid.replaceChildren()", SCRIPT)
+        self.assertIn("currentPath.forEach((cell,index)=>{letters[cell]=currentPuzzle.word[index];})", SCRIPT)
+        self.assertIn("if(rowGap>1||colGap>1||(rowGap===0&&colGap===0))", SCRIPT)
+        self.assertIn("startNewPuzzle();", SCRIPT)
+        self.assertIn('newPuzzleButton.addEventListener("click",startNewPuzzle)', SCRIPT)
+        self.assertIn('resetButton.addEventListener("click"', SCRIPT)
+        self.assertIn("fresh visit", PAGE.lower())
+
+    def test_puzzle_generation_does_not_persist_or_transmit_play_history(self):
+        puzzle_block = SCRIPT.split('const puzzleGrid=document.getElementById("puzzle-grid");', 1)[1].split('const stepsWrapper=', 1)[0]
+        for forbidden in ("localStorage", "sessionStorage", "indexedDB", "document.cookie", "fetch(", "XMLHttpRequest", "sendBeacon"):
+            self.assertNotIn(forbidden.lower(), puzzle_block.lower())
 
     def test_reflection_has_four_optional_steps_and_clear_review_controls(self):
         self.assertEqual(PAGE.count('data-reflection-step'), 4)
@@ -148,7 +171,7 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn("[hidden]", STYLE)
 
     def test_service_worker_caches_quiet_space_and_version_changes(self):
-        self.assertIn('const CACHE_NAME="aaramora-support-v4"', WORKER)
+        self.assertIn('const CACHE_NAME="aaramora-support-v5"', WORKER)
         for path in ('"/quiet-space.html"', '"/quiet-space.css"', '"/quiet-space.js"'):
             self.assertIn(path, WORKER)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
