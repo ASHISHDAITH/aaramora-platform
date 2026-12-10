@@ -10,8 +10,9 @@ if(menu&&nav){
 }
 const night=document.getElementById("tonight-toggle");
 if(night){
-  // Sync label on load with stored theme
-  const stored=localStorage.getItem('aaramora-theme');
+  // Persist only the non-sensitive display preference; storage may be disabled.
+  let stored=null;
+  try{stored=localStorage.getItem('aaramora-theme');}catch(e){}
   if(stored==='tonight'){document.body.dataset.theme='tonight';night.setAttribute('aria-pressed','true');night.textContent='☀ Day mode';}
   night.addEventListener('click',()=>{
     const on=document.body.dataset.theme!=='tonight';
@@ -36,11 +37,13 @@ if(qe){
       escTimer=setTimeout(()=>{escCount=0;},2000);
     }
   });
-  // One-time tooltip on first focus
-  if(!sessionStorage.getItem('aaramora-qe-seen')){
+  // One-time tooltip on first focus; this stores no user-entered information.
+  let tooltipSeen=false;
+  try{tooltipSeen=sessionStorage.getItem('aaramora-qe-seen')==='1';}catch(e){}
+  if(!tooltipSeen){
     qe.addEventListener('focus',function onFocus(){
       qe.removeEventListener('focus',onFocus);
-      sessionStorage.setItem('aaramora-qe-seen','1');
+      try{sessionStorage.setItem('aaramora-qe-seen','1');}catch(e){}
       const tip=document.createElement('span');
       tip.className='qe-tooltip';tip.textContent='Press to leave this page instantly';
       tip.setAttribute('role','tooltip');tip.id='qe-tip';
