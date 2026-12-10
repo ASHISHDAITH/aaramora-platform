@@ -112,6 +112,8 @@ Between alternating `--paper` / `--parchment` background bands on `index.html`, 
 
 `site.js` saves theme choice to `localStorage('aaramora-theme')` and restores on page load. Every `<head>` includes an inline script (after `<meta charset>`) that reads localStorage and sets `document.documentElement.dataset.theme` before first paint.
 
+The head bootstrap reads only the non-sensitive `aaramora-theme` display preference. It must not read or write wellbeing form entries, journal text, safety-plan content or appointment-summary content. The standalone Yoga & Breath page may read this same theme key before first paint, but it must not write to browser storage.
+
 **Acceptance:** Switching to Tonight mode on one page, navigating to another, still shows Tonight mode.
 
 ---
