@@ -3,6 +3,14 @@
 **Last updated:** 11 December 2026  
 **Current state:** Static website prototype; chatbot and model integration disabled.
 
+## Quiet Space reflection safety and usability polish · 11 December 2026
+
+- Added a human-support note inside the reflection section, outside both the question-step wrapper and review panel, so it remains available at every step and during review.
+- The note links to Tele-MANAS 14416 and Emergency 112, says the visitor can leave without finishing, and makes clear that the site is not monitored and cannot contact anyone.
+- Reworded privacy copy to say answers remain temporarily in the open page's memory, are not sent to a server or written to browser storage, and may be visible to anyone with screen access until cleared or the page is closed/reloaded.
+- Review cards now offer an edit action for each individual answer. Back/Next preserves text; Clear removes all answers, the optional next-step choice and the rendered summary.
+- No self-harm keyword detector, risk score, chatbot, storage or network transmission was added. Automated tests cover the support-note location, privacy wording and reflection navigation; human browser and accessibility QA remain separate release gates.
+
 ## 1. Mission
 
 AARAMORA is an India-first mental-wellbeing and help-navigation website. It helps visitors understand information, try optional low-pressure activities, prepare for appointments and find real human support. Compete on trust, source quality and handoff to people, not engagement.

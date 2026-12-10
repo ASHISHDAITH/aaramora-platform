@@ -1,7 +1,7 @@
 # Quiet Space: product, evidence and privacy decisions
 
 **Date:** 11 December 2026  
-**Status:** Implemented in the static feature branch; automated CI review pending.
+**Status:** Implemented in the static feature branch; GitHub Actions CI passed on 11 December 2026 (run 48645671538); manual browser and accessibility review pending.
 
 ## Product decision
 
@@ -50,8 +50,16 @@ Instead, the private guided reflection gives the visitor neutral prompts to orga
 - Tele-MANAS 14416 and Emergency 112 remain visible. Urgent help is never gated by completion of a tool.
 - No diagnosis, medication advice, clinical triage, promise of recovery or frequency-based health claim is made.
 
+## Reflection privacy and human-support presentation
+
+The reflection section keeps a human-support note outside the step and review containers so it remains present during every question and while answers are reviewed. It links to Tele-MANAS 14416 for mental-health support and 112 for immediate danger, states that the visitor can leave without completing the worksheet, and explains that the page is not monitored and cannot contact anyone on the visitor's behalf. It is general guidance, not a risk detector or a substitute for a real-time response.
+
+The privacy copy describes the actual client-side behavior: answers remain temporarily in the open page's memory, are not sent to a server or written to browser storage, and remain visible on the screen until cleared or the page is closed/reloaded. It warns that another person with screen access may see them. No keyword classifier or automatic risk label is added.
+
+Each review card provides an answer-specific edit control. Returning to a step preserves its text; the clear action removes all four answers, the optional next-step choice and the rendered summary. The review uses text nodes rather than interpreting user-entered content as HTML.
+
 ## QA and release gates
 
-The automated quiet-space tests check the page, controls, links, privacy boundary, no-chatbot behavior, puzzle, reflection steps and service-worker cache. Agent-resource tests check the new skill and reviewer definitions. CI must pass before the branch can be marked ready.
+The automated quiet-space tests check the page, controls, links, privacy boundary, always-available human-support note, per-answer editing, answer preservation and clear behavior, no-chatbot behavior, puzzle, reflection steps and service-worker cache. The feature-branch CI run 48645671538 passed the complete content-check workflow, including the Python suite, Quiet Space JavaScript syntax, approved-only corpus build, lexical retrieval checks and catalogue validation. This does not replace manual browser or accessibility QA.
 
 A human should still verify the visual layout, sound level and playback behavior, keyboard interaction, mobile reflow, screen-reader announcements and service-worker offline behavior in actual browsers. Automated tests do not establish clinical, safeguarding or accessibility certification.

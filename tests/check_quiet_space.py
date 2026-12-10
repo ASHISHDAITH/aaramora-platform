@@ -73,6 +73,46 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn("no chatbot", PAGE.lower())
         self.assertIn("cannot know your full situation", PAGE.lower())
 
+    def test_reflection_support_and_privacy_copy_are_clear_and_always_available(self):
+        support_marker = '<div class="qs-support-note qs-reflection-support" id="reflection-support-note" role="note">'
+        support_start = PAGE.index(support_marker)
+        steps_start = PAGE.index('<div id="reflection-steps">')
+        review_start = PAGE.index('<section id="reflection-review"')
+        support_end = PAGE.index("</div>", support_start) + len("</div>")
+        support = PAGE[support_start:support_end]
+
+        # This note is outside both the step wrapper and the hidden review panel.
+        self.assertLess(support_start, steps_start)
+        self.assertLess(support_start, review_start)
+        self.assertIn('href="tel:14416"', support)
+        self.assertIn('href="tel:112"', support)
+        self.assertIn("You do not need to finish these questions first", support)
+        self.assertIn("not monitored", support)
+        self.assertIn("cannot contact anyone for you", support)
+
+        self.assertIn("not send these notes to a server", PAGE)
+        self.assertIn("or save them in browser storage", PAGE)
+        self.assertIn("until you clear them or close or reload the page", PAGE)
+        self.assertIn("Anyone with access to your screen may be able to see them", PAGE)
+        self.assertNotIn("stored in your browser", PAGE)
+
+    def test_reflection_review_has_an_edit_action_for_each_answer(self):
+        self.assertIn('editButton.textContent="Edit this answer"', SCRIPT)
+        self.assertIn('editButton.setAttribute("aria-label","Edit answer: "+heading)', SCRIPT)
+        self.assertIn("showStep(index);", SCRIPT)
+        self.assertIn("textarea?.focus()", SCRIPT)
+        self.assertIn('note.textContent=textarea?.value.trim()||"No note added."', SCRIPT)
+        self.assertIn("item.append(title,note,editButton);", SCRIPT)
+
+    def test_reflection_navigation_preserves_answers_until_clear_is_requested(self):
+        show_step = SCRIPT.split("function showStep(index){", 1)[1].split("function showReview()", 1)[0]
+        self.assertIn("steps.forEach((step,i)=>step.hidden=i!==current);", show_step)
+        self.assertNotIn(".value", show_step)
+        self.assertIn('back.addEventListener("click",()=>showStep(current-1))', SCRIPT)
+        self.assertIn('if(textarea)textarea.value=""', SCRIPT)
+        self.assertIn('choice.value=""', SCRIPT)
+        self.assertIn("summary.replaceChildren()", SCRIPT)
+
     def test_reflection_script_does_not_store_or_transmit_answers(self):
         for forbidden in (
             "localStorage",
