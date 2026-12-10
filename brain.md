@@ -305,3 +305,10 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - The relaxation image supports an optional link to `gentle-activities.html`; the encouragement image links to the existing source-linked `reading-library.html`.
 - The cards are labelled illustrative, not actual AARAMORA users or service providers. Both images are lazy-loaded and included in the service-worker core cache.
 - This is a static content/design addition only. No mental-health claims, accounts, tracking or remote image hosts are added.
+
+
+## 17. Homepage photo visibility adjustment · 10 December 2026
+
+- The relaxation and encouragement photo cards were moved from below the “A smaller first step” links to directly below the main pathways introduction, before the three primary illustrated route cards.
+- Cards are compact horizontal image-and-copy layouts on desktop/tablet and become stacked image cards on narrow mobile.
+- Existing primary routes, help information and all secondary sections remain. The adjustment changes presentation order only.
