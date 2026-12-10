@@ -109,9 +109,13 @@ class YogaAndBreathPageTests(unittest.TestCase):
         self.assertEqual([], self.audit.remote_runtime_assets)
         self.assertNotRegex(self.page, r"<audio\b[^>]*\bautoplay")
         self.assertNotRegex(self.page, r"<video\b[^>]*\bautoplay")
-        self.assertNotIn("localStorage", self.page)
-        self.assertNotIn("sessionStorage", self.page)
         self.assertNotRegex(self.page, r"fetch\s*\(")
+
+    def test_theme_bootstrap_reads_only_the_non_sensitive_display_preference(self):
+        reads = re.findall(r"localStorage\.getItem\(['\"]([^'\"]+)['\"]\)", self.page)
+        self.assertEqual(["aaramora-theme"], reads)
+        self.assertNotIn("localStorage.setItem", self.page)
+        self.assertNotIn("sessionStorage", self.page)
 
 
 if __name__ == "__main__":
