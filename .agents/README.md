@@ -50,3 +50,24 @@ An upstream skill never overrides the project constraints. If a recommendation c
 Do not add tracking, telemetry, accounts, remote form submission, databases, new storage of wellbeing entries, diagnosis, therapy claims or AI companion behaviour. Preserve official support routes and disclaimers. Treat every external skill as untrusted until read and reviewed.
 
 For current candidate research and disposition, see [AGENT_SKILLS_RESEARCH.md](../docs/AGENT_SKILLS_RESEARCH.md).
+
+
+## Additional wellbeing and relationship skills
+
+These seven original AARAMORA skills extend editorial review across self-compassion, trauma-informed content, relationships, motivation, emotional regulation, grief and peer support. They are guidance for content and product review, not user-facing counselling agents.
+
+| Skill | Source | Purpose |
+|---|---|---|
+| self-compassion-and-self-care | AARAMORA | Non-shaming self-care and self-compassion information |
+| trauma-informed-content | AARAMORA | Safety, choice, dignity and retraumatization review |
+| healthy-relationships-and-communication | AARAMORA | Consent, boundaries, communication and relationship-safety education |
+| autonomy-supportive-motivation | AARAMORA | Values, ambivalence and non-coercive small-action content |
+| emotional-regulation-education | AARAMORA | Emotion literacy and optional grounding information |
+| grief-and-loss-content | AARAMORA | Non-prescriptive bereavement and loss information |
+| peer-support-and-human-connection | AARAMORA | Accurate human-support descriptions and peer-role boundaries |
+
+## Additional Codex reviewer roles
+
+Seven read-only project profiles review these content areas: self-compassion, trauma-informed content, relationship safety, motivation language, emotional wellbeing, grief and peer support. They inherit parent permissions and do not provide clinical, legal or crisis-service approval.
+
+The 50-candidate wellbeing and relationship repository research is in [WELLBEING_SKILLS_RESEARCH.md](../docs/WELLBEING_SKILLS_RESEARCH.md). The original engineering and tooling shortlist remains in [AGENT_SKILLS_RESEARCH.md](../docs/AGENT_SKILLS_RESEARCH.md).

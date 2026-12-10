@@ -16,6 +16,13 @@ EXPECTED_SKILLS = (
     "wellbeing-content-safety",
     "india-support-source-verification",
     "release-qa",
+    "self-compassion-and-self-care",
+    "trauma-informed-content",
+    "healthy-relationships-and-communication",
+    "autonomy-supportive-motivation",
+    "emotional-regulation-education",
+    "grief-and-loss-content",
+    "peer-support-and-human-connection",
 )
 
 CODEX_AGENTS = (
@@ -26,6 +33,13 @@ CODEX_AGENTS = (
     "source-verifier.toml",
     "test-engineer.toml",
     "docs-maintainer.toml",
+    "self-compassion-content-reviewer.toml",
+    "trauma-informed-reviewer.toml",
+    "relationship-safety-reviewer.toml",
+    "motivation-language-reviewer.toml",
+    "emotional-wellbeing-reviewer.toml",
+    "grief-support-reviewer.toml",
+    "peer-support-reviewer.toml",
 )
 
 class AgentResourceTests(unittest.TestCase):
@@ -81,6 +95,27 @@ class AgentResourceTests(unittest.TestCase):
         self.assertIn("project-fit ranking", content.lower())
         self.assertIn("reference-only", content.lower())
 
+
+    def test_wellbeing_research_catalogue_contains_50_ranked_candidates(self):
+        path = ROOT / "docs" / "WELLBEING_SKILLS_RESEARCH.md"
+        self.assertTrue(path.is_file())
+        content = path.read_text(encoding="utf-8")
+        ranks = re.findall(r"(?m)^\|\s*(\d+)\s*\|", content)
+        self.assertEqual([str(i) for i in range(1, 51)], ranks)
+        self.assertIn("project-fit shortlist", content.lower())
+        self.assertIn("reference-only", content.lower())
+        self.assertIn("full source-code, clinical-evidence", content.lower())
+        self.assertIn("No external mental-health or relationship skill repository", content)
+
+    def test_windows_powershell_validator_is_dependency_free(self):
+        path = ROOT / "scripts" / "Test-AgentResources.ps1"
+        self.assertTrue(path.is_file())
+        content = path.read_text(encoding="utf-8")
+        for term in ("Windows PowerShell 5.1", "self-compassion-and-self-care",
+                     "trauma-informed-reviewer.toml", "WELLBEING_SKILLS_RESEARCH.md",
+                     "No files were modified"):
+            self.assertIn(term.lower(), content.lower())
+
     def test_agent_resource_readme_states_precedence_and_no_bulk_install(self):
         path = ROOT / ".agents" / "README.md"
         self.assertTrue(path.is_file())
@@ -88,7 +123,10 @@ class AgentResourceTests(unittest.TestCase):
         for term in ("accessibility", "test-driven-development", "systematic-debugging",
                      "privacy-security-review", "wellbeing-content-safety",
                      "india-support-source-verification", "release-qa", "reference-only",
-                     "static HTML/CSS/JS"):
+                     "self-compassion-and-self-care", "trauma-informed-content",
+                     "healthy-relationships-and-communication", "autonomy-supportive-motivation",
+                     "emotional-regulation-education", "grief-and-loss-content",
+                     "peer-support-and-human-connection", "static HTML/CSS/JS"):
             self.assertIn(term.lower(), content.lower())
         self.assertIn("No plugin, MCP server, browser binary, package, SDK, server or agent runtime", content)
 
@@ -99,6 +137,13 @@ class AgentResourceTests(unittest.TestCase):
             ".agents/skills/wellbeing-content-safety/SKILL.md": ("not therapy", "14416", "112", "native-speaker review"),
             ".agents/skills/india-support-source-verification/SKILL.md": ("official source", "14416", "112"),
             ".agents/skills/release-qa/SKILL.md": ("Never claim", "browser", "reduced-motion"),
+            ".agents/skills/self-compassion-and-self-care/SKILL.md": ("not a self-help treatment protocol", "14416", "112"),
+            ".agents/skills/trauma-informed-content/SKILL.md": ("Do not instruct", "14416", "112", "retraumatization"),
+            ".agents/skills/healthy-relationships-and-communication/SKILL.md": ("coercive control", "112", "Do not diagnose"),
+            ".agents/skills/autonomy-supportive-motivation/SKILL.md": ("not psychotherapy", "avoid", "declined"),
+            ".agents/skills/emotional-regulation-education/SKILL.md": ("optional", "stop the practice", "14416"),
+            ".agents/skills/grief-and-loss-content/SKILL.md": ("a deadline", "14416", "112"),
+            ".agents/skills/peer-support-and-human-connection/SKILL.md": ("cannot receive a visitor's message", "14416", "112"),
         }
         for relative, phrases in checks.items():
             content = (ROOT / relative).read_text(encoding="utf-8").lower()
@@ -111,13 +156,15 @@ class AgentResourceTests(unittest.TestCase):
             "docs/THIRD_PARTY_SKILLS.md",
             ".kiro/steering/agent-quality-workflow.md",
             ".codex/agents/README.md",
+            "docs/WELLBEING_SKILLS_RESEARCH.md",
+            "scripts/Test-AgentResources.ps1",
             "AGENTS.md",
             "brain.md",
             "CHANGELOG.md",
         ):
             self.assertTrue((ROOT / relative).is_file(), relative)
         third_party = (ROOT / "docs" / "THIRD_PARTY_SKILLS.md").read_text(encoding="utf-8")
-        for repo in ("KreerC/ACCESSIBILITY.md", "obra/superpowers"):
+        for repo in ("KreerC/ACCESSIBILITY.md", "obra/superpowers", "heartpunk/motivational-interviewing-skill", "Roblis0n/Read-between"):
             self.assertIn(repo, third_party)
 
 if __name__ == "__main__":

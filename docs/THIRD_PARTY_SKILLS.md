@@ -74,3 +74,20 @@ Seven project-scoped Codex reviewer profiles are maintained in `.codex/agents/`.
 The research shortlist links to Cloudflare Security Audit, Trail of Bits, Vercel Agent Browser, Playwright, Axe, Pa11y and other repositories. Their complete packs were not copied because they require additional scripts, browser/tool runtimes, platform-specific infrastructure or further per-component license review.
 
 No third-party installer was run. No package, global CLI, browser binary, MCP server, cloud service or agent runtime was added.
+
+
+## Wellbeing and relationship skills: reviewed, not imported
+
+The 50-candidate research shortlist is maintained separately in docs/WELLBEING_SKILLS_RESEARCH.md. The additional local wellbeing skills and reviewer profiles are original AARAMORA-authored instructions, not copied third-party content.
+
+Selected source checks and decisions:
+
+- heartpunk/motivational-interviewing-skill: inspected README, SKILL.md and LICENSE.txt. The source declares CC-BY-4.0. It was not copied because it directs an agent to practise motivational interviewing as a counselling role.
+- Roblis0n/Read-between: inspected README, root SKILL.md and MIT LICENSE. It was not bulk-installed because the complete skill package has many linked references and optional structured-memory/database scripts that conflict with the static site's data boundary.
+- tristanmanchester/agent-skills: the surfaced relationship-science-coach skill declares internal-use-only licensing; not copied.
+- curiositech/some_claude_skills: inspected README and MIT LICENSE. The README describes 180+ skills and two MCP servers; the collection was not bulk-imported.
+- ryan-flow/emotional-support-skill: README inspected, but a standalone root LICENSE was not found at the inspected path. Its crisis contacts are not a verified India directory; not copied.
+- pajama-studio/love-skill: no root LICENSE was found at the inspected path; network/memory features are outside the project boundary; not copied.
+- YUICHIROOKAMURA/psychological-first-aid: inspected README is minimal and a root LICENSE was not found at the inspected path; WHO's primary guide is preferred.
+
+The catalogue is a discovery shortlist. It does not claim that all 50 repositories had their full code, dependencies, licenses or clinical claims audited. No upstream skill text, code, scripts, MCP server, AI therapy runtime, memory store, dataset or package was installed from these candidates.

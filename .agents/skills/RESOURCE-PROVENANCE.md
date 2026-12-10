@@ -61,3 +61,30 @@ Cloudflare Security Audit, Trail of Bits skill packs, Vercel Agent Browser, Play
 ## Intake rules
 
 Before any future import, verify exact source revision and file path, read all referenced material, inspect scripts and network/tool permissions, confirm license coverage, copy the minimum needed files, retain notices, document local edits and add a project regression test. Never run an upstream installer merely because an imported skill instructs the agent to do so.
+
+
+## Wellbeing and relationship research · 11 December 2026
+
+Seven additional skills under .agents/skills/ are original AARAMORA-authored project guidance:
+
+- self-compassion-and-self-care
+- trauma-informed-content
+- healthy-relationships-and-communication
+- autonomy-supportive-motivation
+- emotional-regulation-education
+- grief-and-loss-content
+- peer-support-and-human-connection
+
+These files were written for editorial and product review. They are not copied upstream Agent Skills, clinical protocols, treatment instructions or user-facing therapy prompts. Primary public sources used to shape the guidance are listed in docs/WELLBEING_SKILLS_RESEARCH.md.
+
+Repository candidates reviewed or discovered include:
+
+- heartpunk/motivational-interviewing-skill: README and full SKILL.md inspected; CC-BY-4.0 is stated in README and LICENSE.txt. Not copied because its role instructs an agent to practise motivational interviewing as a counsellor.
+- Roblis0n/Read-between: README, root SKILL.md and MIT LICENSE inspected. Not copied as a whole because the package includes a large reference system and optional structured-memory/database scripts that do not fit this static site's data boundary.
+- tristanmanchester/agent-skills: surfaced relationship-science-coach skill declares internal-use-only licensing. Not copied.
+- curiositech/some_claude_skills: README and MIT LICENSE inspected. Not copied as a whole because it is a broad collection with MCP servers and unrelated capabilities.
+- ryan-flow/emotional-support-skill: README inspected; a standalone root LICENSE file was not found at the inspected path. Its regional crisis contacts are not AARAMORA's verified India directory. Not copied.
+- pajama-studio/love-skill: root LICENSE not found at the inspected path; skill metadata describes network/memory/evolution features. Not copied.
+- YUICHIROOKAMURA/psychological-first-aid: minimal README inspected; root LICENSE not found at the inspected path. Prefer WHO's primary PFA guide.
+
+The remaining shortlist entries are discovery leads, not full audits. No upstream install script, package, MCP server, memory store, network service, database, chatbot, therapy tool or research dataset was added.

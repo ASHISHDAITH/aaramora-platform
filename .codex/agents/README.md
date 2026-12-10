@@ -13,3 +13,16 @@ Available roles:
 - docs-maintainer: documentation and provenance consistency.
 
 Codex reads project-scoped agents only when the repository is trusted. Do not configure elevated permissions, alternate providers, secrets or external MCP servers in these role files. The roles must not be represented as actual independent reviews unless they were explicitly invoked and returned findings.
+
+
+## Additional wellbeing reviewers
+
+- self-compassion-content-reviewer: self-compassion and non-shaming self-care copy.
+- trauma-informed-reviewer: safety, choice, dignity and retraumatization risks.
+- relationship-safety-reviewer: consent, boundaries, coercion and relationship safety.
+- motivation-language-reviewer: autonomy-supportive motivation without shame or pressure.
+- emotional-wellbeing-reviewer: emotion literacy, stress information and optional grounding.
+- grief-support-reviewer: non-prescriptive bereavement and loss information.
+- peer-support-reviewer: peer-role boundaries, privacy and actual service availability.
+
+All roles are read-only by instruction, inherit the parent session's permissions and are not clinicians, counsellors, crisis workers or legal reviewers. They must not be reported as having run unless explicitly invoked.
