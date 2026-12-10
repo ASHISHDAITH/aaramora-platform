@@ -324,3 +324,12 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Preserved the existing headline, two primary route destinations, About link, fictional Kiran disclaimer, and approved 16:9 brand film.
 - Film controls remain native, with `preload="none"` and no autoplay. The new decoration is inline SVG/CSS and has no external runtime dependency.
 - Added day/tonight styling and responsive checks; this is a home-page-scoped change.
+
+
+## 20. Project-local design skills · 10 December 2026
+
+- Added pinned Agent Skills under `.agents/skills/`: Anthropic `frontend-design` (Apache-2.0) for visual direction and critique; Vercel `web-design-guidelines` for UI quality review with bundled, pinned rules.
+- Added `AGENTS.md` and `.kiro/steering/premium-design-workflow.md` so Kiro and compatible coding agents are directed to read the skills before relevant design work.
+- The site architecture remains static HTML/CSS/JavaScript. The skills add no site dependencies, frameworks, runtime scripts or external assets.
+- AARAMORA's established design and safety principles take precedence: maintain support information, crisis wording, 112 and 14416, the disclaimer, privacy boundaries, reduced motion, no autoplay and no unreviewed clinical claims.
+- Source revisions and license notes are recorded in `docs/THIRD_PARTY_SKILLS.md`.
