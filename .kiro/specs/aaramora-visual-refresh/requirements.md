@@ -30,6 +30,8 @@ Every HTML `<head>` includes:
 
 **Acceptance:** Opening any page shows Fraunces headings and Inter body. Fonts load with `font-display:swap` (no FOIT). No layout shift > 0.1 from font load.
 
+**Standalone-page exception:** `yoga-and-breath.html` remains intentionally self-contained and must not load remote runtime assets. It uses its existing local/system font stack rather than the shared Fraunces and Inter web-font request. This preserves that page's no-external-runtime-assets release gate.
+
 ---
 
 ### REQ-03 · 4-item navigation with "More" panel
