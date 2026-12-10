@@ -154,6 +154,7 @@ if(puzzleGrid){
  let currentPath=[];
  let tiles=[];
  const selected=[];
+ let answerRevealed=false;
  function shuffled(values){
   const result=values.slice();
   for(let index=result.length-1;index>0;index--){
@@ -197,12 +198,14 @@ if(puzzleGrid){
  }
  function clearSelection(){
   selected.splice(0,selected.length);
+  answerRevealed=false;
   tiles.forEach(tile=>{
    tile.setAttribute("aria-pressed","false");
    tile.classList.remove("is-answer");
   });
  }
  function selectTile(tile){
+  if(answerRevealed)clearSelection();
   if(selected.length===5)clearSelection();
   const row=Number(tile.dataset.row);
   const col=Number(tile.dataset.col);
@@ -285,7 +288,8 @@ if(puzzleGrid){
     tile.setAttribute("aria-pressed","true");
    }
   });
-  status.textContent="One possible path for "+currentPuzzle.word+" is highlighted. You can reset or choose New puzzle.";
+  answerRevealed=true;
+  status.textContent="One possible path for "+currentPuzzle.word+" is highlighted. You can reset or choose New puzzle."
  }
  hintButton.addEventListener("click",()=>{
   hint.hidden=!hint.hidden;
