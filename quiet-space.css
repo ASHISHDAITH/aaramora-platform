@@ -144,6 +144,7 @@
  border-radius:12px;
  background:var(--surface,#FFFEFA);
 }
+.quiet-space-page .qs-summary-item .qs-summary-edit{margin-top:12px}
 .quiet-space-page .qs-summary-item h4{
  margin:0 0 6px;
  font-size:.88rem;
