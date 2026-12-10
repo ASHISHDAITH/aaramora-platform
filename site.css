@@ -612,3 +612,70 @@ body.home-page[data-theme="tonight"] .hero-kiran{
 .home-page .section-divider--paper{background:#EAF0E7;--parchment:#F8F5ED}
 body.home-page[data-theme="tonight"] .section-divider--sage{background:#20352B;--parchment:#1E3028}
 body.home-page[data-theme="tonight"] .section-divider--paper{background:#1E3028;--parchment:#1B2923}
+
+
+/* Kiro Task 8: consistent card interaction and calm pathway tints */
+.quick-card,.pathway,.discovery-card,.support-card{
+ transition:transform var(--duration) var(--ease-out),box-shadow var(--duration) var(--ease-out);
+}
+.home-page .pathway{
+ transition:transform var(--duration) var(--ease-out),box-shadow var(--duration) var(--ease-out),border-color .18s ease;
+}
+.quick-card:hover,.quick-card:focus-visible,
+.pathway:hover,.pathway:focus-visible,
+.discovery-card:hover,.discovery-card:focus-within,
+.support-card:hover,.support-card:focus-within{
+ transform:translateY(-4px);
+ box-shadow:var(--shadow-card-hover);
+}
+.home-page .pathway.tint-sage{background:#EDF2EB;border-color:#D6E1D6}
+.home-page .pathway.tint-apricot{background:#FBF0E8;border-color:#E8D8CC}
+.home-page .pathway.tint-lavender{background:#F3F0F7;border-color:#DED6E8}
+body.home-page[data-theme="tonight"] .pathway.tint-sage{background:#263B31;border-color:#496052}
+body.home-page[data-theme="tonight"] .pathway.tint-apricot{background:#3A302A;border-color:#5B4A3E}
+body.home-page[data-theme="tonight"] .pathway.tint-lavender{background:#302E3D;border-color:#514A64}
+
+.home-page .trust-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.home-page .trust-badge{
+ display:inline-flex;
+ min-height:36px;
+ align-items:center;
+ gap:8px;
+ padding:7px 11px;
+ border:1px solid rgba(243,230,201,.28);
+ border-radius:999px;
+ background:rgba(255,255,255,.07);
+ color:#F3E6C9;
+ font-size:.79rem;
+ font-weight:750;
+ line-height:1.2;
+}
+.home-page .trust-badge svg{
+ display:block;
+ flex:0 0 16px;
+ width:16px;
+ height:16px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.65;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+@media(max-width:540px){
+ .home-page .trust-badges{gap:7px}
+ .home-page .trust-badge{min-height:34px;padding:7px 9px;font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .quick-card:hover,.quick-card:focus-visible,
+ .pathway:hover,.pathway:focus-visible,
+ .discovery-card:hover,.discovery-card:focus-within,
+ .support-card:hover,.support-card:focus-within{
+  transform:none;
+ }
+}
+
+/* Ensure homepage pathway hover/focus shadow uses the shared elevation token. */
+.home-page .pathway:hover,.home-page .pathway:focus-visible{
+ transform:translateY(-4px);
+ box-shadow:var(--shadow-card-hover);
+}
