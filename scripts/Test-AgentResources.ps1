@@ -22,7 +22,9 @@ $expectedSkills = @(
     "autonomy-supportive-motivation",
     "emotional-regulation-education",
     "grief-and-loss-content",
-    "peer-support-and-human-connection"
+    "peer-support-and-human-connection",
+    "quiet-space-experience",
+    "guided-reflection-and-puzzle"
 )
 
 $expectedAgents = @(
@@ -39,7 +41,9 @@ $expectedAgents = @(
     "motivation-language-reviewer.toml",
     "emotional-wellbeing-reviewer.toml",
     "grief-support-reviewer.toml",
-    "peer-support-reviewer.toml"
+    "peer-support-reviewer.toml",
+    "quiet-space-reviewer.toml",
+    "reflection-safety-reviewer.toml"
 )
 
 $skillRoot = Join-Path $root ".agents\skills"
@@ -84,6 +88,16 @@ foreach ($name in $expectedAgents) {
     }
 }
 
+$quietSpacePath = Join-Path $root "quiet-space.html"
+$quietScriptPath = Join-Path $root "quiet-space.js"
+$quietTestsPath = Join-Path (Join-Path $root "tests") "check_quiet_space.py"
+$quietDecisionPath = Join-Path (Join-Path $root "docs") "QUIET_SPACE_DECISIONS.md"
+foreach ($requiredPath in @($quietSpacePath, $quietScriptPath, $quietTestsPath, $quietDecisionPath)) {
+    if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
+        throw "Missing Quiet Space release file: $requiredPath"
+    }
+}
+
 $researchPath = Join-Path (Join-Path $root "docs") "WELLBEING_SKILLS_RESEARCH.md"
 if (-not (Test-Path -LiteralPath $researchPath -PathType Leaf)) {
     throw "Missing wellbeing research catalogue: $researchPath"
@@ -104,4 +118,5 @@ Write-Host "AARAMORA agent resource checks passed." -ForegroundColor Green
 Write-Host ("Skills: {0}" -f $expectedSkills.Count)
 Write-Host ("Codex reviewer profiles: {0}" -f $expectedAgents.Count)
 Write-Host ("Wellbeing/relationship repository candidates: {0}" -f $ranks.Count)
+Write-Host "Quiet Space page, script, tests and decisions: present"
 Write-Host "No files were modified."
