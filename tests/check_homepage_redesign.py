@@ -114,7 +114,19 @@ class HomepageReleaseTests(unittest.TestCase):
         script = (ROOT / "site.js").read_text(encoding="utf-8")
         for feature in ("tonight-toggle", "safety-plan-form", "words-library", "appointment-form", "appointment-bridge"):
             self.assertIn(feature, page)
-        for forbidden in ("localStorage", "sessionStorage", "sendBeacon", "XMLHttpRequest"):
+
+        # The only allowed persistent values are the display theme and the
+        # one-time Quick exit tooltip flag. No form fields or wellbeing entries
+        # may be written to browser storage.
+        local_writes = re.findall(r"localStorage\.setItem\((.*?)\)", script)
+        session_writes = re.findall(r"sessionStorage\.setItem\((.*?)\)", script)
+        self.assertEqual(["'aaramora-theme',val"], local_writes)
+        self.assertEqual(["'aaramora-qe-seen','1'"], session_writes)
+        self.assertIn("const val=on?'tonight':'day'", script)
+        self.assertIn("try{stored=localStorage.getItem('aaramora-theme');}", script)
+        self.assertIn("try{tooltipSeen=sessionStorage.getItem('aaramora-qe-seen')==='1';}", script)
+
+        for forbidden in ("sendBeacon", "XMLHttpRequest", "indexedDB", "fetch("):
             self.assertNotIn(forbidden, script)
         self.assertIn("window.print()", script)
 
