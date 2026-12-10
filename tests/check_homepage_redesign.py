@@ -18,7 +18,11 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('href="about.html"', hero)
         self.assertNotIn('id="hero-choices"', hero)
         nav = home.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
-        self.assertEqual(6, nav.count("<a "))
+        primary = nav.split('<div class="main-nav-primary">', 1)[1].split("</div>", 1)[0]
+        more = nav.split('<div class="nav-more-panel"', 1)[1].split("</div>", 1)[0]
+        self.assertEqual(3, primary.count("<a "))
+        self.assertEqual(8, more.count("<a "))
+        self.assertIn('<summary aria-haspopup="true"', nav)
         for target in ("get-help.html", "wellbeing.html", "tools.html", "relationships.html", "reading-library.html", "trust.html"):
             self.assertIn(target, nav)
 
@@ -72,14 +76,18 @@ class HomepageReleaseTests(unittest.TestCase):
         for file in ("favicon.svg", "manifest.webmanifest", "sitemap.xml", "robots.txt", "service-worker.js"):
             self.assertTrue((ROOT / file).is_file())
 
-    def test_active_pages_share_six_primary_navigation_destinations_and_mobile_toggle(self):
+    def test_active_pages_share_four_item_navigation_and_mobile_toggle(self):
         pages = ("get-help.html", "access-map.html", "tools.html", "trust.html", "privacy.html", "about.html",
                  "gentle-activities.html", "wellbeing.html", "relationships.html", "check-ins.html",
                  "yoga-and-breath.html", "reading-library.html", "womens-health.html", "research.html", "community.html")
         for filename in pages:
             page = (ROOT / filename).read_text(encoding="utf-8")
             nav = page.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
-            self.assertEqual(6, nav.count("<a "), filename)
+            primary = nav.split('<div class="main-nav-primary">', 1)[1].split("</div>", 1)[0]
+            more = nav.split('<div class="nav-more-panel"', 1)[1].split("</div>", 1)[0]
+            self.assertEqual(3, primary.count("<a "), filename)
+            self.assertEqual(8, more.count("<a "), filename)
+            self.assertIn('<summary aria-haspopup="true"', nav, filename)
             self.assertIn('class="menu-toggle"', page, filename)
             self.assertIn('aria-controls="site-nav"', page, filename)
             self.assertIn('href="relationships.html"', nav, filename)
