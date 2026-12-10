@@ -9,13 +9,33 @@ class HomepageReleaseTests(unittest.TestCase):
     def test_homepage_has_four_sections_and_six_primary_destinations(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(4, home.count("<section"))
-        self.assertIn('id="hero-choices"', home)
+        self.assertIn('id="hero-actions"', home)
         hero = home.split('<section class="hero"', 1)[1].split("</section>", 1)[0]
-        self.assertLess(hero.index('id="hero-choices"'), hero.index('href="about.html"'))
+        self.assertIn("You don't have to figure everything out today.", hero)
+        self.assertEqual(2, hero.count('class="button'))
+        self.assertIn('href="wellbeing.html"', hero)
+        self.assertIn('href="get-help.html"', hero)
+        self.assertIn('href="about.html"', hero)
+        self.assertNotIn('id="hero-choices"', hero)
         nav = home.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
         self.assertEqual(6, nav.count("<a "))
         for target in ("get-help.html", "wellbeing.html", "tools.html", "relationships.html", "reading-library.html", "trust.html"):
             self.assertIn(target, nav)
+
+    def test_homepage_hero_film_is_user_initiated_and_first_party(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('controls preload="none" playsinline', home)
+        self.assertIn('poster="/assets/reading-library-book-still-life.webp"', home)
+        self.assertIn('src="/assets/brand-film/aaramora-master-16x9.mp4"', home)
+        self.assertNotIn(" autoplay", home)
+        self.assertTrue((ROOT / "assets/brand-film/aaramora-master-16x9.mp4").is_file())
+
+    def test_homepage_visual_refresh_is_responsive_and_reduced_motion_safe(self):
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".home-page .hero-film video", stylesheet)
+        self.assertIn("@media(max-width:820px)", stylesheet)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
+        self.assertIn("body.home-page[data-theme=\"tonight\"]", stylesheet)
 
     def test_homepage_assets_are_first_party_and_original(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
