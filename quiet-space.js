@@ -130,11 +130,71 @@ if(startButton&&pauseButton&&stopButton&&volumeSlider&&soundStatus){
 
 const puzzleGrid=document.getElementById("puzzle-grid");
 if(puzzleGrid){
- const tiles=Array.from(puzzleGrid.querySelectorAll(".qs-letter"));
  const status=document.getElementById("puzzle-status");
  const hint=document.getElementById("puzzle-hint-text");
+ const hintButton=document.getElementById("puzzle-hint");
+ const revealButton=document.getElementById("puzzle-reveal");
+ const newPuzzleButton=document.getElementById("puzzle-new");
+ const resetButton=document.getElementById("puzzle-reset");
+ const targetWord=document.getElementById("puzzle-target-word");
+ const puzzleBank=[
+  {word:"PAUSE",hint:"A quiet word for taking a moment before the next thing."},
+  {word:"SPACE",hint:"Look for a word that can mean room to pause."},
+  {word:"BEGIN",hint:"A word for starting, even with one small step."},
+  {word:"RESET",hint:"A word for starting an activity again."},
+  {word:"ALLOW",hint:"A reminder that you can make room for what you feel."},
+  {word:"SMALL",hint:"Think of a gentle-sized next step."},
+  {word:"STILL",hint:"A word that can mean quiet or not moving."},
+  {word:"LIGHT",hint:"Look for a word associated with brightness."},
+  {word:"FOCUS",hint:"A word for bringing attention to one thing."},
+  {word:"TRUST",hint:"A word for confidence or reliance. It is fine to skip this one."}
+ ];
+ let currentPuzzleIndex=-1;
+ let currentPuzzle=null;
+ let currentPath=[];
+ let tiles=[];
  const selected=[];
- const answer=[[0,0],[1,1],[2,2],[3,3],[4,4]];
+ function shuffled(values){
+  const result=values.slice();
+  for(let index=result.length-1;index>0;index--){
+   const swap=Math.floor(Math.random()*(index+1));
+   [result[index],result[swap]]=[result[swap],result[index]];
+  }
+  return result;
+ }
+ function makePath(){
+  const starts=shuffled(Array.from({length:25},(_,index)=>index));
+  for(const first of starts){
+   const path=[first];
+   const used=new Set(path);
+   function extend(last){
+    if(path.length===5)return true;
+    const row=Math.floor(last/5);
+    const col=last%5;
+    const neighbours=[];
+    for(let rowStep=-1;rowStep<=1;rowStep++){
+     for(let colStep=-1;colStep<=1;colStep++){
+      if(rowStep===0&&colStep===0)continue;
+      const nextRow=row+rowStep;
+      const nextCol=col+colStep;
+      if(nextRow<0||nextRow>4||nextCol<0||nextCol>4)continue;
+      const candidate=nextRow*5+nextCol;
+      if(!used.has(candidate))neighbours.push(candidate);
+     }
+    }
+    for(const candidate of shuffled(neighbours)){
+     used.add(candidate);
+     path.push(candidate);
+     if(extend(candidate))return true;
+     path.pop();
+     used.delete(candidate);
+    }
+    return false;
+   }
+   if(extend(first))return path.slice();
+  }
+  return [0,6,12,18,24];
+ }
  function clearSelection(){
   selected.splice(0,selected.length);
   tiles.forEach(tile=>{
@@ -142,17 +202,10 @@ if(puzzleGrid){
    tile.classList.remove("is-answer");
   });
  }
- function showAnswer(){
-  clearSelection();
-  answer.forEach(([row,col])=>{
-   const tile=tiles.find(item=>Number(item.dataset.row)===row&&Number(item.dataset.col)===col);
-   if(tile){tile.classList.add("is-answer");tile.setAttribute("aria-pressed","true");}
-  });
-  status.textContent="One possible path is highlighted. You can reset it or leave the puzzle here.";
- }
- tiles.forEach(tile=>tile.addEventListener("click",()=>{
+ function selectTile(tile){
   if(selected.length===5)clearSelection();
-  const row=Number(tile.dataset.row),col=Number(tile.dataset.col);
+  const row=Number(tile.dataset.row);
+  const col=Number(tile.dataset.col);
   const previous=selected[selected.length-1];
   if(previous===tile){
    selected.pop();
@@ -174,29 +227,81 @@ if(puzzleGrid){
   tile.setAttribute("aria-pressed","true");
   const word=selected.map(item=>item.textContent.trim()).join("");
   if(selected.length===5){
-   if(word==="PAUSE"){
-    status.textContent="You found PAUSE. Nothing else is needed; reset or leave the puzzle whenever you like.";
+   if(word===currentPuzzle.word){
+    status.textContent="You found "+currentPuzzle.word+". Nothing else is needed; choose New puzzle whenever you like.";
    }else{
-    status.textContent="That path does not spell PAUSE. There is no penalty. Try again or reveal the path.";
+    status.textContent="That path does not spell "+currentPuzzle.word+". There is no penalty. Try again or reveal the path.";
     clearSelection();
    }
   }else{
-   status.textContent=word.length+" of 5 letters selected.";
+   status.textContent=selected.length+" of 5 letters selected.";
   }
- }));
- document.getElementById("puzzle-hint")?.addEventListener("click",()=>{
+ }
+ function renderPuzzle(){
+  const letters=Array.from({length:25},()=>
+   String.fromCharCode(65+Math.floor(Math.random()*26))
+  );
+  currentPath=makePath();
+  currentPath.forEach((cell,index)=>{letters[cell]=currentPuzzle.word[index];});
+  puzzleGrid.replaceChildren();
+  tiles=[];
+  letters.forEach((letter,index)=>{
+   const row=Math.floor(index/5);
+   const col=index%5;
+   const tile=document.createElement("button");
+   tile.type="button";
+   tile.className="qs-letter";
+   tile.dataset.row=String(row);
+   tile.dataset.col=String(col);
+   tile.setAttribute("aria-label","Row "+(row+1)+", column "+(col+1)+", letter "+letter);
+   tile.setAttribute("aria-pressed","false");
+   tile.textContent=letter;
+   tile.addEventListener("click",()=>selectTile(tile));
+   tiles.push(tile);
+   puzzleGrid.append(tile);
+  });
+  puzzleGrid.setAttribute("aria-label","Five by five letter puzzle. Find "+currentPuzzle.word+".");
+  targetWord.textContent=currentPuzzle.word;
+  hint.textContent=currentPuzzle.hint;
+  hint.hidden=true;
+  hintButton.textContent="Show a hint";
+  hintButton.setAttribute("aria-expanded","false");
+  status.textContent="New puzzle ready. Find "+currentPuzzle.word+". You can choose another at any time.";
+ }
+ function startNewPuzzle(){
+  const choices=puzzleBank.map((puzzle,index)=>index)
+   .filter(index=>index!==currentPuzzleIndex);
+  currentPuzzleIndex=choices[Math.floor(Math.random()*choices.length)];
+  currentPuzzle=puzzleBank[currentPuzzleIndex];
+  clearSelection();
+  renderPuzzle();
+ }
+ function showAnswer(){
+  clearSelection();
+  currentPath.forEach(cell=>{
+   const tile=tiles[cell];
+   if(tile){
+    tile.classList.add("is-answer");
+    tile.setAttribute("aria-pressed","true");
+   }
+  });
+  status.textContent="One possible path for "+currentPuzzle.word+" is highlighted. You can reset or choose New puzzle.";
+ }
+ hintButton.addEventListener("click",()=>{
   hint.hidden=!hint.hidden;
-  document.getElementById("puzzle-hint").textContent=hint.hidden?"Show a hint":"Hide hint";
-  document.getElementById("puzzle-hint").setAttribute("aria-expanded",String(!hint.hidden));
+  hintButton.textContent=hint.hidden?"Show a hint":"Hide hint";
+  hintButton.setAttribute("aria-expanded",String(!hint.hidden));
  });
- document.getElementById("puzzle-reveal")?.addEventListener("click",showAnswer);
- document.getElementById("puzzle-reset")?.addEventListener("click",()=>{
+ revealButton.addEventListener("click",showAnswer);
+ newPuzzleButton.addEventListener("click",startNewPuzzle);
+ resetButton.addEventListener("click",()=>{
   clearSelection();
   hint.hidden=true;
-  document.getElementById("puzzle-hint").textContent="Show a hint";
-  document.getElementById("puzzle-hint").setAttribute("aria-expanded","false");
-  status.textContent="Puzzle reset. Choose a letter whenever you are ready.";
+  hintButton.textContent="Show a hint";
+  hintButton.setAttribute("aria-expanded","false");
+  status.textContent="Puzzle reset. Find "+currentPuzzle.word+" whenever you are ready.";
  });
+ startNewPuzzle();
 }
 
 const stepsWrapper=document.getElementById("reflection-steps");
