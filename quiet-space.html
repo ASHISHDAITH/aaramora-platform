@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F6F1E7">
-<meta name="description" content="Optional original ambient sound, a no-score word puzzle and a private guided reflection. No chatbot, accounts or saved notes.">
+<meta name="description" content="Optional original ambient sound, changing no-score word puzzles and private guided reflection. No chatbot, accounts or saved notes.">
 <link rel="icon" href="/favicon.svg">
 <script>(function(){try{var t=localStorage.getItem('aaramora-theme');if(t==='tonight')document.documentElement.setAttribute('data-theme','tonight');}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
 <title>Quiet Space | AARAMORA</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quiet Space | AARAMORA">
-<meta property="og:description" content="Original ambient sound, a no-score puzzle and private guided reflection.">
+<meta property="og:description" content="Original ambient sound, changing no-score word puzzles and private guided reflection.">
 <meta property="og:url" content="https://aaramora-platform.vercel.app/quiet-space.html">
 <meta property="og:image" content="https://aaramora-platform.vercel.app/assets/reading-library-book-still-life.webp">
 <meta property="og:image:alt" content="An open antique book and a pressed flower on a quiet reading table">
@@ -76,43 +76,18 @@
 </section>
 
 <section class="content-panel qs-panel" id="word-puzzle" aria-labelledby="puzzle-title">
-<p class="eyebrow">Small word puzzle · no score</p>
+<p class="eyebrow">Changing word puzzle · no score</p>
 <h2 id="puzzle-title">Find a five-letter reminder.</h2>
-<p>Choose five neighbouring letters in order to spell <strong>PAUSE</strong>. Diagonal steps count. There is no timer and no score.</p>
-<div class="qs-puzzle-grid" id="puzzle-grid" role="group" aria-label="Five by five letter puzzle">
-<button type="button" class="qs-letter" data-row="0" data-col="0" aria-label="Row 1, column 1, letter P" aria-pressed="false">P</button>
-<button type="button" class="qs-letter" data-row="0" data-col="1" aria-label="Row 1, column 2, letter L" aria-pressed="false">L</button>
-<button type="button" class="qs-letter" data-row="0" data-col="2" aria-label="Row 1, column 3, letter A" aria-pressed="false">A</button>
-<button type="button" class="qs-letter" data-row="0" data-col="3" aria-label="Row 1, column 4, letter N" aria-pressed="false">N</button>
-<button type="button" class="qs-letter" data-row="0" data-col="4" aria-label="Row 1, column 5, letter T" aria-pressed="false">T</button>
-<button type="button" class="qs-letter" data-row="1" data-col="0" aria-label="Row 2, column 1, letter R" aria-pressed="false">R</button>
-<button type="button" class="qs-letter" data-row="1" data-col="1" aria-label="Row 2, column 2, letter A" aria-pressed="false">A</button>
-<button type="button" class="qs-letter" data-row="1" data-col="2" aria-label="Row 2, column 3, letter I" aria-pressed="false">I</button>
-<button type="button" class="qs-letter" data-row="1" data-col="3" aria-label="Row 2, column 4, letter N" aria-pressed="false">N</button>
-<button type="button" class="qs-letter" data-row="1" data-col="4" aria-label="Row 2, column 5, letter S" aria-pressed="false">S</button>
-<button type="button" class="qs-letter" data-row="2" data-col="0" aria-label="Row 3, column 1, letter S" aria-pressed="false">S</button>
-<button type="button" class="qs-letter" data-row="2" data-col="1" aria-label="Row 3, column 2, letter T" aria-pressed="false">T</button>
-<button type="button" class="qs-letter" data-row="2" data-col="2" aria-label="Row 3, column 3, letter U" aria-pressed="false">U</button>
-<button type="button" class="qs-letter" data-row="2" data-col="3" aria-label="Row 3, column 4, letter D" aria-pressed="false">D</button>
-<button type="button" class="qs-letter" data-row="2" data-col="4" aria-label="Row 3, column 5, letter Y" aria-pressed="false">Y</button>
-<button type="button" class="qs-letter" data-row="3" data-col="0" aria-label="Row 4, column 1, letter E" aria-pressed="false">E</button>
-<button type="button" class="qs-letter" data-row="3" data-col="1" aria-label="Row 4, column 2, letter A" aria-pressed="false">A</button>
-<button type="button" class="qs-letter" data-row="3" data-col="2" aria-label="Row 4, column 3, letter E" aria-pressed="false">E</button>
-<button type="button" class="qs-letter" data-row="3" data-col="3" aria-label="Row 4, column 4, letter S" aria-pressed="false">S</button>
-<button type="button" class="qs-letter" data-row="3" data-col="4" aria-label="Row 4, column 5, letter C" aria-pressed="false">C</button>
-<button type="button" class="qs-letter" data-row="4" data-col="0" aria-label="Row 5, column 1, letter M" aria-pressed="false">M</button>
-<button type="button" class="qs-letter" data-row="4" data-col="1" aria-label="Row 5, column 2, letter O" aria-pressed="false">O</button>
-<button type="button" class="qs-letter" data-row="4" data-col="2" aria-label="Row 5, column 3, letter O" aria-pressed="false">O</button>
-<button type="button" class="qs-letter" data-row="4" data-col="3" aria-label="Row 5, column 4, letter D" aria-pressed="false">D</button>
-<button type="button" class="qs-letter" data-row="4" data-col="4" aria-label="Row 5, column 5, letter E" aria-pressed="false">E</button>
-</div>
-<p class="qs-status" id="puzzle-status" role="status" aria-live="polite">Choose a letter to begin. You can reset or reveal the path at any time.</p>
-<div class="qs-audio-controls">
+<p id="puzzle-instructions">Choose five neighbouring letters in order to spell <strong id="puzzle-target-word">a word</strong>. Diagonal steps count. Every fresh visit brings a new word and letter grid. Choose New puzzle for another one, or reset the current puzzle. There is no timer, score or streak.</p>
+<div class="qs-puzzle-grid" id="puzzle-grid" role="group" aria-label="Five by five letter puzzle" aria-describedby="puzzle-instructions puzzle-hint-text"></div>
+<p class="qs-status" id="puzzle-status" role="status" aria-live="polite">A new puzzle is ready. Choose neighbouring letters to find the word.</p>
+<div class="qs-audio-controls qs-puzzle-actions">
 <button class="quiet-button" id="puzzle-hint" type="button" aria-controls="puzzle-hint-text" aria-expanded="false">Show a hint</button>
 <button class="quiet-button" id="puzzle-reveal" type="button">Reveal the path</button>
+<button class="button" id="puzzle-new" type="button">New puzzle</button>
 <button class="quiet-button" id="puzzle-reset" type="button">Reset puzzle</button>
 </div>
-<p class="qs-hint" id="puzzle-hint-text" hidden>The word travels diagonally from the top-left toward the bottom-right.</p>
+<p class="qs-hint" id="puzzle-hint-text" hidden></p>
 </section>
 </div>
 
