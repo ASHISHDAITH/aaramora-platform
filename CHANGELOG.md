@@ -100,3 +100,14 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Reviewed selected upstream relationship and emotional-support skill packs. Did not copy packs that adopt counselling roles, include memory/database/network capabilities, have internal-use-only or unclear license status, or publish unverified regional support contacts.
 - Added a Windows PowerShell 5.1 resource validator so skills, agents and research-catalogue counts can be checked without the Python launcher.
 - No site runtime or user-data behaviour changed. The site remains static and non-clinical, with the existing 14416 and 112 support references preserved.
+
+
+## Quiet Space and final interaction polish · 11 December 2026
+
+- Added an optional Quiet Space page with an original browser-synthesized ambient loop. Audio is silent until the visitor starts it; pause, stop and volume controls are available.
+- Added a five-letter no-score word puzzle with keyboard-operable tiles, hint, reveal and reset controls.
+- Added a four-step guided reflection worksheet. Answers remain in the open page only; there is no chatbot, AI model, remote submission or answer storage.
+- Added explicit wording about the uncertain evidence for binaural beats and healing-frequency claims. Linked the WHO stress guide and published systematic reviews.
+- Added two local skills, two Codex reviewers and a 12-repository supplementary search discovery section. No upstream audio or puzzle code was installed.
+- Added the Quiet Space route to Tools and Gentle Activities, bumped the service worker cache to v4 and added regression tests.
+- Existing static-site, non-clinical, privacy and human-support boundaries remain unchanged.
