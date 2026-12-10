@@ -160,3 +160,11 @@ The homepage has been brought into line with the simple-first direction above:
 - The images are optimized WebP files at approximately 1440 × 810 and are lazy-loaded. They are added to the service-worker core cache; the cache version is bumped so returning visitors receive the new assets.
 - The relaxation card links to Gentle Activities. The encouragement card links to the existing source-linked Reading Library. Copy avoids promising emotional or clinical outcomes.
 - Both cards support desktop, tablet, mobile and Tonight mode. Existing page styles remain unaffected.
+
+
+## Homepage photo visibility adjustment · 10 December 2026
+
+- The two optional relaxation and encouragement photo cards now appear directly below the “Where would you like to begin?” introduction and before the three primary pathway cards.
+- On desktop they use compact horizontal image-and-copy cards in a two-column row. On tablet they use one row per card; on small mobile they stack image above copy.
+- This ordering makes both photo paths visible in the main homepage exploration area without hiding or replacing Understand, Try something small, Find a person, urgent support or secondary navigation.
+- The photo section remains optional and contains no promise of a clinical or emotional outcome.
