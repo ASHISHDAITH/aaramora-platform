@@ -419,3 +419,32 @@ body.home-page[data-theme="tonight"] .trust-points{color:#EADBB8}
  .home-page .pathway{transition:none}
  .home-page .pathway:hover{transform:none}
 }
+
+
+/* Homepage relaxation and encouragement photography — scoped to index.html */
+.home-page .moment-section{margin-top:38px;padding:clamp(20px,3vw,32px);border:1px solid #DCE3D9;border-radius:27px;background:linear-gradient(135deg,#F0F3EB 0%,#F7F1E6 100%)}
+.home-page .moment-heading{max-width:760px;margin:0 0 22px}
+.home-page .moment-heading .eyebrow{margin-bottom:7px}
+.home-page .moment-heading h3{margin:0 0 9px;color:#203C34;font:500 clamp(1.8rem,3.2vw,2.6rem)/1.15 Georgia,serif;letter-spacing:-.025em}
+.home-page .moment-heading>p{max-width:640px;margin:0;color:#5B6D62;font-size:.94rem;line-height:1.65}
+.home-page .moment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.home-page .moment-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #D8E0D6;border-radius:22px;background:#FFFEFA;box-shadow:0 8px 24px rgba(42,63,49,.045)}
+.home-page .moment-photo{overflow:hidden;aspect-ratio:16/8.8;background:#E5EADF}
+.home-page .moment-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.home-page .moment-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:21px 23px 23px}
+.home-page .moment-content .eyebrow{margin:0 0 7px;color:#78816C;font-size:.7rem}
+.home-page .moment-content h4{max-width:500px;margin:0 0 9px;color:#203C34;font:500 clamp(1.3rem,2.3vw,1.7rem)/1.2 Georgia,serif}
+.home-page .moment-content>p:not(.eyebrow){max-width:560px;margin:0 0 17px;color:#586B60;font-size:.9rem;line-height:1.65}
+.home-page .moment-content>a{display:inline-flex;align-items:center;gap:8px;margin-top:auto;color:#28553F;font-size:.87rem;font-weight:850;text-decoration-thickness:1px;text-underline-offset:4px}
+.home-page .moment-content>a:hover{text-decoration-thickness:2px}
+.home-page .moment-disclaimer{margin:13px 2px 0;color:#6F7C71;font-size:.73rem;line-height:1.5}
+body.home-page[data-theme="tonight"] .moment-section{background:linear-gradient(135deg,#1D3028 0%,#292F28 100%);border-color:#405449}
+body.home-page[data-theme="tonight"] .moment-heading h3,
+body.home-page[data-theme="tonight"] .moment-content h4{color:#F3EBDD}
+body.home-page[data-theme="tonight"] .moment-heading>p,
+body.home-page[data-theme="tonight"] .moment-content>p:not(.eyebrow),
+body.home-page[data-theme="tonight"] .moment-disclaimer{color:#C6D2C6}
+body.home-page[data-theme="tonight"] .moment-card{background:#27372F;border-color:#49564D}
+body.home-page[data-theme="tonight"] .moment-content>a{color:#D4E5D6}
+@media(max-width:820px){.home-page .moment-grid{grid-template-columns:1fr}.home-page .moment-photo{aspect-ratio:16/7.5}}
+@media(max-width:540px){.home-page .moment-section{margin-top:28px;padding:16px;border-radius:20px}.home-page .moment-content{padding:18px}.home-page .moment-photo{aspect-ratio:16/9}}
