@@ -309,6 +309,7 @@ class AaramoraBrowserSmoke(unittest.TestCase):
                     self.assertEqual(page.locator(".gentle-destination-card").count(), 2)
                     self.assertTrue(page.locator(".gentle-help-panel").is_visible())
                     self.assert_no_horizontal_overflow(page, f"Gentle Activities {width}px")
+                    self.run_axe(page, f"Gentle Activities day {width}px")
                     page.locator("#tonight-toggle").click()
                     self.assertEqual(page.locator("body").get_attribute("data-theme"), "tonight")
                     self.assert_no_horizontal_overflow(page, f"Gentle Activities Tonight {width}px")
@@ -326,6 +327,10 @@ class AaramoraBrowserSmoke(unittest.TestCase):
             self.assert_no_horizontal_overflow(page, "AARAMORA homepage mobile")
             self.run_axe(page, "AARAMORA homepage mobile")
             self.screenshot(page, "homepage-mobile-390.png")
+            page.locator("#tonight-toggle").click()
+            self.assertEqual(page.locator("body").get_attribute("data-theme"), "tonight")
+            self.run_axe(page, "AARAMORA homepage Tonight mode mobile")
+            self.screenshot(page, "homepage-mobile-390-tonight.png")
             self.assertEqual(page_errors, [], f"Browser JavaScript errors: {page_errors}")
             self.assertEqual(post_requests, [])
         finally:
