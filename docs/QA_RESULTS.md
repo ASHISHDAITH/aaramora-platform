@@ -274,3 +274,10 @@ This is an additive quality release. No original page, relationship concept, rea
 - Added a regression test to `tests/check_navigation_enhancements.py` requiring exactly one shared skip link on the Relationship Corner page.
 - This is a source-level correction. Automated CI must run on the resulting commit; no new browser, screen-reader or assistive-technology result is claimed here.
 - No relationship content, concept, quiz, guide, navigation item, asset or support route was changed.
+
+## Relationship Corner Tonight-mode styling · 11 December 2026
+
+- Added page-specific Tonight-mode styles to relationships.html for all custom light-only surfaces, including safety, route, quizzes/results, guides/details, communication practice, support cards, the concept library/search and footer.
+- Dark mode now applies a dark colour scheme to native controls and uses an explicit high-contrast keyboard focus outline.
+- Added a regression test in tests/check_relationships.py for the shared toggle and themed page components.
+- Automated CI is required to validate the patch. Manual browser contrast review in both themes, keyboard-only navigation and screen-reader testing remain open; no manual accessibility result is claimed here.
