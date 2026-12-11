@@ -891,3 +891,30 @@ body[data-theme="tonight"].gentle-activities-page .gentle-help-panel>a{backgroun
  .gentle-activities-page .gentle-destination-card{min-height:0;padding:20px;border-radius:19px}
 }
 @media(prefers-reduced-motion:reduce){.home-page .moment-card{transition:none}}
+
+
+/* Homepage Tonight mode: keep small text and actions above AA contrast. */
+body.home-page[data-theme="tonight"] .eyebrow,
+body.home-page[data-theme="tonight"] .kicker{
+ color:#E8D7AD;
+}
+body.home-page[data-theme="tonight"] .support-card p,
+body.home-page[data-theme="tonight"] .support-card .official-source,
+body.home-page[data-theme="tonight"] .support-card .official-source a{
+ color:#D5DED4;
+}
+body.home-page[data-theme="tonight"] .support-card .verify{
+ color:#C6D2C6;
+}
+body.home-page[data-theme="tonight"] .support-card .button{
+ background:#315E4C;
+ border-color:#315E4C;
+ color:#F6F0E1;
+}
+body.home-page[data-theme="tonight"] .pathway .go,
+body.home-page[data-theme="tonight"] .moment-content .eyebrow{
+ color:#E8D7AD;
+}
+body.home-page[data-theme="tonight"] .discovery-card .eyebrow{
+ color:#E8D7AD;
+}
