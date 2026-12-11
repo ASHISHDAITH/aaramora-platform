@@ -133,6 +133,32 @@ class AaramoraBrowserSmoke(unittest.TestCase):
     def screenshot(self, page, filename):
         page.screenshot(path=str(ARTIFACT_DIR / filename), full_page=True, animations="disabled")
 
+    def run_axe(self, page, label):
+        axe_path = Path(os.environ.get("AXE_CORE_JS", ""))
+        self.assertTrue(axe_path.is_file(), "AXE_CORE_JS must point to the pinned local axe-core file")
+        page.add_script_tag(path=str(axe_path))
+        results = page.evaluate(
+            """async () => await axe.run(document, {
+              runOnly: {
+                type: "tag",
+                values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
+              }
+            })"""
+        )
+        violations = [
+            {
+                "id": item["id"],
+                "impact": item.get("impact"),
+                "help": item["help"],
+                "nodes": [
+                    {"target": node["target"], "summary": node["failureSummary"]}
+                    for node in item.get("nodes", [])
+                ],
+            }
+            for item in results["violations"]
+        ]
+        self.assertEqual(violations, [], f"axe accessibility violations on {label}: {violations}")
+
     def test_quiet_space_desktop_game_reflection_privacy_and_tonight_mode(self):
         context, page, page_errors, post_requests = self.open_page("quiet-space.html")
         try:
@@ -145,6 +171,7 @@ class AaramoraBrowserSmoke(unittest.TestCase):
             self.assertTrue(page.locator("#reflection-support-note").is_visible())
             self.assert_no_horizontal_overflow(page, "Quiet Space desktop")
             self.assert_fixed_controls_are_owned_by_the_site(page)
+            self.run_axe(page, "Quiet Space day mode")
             self.screenshot(page, "quiet-space-desktop-day.png")
 
             # New puzzle must choose a different word; Reset clears the selection only.
@@ -214,6 +241,7 @@ class AaramoraBrowserSmoke(unittest.TestCase):
             self.assertEqual(page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"), True)
             self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).scrollBehavior"), "auto")
             self.assert_no_horizontal_overflow(page, "Quiet Space Tonight")
+            self.run_axe(page, "Quiet Space Tonight mode")
             self.screenshot(page, "quiet-space-desktop-tonight.png")
 
             self.assertEqual(post_requests, [], "The static pages must not POST visitor content")
@@ -284,6 +312,7 @@ class AaramoraBrowserSmoke(unittest.TestCase):
                     page.locator("#tonight-toggle").click()
                     self.assertEqual(page.locator("body").get_attribute("data-theme"), "tonight")
                     self.assert_no_horizontal_overflow(page, f"Gentle Activities Tonight {width}px")
+                    self.run_axe(page, f"Gentle Activities Tonight {width}px")
                     self.screenshot(page, f"gentle-activities-mobile-{width}-tonight.png")
                     self.assertEqual(page_errors, [], f"Browser JavaScript errors: {page_errors}")
                     self.assertEqual(post_requests, [])
@@ -295,6 +324,7 @@ class AaramoraBrowserSmoke(unittest.TestCase):
             self.assertTrue(page.locator("#home-title").is_visible())
             self.assertEqual(page.locator(".pathway").count(), 3)
             self.assert_no_horizontal_overflow(page, "AARAMORA homepage mobile")
+            self.run_axe(page, "AARAMORA homepage mobile")
             self.screenshot(page, "homepage-mobile-390.png")
             self.assertEqual(page_errors, [], f"Browser JavaScript errors: {page_errors}")
             self.assertEqual(post_requests, [])
