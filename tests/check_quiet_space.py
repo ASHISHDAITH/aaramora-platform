@@ -173,6 +173,34 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn('body[data-theme="tonight"]', STYLE)
         self.assertIn("[hidden]", STYLE)
 
+    def test_quiet_space_visual_hierarchy_and_reflection_progress(self):
+        self.assertIn('class="page-intro qs-page-intro"', PAGE)
+        self.assertIn('class="qs-reflection-progress"', PAGE)
+        self.assertIn('id="reflection-progress-label"', PAGE)
+        self.assertIn('id="reflection-progress-fill"', PAGE)
+        self.assertIn('id="puzzle-target-word" class="qs-target-word"', PAGE)
+        self.assertIn('id="puzzle-new"', PAGE)
+        self.assertIn('progressLabel.textContent="Step "+(current+1)+" of "+steps.length', SCRIPT)
+        self.assertIn('progressFill.style.width=((current+1)/steps.length*100)+"%"', SCRIPT)
+        self.assertIn(".qs-puzzle-actions{", STYLE)
+        self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", STYLE)
+        self.assertIn(".qs-reflection-progress{", STYLE)
+        self.assertIn('body[data-theme="tonight"].quiet-space-page .qs-progress-track', STYLE)
+
+    def test_gentle_activities_page_has_a_consistent_editorial_layout(self):
+        gentle = (ROOT / "gentle-activities.html").read_text(encoding="utf-8")
+        site_style = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn('<body class="gentle-activities-page">', gentle)
+        self.assertIn('<span class="brand-mark" aria-hidden="true">✺</span>', gentle)
+        self.assertIn('class="page-intro gentle-page-intro"', gentle)
+        self.assertEqual(gentle.count('class="activity-card"'), 4)
+        self.assertIn('class="gentle-destinations-grid"', gentle)
+        self.assertIn('class="content-panel gentle-help-panel"', gentle)
+        self.assertIn(".gentle-page-intro{", site_style)
+        self.assertIn(".gentle-activities-page .activity-card{", site_style)
+        self.assertIn(".gentle-destinations-grid{", site_style)
+        self.assertIn("prefers-reduced-motion:reduce", site_style)
+
     def test_service_worker_caches_quiet_space_and_version_changes(self):
         self.assertIn('const CACHE_NAME="aaramora-support-v5"', WORKER)
         for path in ('"/quiet-space.html"', '"/quiet-space.css"', '"/quiet-space.js"'):
