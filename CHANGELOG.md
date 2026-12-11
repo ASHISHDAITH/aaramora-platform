@@ -129,3 +129,11 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added a restrained reflection step-position line, widened the response field, and preserved the always-visible human-support and privacy notes. The indicator reports location only, not a score or completion reward.
 - Added matching Tonight-mode surfaces, narrow-screen breakpoints and focus feedback on homepage cards. The existing homepage hero art and section structure were retained.
 - Added regression tests for the new layouts and style states. Manual browser and assistive-technology checks remain pending.
+
+## 11 December 2026 · Browser QA and accessibility automation
+
+- Added Playwright/Chromium browser smoke tests for desktop, 390px and 360px layouts, homepage and activity pages, navigation, puzzle and reflection interactions, privacy boundaries, keyboard focus, reduced motion and Tonight mode.
+- Added a clean-page audit for fixed controls, iframes, remote JavaScript and non-GET requests to help distinguish app-owned UI from browser-extension overlays.
+- Added pinned axe-core scans for WCAG 2.0/2.1/2.2 A/AA and accessibility best practices. This is automated issue detection, not full WCAG certification.
+- CI captures desktop/mobile/theme screenshots and retains the browser QA artifact for seven days.
+- Added docs/BROWSER_QA.md with coverage, local reproduction steps and explicit manual QA limitations.
