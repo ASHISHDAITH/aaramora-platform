@@ -202,7 +202,7 @@ class QuietSpaceTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion:reduce", site_style)
 
     def test_service_worker_caches_quiet_space_and_version_changes(self):
-        self.assertIn('const CACHE_NAME="aaramora-support-v5"', WORKER)
+        self.assertIn('const CACHE_NAME="aaramora-support-v6"', WORKER)
         for path in ('"/quiet-space.html"', '"/quiet-space.css"', '"/quiet-space.js"'):
             self.assertIn(path, WORKER)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
