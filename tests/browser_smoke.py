@@ -115,11 +115,14 @@ class AaramoraBrowserSmoke(unittest.TestCase):
                 return element.id || classes.join(".") || element.tagName.toLowerCase();
               })"""
         )
-        self.assertCountEqual(
-            fixed_classes,
-            ["help-pill", "tonight-floating"],
+        allowed_controls = {"help-pill", "tonight-floating", "tonight-toggle"}
+        unexpected = set(fixed_classes) - allowed_controls
+        self.assertEqual(
+            unexpected,
+            set(),
             f"Unexpected fixed-position element found: {fixed_classes}",
         )
+        self.assertIn("tonight-toggle", fixed_classes, "The Tonight mode control must remain available")
         self.assertEqual(page.locator("iframe").count(), 0, "Unexpected iframe/widget")
         self.assertEqual(
             page.locator('script[src^="http"]').count(),
@@ -243,15 +246,24 @@ class AaramoraBrowserSmoke(unittest.TestCase):
                         self.assertGreaterEqual(box["x"], -1, f"{selector} clipped on the left at {width}px")
                         self.assertLessEqual(box["x"] + box["width"], width + 1, f"{selector} clipped on the right at {width}px")
 
+                    self.assertEqual(
+                        page.locator(".help-pill").evaluate("(el) => getComputedStyle(el).position"),
+                        "fixed",
+                        "The mobile Get help control should stay available",
+                    )
+
+                    # Check the skip link is the first keyboard stop and has a visible focus ring.
+                    page.keyboard.press("Tab")
+                    focused_class = page.evaluate("document.activeElement.className")
+                    self.assertIn("skip-link", focused_class)
+                    focus_outline = page.evaluate("getComputedStyle(document.activeElement).outlineWidth")
+                    self.assertEqual(focus_outline, "3px")
+
                     page.locator(".menu-toggle").click()
                     self.assertEqual(page.locator(".menu-toggle").get_attribute("aria-expanded"), "true")
                     self.assertTrue(page.locator(".main-nav.open").is_visible())
                     page.locator(".menu-toggle").click()
                     self.assertEqual(page.locator(".menu-toggle").get_attribute("aria-expanded"), "false")
-
-                    page.keyboard.press("Tab")
-                    focused = page.evaluate("document.activeElement.tagName.toLowerCase()")
-                    self.assertEqual(focused, "a", "Skip link should be the first keyboard stop")
                     self.screenshot(page, f"quiet-space-mobile-{width}.png")
                     self.assertEqual(page_errors, [], f"Browser JavaScript errors: {page_errors}")
                     self.assertEqual(post_requests, [])
