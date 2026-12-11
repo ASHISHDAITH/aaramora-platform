@@ -864,6 +864,7 @@ body[data-theme="tonight"].gentle-activities-page .gentle-page-intro{
  border-color:#48584D;
 }
 body[data-theme="tonight"].gentle-activities-page .gentle-page-intro .eyebrow{background:#304238;border-color:#4B5D50;color:#E8D7AD}
+body[data-theme="tonight"].gentle-activities-page .gentle-section-heading .eyebrow{color:#E8D7AD}
 body[data-theme="tonight"].gentle-activities-page .activity-card,
 body[data-theme="tonight"].gentle-activities-page .gentle-destination-card{background:linear-gradient(145deg,#26372F,#223128);border-color:#48584D}
 body[data-theme="tonight"].gentle-activities-page .activity-card:nth-child(2),
