@@ -319,12 +319,16 @@ if(stepsWrapper){
  const status=document.getElementById("reflection-status");
  const choice=document.getElementById("reflection-next-step");
  const choiceStatus=document.getElementById("reflection-choice");
+ const progressLabel=document.getElementById("reflection-progress-label");
+ const progressFill=document.getElementById("reflection-progress-fill");
  let current=0;
  function showStep(index){
   current=Math.max(0,Math.min(steps.length-1,index));
   steps.forEach((step,i)=>step.hidden=i!==current);
   back.disabled=current===0;
   next.textContent=current===steps.length-1?"Review my notes":"Next";
+  if(progressLabel)progressLabel.textContent="Step "+(current+1)+" of "+steps.length;
+  if(progressFill)progressFill.style.width=((current+1)/steps.length*100)+"%";
   status.textContent="Step "+(current+1)+" of "+steps.length+". You can skip any question.";
  }
  function showReview(){
