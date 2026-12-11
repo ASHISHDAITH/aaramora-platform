@@ -10,7 +10,7 @@
 - Widened the reflection input reading measure while keeping human-support and privacy notices visible. The step indicator shows location only, not progress scoring.
 - Added matching Tonight-mode surfaces and mobile layout rules; preserved the Sandhya palette, four-step optional reflection, no-score puzzle, no-chatbot boundary and fixed support routes.
 - Homepage hero and illustrations were retained; focus-within and keyboard focus feedback were strengthened on its pathway/moment cards.
-- Automated checks cover the new structure and responsive/theme styles. GitHub Actions run 48823241607 passed 149 website/content tests, 6 retrieval tests, JavaScript syntax, the approved-only corpus build and catalogue validation. Browser, screen-reader and device QA remain separate release gates.
+- Automated checks cover the new structure and responsive/theme styles. Added tests/browser_smoke.py and a dedicated Chromium job in .github/workflows/content-checks.yml: desktop, 390px/360px mobile, puzzle and reflection interactions, no overflow, fixed-control/iframe/remote-script audit, keyboard focus, reduced motion, Tonight mode and axe-core WCAG scans. GitHub Actions run 48833022504 passed 149 website/content tests, 6 retrieval tests, JavaScript syntax validation and all 4 Chromium browser-test methods. Axe scans passed for homepage day/night, Quiet Space day/night, and Gentle Activities day/night at 390px and 360px. Real devices, screen readers, Edge extensions and manual audio/offline checks remain separate release gates.
 
 ## Quiet Space puzzle rotation · 11 December 2026
 
