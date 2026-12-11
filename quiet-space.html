@@ -40,7 +40,7 @@
 </div></header>
 
 <main id="main-content" class="page-main wrap">
-<div class="page-intro">
+<div class="page-intro qs-page-intro">
 <p class="eyebrow">Quiet Space · optional · browser-only</p>
 <h1 class="page-title">A little room to pause.</h1>
 <p class="lead">Choose a sound, try a small puzzle or sort one concern into smaller pieces. Nothing has to be completed. These activities are not therapy or treatment.</p>
@@ -78,13 +78,13 @@
 <section class="content-panel qs-panel" id="word-puzzle" aria-labelledby="puzzle-title">
 <p class="eyebrow">Changing word puzzle · no score</p>
 <h2 id="puzzle-title">Find a five-letter reminder.</h2>
-<p id="puzzle-instructions">Choose five neighbouring letters in order to spell <strong id="puzzle-target-word">a word</strong>. Diagonal steps count. Each fresh visit randomly selects a word and builds a new letter grid. Choose New puzzle for a different word, or reset the current puzzle. There is no timer, no score and no streak.</p>
+<p id="puzzle-instructions" class="qs-puzzle-instructions">Spell <strong id="puzzle-target-word" class="qs-target-word">a word</strong> by choosing five neighbouring letters. Diagonal steps count. Each fresh visit brings a new word and letter grid. Choose New puzzle for another word, or Reset to clear your selection. There is no timer, no score and no streak.</p>
 <div class="qs-puzzle-grid" id="puzzle-grid" role="group" aria-label="Five by five letter puzzle" aria-describedby="puzzle-instructions puzzle-hint-text"></div>
 <p class="qs-status" id="puzzle-status" role="status" aria-live="polite">A new puzzle is ready. Choose neighbouring letters to find the word.</p>
 <div class="qs-audio-controls qs-puzzle-actions">
+<button class="button" id="puzzle-new" type="button">New puzzle</button>
 <button class="quiet-button" id="puzzle-hint" type="button" aria-controls="puzzle-hint-text" aria-expanded="false">Show a hint</button>
 <button class="quiet-button" id="puzzle-reveal" type="button">Reveal the path</button>
-<button class="button" id="puzzle-new" type="button">New puzzle</button>
 <button class="quiet-button" id="puzzle-reset" type="button">Reset puzzle</button>
 </div>
 <p class="qs-hint" id="puzzle-hint-text" hidden></p>
@@ -98,27 +98,27 @@
 <div class="qs-support-note qs-reflection-support" id="reflection-support-note" role="note"><strong>Human support is always an option.</strong><span>You can stop this worksheet at any time. For mental-health support in India, call <a href="tel:14416">Tele-MANAS 14416</a>. If you or someone else is in immediate danger, call <a href="tel:112">112</a> or go to the nearest emergency department. You do not need to finish these questions first. This page is not monitored and cannot contact anyone for you.</span></div>
 <div class="qs-privacy-note"><strong>Your words stay in this open page.</strong> AARAMORA does not send these notes to a server or save them in browser storage. They remain visible on your screen until you clear them or close or reload the page. Anyone with access to your screen may be able to see them. Avoid names or details that identify you or someone else.</div>
 
+<div class="qs-reflection-progress" aria-hidden="true">
+<div class="qs-progress-meta"><span id="reflection-progress-label">Step 1 of 4</span><span>Optional prompts</span></div>
+<div class="qs-progress-track"><span id="reflection-progress-fill"></span></div>
+</div>
 <div id="reflection-steps">
 <section class="qs-reflection-step" data-reflection-step aria-labelledby="reflection-step-1">
-<p class="eyebrow">Step 1 of 4</p>
 <h3 id="reflection-step-1">What feels most difficult right now?</h3>
 <label for="reflection-answer-1">You can write a few words, or leave this blank.</label>
 <textarea id="reflection-answer-1" rows="4" maxlength="1000" placeholder="Only share what feels okay to put on this screen."></textarea>
 </section>
 <section class="qs-reflection-step" data-reflection-step aria-labelledby="reflection-step-2" hidden>
-<p class="eyebrow">Step 2 of 4</p>
 <h3 id="reflection-step-2">What do you know for sure, and what is still uncertain?</h3>
 <label for="reflection-answer-2">Separate what happened from what you are guessing.</label>
 <textarea id="reflection-answer-2" rows="4" maxlength="1000" placeholder="A fact, an unknown, or something you are not ready to decide."></textarea>
 </section>
 <section class="qs-reflection-step" data-reflection-step aria-labelledby="reflection-step-3" hidden>
-<p class="eyebrow">Step 3 of 4</p>
 <h3 id="reflection-step-3">Is there one small part you can influence?</h3>
 <label for="reflection-answer-3">It is okay if the answer is “not right now”.</label>
 <textarea id="reflection-answer-3" rows="4" maxlength="1000" placeholder="One small, realistic thing, or nothing for now."></textarea>
 </section>
 <section class="qs-reflection-step" data-reflection-step aria-labelledby="reflection-step-4" hidden>
-<p class="eyebrow">Step 4 of 4</p>
 <h3 id="reflection-step-4">Who or what could support you with this?</h3>
 <label for="reflection-answer-4">Think of a trusted person, a professional service or a practical support.</label>
 <textarea id="reflection-answer-4" rows="4" maxlength="1000" placeholder="You do not need to contact anyone unless that feels right and safe."></textarea>
