@@ -137,3 +137,5 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added pinned axe-core scans for WCAG 2.0/2.1/2.2 A/AA and accessibility best practices. This is automated issue detection, not full WCAG certification.
 - CI captures desktop/mobile/theme screenshots and retains the browser QA artifact for seven days.
 - Added docs/BROWSER_QA.md with coverage, local reproduction steps and explicit manual QA limitations.
+- GitHub Actions run 48833022504 passed 149 website/content tests, 6 retrieval tests, JavaScript syntax and four Chromium browser-test methods. Axe-core WCAG scans passed for homepage, Quiet Space and Gentle Activities day/night states; the screenshot artifact is retained for seven days.
+- Corrected day/night colour-contrast issues, added named landmarks for persistent support elements, fixed Gentle Activities heading order, and bumped the service-worker cache to v6 for updated static assets.
