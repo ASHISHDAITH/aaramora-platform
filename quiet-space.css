@@ -199,3 +199,184 @@ body[data-theme="tonight"].quiet-space-page .qs-summary-item{
 @media(prefers-reduced-motion:reduce){
  .quiet-space-page *{scroll-behavior:auto;transition:none!important;animation:none!important}
 }
+
+
+/* Editorial refinement · Quiet Space */
+.quiet-space-page .qs-page-intro{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ max-width:none;
+ margin:0 auto 30px;
+ padding:clamp(24px,4vw,38px);
+ border:1px solid #DCE4D9;
+ border-radius:28px;
+ background:
+  radial-gradient(circle at 94% 12%,rgba(215,161,44,.16),transparent 24%),
+  linear-gradient(120deg,#FFFEFA 0%,#F1F4EC 100%);
+ box-shadow:0 14px 34px rgba(42,63,49,.055);
+}
+.quiet-space-page .qs-page-intro::after{
+ content:"✺";
+ position:absolute;
+ z-index:-1;
+ top:-18px;
+ right:clamp(20px,5vw,68px);
+ color:#D7A12C;
+ font-size:clamp(6rem,11vw,9rem);
+ line-height:1;
+ opacity:.11;
+ pointer-events:none;
+}
+.quiet-space-page .qs-page-intro .eyebrow{
+ display:inline-flex;
+ align-items:center;
+ padding:7px 11px;
+ border:1px solid #DDE4D9;
+ border-radius:999px;
+ background:rgba(255,255,250,.8);
+}
+.quiet-space-page .qs-page-intro .page-title{position:relative;max-width:760px}
+.quiet-space-page .qs-page-intro .lead{max-width:66ch}
+.quiet-space-page .qs-two-column{
+ grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+ gap:22px;
+}
+.quiet-space-page .qs-panel{
+ padding:clamp(20px,2.3vw,27px);
+ border-radius:24px;
+ box-shadow:0 10px 28px rgba(42,63,49,.045);
+}
+.quiet-space-page #soundscape{background:linear-gradient(145deg,#FFFEFA 0%,#F0F4ED 100%)}
+.quiet-space-page #word-puzzle{background:linear-gradient(145deg,#FFFEFA 0%,#F8F3E8 100%)}
+.quiet-space-page .qs-puzzle-instructions{max-width:58ch}
+.quiet-space-page .qs-target-word{
+ display:inline-flex;
+ align-items:center;
+ margin:0 2px;
+ padding:2px 9px;
+ border:1px solid #E3D5B7;
+ border-radius:999px;
+ background:#F8F0DE;
+ color:#654F27;
+ font-size:.94em;
+ font-weight:850;
+ letter-spacing:.035em;
+}
+.quiet-space-page .qs-puzzle-grid{
+ width:min(100%,350px);
+ max-width:350px;
+ gap:8px;
+ margin:20px 0 12px;
+}
+.quiet-space-page .qs-letter{
+ border-radius:13px;
+ box-shadow:0 2px 5px rgba(43,66,50,.035);
+ transition:background-color var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);
+}
+.quiet-space-page .qs-puzzle-actions{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:stretch;
+ gap:9px;
+ width:min(100%,350px);
+ margin-top:18px;
+}
+.quiet-space-page .qs-puzzle-actions>button{
+ width:100%;
+ min-width:0;
+ min-height:46px;
+ padding-inline:10px;
+ white-space:normal;
+}
+.quiet-space-page .qs-status{line-height:1.55}
+.quiet-space-page .qs-reflection{
+ padding:clamp(22px,3vw,34px);
+ border-radius:26px;
+ box-shadow:0 12px 32px rgba(42,63,49,.045);
+}
+.quiet-space-page .qs-reflection-progress{max-width:900px;margin:26px 0 8px}
+.quiet-space-page .qs-progress-meta{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:8px;
+ color:#53695B;
+ font-size:.78rem;
+ font-weight:800;
+ letter-spacing:.045em;
+}
+.quiet-space-page .qs-progress-meta span:last-child{
+ color:#768478;
+ font-weight:650;
+ letter-spacing:0;
+}
+.quiet-space-page .qs-progress-track{
+ overflow:hidden;
+ width:100%;
+ height:6px;
+ border-radius:999px;
+ background:#E7ECE4;
+}
+.quiet-space-page .qs-progress-track span{
+ display:block;
+ width:25%;
+ height:100%;
+ border-radius:inherit;
+ background:linear-gradient(90deg,#78977C,#D2A74E);
+ transition:width var(--duration) var(--ease-out);
+}
+.quiet-space-page .qs-reflection-step{max-width:900px;margin-top:14px}
+.quiet-space-page .qs-reflection-step textarea{
+ max-width:900px;
+ min-height:156px;
+ border-radius:15px;
+ background:linear-gradient(180deg,#FFFEFA,#FCFCF7);
+ box-shadow:inset 0 1px 2px rgba(43,66,50,.025);
+}
+.quiet-space-page .qs-summary-item{
+ padding:17px 18px;
+ border-radius:16px;
+ box-shadow:0 4px 15px rgba(42,63,49,.035);
+}
+.quiet-space-page .qs-summary-item .qs-summary-edit{min-height:42px;padding:8px 14px}
+.quiet-space-page .qs-final-note{
+ padding:26px 28px;
+ border-radius:24px;
+ background:linear-gradient(125deg,#FFFEFA 0%,#F1F4EC 100%);
+ box-shadow:0 8px 24px rgba(42,63,49,.04);
+}
+body[data-theme="tonight"].quiet-space-page .qs-page-intro{
+ background:radial-gradient(circle at 94% 12%,rgba(240,184,77,.11),transparent 24%),linear-gradient(120deg,#26372F,#202F28);
+ border-color:#48584D;
+}
+body[data-theme="tonight"].quiet-space-page .qs-page-intro .eyebrow{background:#304238;border-color:#4B5D50;color:#D9E2D4}
+body[data-theme="tonight"].quiet-space-page .qs-target-word{background:#403A2B;border-color:#76643D;color:#F2D99C}
+body[data-theme="tonight"].quiet-space-page #soundscape{background:linear-gradient(145deg,#26372F,#223128)}
+body[data-theme="tonight"].quiet-space-page #word-puzzle{background:linear-gradient(145deg,#26372F,#302D25)}
+body[data-theme="tonight"].quiet-space-page .qs-progress-meta{color:#D4E0D5}
+body[data-theme="tonight"].quiet-space-page .qs-progress-meta span:last-child{color:#AEBDAF}
+body[data-theme="tonight"].quiet-space-page .qs-progress-track{background:#3B4B40}
+body[data-theme="tonight"].quiet-space-page .qs-progress-track span{background:linear-gradient(90deg,#79A88B,#D4AD61)}
+body[data-theme="tonight"].quiet-space-page .qs-reflection-step textarea{
+ background:linear-gradient(180deg,#24342C,#202F28);
+ border-color:#536457;
+}
+body[data-theme="tonight"].quiet-space-page .qs-final-note{background:linear-gradient(125deg,#26372F,#202F28)}
+@media(max-width:780px){
+ .quiet-space-page .qs-two-column{grid-template-columns:1fr}
+ .quiet-space-page .qs-panel{width:100%}
+}
+@media(max-width:520px){
+ .quiet-space-page .qs-page-intro{padding:22px 20px;border-radius:22px}
+ .quiet-space-page .qs-page-intro::after{right:10px;top:5px;font-size:5.5rem;opacity:.08}
+ .quiet-space-page .qs-panel{padding:19px}
+ .quiet-space-page .qs-puzzle-actions{width:100%;max-width:350px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quiet-space-page .qs-reflection{padding:21px 18px;border-radius:22px}
+ .quiet-space-page .qs-progress-meta{font-size:.74rem}
+ .quiet-space-page .qs-final-note{padding:21px 19px}
+}
+@media(max-width:360px){
+ .quiet-space-page .qs-puzzle-actions{grid-template-columns:1fr}
+}
