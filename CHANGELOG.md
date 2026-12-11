@@ -129,3 +129,9 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added a restrained reflection step-position line, widened the response field, and preserved the always-visible human-support and privacy notes. The indicator reports location only, not a score or completion reward.
 - Added matching Tonight-mode surfaces, narrow-screen breakpoints and focus feedback on homepage cards. The existing homepage hero art and section structure were retained.
 - Added regression tests for the new layouts and style states. Manual browser and assistive-technology checks remain pending.
+
+## 11 December 2026 · Relationship Corner Tonight mode
+
+- Added a complete page-specific Tonight palette to Relationship Corner's inline stylesheet. Safety and support panels, form controls, quiz/results, guide cards, communication practice, concept search/library and footer now have dark-theme surfaces and readable text.
+- Added dark native form-control rendering and a distinct keyboard focus outline.
+- Added a regression test covering the page toggle and custom dark-theme surfaces. Manual browser, contrast and assistive-technology checks remain required.
