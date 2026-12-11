@@ -11,8 +11,8 @@ The GitHub Actions workflow `.github/workflows/content-checks.yml` runs `tests/b
 The browser suite covers:
 
 - Quiet Space at desktop width and mobile widths of 390px and 360px.
-- Gentle Activities at mobile widths of 390px and 360px, including Tonight mode.
-- Homepage at 390px.
+- Gentle Activities at mobile widths of 390px and 360px in day and Tonight modes.
+- Homepage at 390px in day and Tonight modes.
 - New puzzle, different-word selection, reset, hint, reveal and selection after reveal.
 - Four-step reflection, progress indicator, review, per-answer editing, clear and reload behavior using synthetic test notes only.
 - Human-support notice visibility, sound-off default, no iframe, no remote JavaScript runtime and no POST requests.
@@ -24,7 +24,7 @@ The browser run blocks all external network requests. This makes tests determini
 
 ## Automated accessibility scan
 
-The same Chromium run injects pinned axe-core 4.14.1 locally and runs its WCAG 2.0, WCAG 2.1, WCAG 2.2 A/AA and best-practice rule tags on the homepage, Quiet Space day/night states and Gentle Activities Tonight mode.
+The same Chromium run injects pinned axe-core 4.14.1 locally and runs its WCAG 2.0, WCAG 2.1, WCAG 2.2 A/AA and best-practice rule tags on the homepage day and Tonight states, Quiet Space day and Tonight states, and Gentle Activities day and Tonight states at both mobile widths.
 
 An axe pass is not proof of WCAG conformance. Automated tools cannot fully assess meaning, usability, keyboard sequences, screen-reader experience, visual order or every contrast situation. Manual assistive-technology review remains necessary.
 
@@ -45,8 +45,8 @@ The script starts and stops its own local server. It does not write test notes t
 
 ## Evidence and limitations
 
-GitHub Actions run 48830936565 is the first full browser/axe run for this test branch. When passed, the workflow uploads screenshots as the `aaramora-browser-qa` artifact for seven days.
+GitHub Actions run [48833022504](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/48833022504) passed 149 website/content tests, 6 retrieval tests, JavaScript syntax validation and all 4 Chromium browser-test methods, including axe-core scans. The workflow uploads desktop, mobile and theme screenshots as the `aaramora-browser-qa` artifact for seven days. The artifact is [available here](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/48833022504/artifacts/16549881051) and expires 18 December 2026.
 
-Current coverage is Chromium only. It does not replace manual testing in Edge with extensions enabled, Firefox, Safari/WebKit, iOS/Android devices, screen readers, sound playback at real listening volume, or service-worker offline operation. A browser extension may inject an overlay that does not exist in the site's own DOM.
+Current automated coverage is Chromium only. It does not replace manual testing in Edge with extensions enabled, Firefox, Safari/WebKit, iOS/Android devices, screen readers, sound playback at real listening volume, or service-worker offline operation. A browser extension may inject an overlay that does not exist in the site's own DOM. The axe scan is automated issue detection, not WCAG certification.
 
 No clinical, safeguarding, legal or emergency-service endorsement is implied by technical test results.
