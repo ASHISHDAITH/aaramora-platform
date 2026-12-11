@@ -3,6 +3,15 @@
 **Last updated:** 11 December 2026  
 **Current state:** Static website prototype; chatbot and model integration disabled.
 
+## Cross-page visual refinement · 11 December 2026
+
+- Added an editorial intro surface and balanced two-column activity cards to Gentle Activities, with the common AARAMORA brand mark in its header.
+- Polished Quiet Space with an editorial page intro, differentiated sound/puzzle surfaces, consistent two-column puzzle actions, a clearer target-word chip and a non-scoring reflection step-position indicator.
+- Widened the reflection input reading measure while keeping human-support and privacy notices visible. The step indicator shows location only, not progress scoring.
+- Added matching Tonight-mode surfaces and mobile layout rules; preserved the Sandhya palette, four-step optional reflection, no-score puzzle, no-chatbot boundary and fixed support routes.
+- Homepage hero and illustrations were retained; focus-within and keyboard focus feedback were strengthened on its pathway/moment cards.
+- Automated checks cover the new structure and responsive/theme styles. GitHub Actions run 48823241607 passed 149 website/content tests, 6 retrieval tests, JavaScript syntax, the approved-only corpus build and catalogue validation. Browser, screen-reader and device QA remain separate release gates.
+
 ## Quiet Space puzzle rotation · 11 December 2026
 
 - Replaced the fixed PAUSE board with a ten-word rotating five-letter word game. Each fresh page load selects a random target and generates a new 5×5 board with a randomized connected path.

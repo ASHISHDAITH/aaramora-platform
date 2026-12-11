@@ -121,3 +121,11 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Bumped the service-worker cache from v4 to v5 so returning visitors receive the updated puzzle assets.
 - Added regression checks for the rotating word bank, fresh board generation, reset/reveal/new-puzzle controls and the no-persistent-history boundary.
 - GitHub Actions run 48648139236 passed: 147 website/content tests, 6 retrieval tests, JavaScript syntax, approved-only corpus build and catalogue validation. Manual browser and keyboard QA remains pending.
+
+## 11 December 2026 · Cross-page visual refinement
+
+- Added an editorial intro surface, four softly tinted activity cards and a two-column destination layout to Gentle Activities. Standardized its header brand mark with the rest of the site.
+- Refined Quiet Space panel hierarchy, target-word styling and puzzle action alignment. New puzzle, hint, reveal and reset now sit in a balanced two-column control group on desktop and mobile.
+- Added a restrained reflection step-position line, widened the response field, and preserved the always-visible human-support and privacy notes. The indicator reports location only, not a score or completion reward.
+- Added matching Tonight-mode surfaces, narrow-screen breakpoints and focus feedback on homepage cards. The existing homepage hero art and section structure were retained.
+- Added regression tests for the new layouts and style states. Manual browser and assistive-technology checks remain pending.

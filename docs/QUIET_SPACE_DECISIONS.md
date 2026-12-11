@@ -13,6 +13,12 @@ Quiet Space is an optional page within AARAMORA. It contains three separate acti
 
 The activities can be skipped. The site does not evaluate whether a visitor is calm, healthy, safe or ready to act.
 
+## Visual hierarchy and interaction polish · 11 December 2026
+
+Quiet Space uses an editorial page-intro surface, differentiated sound and puzzle panels, a balanced two-column puzzle action group, and a small step-position indicator for the reflection worksheet. The indicator communicates location only; it is not a score, streak or completion reward. The reflection support and privacy notes remain visible before the optional questions, and no health or crisis wording was changed.
+
+The reflection field has a wider reading measure and stronger focus/contrast treatment. The sound and puzzle controls remain user-started and keyboard-operable. Tonight mode receives matching surfaces and progress colours; reduced-motion preferences remain respected. GitHub Actions run 48823241607 passed 149 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the approved-only corpus build and catalogue validation. Manual browser, screen-reader and device review remain open.
+
 ## Changing word puzzle
 
 The Quiet Space word game selects one of ten curated five-letter words at random on each fresh page load. The letter board is also generated afresh: a randomized, connected five-cell path receives the target letters, and the remaining cells receive distractor letters. The path generator allows horizontal, vertical and diagonal neighbours and never repeats a cell. The New puzzle button selects a different target word from the current one and generates a new board. Reset puzzle clears only the current selection; Reveal highlights one valid path.
