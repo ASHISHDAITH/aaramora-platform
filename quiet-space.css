@@ -412,3 +412,8 @@ body[data-theme="tonight"].quiet-space-page .qs-summary-item h4{
 body[data-theme="tonight"].quiet-space-page .qs-summary-item p{
  color:#D5DED4;
 }
+
+
+body[data-theme="tonight"].quiet-space-page #guided-reflection>.eyebrow{
+ color:#E8D7AD;
+}
