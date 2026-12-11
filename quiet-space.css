@@ -380,3 +380,35 @@ body[data-theme="tonight"].quiet-space-page .qs-final-note{background:linear-gra
 @media(max-width:360px){
  .quiet-space-page .qs-puzzle-actions{grid-template-columns:1fr}
 }
+
+/* Tonight mode contrast overrides validated in Chromium + axe-core */
+body[data-theme="tonight"].quiet-space-page .button{
+ background:#315E4C;
+ border-color:#315E4C;
+ color:#F6F0E1;
+}
+body[data-theme="tonight"].quiet-space-page .quiet-button{
+ background:#304238;
+ border-color:#647C6C;
+ color:#F6F0E1;
+}
+body[data-theme="tonight"].quiet-space-page .qs-reflection-step h3,
+body[data-theme="tonight"].quiet-space-page .qs-reflection-review h3{
+ color:#F6F0E1;
+}
+body[data-theme="tonight"].quiet-space-page .qs-reflection-step label{
+ color:#D5DED4;
+}
+body[data-theme="tonight"].quiet-space-page #guided-reflection>p:not(.eyebrow),
+body[data-theme="tonight"].quiet-space-page .qs-status,
+body[data-theme="tonight"].quiet-space-page .qs-fine-print,
+body[data-theme="tonight"].quiet-space-page .qs-hint,
+body[data-theme="tonight"].quiet-space-page .qs-evidence p{
+ color:#D5DED4;
+}
+body[data-theme="tonight"].quiet-space-page .qs-summary-item h4{
+ color:#F6F0E1;
+}
+body[data-theme="tonight"].quiet-space-page .qs-summary-item p{
+ color:#D5DED4;
+}
