@@ -136,3 +136,9 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added dark native form-control rendering and a distinct keyboard focus outline.
 - Added a regression test covering the page toggle and custom dark-theme surfaces. Manual browser, contrast and assistive-technology checks remain required.
 - GitHub Actions run 48835741435 passed 150 website/content tests and 6 retrieval tests, plus JavaScript syntax, approved-only retrieval-index build and catalogue validation. Manual browser and assistive-technology checks remain pending.
+
+## 12 December 2026 · Whole-site browser accessibility regression gate
+
+- Added a pinned Playwright 1.66.0 + axe-core 4.14.1 Chromium audit to CI for 18 static routes.
+- The audit checks WCAG 2.0/2.1/2.2 A/AA rules in Day and Tonight modes where available, skip/main/title/lang semantics, reduced-motion behavior, same-origin HTTP/page errors, mobile menu Escape/focus return and horizontal overflow at five CSS widths.
+- CI uploads a JSON report. The initial workflow run is pending; manual assistive-technology and human zoom reviews remain separate requirements.
