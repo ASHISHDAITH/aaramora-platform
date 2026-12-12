@@ -142,3 +142,4 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Audited Relationship Corner and Reading Library. Relationship Corner contains no unreleased Devanagari text and correctly remains lang="en" while Hindi/Marathi crisis wording awaits qualified native-speaker review.
 - Confirmed the Reading Library renderer emits native catalogue titles inside bdi elements with language and direction metadata, tags English suffixes, applies language metadata to title-only records and supports RTL direction.
 - Added regression tests for the Relationship Corner unpublished-copy boundary and the Reading Library native-title language/direction output. No runtime copy or markup changes were required.
+- GitHub Actions run 48982796585 passed 152 website/content tests and 6 retrieval tests, plus JavaScript syntax, approved-only retrieval-index build and catalogue validation. Native-speaker and cultural-review approvals remain pending.
