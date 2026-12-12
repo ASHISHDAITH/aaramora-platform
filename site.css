@@ -1008,3 +1008,85 @@ body[data-theme="tonight"] .tint-apricot,
 body[data-theme="tonight"] .tint-lavender{background:#27372F!important;border-color:#4B6052!important}
 body[data-theme="tonight"] .evidence-note[style*="background:#F4EDE6"]{background:#302F28!important;border-color:#665B42!important}
 body[data-theme="tonight"] .evidence-note[style*="background:#F4EDE6"] *{color:#F0E4C7!important}
+
+
+/* Accessibility contrast pass · follow-up from whole-site Chromium results. */
+body .support-ribbon small,
+body .helpline-verified,
+body .service-meta,
+body .status,
+body .concept-item summary small,
+body #concept-count,
+body .concept-count,
+body .concept-note{color:#4B5F4D!important}
+body[data-theme="tonight"] .support-link{
+ background:#293C31!important;
+ border-color:#5B7061!important;
+ color:#F0F3E9!important;
+}
+body[data-theme="tonight"] .support-number{color:#F0F3E9!important}
+body[data-theme="tonight"] .page-main :is(p,li,label,legend,small,.licence,.card-verification,.service-meta,.verify,.fine,.status,.eyebrow,.lead,.duration,.metric,.concept-note,.official-source){
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] .page-main a:not(.button):not(.help-pill):not(.quick-exit):not(.brand){
+ color:#DDEAD8!important;
+}
+body[data-theme="tonight"] .page-main :is(.card,.book,.catalog-card,.catalogue-record,.service-card,.facility-card,.trust-card,.support-card,.content-panel,.evidence-note,.evidence-card,.practice-card,.women-card,.women-card-head,.relationship-practice,.relationship-practice-grid article,.guide,.quiz,.script,.concept-item,.catalogue-notice,.catalogue-kind-filter,.language-coverage details){
+ background:#27372F!important;
+ border-color:#4B6052!important;
+}
+body[data-theme="tonight"] .page-main :is(.card-verification,.card-verification strong,.licence,.record-verified,.record-review,.official-source,.service-meta,.verify,.fine){
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] .page-main input,
+body[data-theme="tonight"] .page-main select,
+body[data-theme="tonight"] .page-main textarea{
+ background:#1D3027!important;
+ border-color:#597061!important;
+ color:#F0F3E9!important;
+ color-scheme:dark;
+}
+body[data-theme="tonight"] .page-main input::placeholder,
+body[data-theme="tonight"] .page-main textarea::placeholder{color:#C4D2C6!important}
+body[data-theme="tonight"] .page-main :is(.quiet-button,.copy-button,button[type="reset"],#puzzle-hint,#puzzle-reveal,#puzzle-reset,#reflection-clear){
+ background:#293C31!important;
+ border-color:#5B7061!important;
+ color:#F0F3E9!important;
+}
+body[data-theme="tonight"] .page-main :is(#word-space,#word-help,#word-practical,#word-boundary,#word-appointment,#word-listen,#reflection-status,#service-count){
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] #guide-form label,
+body[data-theme="tonight"] #guide-form legend,
+body[data-theme="tonight"] #appointment-form label,
+body[data-theme="tonight"] #appointment-form legend,
+body[data-theme="tonight"] #problem-bench-form label,
+body[data-theme="tonight"] #problem-bench-form legend{
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] .gentle-destination-card>a,
+body[data-theme="tonight"] .gentle-activities-page .gentle-help-panel>a{
+ background:#293C31!important;
+ border-color:#5B7061!important;
+ color:#F0F3E9!important;
+}
+body[data-theme="tonight"] .evidence-card .metric{
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] .qs-progress-meta span,
+body[data-theme="tonight"] #reflection-progress-label,
+body[data-theme="tonight"] #reflection-step-1,
+body[data-theme="tonight"] label[for="reflection-answer-1"],
+body[data-theme="tonight"] #reflection-status{
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] #puzzle-hint,
+body[data-theme="tonight"] #puzzle-reveal,
+body[data-theme="tonight"] #puzzle-reset,
+body[data-theme="tonight"] #reflection-clear,
+body[data-theme="tonight"] button[data-copy],
+body[data-theme="tonight"] .quiet-button{
+ background:#293C31!important;
+ border-color:#5B7061!important;
+ color:#F0F3E9!important;
+}
