@@ -159,6 +159,21 @@ class MultilingualCatalogueTests(unittest.TestCase):
         self.assertIn('aria-label="Open official source for ', HTML)
 
 
+    def test_native_script_titles_render_explicit_language_and_direction(self):
+        self.assertIn('if (record.titleNative && record.titleLanguage)', HTML)
+        self.assertIn('bdi lang="'+esc(record.titleLanguage)+'" dir="'+direction+'"', HTML)
+        self.assertIn('const direction = record.titleDirection === "rtl" ? "rtl" : "ltr";', HTML)
+        self.assertIn('<span lang="en" dir="ltr">', HTML)
+        self.assertIn('const languageAttr = record.titleLanguage ?', HTML)
+        native_records = [record for record in DATA["records"] if record.get("titleNative")]
+        self.assertGreaterEqual(len(native_records), 7)
+        for record in native_records:
+            with self.subTest(record=record["id"]):
+                self.assertRegex(record["titleLanguage"], r"^[a-z]{2,3}$")
+        records = {record["id"]: record for record in DATA["records"]}
+        self.assertEqual("hi", records["hi-ramcharitmanas-wikisource"]["titleLanguage"])
+        self.assertEqual("mr", records["mr-jnaneshwari-wikisource"]["titleLanguage"])
+        self.assertEqual("rtl", records["ur-diwan-e-ghalib-wikisource"]["titleDirection"])
     def test_language_aliases_allow_canonical_and_variant_names_to_match(self):
         aliases = DATA.get("languageAliases", {})
         self.assertIn("Manipuri (Meitei)", aliases["Manipuri"])
