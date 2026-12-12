@@ -42,21 +42,26 @@ if(menu&&nav){
   if(nav.classList.contains("open")&&!event.target.closest(".header-inner"))closeMenu();
  });
 }
-const night=document.getElementById("tonight-toggle");
-if(night){
+const nightButtons=[...document.querySelectorAll(".tonight-mode-toggle,.tonight-floating")];
+if(nightButtons.length){
   // Persist only the non-sensitive display preference; storage may be disabled.
   let stored=null;
   try{stored=localStorage.getItem('aaramora-theme');}catch(e){}
-  if(stored==='tonight'){document.body.dataset.theme='tonight';night.setAttribute('aria-pressed','true');night.textContent='☀ Day mode';}
-  night.addEventListener('click',()=>{
-    const on=document.body.dataset.theme!=='tonight';
-    const val=on?'tonight':'day';
-    document.documentElement.dataset.theme=val;
-    document.body.dataset.theme=val;
-    night.setAttribute('aria-pressed',String(on));
-    night.textContent=on?'☀ Day mode':'☾ Tonight mode';
-    try{localStorage.setItem('aaramora-theme',val);}catch(e){}
-  });
+  const applyTheme=(value,persist)=>{
+    const on=value==='tonight';
+    document.documentElement.dataset.theme=value;
+    document.body.dataset.theme=value;
+    nightButtons.forEach(button=>{
+      button.setAttribute('aria-pressed',String(on));
+      button.textContent=on?'☀ Day mode':'☾ Tonight mode';
+    });
+    if(persist){try{localStorage.setItem('aaramora-theme',value);}catch(e){}}
+  };
+  if(stored==='tonight')applyTheme('tonight',false);
+  nightButtons.forEach(button=>button.addEventListener('click',()=>{
+    const next=document.body.dataset.theme==='tonight'?'day':'tonight';
+    applyTheme(next,true);
+  }));
 }
 // Quick exit upgrade
 const qe=document.querySelector('.quick-exit');
