@@ -143,3 +143,9 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - The audit checks WCAG 2.0/2.1/2.2 A/AA rules in Day and Tonight modes where available, skip/main/title/lang semantics, reduced-motion behavior, same-origin HTTP/page errors, mobile menu Escape/focus return and horizontal overflow at five CSS widths.
 - CI uploads a JSON report. The initial workflow run is pending; manual assistive-technology and human zoom reviews remain separate requirements.
 - GitHub Actions run 48986839523 passed: 155 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, approved-only retrieval-index build and catalogue validation. The Chromium audit covered 18 routes / 35 axe scans with zero violations, and checked five viewport widths. Its 47 incomplete axe items and all assistive-technology / zoom / native-language reviews remain manual requirements.
+
+## 12 December 2026 · Key interaction browser checks
+
+- Extended the Chromium audit to exercise Reading Library format/search/language/reset flows, Relationship Corner safety guidance/reset/route selection, Quiet Space changing puzzle/hint/keyboard/reveal/reset controls, and Tools Tonight-mode synchronization and display-preference persistence.
+- Used synthetic values only; no real user entries or wellbeing notes were submitted.
+- GitHub Actions run 48987382656 passed 13/13 interaction checks, 18 routes, 35 axe scans with zero violations, 156 website/content tests, 6 retrieval tests, JavaScript syntax, approved-only retrieval-index build, local lexical retrieval and catalogue validation. The report retains 47 axe incomplete items for human review; manual screen-reader, forced-colours, zoom, cultural and clinical reviews remain open.
