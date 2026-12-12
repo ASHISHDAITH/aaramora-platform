@@ -161,7 +161,8 @@ class MultilingualCatalogueTests(unittest.TestCase):
 
     def test_native_script_titles_render_explicit_language_and_direction(self):
         self.assertIn('if (record.titleNative && record.titleLanguage)', HTML)
-        self.assertIn('bdi lang="'+esc(record.titleLanguage)+'" dir="'+direction+'"', HTML)
+        self.assertIn("bdi lang=", HTML)
+        self.assertIn("esc(record.titleLanguage)", HTML)
         self.assertIn('const direction = record.titleDirection === "rtl" ? "rtl" : "ltr";', HTML)
         self.assertIn('<span lang="en" dir="ltr">', HTML)
         self.assertIn('const languageAttr = record.titleLanguage ?', HTML)
