@@ -49,11 +49,6 @@ The following content was **restyled only** (no wording, number, link or date ch
 
 ---
 
-## Tasks remaining (see `.kiro/specs/aaramora-visual-refresh/tasks.md`)
-
-Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "More" panel, homepage hero redesign, wavy section dividers, card polish and trust badges, footer redesign, language switcher, breadcrumbs, access-map filters, tonight-mode full CSS pass, and accessibility/responsive QA.
-
-
 ## 11 December 2026 · Homepage wavy section dividers
 
 - Added two decorative inline SVG waves between the homepage hero/support and support/pathways sections.
@@ -136,3 +131,12 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added dark native form-control rendering and a distinct keyboard focus outline.
 - Added a regression test covering the page toggle and custom dark-theme surfaces. Manual browser, contrast and assistive-technology checks remain required.
 - GitHub Actions run 48835741435 passed 150 website/content tests and 6 retrieval tests, plus JavaScript syntax, approved-only retrieval-index build and catalogue validation. Manual browser and assistive-technology checks remain pending.
+
+## 13 December 2026 - Design-system tasks 10-15
+
+- Completed and verified the language switcher, breadcrumbs, Back to Calm links, Access Map cost and language filters, Tonight Mode styles, and support-ribbon accessibility attributes.
+- All 25 Access Map service cards have cost and language metadata. Combined filtering uses AND logic.
+- Automated acceptance verification: 219 passed, 0 failed.
+- JavaScript syntax checks passed for site.js and access-map.js. Agent resource checks passed.
+- Existing crisis support information, including Emergency 112 and Tele-MANAS 14416, remains preserved.
+- Browser-based interaction, responsive, keyboard and assistive-technology QA remains a separate release check.

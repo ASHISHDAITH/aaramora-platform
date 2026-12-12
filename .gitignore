@@ -1,0 +1,6 @@
+
+# Local environment and deployment state
+.env
+.env.*
+!.env.example
+.vercel/

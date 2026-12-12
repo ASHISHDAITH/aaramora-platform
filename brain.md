@@ -432,3 +432,13 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Added dark native form-control colour-scheme and a brighter visible keyboard-focus outline. The shared header toggle and the light-theme rendering are retained.
 - Added a regression test covering the toggle, base theme variables, major page-specific surfaces and form/focus treatment.
 - GitHub Actions run 48835741435 passed 150 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Actual browser contrast, keyboard and screen-reader review remains a manual release gate.
+
+## 23. Design-system tasks 10-15 - verification record - 13 December 2026
+
+- Verified the language selector, breadcrumbs, Back to Calm links, Access Map cost/language filters, Tonight Mode styles and support-ribbon accessibility attributes.
+- Access Map has 25 service cards with cost and language metadata. The filtering implementation uses AND matching.
+- Automated acceptance verifier: 219 passed, 0 failed.
+- `node --check site.js` and `node --check access-map.js` completed without syntax errors.
+- `scripts/Test-AgentResources.ps1` passed: 20 skills, 16 Codex reviewer profiles and 50 repository candidates found.
+- Keep the AARAMORA safety and content-preservation rules in force. Crisis numbers, official sources, privacy boundaries and the information-only disclaimer must not be weakened.
+- The acceptance verifier is a source-level check, not a substitute for browser-based interaction and accessibility testing.

@@ -885,3 +885,128 @@ body[data-theme="tonight"] .gentle-activities-page .gentle-help-panel>a{backgrou
  .gentle-activities-page .gentle-destination-card{min-height:0;padding:20px;border-radius:19px}
 }
 @media(prefers-reduced-motion:reduce){.home-page .moment-card{transition:none}}
+
+
+/* ── Task 10: Language switcher placeholder ── */
+.lang-switcher{
+ min-height:36px;
+ padding:4px 8px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:transparent;
+ color:var(--ink);
+ font-size:.8rem;
+ font-weight:700;
+ cursor:pointer;
+ flex:0 0 auto;
+}
+.lang-switcher:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+body[data-theme="tonight"] .lang-switcher{
+ background:#1E3028;
+ border-color:#49564D;
+ color:#F6F0E1;
+ color-scheme:dark;
+}
+@media(max-width:820px){
+ .lang-switcher{font-size:.76rem;padding:3px 6px}
+}
+
+/* ── Task 11: Breadcrumb navigation ── */
+.breadcrumb{
+ margin:0 0 20px;
+ padding:0;
+}
+.breadcrumb ol{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:4px;
+ margin:0;
+ padding:0;
+ list-style:none;
+ font-size:.8rem;
+ color:var(--muted);
+}
+.breadcrumb li{display:flex;align-items:center;gap:4px}
+.breadcrumb li+li::before{content:"›";color:var(--muted);font-size:.85em;flex:0 0 auto}
+.breadcrumb a{color:var(--muted);text-underline-offset:3px}
+.breadcrumb a:hover{color:var(--ink)}
+.breadcrumb li[aria-current="page"]{color:var(--ink);font-weight:700}
+body[data-theme="tonight"] .breadcrumb a{color:#9DBDAE}
+body[data-theme="tonight"] .breadcrumb li[aria-current="page"]{color:#E8E2D6}
+body[data-theme="tonight"] .breadcrumb li+li::before{color:#9DBDAE}
+
+/* ── Task 11: Back-to-calm link (deep pages) ── */
+.back-calm{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ min-height:36px;
+ margin:0 0 18px;
+ padding:5px 12px;
+ border:1px solid var(--line);
+ border-radius:999px;
+ background:var(--surface);
+ color:var(--muted);
+ font-size:.82rem;
+ font-weight:700;
+ text-decoration:none;
+}
+.back-calm:hover{background:#E9EEE6;border-color:#DCE4DA;color:var(--ink)}
+.back-calm:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+body[data-theme="tonight"] .back-calm{background:#1E3028;border-color:#49564D;color:#9DBDAE}
+body[data-theme="tonight"] .back-calm:hover{background:#27432F;color:#F6F0E1}
+
+/* ── Task 12: Source-checked label above access-map results ── */
+.source-checked-label{
+ display:block;
+ margin:12px 0 8px;
+ color:var(--muted);
+ font-size:.77rem;
+ font-weight:700;
+ letter-spacing:.05em;
+}
+body[data-theme="tonight"] .source-checked-label{color:#9DBDAE}
+
+/* ── Task 14: Tonight mode — remaining pages ── */
+/* support-ribbon role="region" theming (REQ-14 AC6 already in place on some pages) */
+div.support-ribbon[role="region"],
+.support-ribbon{color-scheme:light}
+body[data-theme="tonight"] .support-ribbon{color-scheme:dark}
+/* form controls in tonight mode (tools, check-ins, inline-style pages) */
+body[data-theme="tonight"] input,
+body[data-theme="tonight"] textarea,
+body[data-theme="tonight"] select{
+ background:#1E3028;
+ border-color:#49564D;
+ color:#E8E2D6;
+ color-scheme:dark;
+}
+body[data-theme="tonight"] input::placeholder,
+body[data-theme="tonight"] textarea::placeholder{color:#7A9088}
+/* tonight: filter row on access-map */
+body[data-theme="tonight"] .filter-row input,
+body[data-theme="tonight"] .filter-row select{background:#1E3028;border-color:#49564D;color:#E8E2D6}
+/* tonight: map-summary stats strip */
+body[data-theme="tonight"] .map-summary{background:#1E3028;border-color:#49564D;color:#D8D2C4}
+/* tonight: draft-banner variants */
+body[data-theme="tonight"] .evidence-note{background:#2A1F14;border-color:#574839;color:#D6CCBA}
+/* tonight: offline note */
+body[data-theme="tonight"] .offline-note{background:#1E3028;border-color:#49564D;color:#C8D9CC}
+/* tonight: language note and picker */
+body[data-theme="tonight"] .language-note{background:#2A1F14;border-color:#574839;color:#D6CCBA}
+body[data-theme="tonight"] .language-picker select{background:#1E3028;border-color:#49564D;color:#E8E2D6}
+/* tonight: quiet-space page (may have its own inline styles) */
+body[data-theme="tonight"] .qs-panel,
+body[data-theme="tonight"] .puzzle-board,
+body[data-theme="tonight"] .word-slot{background:#27372F;border-color:#49564D;color:#F6F0E1}
+/* tonight: about/privacy/offline plain content areas */
+body[data-theme="tonight"] .page-main{background:var(--paper)}
+/* make sure support-card text is readable in tonight mode */
+body[data-theme="tonight"] .support-card p,
+body[data-theme="tonight"] .support-card .verify,
+body[data-theme="tonight"] .support-card .official-source{color:#C8C2B4}
+body[data-theme="tonight"] .support-card h3{color:#F3EBD9}
+body[data-theme="tonight"] .support-number{color:#8BCFA8}
+body[data-theme="tonight"] .urgent-panel{background:#2A1A17;border-color:#5C3B33}
+body[data-theme="tonight"] .urgent-panel h2{color:#F0CFC7}
