@@ -76,10 +76,11 @@ class ReadingLibraryChecks(unittest.TestCase):
     def test_focused_skip_link_uses_own_topbar_row(self):
         self.assertIn(".skip-link:focus{position:relative;left:auto;top:auto;display:inline-flex;flex-basis:100%;width:max-content;margin-bottom:4px}", HTML)
 
-    def test_format_filter_buttons_have_names_matching_visible_labels(self):
-        for label in ("All formats", "Books", "Videos", "Audiobooks", "Audio", "Articles", "Blogs", "Images"):
+    def test_format_filter_buttons_reference_their_visible_label_text(self):
+        for label, key in (("All formats", "all"), ("Books", "book"), ("Videos", "video"), ("Audiobooks", "audiobook"), ("Audio", "audio"), ("Articles", "article"), ("Blogs", "blog"), ("Images", "image")):
             with self.subTest(label=label):
-                self.assertIn(f'aria-label="{label}"', HTML)
+                self.assertIn(f'aria-labelledby="kind-label-{key}"', HTML)
+                self.assertIn(f'id="kind-label-{key}">{label}</span>', HTML)
 
     def test_internal_fragment_links_resolve(self):
         ids = set(re.findall(r'\bid="([^"]+)"', HTML))
