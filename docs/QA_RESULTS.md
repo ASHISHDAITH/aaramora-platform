@@ -281,3 +281,11 @@ This is an additive quality release. No original page, relationship concept, rea
 - Dark mode now applies a dark colour scheme to native controls and uses an explicit high-contrast keyboard focus outline.
 - Added a regression test in tests/check_relationships.py for the shared toggle and themed page components.
 - GitHub Actions run [48835741435](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/48835741435) passed: 150 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Manual browser contrast review in both themes, keyboard-only navigation and screen-reader testing remain open; no manual accessibility result is claimed here.
+
+## Hindi/Marathi language-markup audit · 12 December 2026
+
+- Relationship Corner source contains no Devanagari text; its root document language remains en. The page continues to state that Hindi and Marathi crisis wording is unpublished pending qualified native-speaker review.
+- Reading Library’s native-title renderer already wraps titleNative with a bdi element carrying the record’s titleLanguage and text direction. English display suffixes explicitly declare lang="en" dir="ltr"; records without a native title apply lang to the title heading when metadata is available.
+- Confirmed the Hindi Ramcharitmanas title uses hi, the Marathi Jnaneshwari title uses mr, and the Urdu Diwan-e-Ghalib title declares RTL direction.
+- Added regression coverage in tests/check_relationships.py and tests/check_multilingual_catalogue.py. No runtime HTML changes were needed.
+- CI must validate this audit commit. Native-speaker and cultural-review approvals remain outstanding; this audit is markup verification only.
