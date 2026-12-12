@@ -424,3 +424,11 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Added docs/QUIET_SPACE_DECISIONS.md and a supplementary audio/puzzle discovery section in docs/WELLBEING_SKILLS_RESEARCH.md. GitHub search matches are labelled leads, not endorsements or audits. No upstream audio, puzzle or therapy code was copied.
 - Bumped the service-worker cache to v4 and precached the Quiet Space page, CSS and JavaScript for offline use after installation.
 - Added tests/check_quiet_space.py and extended tests/check_agent_resources.py. Automated tests do not replace real-browser, audio, assistive-technology, clinical, safeguarding or security review.
+
+## Relationship Corner Tonight mode · 11 December 2026
+
+- Completed the next accessibility/theme item from the AARAMORA project assessment: the page already had the shared Tonight mode toggle, but its bespoke inline stylesheet had no dark-mode treatment for its page-specific components.
+- Added a page-scoped Tonight palette for the safety notice, form labels/selects, route selector, quiz panels and results, guide cards/details, communication script, support cards, concept search/library, relationship-practice panels, footer and skip-link/focus states.
+- Added dark native form-control colour-scheme and a brighter visible keyboard-focus outline. The shared header toggle and the light-theme rendering are retained.
+- Added a regression test covering the toggle, base theme variables, major page-specific surfaces and form/focus treatment.
+- GitHub Actions run 48835741435 passed 150 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Actual browser contrast, keyboard and screen-reader review remains a manual release gate.
