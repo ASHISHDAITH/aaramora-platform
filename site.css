@@ -885,3 +885,126 @@ body[data-theme="tonight"] .gentle-activities-page .gentle-help-panel>a{backgrou
  .gentle-activities-page .gentle-destination-card{min-height:0;padding:20px;border-radius:19px}
 }
 @media(prefers-reduced-motion:reduce){.home-page .moment-card{transition:none}}
+
+
+/* Accessibility contrast pass · 12 December 2026.
+   Central overrides for low-contrast legacy copy in both display themes. */
+body .eyebrow,body .condition-kicker,body .women-kicker,body .duration,body .qs-progress-meta span,body .concept-count,body .concept-note{color:#4B5F4D!important}
+body .footer-kicker,body .footer-feedback small,body .footer-bottom .footer-note{color:#536359!important}
+body .help-pill{color:#2D211B!important}
+body[data-theme="tonight"] .eyebrow,
+body[data-theme="tonight"] .condition-kicker,
+body[data-theme="tonight"] .women-kicker,
+body[data-theme="tonight"] .duration,
+body[data-theme="tonight"] .fine,
+body[data-theme="tonight"] .verify,
+body[data-theme="tonight"] .status,
+body[data-theme="tonight"] .helpline-verified,
+body[data-theme="tonight"] .record-subtitle,
+body[data-theme="tonight"] .record-verified,
+body[data-theme="tonight"] .record-review,
+body[data-theme="tonight"] .official-source,
+body[data-theme="tonight"] .service-meta,
+body[data-theme="tonight"] .service-card p,
+body[data-theme="tonight"] .support-card p,
+body[data-theme="tonight"] .concept-note,
+body[data-theme="tonight"] .concept-count,
+body[data-theme="tonight"] .catalogue-status,
+body[data-theme="tonight"] .catalogue-field label,
+body[data-theme="tonight"] .catalogue-sort-label,
+body[data-theme="tonight"] .format-count-note,
+body[data-theme="tonight"] .qs-progress-meta,
+body[data-theme="tonight"] .smallnote,
+body[data-theme="tonight"] .practice-card .fine,
+body[data-theme="tonight"] .practice-card .duration,
+body[data-theme="tonight"] .evidence-card .fine,
+body[data-theme="tonight"] .guide p,
+body[data-theme="tonight"] .guide summary,
+body[data-theme="tonight"] .guide details p,
+body[data-theme="tonight"] .guide details ul,
+body[data-theme="tonight"] .concept-item summary small,
+body[data-theme="tonight"] .concept-body p,
+body[data-theme="tonight"] .concept-body strong,
+body[data-theme="tonight"] .relationship-practice-grid li,
+body[data-theme="tonight"] .footer-kicker,
+body[data-theme="tonight"] .footer-feedback small,
+body[data-theme="tonight"] .footer-bottom .footer-note,
+body[data-theme="tonight"] .gentle-activities-page .activity-card p,
+body[data-theme="tonight"] .gentle-activities-page .gentle-destination-card p,
+body[data-theme="tonight"] .gentle-activities-page .gentle-help-panel p,
+body[data-theme="tonight"] .support-ribbon,
+body[data-theme="tonight"] .support-ribbon small,
+body[data-theme="tonight"] .support-ribbon span{color:#D9E4DA!important}
+body[data-theme="tonight"] .lead,
+body[data-theme="tonight"] .page-intro .lead,
+body[data-theme="tonight"] .section-head .lead{color:#DDE5DA!important}
+body[data-theme="tonight"] .help-pill{color:#2D211B!important}
+
+body[data-theme="tonight"] .button:not(.secondary),
+body[data-theme="tonight"] .smallbtn:not(.ghost),
+body[data-theme="tonight"] .btn-primary{background:#286447!important;border-color:#286447!important;color:#FFFFFF!important}
+body[data-theme="tonight"] .button.secondary,
+body[data-theme="tonight"] .smallbtn.ghost,
+body[data-theme="tonight"] .secondary.smallbtn,
+body[data-theme="tonight"] .kind-chip{background:#293C31!important;border-color:#5B7061!important;color:#F1F3E9!important}
+body[data-theme="tonight"] .kind-chip.is-active,
+body[data-theme="tonight"] .kind-chip[aria-pressed="true"]{background:#286447!important;border-color:#286447!important;color:#FFFFFF!important}
+body[data-theme="tonight"] .help-pill{background:#E8A07A!important;color:#2D211B!important}
+body .help-pill{background:#D98F6B;color:#2D211B!important}
+
+body[data-theme="tonight"] .offline-note,
+body[data-theme="tonight"] .urgent-panel,
+body[data-theme="tonight"] #postpartum-psychosis,
+body[data-theme="tonight"] .urgent-warning{background:#3A302A!important;border-color:#72564B!important;color:#F0E4D9!important}
+body[data-theme="tonight"] .offline-note *,
+body[data-theme="tonight"] .urgent-panel *,
+body[data-theme="tonight"] #postpartum-psychosis *,
+body[data-theme="tonight"] .urgent-warning *{color:#F0E4D9!important}
+body[data-theme="tonight"] .offline-note a,
+body[data-theme="tonight"] .urgent-panel a,
+body[data-theme="tonight"] #postpartum-psychosis a,
+body[data-theme="tonight"] .urgent-warning a{color:#FFFFFF!important;text-decoration:underline;text-underline-offset:3px}
+
+body[data-theme="tonight"] .support-card,
+body[data-theme="tonight"] .service-card,
+body[data-theme="tonight"] .content-panel,
+body[data-theme="tonight"] .condition-card,
+body[data-theme="tonight"] .practice-card,
+body[data-theme="tonight"] .evidence-card,
+body[data-theme="tonight"] .catalogue-record,
+body[data-theme="tonight"] .catalogue-notice,
+body[data-theme="tonight"] .catalogue-kind-filter,
+body[data-theme="tonight"] .language-coverage details,
+body[data-theme="tonight"] .women-card,
+body[data-theme="tonight"] .women-card-head,
+body[data-theme="tonight"] .relationship-practice,
+body[data-theme="tonight"] .relationship-practice-grid article,
+body[data-theme="tonight"] .guide,
+body[data-theme="tonight"] .quiz,
+body[data-theme="tonight"] .script,
+body[data-theme="tonight"] .concept-item{background-color:#27372F!important;border-color:#4B6052!important}
+body[data-theme="tonight"] .record-review{background:#302F28!important;border-color:#665B42!important;color:#F0E4C7!important}
+body[data-theme="tonight"] .record-review strong{color:#F6EBD1!important}
+body[data-theme="tonight"] .record-tag,
+body[data-theme="tonight"] .record-kind-tag{background:#35483B!important;border-color:#526B58!important;color:#F0F2E8!important}
+body[data-theme="tonight"] .record-tag.neutral{background:#35372E!important;color:#F0E4C7!important}
+body[data-theme="tonight"] .catalogue-field input,
+body[data-theme="tonight"] .catalogue-field select,
+body[data-theme="tonight"] .catalogue-actions select,
+body[data-theme="tonight"] .concept-search input,
+body[data-theme="tonight"] .field select,
+body[data-theme="tonight"] .question select,
+body[data-theme="tonight"] .route select{background:#1D3027!important;border-color:#597061!important;color:#F0F3E9!important;color-scheme:dark}
+body[data-theme="tonight"] .catalogue-field input::placeholder,
+body[data-theme="tonight"] .concept-search input::placeholder{color:#C4D2C6!important}
+body[data-theme="tonight"] .main-nav a[aria-current="page"],
+body[data-theme="tonight"] .nav-more-panel a[aria-current="page"]{background:#35483B!important;border-color:#5A705F!important;color:#F4F3E9!important}
+body[data-theme="tonight"] .pathway .go,
+body[data-theme="tonight"] .tint-sage .go,
+body[data-theme="tonight"] .tint-apricot .go,
+body[data-theme="tonight"] .tint-lavender .go{color:#E4EDE3!important}
+body[data-theme="tonight"] .tint-sage,
+body[data-theme="tonight"] .tint-apricot,
+body[data-theme="tonight"] .tint-lavender{background:#27372F!important;border-color:#4B6052!important}
+body[data-theme="tonight"] .evidence-note[style*="background:#F4EDE6"]{background:#302F28!important;border-color:#665B42!important}
+body[data-theme="tonight"] .evidence-note[style*="background:#F4EDE6"] *{color:#F0E4C7!important}
