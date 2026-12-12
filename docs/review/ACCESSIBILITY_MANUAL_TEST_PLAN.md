@@ -18,6 +18,17 @@ The repository now includes `scripts/a11y-browser-audit.cjs`, run by `.github/wo
 
 This automation does not test NVDA, VoiceOver, TalkBack, human 200% text resize/400% zoom, native-language pronunciation, cultural/clinical review or real-device behavior.
 
+## Automated feature-interaction checks · 12 December 2026
+
+GitHub Actions run [48987382656](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/48987382656) passed 13/13 automated feature-interaction checks using synthetic, non-personal test values:
+
+- Reading Library: select the Books format chip, search for Marathi, apply the Marathi language filter and clear all filters back to the full catalogue.
+- Relationship Corner: submit the safety form with a synthetic Yes value, confirm the private-support guidance appears, reset the form and select the safety guide route.
+- Quiet Space: request a new target word, open the hint, select a letter with the keyboard, reveal the five-cell path and reset the puzzle.
+- Tools: verify the inline and floating Tonight mode controls stay synchronized, the display preference survives a page reload and toggling from either control updates both.
+
+These are automated functional checks, not clinical or usability validation. They do not submit real user information and do not prove that a person using assistive technology can understand the output.
+
 ## Human testing still outstanding
 
 | Environment | Required tester | Minimum task set |
