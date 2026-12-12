@@ -183,6 +183,15 @@ class SharedPageAccessibilityTests(unittest.TestCase):
         self.assertIn("menu.focus()", script)
         self.assertIn("moreSummary?.focus()", script)
 
+    def test_both_tools_tonight_controls_share_one_theme_state(self):
+        tools = (ROOT / "tools.html").read_text(encoding="utf-8")
+        self.assertIn('id="tonight-mode-toggle"', tools)
+        self.assertEqual(1, tools.count('id="tonight-toggle"'))
+        script = (ROOT / "site.js").read_text(encoding="utf-8")
+        self.assertIn('document.querySelectorAll(".tonight-mode-toggle,.tonight-floating")', script)
+        self.assertIn('nightButtons.forEach(button=>', script)
+        self.assertIn('button.setAttribute("aria-pressed",String(on))', script)
+
 
 if __name__ == "__main__":
     unittest.main()
