@@ -281,3 +281,11 @@ This is an additive quality release. No original page, relationship concept, rea
 - Dark mode now applies a dark colour scheme to native controls and uses an explicit high-contrast keyboard focus outline.
 - Added a regression test in tests/check_relationships.py for the shared toggle and themed page components.
 - GitHub Actions run [48835741435](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/48835741435) passed: 150 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Manual browser contrast review in both themes, keyboard-only navigation and screen-reader testing remain open; no manual accessibility result is claimed here.
+
+## Whole-site Playwright + axe regression gate · 12 December 2026
+
+- Added a Chromium browser audit at scripts/a11y-browser-audit.cjs. Tool versions are pinned to Playwright 1.66.0 and axe-core 4.14.1 (current stable npm versions checked 12 December 2026).
+- The audit covers 18 routes; axe WCAG 2.0/2.1/2.2 A/AA checks in Day mode and Tonight mode where available; page title/lang/main/skip-link target checks; reduced-motion scroll behavior; uncaught page exceptions and same-origin HTTP errors; mobile menu open/Escape/focus return; and horizontal overflow at 1280, 768, 390, 360 and 320 CSS px.
+- GitHub Actions now installs Chromium, runs the audit against a local static server and uploads the JSON report. A Python regression test protects route coverage and CI wiring.
+- Initial CI result is pending. Do not claim the audit passed until the new workflow run completes and the JSON report has been reviewed.
+- Manual NVDA, VoiceOver, TalkBack, Windows forced-colours, human 200%/400% zoom, real-device, native-language, cultural and clinical reviews remain outstanding. Automated axe results are not certification.
