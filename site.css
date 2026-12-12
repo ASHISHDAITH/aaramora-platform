@@ -1090,3 +1090,30 @@ body[data-theme="tonight"] .quiet-button{
  border-color:#5B7061!important;
  color:#F0F3E9!important;
 }
+
+/* Final targeted contrast corrections from axe node-level details. */
+body[data-theme="tonight"] #concept-count{color:#D9E4DA!important}
+body[data-theme="tonight"] .page-main .licence,
+body[data-theme="tonight"] main.page-main article.card p.licence,
+body[data-theme="tonight"] main.page-main article.catalog-card p.licence,
+body[data-theme="tonight"] .page-main .card-verification,
+body[data-theme="tonight"] .page-main .card-verification strong,
+body[data-theme="tonight"] .page-main .card-verification small{
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] label[for="library-search-input"],
+body[data-theme="tonight"] .catalogue-search-field label{
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] .gentle-help-panel>a{
+ background:#293C31!important;
+ border:1px solid #5B7061!important;
+ color:#F0F3E9!important;
+}
+body[data-theme="tonight"] .section-head>p,
+body[data-theme="tonight"] aside>p{
+ color:#D9E4DA!important;
+}
+body[data-theme="tonight"] #sound-volume-value{
+ color:#D9E4DA!important;
+}
