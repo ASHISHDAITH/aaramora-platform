@@ -1117,3 +1117,16 @@ body[data-theme="tonight"] aside>p{
 body[data-theme="tonight"] #sound-volume-value{
  color:#D9E4DA!important;
 }
+
+
+/* Reading Library legacy shelf cards: these sections sit outside .page-main. */
+body[data-theme="tonight"] main#main-content article.card p.licence,
+body[data-theme="tonight"] main#main-content article.catalog-card p.licence{
+  color:#D9E4DA!important;
+}
+body[data-theme="tonight"] main#main-content article.card .card-verification,
+body[data-theme="tonight"] main#main-content article.card .card-verification strong,
+body[data-theme="tonight"] main#main-content article.catalog-card .card-verification,
+body[data-theme="tonight"] main#main-content article.catalog-card .card-verification strong{
+  color:#D9E4DA!important;
+}
