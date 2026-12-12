@@ -76,11 +76,14 @@ class ReadingLibraryChecks(unittest.TestCase):
     def test_focused_skip_link_uses_own_topbar_row(self):
         self.assertIn(".skip-link:focus{position:relative;left:auto;top:auto;display:inline-flex;flex-basis:100%;width:max-content;margin-bottom:4px}", HTML)
 
-    def test_format_filter_buttons_reference_their_visible_label_text(self):
-        for label, key in (("All formats", "all"), ("Books", "book"), ("Videos", "video"), ("Audiobooks", "audiobook"), ("Audio", "audio"), ("Articles", "article"), ("Blogs", "blog"), ("Images", "image")):
+    def test_format_filter_buttons_use_their_visible_text_and_expose_the_count(self):
+        for label, kind in (("All formats", ""), ("Books", "book"), ("Videos", "video"), ("Audiobooks", "audiobook"), ("Audio", "audio"), ("Articles", "article"), ("Blogs", "blog"), ("Images", "image")):
             with self.subTest(label=label):
-                self.assertIn(f'aria-labelledby="kind-label-{key}"', HTML)
-                self.assertIn(f'id="kind-label-{key}">{label}</span>', HTML)
+                self.assertIn(f'data-content-type="{kind}"', HTML)
+                self.assertIn(f'>{label}</span>', HTML)
+        self.assertIn('badge.className="kind-count"', HTML)
+        self.assertNotIn('badge.setAttribute("aria-hidden","true")', HTML)
+        self.assertNotIn('button.setAttribute("aria-label",label+', HTML)
 
     def test_internal_fragment_links_resolve(self):
         ids = set(re.findall(r'\bid="([^"]+)"', HTML))
