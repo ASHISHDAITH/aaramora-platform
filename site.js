@@ -59,7 +59,9 @@ if(nightToggles.length){
   };
   applyTheme(stored==="tonight");
   nightToggles.forEach(button=>button.addEventListener("click",()=>{
-    applyTheme(document.body.dataset.theme!=="tonight");
+    const on=document.body.dataset.theme!=="tonight";
+    const val=on?'tonight':'day';
+    applyTheme(val==="tonight");
   }));
 }
 // Quick exit upgrade
