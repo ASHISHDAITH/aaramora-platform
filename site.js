@@ -42,21 +42,25 @@ if(menu&&nav){
   if(nav.classList.contains("open")&&!event.target.closest(".header-inner"))closeMenu();
  });
 }
-const night=document.getElementById("tonight-toggle");
-if(night){
-  // Persist only the non-sensitive display preference; storage may be disabled.
+const nightToggles=Array.from(document.querySelectorAll("#tonight-toggle,[data-theme-toggle]"));
+if(nightToggles.length){
+  // Persist only the non-sensitive display preference; keep every page toggle in sync.
   let stored=null;
-  try{stored=localStorage.getItem('aaramora-theme');}catch(e){}
-  if(stored==='tonight'){document.body.dataset.theme='tonight';night.setAttribute('aria-pressed','true');night.textContent='☀ Day mode';}
-  night.addEventListener('click',()=>{
-    const on=document.body.dataset.theme!=='tonight';
-    const val=on?'tonight':'day';
+  try{stored=localStorage.getItem("aaramora-theme");}catch(e){}
+  const applyTheme=on=>{
+    const val=on?"tonight":"day";
     document.documentElement.dataset.theme=val;
     document.body.dataset.theme=val;
-    night.setAttribute('aria-pressed',String(on));
-    night.textContent=on?'☀ Day mode':'☾ Tonight mode';
-    try{localStorage.setItem('aaramora-theme',val);}catch(e){}
-  });
+    nightToggles.forEach(button=>{
+      button.setAttribute("aria-pressed",String(on));
+      button.textContent=on?"☀ Day mode":"☾ Tonight mode";
+    });
+    try{localStorage.setItem("aaramora-theme",val);}catch(e){}
+  };
+  applyTheme(stored==="tonight");
+  nightToggles.forEach(button=>button.addEventListener("click",()=>{
+    applyTheme(document.body.dataset.theme!=="tonight");
+  }));
 }
 // Quick exit upgrade
 const qe=document.querySelector('.quick-exit');
