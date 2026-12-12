@@ -288,4 +288,4 @@ This is an additive quality release. No original page, relationship concept, rea
 - Reading Library’s native-title renderer already wraps titleNative with a bdi element carrying the record’s titleLanguage and text direction. English display suffixes explicitly declare lang="en" dir="ltr"; records without a native title apply lang to the title heading when metadata is available.
 - Confirmed the Hindi Ramcharitmanas title uses hi, the Marathi Jnaneshwari title uses mr, and the Urdu Diwan-e-Ghalib title declares RTL direction.
 - Added regression coverage in tests/check_relationships.py and tests/check_multilingual_catalogue.py. No runtime HTML changes were needed.
-- CI must validate this audit commit. Native-speaker and cultural-review approvals remain outstanding; this audit is markup verification only.
+- GitHub Actions run [48982796585](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/48982796585) passed: 152 website/content tests, 6 retrieval tests, JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Native-speaker and cultural-review approvals remain outstanding; this audit is markup verification only.
