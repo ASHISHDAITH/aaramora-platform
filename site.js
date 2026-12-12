@@ -46,7 +46,7 @@ const nightToggles=Array.from(document.querySelectorAll("#tonight-toggle,[data-t
 if(nightToggles.length){
   // Persist only the non-sensitive display preference; keep every page toggle in sync.
   let stored=null;
-  try{stored=localStorage.getItem("aaramora-theme");}catch(e){}
+  try{stored=localStorage.getItem('aaramora-theme');}catch(e){}
   const applyTheme=on=>{
     const val=on?"tonight":"day";
     document.documentElement.dataset.theme=val;
@@ -55,7 +55,7 @@ if(nightToggles.length){
       button.setAttribute("aria-pressed",String(on));
       button.textContent=on?"☀ Day mode":"☾ Tonight mode";
     });
-    try{localStorage.setItem("aaramora-theme",val);}catch(e){}
+    try{localStorage.setItem('aaramora-theme',val);}catch(e){}
   };
   applyTheme(stored==="tonight");
   nightToggles.forEach(button=>button.addEventListener("click",()=>{
