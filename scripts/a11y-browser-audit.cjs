@@ -33,6 +33,7 @@ const report = {
   baseUrl: BASE_URL,
   routes: [],
   axeScans: [],
+  interactionChecks: [],
   failures: [],
   responsiveWidths: VIEWPORTS,
   wcagTags: WCAG_TAGS,
@@ -80,6 +81,189 @@ async function scanAxe(page, route, theme) {
       "axe:" + theme + ":" + violation.id,
       violation.impact + " - " + violation.help + " (" + violation.nodes.length + " affected node(s))"
     );
+  }
+}
+
+
+async function recordInteraction(route, check, passed, detail) {
+  report.interactionChecks.push({ route, check, passed, detail: detail || "" });
+  if (!passed) fail(route, "interaction:" + check, detail || "Interaction check failed");
+}
+
+async function auditFeatureInteractions(page, route) {
+  if (route === "/reading-library.html") {
+    try {
+      await page.waitForFunction(() => {
+        const status = document.getElementById("catalogue-status");
+        return status && !status.textContent.includes("Loading") &&
+          document.querySelectorAll("#catalogue-results .catalogue-record").length > 0;
+      }, null, { timeout: 15000 });
+
+      const allCount = await page.locator("#catalogue-results .catalogue-record").count();
+      const booksButton = page.locator('[data-content-type="book"]');
+      await booksButton.click();
+      const booksCount = await page.locator("#catalogue-results .catalogue-record").count();
+      const booksPressed = await booksButton.getAttribute("aria-pressed");
+      await recordInteraction(
+        route,
+        "format-filter-books",
+        booksCount > 0 && booksCount < allCount && booksPressed === "true",
+        "All entries: " + allCount + "; book entries: " + booksCount + "; aria-pressed: " + booksPressed
+      );
+
+      await page.locator('[data-content-type=""]').click();
+      await page.locator("#catalogue-search").fill("Marathi");
+      const searchCount = await page.locator("#catalogue-results .catalogue-record").count();
+      const searchHasMarathi = (await page.locator("#catalogue-results").innerText()).includes("Marathi");
+      await recordInteraction(
+        route,
+        "catalogue-search-marathi",
+        searchCount > 0 && searchCount < allCount && searchHasMarathi,
+        "Marathi search returned " + searchCount + " record(s)"
+      );
+
+      await page.locator("#catalogue-language").selectOption({ label: "Marathi" });
+      const languageCount = await page.locator("#catalogue-results .catalogue-record").count();
+      await recordInteraction(
+        route,
+        "catalogue-language-filter",
+        languageCount > 0 && languageCount <= searchCount,
+        "Marathi language filter returned " + languageCount + " record(s)"
+      );
+
+      await page.locator("#catalogue-reset").click();
+      const resetCount = await page.locator("#catalogue-results .catalogue-record").count();
+      const resetState = await page.evaluate(() => ({
+        search: document.getElementById("catalogue-search")?.value,
+        language: document.getElementById("catalogue-language")?.value,
+        allPressed: document.querySelector('[data-content-type=""]')?.getAttribute("aria-pressed")
+      }));
+      await recordInteraction(
+        route,
+        "catalogue-clear-filters",
+        resetCount === allCount && resetState.search === "" && resetState.language === "" && resetState.allPressed === "true",
+        "Restored " + resetCount + " of " + allCount + " entries"
+      );
+    } catch (error) {
+      fail(route, "interaction:catalogue-exception", error.stack || error.message);
+    }
+  }
+
+  if (route === "/relationships.html") {
+    try {
+      await page.locator("#s1").selectOption("yes");
+      await page.locator('#safety-form button[type="submit"]').click();
+      const safetyState = await page.locator("#safety-output").evaluate((node) => ({
+        visible: node.classList.contains("show"),
+        alert: node.classList.contains("alert"),
+        text: node.textContent
+      }));
+      await recordInteraction(
+        route,
+        "safety-form-support-output",
+        safetyState.visible && safetyState.alert && safetyState.text.includes("Put safety before relationship repair."),
+        "Safety form displayed its private-support guidance"
+      );
+
+      await page.locator('#safety-form button[type="reset"]').click();
+      const resetState = await page.locator("#safety-output").evaluate((node) => ({
+        visible: node.classList.contains("show"),
+        text: node.textContent.trim()
+      }));
+      await recordInteraction(
+        route,
+        "safety-form-reset",
+        !resetState.visible && resetState.text === "",
+        "Safety response cleared after form reset"
+      );
+
+      await page.locator("#route-choice").selectOption("safety");
+      await page.locator("#route-button").click();
+      const routeState = await page.locator("#route-output").evaluate((node) => ({
+        text: node.textContent,
+        href: node.querySelector("a")?.getAttribute("href")
+      }));
+      await recordInteraction(
+        route,
+        "safety-guide-route",
+        routeState.text.includes("Safety and support") && routeState.href === "#safety",
+        routeState.text
+      );
+    } catch (error) {
+      fail(route, "interaction:relationship-exception", error.stack || error.message);
+    }
+  }
+
+  if (route === "/quiet-space.html") {
+    try {
+      const target = page.locator("#puzzle-target-word");
+      const initialWord = await target.innerText();
+      const tiles = page.locator("#puzzle-grid .qs-letter");
+      const tileCount = await tiles.count();
+      await recordInteraction(
+        route,
+        "puzzle-board-shape",
+        tileCount === 25 && initialWord.trim().length === 5,
+        "Target word has " + initialWord.trim().length + " letters; board has " + tileCount + " cells"
+      );
+
+      await page.locator("#puzzle-new").click();
+      const nextWord = (await target.innerText()).trim();
+      await recordInteraction(
+        route,
+        "puzzle-new-word",
+        nextWord.length === 5 && nextWord !== initialWord.trim(),
+        "New target word: " + nextWord
+      );
+
+      await page.locator("#puzzle-hint").click();
+      const hintState = await page.evaluate(() => ({
+        expanded: document.getElementById("puzzle-hint")?.getAttribute("aria-expanded"),
+        hidden: document.getElementById("puzzle-hint-text")?.hidden
+      }));
+      await recordInteraction(
+        route,
+        "puzzle-hint",
+        hintState.expanded === "true" && hintState.hidden === false,
+        "Hint opens and exposes its expanded state"
+      );
+
+      await page.locator("#puzzle-grid .qs-letter").first().focus();
+      await page.keyboard.press("Enter");
+      const selected = await page.locator("#puzzle-grid .qs-letter").first().getAttribute("aria-pressed");
+      await recordInteraction(
+        route,
+        "puzzle-keyboard-selection",
+        selected === "true",
+        "A focused letter tile can be selected with Enter"
+      );
+
+      await page.locator("#puzzle-reveal").click();
+      const revealedCount = await page.locator("#puzzle-grid .qs-letter.is-answer").count();
+      await recordInteraction(
+        route,
+        "puzzle-reveal-path",
+        revealedCount === 5,
+        "Reveal highlighted " + revealedCount + " answer cells"
+      );
+
+      await page.locator("#puzzle-reset").click();
+      const resetState = await page.evaluate(() => ({
+        hintHidden: document.getElementById("puzzle-hint-text")?.hidden,
+        hintExpanded: document.getElementById("puzzle-hint")?.getAttribute("aria-expanded"),
+        answerCells: document.querySelectorAll("#puzzle-grid .qs-letter.is-answer").length,
+        pressedCells: document.querySelectorAll('#puzzle-grid .qs-letter[aria-pressed="true"]').length
+      }));
+      await recordInteraction(
+        route,
+        "puzzle-reset",
+        resetState.hintHidden && resetState.hintExpanded === "false" &&
+          resetState.answerCells === 0 && resetState.pressedCells === 0,
+        "Reset cleared the hint and all selected/revealed cells"
+      );
+    } catch (error) {
+      fail(route, "interaction:puzzle-exception", error.stack || error.message);
+    }
   }
 }
 
@@ -146,6 +330,7 @@ async function auditRoute(browser, route) {
     }
 
     await scanAxe(page, route, "day");
+    await auditFeatureInteractions(page, route);
 
     // Exercise the shared mobile menu with one Escape key press and verify
     // that it closes and returns focus to its trigger.
@@ -191,20 +376,37 @@ async function auditRoute(browser, route) {
       await themeButton.click();
       const themeState = await page.evaluate(() => ({
         theme: document.body.dataset.theme,
-        pressed: document.getElementById("tonight-toggle")?.getAttribute("aria-pressed")
+        buttons: Array.from(document.querySelectorAll("#tonight-toggle,[data-theme-toggle]"))
+          .map((button) => button.getAttribute("aria-pressed"))
       }));
-      if (themeState.theme !== "tonight" || themeState.pressed !== "true") {
+      if (themeState.theme !== "tonight" || !themeState.buttons.length || themeState.buttons.some((value) => value !== "true")) {
         fail(route, "tonight-toggle-on", JSON.stringify(themeState));
       } else {
         await scanAxe(page, route, "tonight");
       }
 
-      await themeButton.click();
+      if (route === "/tools.html") {
+        // The local preference should survive a reload and both toggles stay synchronized.
+        await page.reload({ waitUntil: "networkidle" });
+        const persisted = await page.evaluate(() => ({
+          theme: document.body.dataset.theme,
+          buttons: Array.from(document.querySelectorAll("#tonight-toggle,[data-theme-toggle]"))
+            .map((button) => button.getAttribute("aria-pressed"))
+        }));
+        if (persisted.theme !== "tonight" || persisted.buttons.length !== 2 || persisted.buttons.some((value) => value !== "true")) {
+          fail(route, "tonight-preference-persistence", JSON.stringify(persisted));
+        }
+        await page.locator("[data-theme-toggle]").click();
+      } else {
+        await themeButton.click();
+      }
+
       const dayState = await page.evaluate(() => ({
         theme: document.body.dataset.theme,
-        pressed: document.getElementById("tonight-toggle")?.getAttribute("aria-pressed")
+        buttons: Array.from(document.querySelectorAll("#tonight-toggle,[data-theme-toggle]"))
+          .map((button) => button.getAttribute("aria-pressed"))
       }));
-      if (dayState.theme !== "day" || dayState.pressed !== "false") {
+      if (dayState.theme !== "day" || !dayState.buttons.length || dayState.buttons.some((value) => value !== "false")) {
         fail(route, "tonight-toggle-off", JSON.stringify(dayState));
       }
     }
@@ -241,7 +443,8 @@ async function auditRoute(browser, route) {
   console.log("axe violations: " + violationCount);
   console.log("axe incomplete/manual review items: " + incompleteCount);
   console.log("Responsive widths checked: " + VIEWPORTS.join(", ") + " CSS px");
-  console.log("Functional checks: skip links, main landmarks, reduced motion, mobile menu/Escape, Tonight mode");
+  console.log("Feature interaction checks: " + report.interactionChecks.filter((item) => item.passed).length + " passed / " + report.interactionChecks.length + " recorded");
+  console.log("Functional checks: skip links, main landmarks, reduced motion, mobile menu/Escape, Tonight mode and key page controls");
   console.log("Report: " + REPORT_PATH);
   console.log("Manual screen-reader, native-language, forced-colours and human zoom testing remains required.");
 
