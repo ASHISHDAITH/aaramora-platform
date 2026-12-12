@@ -109,7 +109,7 @@ class SharedPageAccessibilityTests(unittest.TestCase):
     def test_shared_pages_declare_document_language_and_viewport(self):
         for filename, (source, parser) in self.pages.items():
             with self.subTest(page=filename):
-                self.assertRegex(source, r"<html\\b[^>]*\\blang=[\"'][a-z]{2,3}(?:-[A-Za-z0-9]+)*[\"']")
+                self.assertRegex(source, r"<html\b[^>]*\blang=[\"'][a-z]{2,3}(?:-[A-Za-z0-9]+)*[\"']")
                 self.assertIn('name="viewport"', source)
 
     def test_navigation_landmarks_have_accessible_names(self):
@@ -171,7 +171,7 @@ class SharedPageAccessibilityTests(unittest.TestCase):
 
     def test_shared_focus_and_reduced_motion_fallbacks_remain(self):
         stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
-        self.assertRegex(stylesheet, r"\\.skip-link:focus\\s*\\{[^}]+left:")
+        self.assertRegex(stylesheet, r"\.skip-link:focus\s*\{[^}]+left:")
         self.assertIn(":focus-visible", stylesheet)
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
 
