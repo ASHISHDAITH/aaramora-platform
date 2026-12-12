@@ -136,3 +136,9 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added dark native form-control rendering and a distinct keyboard focus outline.
 - Added a regression test covering the page toggle and custom dark-theme surfaces. Manual browser, contrast and assistive-technology checks remain required.
 - GitHub Actions run 48835741435 passed 150 website/content tests and 6 retrieval tests, plus JavaScript syntax, approved-only retrieval-index build and catalogue validation. Manual browser and assistive-technology checks remain pending.
+
+## 12 December 2026 · Hindi/Marathi language-markup audit
+
+- Audited Relationship Corner and Reading Library. Relationship Corner contains no unreleased Devanagari text and correctly remains lang="en" while Hindi/Marathi crisis wording awaits qualified native-speaker review.
+- Confirmed the Reading Library renderer emits native catalogue titles inside bdi elements with language and direction metadata, tags English suffixes, applies language metadata to title-only records and supports RTL direction.
+- Added regression tests for the Relationship Corner unpublished-copy boundary and the Reading Library native-title language/direction output. No runtime copy or markup changes were required.
