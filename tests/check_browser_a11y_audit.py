@@ -4,6 +4,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (ROOT / "scripts" / "a11y-browser-audit.cjs").read_text(encoding="utf-8")
 WORKFLOW = (ROOT / ".github" / "workflows" / "content-checks.yml").read_text(encoding="utf-8")
+TOOLS_PAGE = (ROOT / "tools.html").read_text(encoding="utf-8")
 
 
 class BrowserAccessibilityAuditChecks(unittest.TestCase):
@@ -57,6 +58,19 @@ class BrowserAccessibilityAuditChecks(unittest.TestCase):
         ):
             with self.subTest(marker=marker):
                 self.assertIn(marker, SCRIPT)
+
+    def test_key_user_interactions_are_exercised_in_the_browser_audit(self):
+        for marker in (
+            "format-filter-books", "catalogue-search-marathi", "catalogue-language-filter",
+            "catalogue-clear-filters", "safety-form-support-output", "safety-form-reset",
+            "safety-guide-route", "puzzle-new-word", "puzzle-hint",
+            "puzzle-keyboard-selection", "puzzle-reveal-path", "puzzle-reset",
+            "tonight-preference-persistence",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, SCRIPT)
+        self.assertIn("Only the display preference is remembered", TOOLS_PAGE)
+        self.assertNotIn("This changes only the current page and is not saved.", TOOLS_PAGE)
 
     def test_ci_installs_pinned_tools_and_runs_the_browser_audit(self):
         self.assertIn("playwright@1.66.0 axe-core@4.14.1", WORKFLOW)
