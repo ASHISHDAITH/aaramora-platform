@@ -1130,3 +1130,10 @@ body[data-theme="tonight"] main#main-content article.catalog-card .card-verifica
 body[data-theme="tonight"] main#main-content article.catalog-card .card-verification strong{
   color:#D9E4DA!important;
 }
+
+
+/* Reading Library downloadable-book cards use .book, not article.card. */
+body[data-theme="tonight"] main#main-content .book .card-verification,
+body[data-theme="tonight"] main#main-content .book .card-verification strong{
+  color:#D9E4DA!important;
+}
