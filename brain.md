@@ -432,3 +432,12 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Added dark native form-control colour-scheme and a brighter visible keyboard-focus outline. The shared header toggle and the light-theme rendering are retained.
 - Added a regression test covering the toggle, base theme variables, major page-specific surfaces and form/focus treatment.
 - GitHub Actions run 48835741435 passed 150 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Actual browser contrast, keyboard and screen-reader review remains a manual release gate.
+
+## 27. Whole-site browser accessibility regression gate · 12 December 2026
+
+- Added scripts/a11y-browser-audit.cjs using pinned Playwright 1.66.0 and axe-core 4.14.1. These package versions were checked against the current npm release listings on 12 December 2026.
+- Added Chromium CI coverage for 18 static routes. The harness scans WCAG 2.0/2.1/2.2 A/AA tags in Day mode and Tonight mode where the page exposes its theme toggle.
+- The harness checks page title/lang/main/skip-link targets, reduced-motion scroll behavior, same-origin HTTP errors and uncaught page exceptions; it exercises the shared mobile menu with Escape and focus return; and measures document overflow at 1280, 768, 390, 360 and 320 CSS px.
+- Added a Python guard test for route coverage and CI wiring. The GitHub Actions workflow installs pinned browser tools, installs Chromium, serves the static site locally, runs the browser audit and uploads a JSON report.
+- This is automated browser/axe coverage only. NVDA, VoiceOver, TalkBack, forced-colours evaluation, real-device review, human zoom review, native-language pronunciation and clinical/cultural approvals remain separate gates. A passing axe run is not WCAG certification.
+- First CI result is pending; update this entry only from the exact workflow run and report.
