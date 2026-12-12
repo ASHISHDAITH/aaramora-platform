@@ -23,6 +23,14 @@ class RelationshipSupportTests(unittest.TestCase):
     def test_support_numbers_have_verification_date(self):
         self.assertIn("Last verified 24 November 2026",PAGE)
 
+    def test_unreviewed_hindi_and_marathi_copy_is_not_published(self):
+        self.assertIn('<html lang="en">', PAGE)
+        self.assertIn(
+            "Hindi and Marathi crisis wording remains unpublished until qualified native-speaker review is complete.",
+            PAGE,
+        )
+        self.assertNotRegex(PAGE, r"[\\u0900-\\u097F]")
+
     def test_relationship_page_has_a_complete_tonight_mode_palette(self):
         self.assertIn('id="tonight-toggle"', PAGE)
         self.assertIn('body[data-theme="tonight"]{', PAGE)
