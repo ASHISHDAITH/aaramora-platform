@@ -432,3 +432,12 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Added dark native form-control colour-scheme and a brighter visible keyboard-focus outline. The shared header toggle and the light-theme rendering are retained.
 - Added a regression test covering the toggle, base theme variables, major page-specific surfaces and form/focus treatment.
 - GitHub Actions run 48835741435 passed 150 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Actual browser contrast, keyboard and screen-reader review remains a manual release gate.
+
+## Hindi/Marathi language-markup audit · 12 December 2026
+
+- Audited Relationship Corner and Reading Library for native-script text and language metadata.
+- Relationship Corner has no Devanagari text in the current HTML. Its document language is correctly English (lang="en"), and its footer explicitly keeps Hindi and Marathi crisis wording unpublished until qualified native-speaker review is complete. No artificial lang="hi" or lang="mr" wrapper was added to English content.
+- Reading Library’s 49-record catalogue already supports language-aware native titles. When titleNative and titleLanguage are present, the renderer uses a bdi element with the record’s titleLanguage and text direction; the English suffix is tagged lang="en" dir="ltr". The title-only fallback also applies lang when available. Urdu direction is set to RTL by record metadata.
+- Seven native-script titles currently carry explicit title-language metadata, including Hindi (hi) and Marathi (mr). The remaining multilingual language list is catalogue discovery metadata, not a claim that the whole card prose is written in each listed language.
+- Added regression tests for unpublished Hindi/Marathi crisis copy on Relationship Corner and for native-title language/direction rendering in the Reading Library.
+- This audit does not constitute native-speaker, cultural-context or clinical review. Those approvals remain pending. No page content or runtime rendering was changed.
