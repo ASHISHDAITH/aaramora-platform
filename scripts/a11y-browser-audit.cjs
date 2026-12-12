@@ -121,7 +121,8 @@ async function auditRoute(browser, route) {
         skipPresent: Boolean(skip),
         skipTargetExists: Boolean(targetId && document.getElementById(targetId)),
         menuPresent: Boolean(document.querySelector(".menu-toggle")),
-        themePresent: Boolean(document.getElementById("tonight-toggle")),
+        themePresent: Boolean(document.querySelector("#tonight-toggle,[data-theme-toggle]")),
+        duplicateIds: Array.from(document.querySelectorAll("[id]")).map((node)=>node.id).filter((id,index,ids)=>ids.indexOf(id)!==index),
         reducedMotionScroll: getComputedStyle(document.documentElement).scrollBehavior,
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth
@@ -133,6 +134,7 @@ async function auditRoute(browser, route) {
     if (!pageShape.title) fail(route, "document-title", "Missing or empty title");
     if (!pageShape.language) fail(route, "document-language", "Missing html lang attribute");
     if (pageShape.mainCount !== 1) fail(route, "main-landmark", "Expected exactly one main landmark; found " + pageShape.mainCount);
+    if (pageShape.duplicateIds.length) fail(route, "duplicate-id", "Duplicate id values: " + [...new Set(pageShape.duplicateIds)].join(", "));
     if (!pageShape.h1Count) fail(route, "primary-heading", "No h1 heading found");
     if (!pageShape.skipPresent || !pageShape.skipTargetExists) {
       fail(route, "skip-link", "Skip link is missing or its fragment target does not exist");
@@ -183,7 +185,7 @@ async function auditRoute(browser, route) {
     // body theme and accessible pressed state, then scan the dark surface.
     if (pageShape.themePresent) {
       await page.setViewportSize({ width: 1280, height: 900 });
-      const themeButton = page.locator("#tonight-toggle");
+      const themeButton = page.locator(".tonight-floating");
       await themeButton.click();
       const themeState = await page.evaluate(() => ({
         theme: document.body.dataset.theme,
