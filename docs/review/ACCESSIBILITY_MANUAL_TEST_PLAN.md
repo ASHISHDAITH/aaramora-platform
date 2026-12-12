@@ -12,6 +12,12 @@ Last prepared: 24 November 2026. This is a test plan, not a conformance statemen
 - Updated catalogue renders BCP 47 language tags and an explicit RTL wrapper for the Urdu native title.
 - Forced-colors and larger focus target CSS fallback rules have been added; re-test in a fresh production browser after deployment.
 
+## CI browser audit added · 12 December 2026
+
+The repository now includes `scripts/a11y-browser-audit.cjs`, run by `.github/workflows/content-checks.yml` with pinned Playwright 1.66.0 and axe-core 4.14.1. It opens 18 static routes in Chromium, runs axe against WCAG 2.0/2.1/2.2 A/AA tags in Day and Tonight themes where available, checks page errors and same-origin failed responses, verifies skip-link targets/main landmarks/reduced-motion behavior, exercises the shared mobile menu with Escape, and checks horizontal overflow at 1280, 768, 390, 360 and 320 CSS px. The JSON report is uploaded as a CI artifact. Results must be read from the exact workflow run; adding the harness does not itself constitute a passing audit.
+
+This automation does not test NVDA, VoiceOver, TalkBack, human 200% text resize/400% zoom, native-language pronunciation, cultural/clinical review or real-device behavior.
+
 ## Human testing still outstanding
 
 | Environment | Required tester | Minimum task set |
