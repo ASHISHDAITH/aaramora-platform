@@ -67,7 +67,9 @@ async function scanAxe(page, route, theme) {
       helpUrl: violation.helpUrl,
       nodes: violation.nodes.map((node) => ({
         target: node.target,
-        summary: (node.failureSummary || "").slice(0, 900)
+        html: (node.html || "").slice(0, 900),
+        summary: (node.failureSummary || "").slice(0, 900),
+        checks: (node.any || []).map((check) => ({ id: check.id, message: check.message, data: check.data }))
       }))
     }))
   });
