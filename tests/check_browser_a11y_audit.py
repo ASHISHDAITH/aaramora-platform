@@ -48,9 +48,11 @@ class BrowserAccessibilityAuditChecks(unittest.TestCase):
         for marker in (
             "skipTargetExists",
             "mainCount",
+            "duplicateIds",
             'page.keyboard.press("Escape")',
             'getAttribute("aria-expanded")',
             'document.activeElement?.matches(".menu-toggle")',
+            'page.locator(".tonight-floating")',
             "reducedMotionScroll",
         ):
             with self.subTest(marker=marker):
