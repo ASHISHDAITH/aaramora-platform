@@ -42,3 +42,11 @@ Last prepared: 24 November 2026. This is a test plan, not a conformance statemen
 ## Record results
 
 For each run, record tester's name/permission to name publicly, assistive technology and version, OS/browser version, device, viewport/zoom, exact actions, expected/actual, severity, evidence, remediation owner, and re-test date. Do not record personal health information or infer a tester's disability. Use a compensated tester where possible.
+
+## New automated source checks · 12 December 2026
+
+The CI suite now includes tests/check_accessibility_basics.py for all pages using the shared navigation. It checks skip-link placement/target, the single main landmark, root language and viewport, accessible names for navigation landmarks/buttons/form controls, image alt attributes, unique IDs, ARIA ID-reference targets, visible skip-link/focus styling, reduced-motion fallback, and shared-menu Escape/expanded-state behavior.
+
+The automated scan found and helped correct duplicate Tonight-mode IDs on tools.html. The page-level and floating buttons now use distinct identifiers and stay synchronized through the shared controller. CI run 48988185460 passed 160 website/content tests and 6 retrieval tests plus JavaScript, retrieval-index and catalogue checks.
+
+These checks do not replace the human tasks below. NVDA/VoiceOver/TalkBack, high-contrast/forced-colours, 200% text enlargement, 400% zoom/320 CSS-pixel reflow, and pronunciation/language review are still outstanding. Do not claim WCAG 2.2 AA conformance from these static checks.
