@@ -29,7 +29,7 @@ class RelationshipSupportTests(unittest.TestCase):
             "Hindi and Marathi crisis wording remains unpublished until qualified native-speaker review is complete.",
             PAGE,
         )
-        self.assertNotRegex(PAGE, r"[\\u0900-\\u097F]")
+        self.assertFalse(any(0x0900 <= ord(char) <= 0x097F for char in PAGE))
 
     def test_relationship_page_has_a_complete_tonight_mode_palette(self):
         self.assertIn('id="tonight-toggle"', PAGE)
