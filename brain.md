@@ -432,3 +432,11 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Added dark native form-control colour-scheme and a brighter visible keyboard-focus outline. The shared header toggle and the light-theme rendering are retained.
 - Added a regression test covering the toggle, base theme variables, major page-specific surfaces and form/focus treatment.
 - GitHub Actions run 48835741435 passed 150 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Actual browser contrast, keyboard and screen-reader review remains a manual release gate.
+
+## Shared-page accessibility regression baseline · 12 December 2026
+
+- Added tests/check_accessibility_basics.py to exercise static accessibility contracts on every HTML page using the shared menu: one skip link before the header targets the sole main#main-content landmark; root language and viewport metadata; accessible navigation names; button and form-control names; image alt attributes; unique IDs and valid ARIA ID references; visible skip-link/focus rules; reduced-motion fallback; and shared-menu Escape/expanded-state behavior.
+- The first CI findings exposed a real duplicate id="tonight-toggle" in tools.html. The in-page Tools control now has its own id="tonight-mode-toggle" and class="tonight-mode-toggle". site.js binds both the in-page and floating buttons and synchronizes their labels and aria-pressed state.
+- Preserved the existing local-only display preference key/value contract (aaramora-theme); no user-entered worksheet data is stored or transmitted by this change.
+- GitHub Actions run 48988185460 passed 160 website/content tests and 6 retrieval tests, plus Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation.
+- This is automated source regression coverage only. NVDA, VoiceOver, TalkBack, forced-colours, high-contrast, 200%/400% zoom, 320 CSS-pixel reflow and independent lived-experience testing remain manual release gates.

@@ -136,3 +136,10 @@ Tasks 3, 6–12, 14, 15 are not yet implemented. These cover: 4-item nav with "M
 - Added dark native form-control rendering and a distinct keyboard focus outline.
 - Added a regression test covering the page toggle and custom dark-theme surfaces. Manual browser, contrast and assistive-technology checks remain required.
 - GitHub Actions run 48835741435 passed 150 website/content tests and 6 retrieval tests, plus JavaScript syntax, approved-only retrieval-index build and catalogue validation. Manual browser and assistive-technology checks remain pending.
+
+## 12 December 2026 · Shared-page accessibility regression baseline
+
+- Added source-level accessibility regression coverage for shared-page skip links, main landmarks, document language, viewport, named navigation, button/control names, image alt attributes, unique IDs, ARIA references, focus visibility, reduced motion and menu keyboard state.
+- Fixed duplicate Tonight-mode button IDs on Tools. The page-level and floating theme controls now share one controller and stay synchronized.
+- Kept the existing local display-theme preference contract; worksheet content is not added to storage or network requests.
+- CI run 48988185460 passed 160 website/content tests and 6 retrieval tests, plus JavaScript syntax and catalogue/retrieval validation. Manual assistive-technology, forced-colours and zoom testing remains open.

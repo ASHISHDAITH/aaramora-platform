@@ -281,3 +281,11 @@ This is an additive quality release. No original page, relationship concept, rea
 - Dark mode now applies a dark colour scheme to native controls and uses an explicit high-contrast keyboard focus outline.
 - Added a regression test in tests/check_relationships.py for the shared toggle and themed page components.
 - GitHub Actions run [48835741435](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/48835741435) passed: 150 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation. Manual browser contrast review in both themes, keyboard-only navigation and screen-reader testing remain open; no manual accessibility result is claimed here.
+
+## Shared-page accessibility regression baseline · 12 December 2026
+
+- Added tests/check_accessibility_basics.py for all shared-navigation pages. The suite checks skip-link placement and target, the single main landmark, document language and viewport, accessible names for nav landmarks/buttons/controls, image alt attributes, unique IDs, resolved ARIA ID references, focus/reduced-motion rules and shared-menu keyboard state.
+- CI identified duplicate id="tonight-toggle" in tools.html. Renamed the page-level control to id="tonight-mode-toggle" and class="tonight-mode-toggle"; site.js now synchronizes all in-page and floating theme controls, including aria-pressed and visible labels.
+- Retained the existing aaramora-theme local display preference contract. No personal worksheet values are written to storage or sent over the network by this change.
+- GitHub Actions run 48988185460 passed: 160 website/content tests, 6 retrieval tests, Quiet Space JavaScript syntax, the empty approved-only retrieval-index build and catalogue validation.
+- The new tests are static source checks. Manual screen-reader, keyboard-only, forced-colours/high-contrast, text enlargement, 400% zoom/320 CSS-pixel reflow and independent user testing are still required. No WCAG conformance claim is made.
