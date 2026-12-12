@@ -47,15 +47,15 @@ if(nightButtons.length){
   // Persist only the non-sensitive display preference; storage may be disabled.
   let stored=null;
   try{stored=localStorage.getItem('aaramora-theme');}catch(e){}
-  const applyTheme=(value,persist)=>{
-    const on=value==='tonight';
-    document.documentElement.dataset.theme=value;
-    document.body.dataset.theme=value;
+  const applyTheme=(val,persist)=>{
+    const on=val==='tonight';
+    document.documentElement.dataset.theme=val;
+    document.body.dataset.theme=val;
     nightButtons.forEach(button=>{
       button.setAttribute('aria-pressed',String(on));
       button.textContent=on?'☀ Day mode':'☾ Tonight mode';
     });
-    if(persist){try{localStorage.setItem('aaramora-theme',value);}catch(e){}}
+    if(persist){try{localStorage.setItem('aaramora-theme',val);}catch(e){}}
   };
   if(stored==='tonight')applyTheme('tonight',false);
   nightButtons.forEach(button=>button.addEventListener('click',()=>{
