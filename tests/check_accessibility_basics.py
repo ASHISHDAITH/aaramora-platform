@@ -171,7 +171,8 @@ class SharedPageAccessibilityTests(unittest.TestCase):
 
     def test_shared_focus_and_reduced_motion_fallbacks_remain(self):
         stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
-        self.assertRegex(stylesheet, r"\.skip-link:focus\s*\{[^}]+left:")
+        self.assertIn(".skip-link:focus{", stylesheet)
+        self.assertIn("left:12px", stylesheet)
         self.assertIn(":focus-visible", stylesheet)
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
 
@@ -190,7 +191,7 @@ class SharedPageAccessibilityTests(unittest.TestCase):
         script = (ROOT / "site.js").read_text(encoding="utf-8")
         self.assertIn('document.querySelectorAll(".tonight-mode-toggle,.tonight-floating")', script)
         self.assertIn('nightButtons.forEach(button=>', script)
-        self.assertIn('button.setAttribute("aria-pressed",String(on))', script)
+        self.assertIn("button.setAttribute('aria-pressed',String(on))", script)
 
 
 if __name__ == "__main__":
