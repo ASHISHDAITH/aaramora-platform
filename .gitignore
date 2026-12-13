@@ -1,0 +1,22 @@
+# Environment and secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Keep the example file so contributors know what variables are needed
+!.env.example
+
+# Vercel deployment configuration
+.vercel/
+
+# Local development patches and scratch files
+design-system-original.patch
+*.patch
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

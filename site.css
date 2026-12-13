@@ -450,6 +450,28 @@ body.home-page[data-theme="tonight"] .moment-content>a{color:#D4E5D6}
 @media(max-width:540px){.home-page .moment-section{margin-top:28px;padding:16px;border-radius:20px}.home-page .moment-content{padding:18px}.home-page .moment-photo{aspect-ratio:16/9}}
 
 
+/* ── Task 11 / 13: Breadcrumb navigation + Back to calm ── */
+.breadcrumb{margin:0 0 18px;padding:0}
+.breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;list-style:none;margin:0;padding:0;font-size:.8rem;color:var(--muted,#607067)}
+.breadcrumb li{display:inline-flex;align-items:center}
+.breadcrumb li+li::before{content:"›";margin-right:4px;color:var(--muted,#607067)}
+.breadcrumb a{color:var(--muted,#607067);text-decoration:none;text-underline-offset:3px}
+.breadcrumb a:hover{color:var(--ink,#253A30);text-decoration:underline}
+.breadcrumb a:focus-visible{outline:3px solid var(--focus,#17608C);outline-offset:3px;border-radius:3px}
+.breadcrumb [aria-current="page"]{color:var(--ink,#253A30);font-weight:700}
+body[data-theme="tonight"] .breadcrumb ol{color:#9DBDAE}
+body[data-theme="tonight"] .breadcrumb a{color:#9DBDAE}
+body[data-theme="tonight"] .breadcrumb a:hover{color:#D6CEBF}
+body[data-theme="tonight"] .breadcrumb li+li::before{color:#9DBDAE}
+body[data-theme="tonight"] .breadcrumb [aria-current="page"]{color:#E8E2D6}
+
+.back-calm{display:inline-flex;align-items:center;gap:5px;min-height:36px;margin:0 0 20px;padding:5px 13px;border:1px solid var(--line,#D8DFD4);border-radius:999px;background:var(--surface,#FFFEFA);color:var(--muted,#607067);font-size:.82rem;font-weight:700;text-decoration:none;transition:background-color .18s ease,border-color .18s ease}
+.back-calm:hover{background:#E9EEE6;border-color:#C8D6C8;color:var(--ink,#253A30)}
+.back-calm:focus-visible{outline:3px solid var(--focus,#17608C);outline-offset:3px}
+body[data-theme="tonight"] .back-calm{background:#1E3028;border-color:#49564D;color:#9DBDAE}
+body[data-theme="tonight"] .back-calm:hover{background:#27432F;border-color:#5A7566;color:#E8E2D6}
+@media(prefers-reduced-motion:reduce){.back-calm{transition:none}}
+
 /* Homepage photo visibility refinement: show both moments within the main choices area */
 .home-page .moment-section{margin:24px 0 28px;padding:20px 22px;border-radius:23px}
 .home-page .moment-heading{margin-bottom:15px;max-width:800px}
