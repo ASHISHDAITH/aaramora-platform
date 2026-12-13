@@ -28,7 +28,10 @@ class RelationshipSupportTests(unittest.TestCase):
         self.assertIn("Clinical and safeguarding review: pending",PAGE)
         self.assertIn("Next source check: 24 December 2026",PAGE)
 
-    def test_all_40_glossary_terms_remain_native_accordions(self):
+    def test_all_40_glossary_terms_remain_native_accordions_with_review_status(self):
         self.assertEqual(40,PAGE.count('class="concept-item"'))
+        self.assertEqual(40,PAGE.count('class="concept-review-note"'))
+        self.assertIn("Clinical and safeguarding review: pending",PAGE)
+        self.assertIn("Next source check: 24 December 2026",PAGE)
 if __name__=="__main__":
     unittest.main()
