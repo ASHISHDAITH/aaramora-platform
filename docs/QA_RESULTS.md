@@ -274,3 +274,16 @@ This is an additive quality release. No original page, relationship concept, rea
 - Added a regression test to `tests/check_navigation_enhancements.py` requiring exactly one shared skip link on the Relationship Corner page.
 - This is a source-level correction. Automated CI must run on the resulting commit; no new browser, screen-reader or assistive-technology result is claimed here.
 - No relationship content, concept, quiz, guide, navigation item, asset or support route was changed.
+
+
+## Crisis, editorial and guide-accordion pass · 13 December 2026
+
+- Tele-MANAS official service details checked against the DGHS programme page and Tele-MANAS service page: free 24×7 mental-health support, described as available in 20 Indian languages. Source check date updated to 13 December 2026; named human review remains pending.
+- ERSS 112 source-check date remains 24 November 2026; no fresh check is claimed in this pass.
+- Get Help includes direct 14416 and 112 routes. Understand links directly to Get Help.
+- Converted 10 Understand topic guides and nine Relationship Corner guides to native HTML accordions. The existing 40-term relationship glossary accordions were retained.
+- Added visible author and pending clinical/safeguarding review notes to the guide accordions, with links to project research notes and a next source-check date.
+- Removed 181 from the Relationships page and removed public developer notes from About, Reading Library, Yoga & Breath, Research and Women's Health.
+- Empty footer email links now display an honest unconfigured-contact notice; no address was invented.
+- Suicide/self-harm wording remains a draft in docs/CONTENT_GOVERNANCE.md pending exact-copy approval by a named qualified clinician and safeguarding reviewer. It is not presented as approved public content.
+- Full CI and manual visual/accessibility review are still required. No human screen-reader, 200%/400% zoom, clinician or safeguarding sign-off is claimed by these source edits.

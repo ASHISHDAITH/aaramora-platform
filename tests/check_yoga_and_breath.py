@@ -90,7 +90,8 @@ class YogaAndBreathPageTests(unittest.TestCase):
             self.assertIn(phrase.lower(), self.page.lower())
 
     def test_letter_grade_rubric_is_not_invented(self):
-        self.assertIn("A/B/C/D rubric was not found", self.page)
+        self.assertIn("not a formal A/B/C/D", self.page)
+        self.assertNotIn("A/B/C/D rubric was not found", self.page)
         self.assertIn("do not invent", self.research.lower())
 
     def test_hindi_and_marathi_script_drafts_exist_but_are_not_approved(self):
