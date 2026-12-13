@@ -75,10 +75,12 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
 
     def test_relationship_corner_and_original_reading_shelves_remain(self):
         relationships = self.read("relationships.html")
+        glossary = self.read("relationship-glossary.html")
         library = self.read("reading-library.html")
         faith = self.read("faith-and-wisdom.html")
-        self.assertEqual(40, relationships.count('class="concept-item"'))
-        self.assertIn("attachment protest", relationships.lower())
+        self.assertIn("safety-form", relationships)
+        self.assertEqual(40, glossary.count('class="concept-item"'))
+        self.assertIn("attachment protest", glossary.lower())
         for shelf_id in ("free-downloads", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "novels-and-classics", "github-shelves", "licensing"):
             self.assertIn('id="' + shelf_id + '"', library)
         for shelf_id in ("scripture-shelf", "faith-wisdom"):
