@@ -12,6 +12,7 @@ const CORE=[
 ,
   "/relationship-glossary"
 ,
+  "/js/check-ins.js",
   "/js/reading-library.js"
 ,
   "/js/relationships.js"
