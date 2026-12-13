@@ -307,6 +307,7 @@ body[data-theme="tonight"] .tonight-floating:hover{background:#EDE6D2;border-col
 .home-page .pathways-intro{max-width:760px;margin-bottom:29px}
 .home-page .pathways-intro .section-title{margin:8px 0 11px;font-size:clamp(2.25rem,4vw,3.25rem)}
 .home-page .pathways-intro>p{max-width:660px;margin:0;color:#617166;font-size:1rem}
+.home-page .pathways-guidance{max-width:620px;margin:9px 0 0;color:#67776C;font-size:.88rem;line-height:1.6}
 .home-page .pathway-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
 .home-page .pathway{display:flex;min-width:0;min-height:390px;gap:13px;padding:14px 14px 22px;border:1px solid #D8E0D6;border-radius:24px;background:#FFFEFA;box-shadow:0 8px 25px rgba(42,63,49,.035);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .home-page .pathway:hover{transform:translateY(-4px);border-color:#C3D1C4;box-shadow:0 16px 36px rgba(42,63,49,.09)}
@@ -422,7 +423,7 @@ body.home-page[data-theme="tonight"] .trust-points{color:#EADBB8}
 
 
 /* Homepage relaxation and encouragement photography — scoped to index.html */
-.home-page .moment-section{margin-top:38px;padding:clamp(20px,3vw,32px);border:1px solid #DCE3D9;border-radius:27px;background:linear-gradient(135deg,#F0F3EB 0%,#F7F1E6 100%)}
+.home-page .moment-section{margin-top:clamp(48px,6vw,68px);padding:clamp(20px,3vw,32px);border:1px solid #DCE3D9;border-radius:27px;background:linear-gradient(135deg,#F0F3EB 0%,#F7F1E6 100%)}
 .home-page .moment-heading{max-width:760px;margin:0 0 22px}
 .home-page .moment-heading .eyebrow{margin-bottom:7px}
 .home-page .moment-heading h3{margin:0 0 9px;color:#203C34;font:500 clamp(1.8rem,3.2vw,2.6rem)/1.15 Georgia,serif;letter-spacing:-.025em}
