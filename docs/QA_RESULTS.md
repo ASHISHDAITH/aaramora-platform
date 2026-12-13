@@ -287,3 +287,19 @@ This is an additive quality release. No original page, relationship concept, rea
 - Empty footer email links now display an honest unconfigured-contact notice; no address was invented.
 - Suicide/self-harm wording remains a draft in docs/CONTENT_GOVERNANCE.md pending exact-copy approval by a named qualified clinician and safeguarding reviewer. It is not presented as approved public content.
 - Full CI and manual visual/accessibility review are still required. No human screen-reader, 200%/400% zoom, clinician or safeguarding sign-off is claimed by these source edits.
+
+
+## Site hardening continuation and Faith/Yoga page split · 13 December 2026
+
+- Branch: `feat/a-a-2026-shared-accessibility-and-safety`, proposed in Draft PR #32.
+- Latest branch commit at this QA update: `809aa4b233ac4fe857e5d807621e2fec34157088`.
+- GitHub Content checks [run 49140989993](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/49140989993): **success**. Main website/content/safety suite: **122 tests passed**. Additional retrieval checks: **6 tests passed**. Approved-only empty retrieval index build and Reading Library catalogue validation also passed.
+- AARAMORA site invariant workflow [run 49140990042](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/49140990042): **success**.
+- Added a standalone `faith-and-wisdom.html` route. The scripture/wisdom shelves are removed from the main Reading Library and linked to the dedicated page. The public sitemap and CI site checker include the new route.
+- Yoga & Breath section sequence is now Safety, Practices and draft transcripts/audio information, Evidence, then review note. Four evidence summaries use native collapsed `details` disclosures.
+- Added a cautious Privacy description of `aaramora-theme=day|tonight`, browser-only tool content, third-party links and hosting/network technical logs. This is a product-behaviour description, not a legal compliance certification.
+- Trust Ledger now contains page-level author/reviewer/date/status fields. Feedback address and project attribution remain explicit placeholders.
+- Access Map optional provider phone, OPD hours, cost and language fields remain blank until provider confirmation. The page says to call before visiting.
+- Manual browser/device review, keyboard-only and human screen-reader review, 200%/400% zoom, full mobile/desktop visual checks, formal WCAG 2.2 AA review, production CSP verification, named clinical/safeguarding/yoga/native-language review remain outstanding.
+- No production deployment was included or verified for this branch. Do not describe this branch as live.
+- The shared-partial build migration (`src/partials/` + `build.mjs` + `dist/`) remains incomplete because that structure was absent from the checked repository and no matching local source bundle was supplied. The current root-level static source remains authoritative in this branch.
