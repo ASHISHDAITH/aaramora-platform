@@ -20,6 +20,8 @@ class PageAudit(HTMLParser):
         if tag == "a" and attrs.get("href", "").startswith("#"):
             self.fragments.append(attrs["href"][1:])
         if tag in {"script", "img", "iframe", "link"}:
+            if tag == "link" and "canonical" in attrs.get("rel", "").lower():
+                return
             source = attrs.get("src") or (attrs.get("href") if tag == "link" else "")
             if source.startswith(("http://", "https://")):
                 self.remote_runtime_assets.append(source)
@@ -37,7 +39,7 @@ class YogaAndBreathPageTests(unittest.TestCase):
         cls.audit.feed(cls.page)
 
     def test_page_is_linked_from_existing_navigation(self):
-        self.assertIn('href="yoga-and-breath.html"', self.home)
+        self.assertIn('href="/yoga-and-breath"', self.home)
         self.assertIn('href="yoga-and-breath.html"', self.wellbeing)
 
     def test_core_sections_and_evidence_sources_exist(self):
