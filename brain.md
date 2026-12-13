@@ -464,3 +464,10 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - Added `vercel.json`, `404.html`, a public-only `sitemap.xml`, `scripts/check-site.mjs`, a GitHub Actions workflow and `docs/ACCESSIBILITY_TEST_PLAN.md`.
 - Human release gates remain: confirm `[FEEDBACK_EMAIL_PENDING_CONFIRMATION]` and `[FOUNDER_OR_TEAM_NAME_PENDING_CONFIRMATION]`; assign named clinical and safeguarding reviewers; review any suicide/self-harm public copy; complete manual 320px/1280px, keyboard, screen-reader, contrast and production CSP testing.
 - Still pending from the longer brief: actual shared partial/build migration, splitting Relationships into independently maintained pages, extracting Faith and Wisdom to its own page, reordering Yoga sections, and confirming the full font assets/licences. Do not report these as done.
+
+
+## Faith and Wisdom and Yoga order follow-up · 13 December 2026
+
+- Added `faith-and-wisdom.html`; sacred-text shelves are now separate from Reading Library. Main Reading Library links to the new route. Its public sitemap entry and Node invariant test are included.
+- Reordered Yoga and Breath with Safety first, then optional practices and draft transcripts/audio information, then collapsed evidence disclosures. Four evidence cards now use native `details` elements.
+- Clinical, safeguarding, qualified yoga-professional and native-language review remain pending. No reviewer names or approvals have been invented.
