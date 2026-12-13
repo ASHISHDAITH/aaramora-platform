@@ -154,15 +154,16 @@ class HomepageReleaseTests(unittest.TestCase):
         ribbon = home[support:header]
         self.assertIn('href="tel:14416"', ribbon)
         self.assertIn('href="tel:112"', ribbon)
-        self.assertIn("source checked 24 Nov 2026", ribbon)
+        self.assertIn("Source checked 13 December 2026", ribbon)
+        self.assertIn("Source checked 24 November 2026", ribbon)
 
-    def test_feedback_link_is_untracked_and_discloses_mailto_limit(self):
+    def test_feedback_contact_is_honestly_marked_unconfigured(self):
         for filename in ("index.html","get-help.html","access-map.html","tools.html","trust.html","privacy.html"):
             page=(ROOT/filename).read_text(encoding="utf-8")
-            self.assertIn("Was this helpful? Report a problem",page,filename)
-            self.assertIn("mailto:?subject=AARAMORA%20problem%20report",page,filename)
+            self.assertIn("Feedback contact is not configured yet.",page,filename)
+            self.assertNotIn("mailto:?subject",page,filename)
         trust=(ROOT/"trust.html").read_text(encoding="utf-8")
-        self.assertIn("public recipient address is not configured",trust.lower())
+        self.assertIn("public feedback email address is not configured yet",trust.lower())
 
     def test_skip_links_target_a_real_main_landmark_on_every_page(self):
         for path in ROOT.glob("*.html"):
