@@ -471,3 +471,11 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - Added `faith-and-wisdom.html`; sacred-text shelves are now separate from Reading Library. Main Reading Library links to the new route. Its public sitemap entry and Node invariant test are included.
 - Reordered Yoga and Breath with Safety first, then optional practices and draft transcripts/audio information, then collapsed evidence disclosures. Four evidence cards now use native `details` elements.
 - Clinical, safeguarding, qualified yoga-professional and native-language review remain pending. No reviewer names or approvals have been invented.
+
+
+## All-page crisis support and CI check continuation · 13 December 2026
+
+- Clickable 14416 and 112 links were added to About, Trust, Privacy, Research, Community and Offline after the all-page scan found text-only routes.
+- The Node site checker now includes all three noindex draft pages and separately audits `404.html` and `offline.html`.
+- Latest checked head: `cda7b547cbd63a0303e73e1c626c269521cbfc22`; content/safety CI passed (122 tests), retrieval CI passed (6 tests), site invariant workflow passed.
+- These CI results do not mean visual, browser, screen-reader, clinical, safeguarding or production deployment checks are complete.
