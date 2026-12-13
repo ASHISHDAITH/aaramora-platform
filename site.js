@@ -8,8 +8,17 @@ if(menu&&nav){
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus();}});
  document.addEventListener("click",event=>{if(nav.classList.contains("open")&&!event.target.closest(".header-inner"))closeMenu();});
 }
+const THEME_PREFERENCE_KEY="aaramora-theme";
+const readThemePreference=()=>{try{return localStorage.getItem(THEME_PREFERENCE_KEY);}catch{return null;}};
+const saveThemePreference=value=>{try{localStorage.setItem(THEME_PREFERENCE_KEY,value);}catch{/* Theme still works for this page if storage is unavailable. */}};
+const savedTheme=readThemePreference();
+if(savedTheme==="day"||savedTheme==="tonight")document.body.dataset.theme=savedTheme;
 const night=document.getElementById("tonight-toggle");
-if(night)night.addEventListener("click",()=>{const on=document.body.dataset.theme!=="tonight";document.body.dataset.theme=on?"tonight":"day";night.setAttribute("aria-pressed",String(on));night.textContent=on?"☀ Day mode":"☾ Tonight mode";});
+if(night){
+ const syncThemeButton=()=>{const on=document.body.dataset.theme==="tonight";night.setAttribute("aria-pressed",String(on));night.textContent=on?"☀ Day mode":"☾ Tonight mode";};
+ syncThemeButton();
+ night.addEventListener("click",()=>{const on=document.body.dataset.theme!=="tonight";document.body.dataset.theme=on?"tonight":"day";saveThemePreference(on?"tonight":"day");syncThemeButton();});
+}
 const lang=document.getElementById("support-language");
 if(lang){const note=document.getElementById("language-note"),translations={
 hi:{tele:"मानसिक स्वास्थ्य सहायता के लिए Tele-MANAS: 14416 पर कॉल करें।",emergency:"तत्काल खतरे या आपात स्थिति में 112 पर कॉल करें।",after:"बच्चे के जन्म के बाद अचानक गंभीर भ्रम, ऐसी चीज़ें देखना या आवाज़ें सुनना जो दूसरों को महसूस न हों, या बहुत कम नींद के साथ असामान्य ऊर्जा हो तो तुरंत चिकित्सा सहायता लें। 112 पर कॉल करें या आपातकालीन विभाग जाएँ।"},
