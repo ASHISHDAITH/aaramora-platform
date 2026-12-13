@@ -32,7 +32,7 @@ class RelationshipSupportTests(unittest.TestCase):
     def test_all_40_glossary_terms_remain_native_accordions_with_review_status(self):
         self.assertEqual(40,GLOSSARY.count('class="concept-item"'))
         self.assertEqual(40,GLOSSARY.count('class="concept-review-note"'))
-        self.assertIn("Clinical and safeguarding review: pending",PAGE)
-        self.assertIn("Next source check: 24 December 2026",PAGE)
+        self.assertIn("Clinical and safeguarding review: pending",GLOSSARY)
+        self.assertIn("Next source check: 24 December 2026",GLOSSARY)
 if __name__=="__main__":
     unittest.main()
