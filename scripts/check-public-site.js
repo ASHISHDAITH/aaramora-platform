@@ -38,6 +38,8 @@ for (const file of pages) {
  if (!/<title\b[^>]*>[^<]*AARAMORA[^<]*<\/title>/i.test(html)) fail(file + " title must spell AARAMORA in uppercase");
  if (!/<link\b[^>]*rel=["']canonical["'][^>]*>/i.test(html)) fail(file + " has no canonical link");
  if (!/class=["'][^"']*\bsupport-ribbon\b/i.test(html)) fail(file + " has no crisis/support strip");
+ if (!/href=["']tel:14416["']/i.test(html)) fail(file + " has no direct Tele-MANAS 14416 link");
+ if (!/href=["']tel:112["']/i.test(html)) fail(file + " has no direct Emergency 112 link");
  if (!/class=["'][^"']*\bquick-exit\b/i.test(html)) fail(file + " has no Quick Exit");
  if (!/<header\b/i.test(html) || !/<footer\b/i.test(html)) fail(file + " must include header and footer landmarks");
  if (!/<main\b[^>]*id=["']main-content["']/i.test(html)) fail(file + " has no main landmark with the skip-link target");
@@ -64,6 +66,15 @@ for (const file of pages) {
 for (const file of guidePages) {
  const html = fs.readFileSync(path.join(root, file), "utf8");
  if (!/class=["'][^"']*\breview-note\b/i.test(html)) fail(file + " has no review note");
+}
+const sitemapPath = path.join(root, "sitemap.xml");
+if (!fs.existsSync(sitemapPath)) {
+ fail("sitemap.xml is missing");
+} else {
+ const sitemap = fs.readFileSync(sitemapPath, "utf8");
+ for (const draft of ["womens-health", "research", "community"]) {
+  if (sitemap.includes(draft)) fail("sitemap.xml includes draft page " + draft);
+ }
 }
 for (const file of ["womens-health.html", "research.html", "community.html"]) {
  const html = fs.readFileSync(path.join(root, file), "utf8");
