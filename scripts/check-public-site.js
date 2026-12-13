@@ -5,28 +5,51 @@ const root = process.cwd();
 const pages = [
  "index.html","get-help.html","about.html","access-map.html","check-ins.html",
  "community.html","gentle-activities.html","offline.html","privacy.html",
- "reading-library.html","faith-and-wisdom.html","relationships.html","relationship-reflections.html","relationship-glossary.html","research.html","tools.html",
- "trust.html","wellbeing.html","womens-health.html","yoga-and-breath.html","404.html"
+ "reading-library.html","faith-and-wisdom.html","relationships.html",
+ "relationship-reflections.html","relationship-glossary.html","research.html",
+ "tools.html","trust.html","wellbeing.html","womens-health.html",
+ "yoga-and-breath.html","404.html"
 ];
 const guidePages = [
- "wellbeing.html","tools.html","check-ins.html","relationships.html","relationship-reflections.html","relationship-glossary.html",
+ "wellbeing.html","tools.html","check-ins.html","relationships.html",
+ "relationship-reflections.html","relationship-glossary.html",
  "reading-library.html","yoga-and-breath.html","gentle-activities.html",
  "access-map.html","womens-health.html","research.html"
 ];
-const banned = [
+const bannedVisibleText = [
  /\brepository\b/i, /uploaded research report/i, /\brubric\b/i,
- /later build/i, /\bcorpus\b/i, /\bmanifest\b/i, /\bTODO\b/i
+ /later build/i, /\bcorpus\b/i, /\bmanifest\b/i, /\bTODO\b/i,
+ /\blast verified\b/i, /\b181\b/i
 ];
-let failed = 0;
-function fail(message) { console.error("FAIL", message); failed += 1; }
+let failures = 0;
+function fail(message) {
+ console.error("FAIL", message);
+ failures += 1;
+}
 for (const file of pages) {
  const target = path.join(root, file);
- if (!fs.existsSync(target)) { fail(file + " is missing"); continue; }
+ if (!fs.existsSync(target)) {
+  fail(file + " is missing");
+  continue;
+ }
  const html = fs.readFileSync(target, "utf8");
- if (!/<title\b[^>]*>[^<]+<\/title>/i.test(html)) fail(file + " has no title");
- if (!/<link\b[^>]*rel=["']canonical["'][^>]*>/i.test(html)) fail(file + " has no canonical");
- if (!/class=["'][^"']*\bsupport-ribbon\b/i.test(html)) fail(file + " has no support strip");
+ if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) fail(file + " has no document language");
+ if (!/<title\b[^>]*>[^<]+<\/title>/i.test(html)) fail(file + " has no page title");
+ if (!/<title\b[^>]*>[^<]*AARAMORA[^<]*<\/title>/i.test(html)) fail(file + " title must spell AARAMORA in uppercase");
+ if (!/<link\b[^>]*rel=["']canonical["'][^>]*>/i.test(html)) fail(file + " has no canonical link");
+ if (!/class=["'][^"']*\bsupport-ribbon\b/i.test(html)) fail(file + " has no crisis/support strip");
  if (!/class=["'][^"']*\bquick-exit\b/i.test(html)) fail(file + " has no Quick Exit");
+ if (!/<header\b/i.test(html) || !/<footer\b/i.test(html)) fail(file + " must include header and footer landmarks");
+ if (!/<main\b[^>]*id=["']main-content["']/i.test(html)) fail(file + " has no main landmark with the skip-link target");
+ if ((html.match(/<h1\b/gi) || []).length !== 1) fail(file + " must have exactly one H1");
+ for (const image of html.matchAll(/<img\b([^>]*)>/gi)) {
+  const attrs = image[1];
+  if (!/\balt=["'][^"']*["']/i.test(attrs)) fail(file + " has an image without alt text");
+  if (!/\bwidth=["']\d+["']/i.test(attrs) || !/\bheight=["']\d+["']/i.test(attrs)) fail(file + " has an image without intrinsic dimensions");
+ }
+ for (const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+  if (!/\bsrc\s*=/.test(script[1]) && script[2].trim()) fail(file + " contains an inline script that conflicts with the first-party CSP");
+ }
  const visible = html
   .replace(/<!--[\s\S]*?-->/g, " ")
   .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
@@ -34,7 +57,9 @@ for (const file of pages) {
   .replace(/<[^>]+>/g, " ")
   .replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g, " ")
   .replace(/\s+/g, " ");
- for (const pattern of banned) if (pattern.test(visible)) fail(file + " contains banned visible text: " + pattern);
+ for (const pattern of bannedVisibleText) {
+  if (pattern.test(visible)) fail(file + " contains banned visible text: " + pattern);
+ }
 }
 for (const file of guidePages) {
  const html = fs.readFileSync(path.join(root, file), "utf8");
@@ -44,8 +69,8 @@ for (const file of ["womens-health.html", "research.html", "community.html"]) {
  const html = fs.readFileSync(path.join(root, file), "utf8");
  if (!/name=["']robots["'][^>]*noindex/i.test(html)) fail(file + " must remain noindex");
 }
-if (failed) {
- console.error("\nSite checks failed: " + failed);
+if (failures) {
+ console.error("\nSite checks failed: " + failures);
  process.exit(1);
 }
 console.log("AARAMORA public-site checks passed for " + pages.length + " pages.");
