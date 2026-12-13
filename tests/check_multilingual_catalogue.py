@@ -79,7 +79,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
         for marker in ("catalogue-language", "catalogue-tradition", "catalogue-access", "catalogue-rights", "catalogue-level", "catalogue-format", "catalogue-results"):
             with self.subTest(marker=marker):
                 self.assertIn(f'id="{marker}"', HTML)
-        self.assertIn("data/library.json", HTML)
+        self.assertIn('const url = "data/library.json"', LIBRARY_JS)
 
  
     def test_individual_edition_records_cover_specific_languages(self):
