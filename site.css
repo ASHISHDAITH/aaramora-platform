@@ -761,3 +761,11 @@ body[data-theme="tonight"] .table-scroll td{color:#E6E0D2;border-bottom-color:#4
 body[data-theme="tonight"] .service-extra-meta{background:#27372F;border-color:#49564D}
 body[data-theme="tonight"] .service-extra-meta dt{color:#D6DCCC}
 body[data-theme="tonight"] .service-extra-meta dd{color:#F6F0E1}
+
+/* Collapsed Yoga evidence cards retain their key study label and title. */
+.evidence-card>summary.evidence-card-summary{display:block;cursor:pointer;list-style:none}
+.evidence-card>summary.evidence-card-summary::-webkit-details-marker{display:none}
+.evidence-card>summary.evidence-card-summary h3{margin:.45rem 0}
+.evidence-card>summary.evidence-card-summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.evidence-card-content{padding-top:12px}
+.evidence-card[open]>.evidence-card-summary{padding-bottom:10px;border-bottom:1px solid var(--line)}
