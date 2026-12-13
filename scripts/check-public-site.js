@@ -5,7 +5,7 @@ const root = process.cwd();
 const pages = [
  "index.html","get-help.html","about.html","access-map.html","check-ins.html",
  "community.html","gentle-activities.html","offline.html","privacy.html",
- "reading-library.html","relationships.html","research.html","tools.html",
+ "reading-library.html","faith-and-wisdom.html","relationships.html","research.html","tools.html",
  "trust.html","wellbeing.html","womens-health.html","yoga-and-breath.html","404.html"
 ];
 const guidePages = [
