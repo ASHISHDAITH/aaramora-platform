@@ -253,7 +253,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
                 self.assertIn(f'id="{anchor}"', source)
         self.assertIn("OpenStax", HTML)
         self.assertIn("Attachment in Adulthood", HTML)
-        self.assertIn("Our reuse checklist", FAITH_HTML)
+        self.assertIn("Our reuse checklist", HTML)
 
 
 if __name__ == "__main__":
