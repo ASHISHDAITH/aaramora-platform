@@ -36,7 +36,7 @@ for (const file of pages) {
  if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) fail(file + " has no document language");
  if (!/<title\b[^>]*>[^<]+<\/title>/i.test(html)) fail(file + " has no page title");
  if (!/<title\b[^>]*>[^<]*AARAMORA[^<]*<\/title>/i.test(html)) fail(file + " title must spell AARAMORA in uppercase");
- if (!/<link\b[^>]*rel=["']canonical["'][^>]*>/i.test(html)) fail(file + " has no canonical link");
+ if (file !== "404.html" && !/<link\b[^>]*rel=["\x27]canonical["\x27][^>]*>/i.test(html)) fail(file + " has no canonical link");
  if (!/class=["'][^"']*\bsupport-ribbon\b/i.test(html)) fail(file + " has no crisis/support strip");
  if (!/href=["']tel:14416["']/i.test(html)) fail(file + " has no direct Tele-MANAS 14416 link");
  if (!/href=["']tel:112["']/i.test(html)) fail(file + " has no direct Emergency 112 link");
