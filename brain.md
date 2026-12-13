@@ -1,7 +1,56 @@
 # AARAMORA — Project Memory
 
-**Last updated:** 10 December 2026  
+**Last updated:** 13 December 2026  
 **Current state:** Static website prototype; chatbot and model integration disabled.
+
+## Design system tasks 10–15 implementation · 13 December 2026
+
+Implemented on branch `feat/design-system-tasks-10-15-clean`, based on `origin/main`.
+
+### What was implemented
+
+**Task 11 — Breadcrumb navigation** (all 17 non-index HTML pages)  
+Added `<nav aria-label="Breadcrumb">` with `<ol>` structure immediately after the opening `<main>` tag on every non-index page. The last item carries `aria-current="page"`. Pages using the shared `page-main wrap` class inject the breadcrumb inside that element. Pages with inline-style layouts (relationships, check-ins, reading-library, yoga-and-breath, wellbeing) use a `.breadcrumb.wrap` class so the breadcrumb inherits the page's horizontal padding. The homepage (`index.html`) deliberately has no breadcrumb.
+
+**Task 13 — Back to calm links** (5 deep pages)  
+Added `<a class="back-calm">← Back to home</a>` immediately after the breadcrumb on `yoga-and-breath.html`, `womens-health.html`, `research.html`, `community.html`, and `gentle-activities.html`. The link targets `index.html` (the confirmed calm destination). The link does not replace or obscure the support ribbon, quick exit, or any crisis route.
+
+**Task 12 — access-map.js robustness**  
+- Fixed hardcoded count `"of 25 source-listed services"` → now uses `data.services.length` (derived from dataset).  
+- Fixed mojibake separator: original file stored `┬╖` (double-encoded UTF-8 middot); replaced with Unicode escape `\u00b7`.  
+- Added null-safety guards on all field accesses (`f.name||""`, `.filter(Boolean)`, optional `officialSourceUrl`/`mapUrl` checks).  
+- All text set through `textContent` — no HTML injection path.  
+- External links retain `rel="noopener noreferrer"`.  
+- 14416/112 fallback message preserved in catch block.  
+- No cost or language filters added — dataset contains no verified cost or language fields.
+
+**Task 14 — Tonight mode CSS** (site.css)  
+Added tonight-mode token overrides for `.breadcrumb` and `.back-calm` elements. These use the existing token variables and confirmed tonight palette (`#9DBDAE` for muted links, `#E8E2D6` for active text). `prefers-reduced-motion` respects the existing site pattern.
+
+**Task 15 — Documentation**  
+Updated `brain.md` and `docs/DESIGN_SYSTEM.md`. Created `.gitignore` to protect `.env.local`, `.vercel/`, `design-system-original.patch` and common scratch files.
+
+**Task 10 — Language selector**  
+No change made. The existing `id="support-language"` selector on `get-help.html` is the only language-switching element and is correctly scoped to the support page. The dataset does not support site-wide language switching. No fake site-wide switcher was added.
+
+### Pages changed
+`about.html`, `access-map.html`, `check-ins.html`, `community.html`, `gentle-activities.html`, `get-help.html`, `offline.html`, `privacy.html`, `reading-library.html`, `relationships.html`, `research.html`, `tools.html`, `trust.html`, `wellbeing.html`, `womens-health.html`, `yoga-and-breath.html`, `site.css`, `access-map.js`, `.gitignore` (new).
+
+### Tests run
+- `node --check site.js` → exit 0  
+- `node --check access-map.js` → exit 0  
+- 83 feature acceptance checks (`run-checks.js`) → 83 PASS, 0 FAIL  
+- 64 HTML/JSON integrity checks (`node-validate.js`) → 64 PASS, 0 FAIL  
+- Python test suite: not run — no Python runtime on this machine. Must run in GitHub Actions.
+
+### Remaining review requirements
+- Python test suite (CI/GitHub Actions): `tests/check_access_map.py`, `check_navigation_enhancements.py`, etc.
+- Full WCAG 2.2 AA contrast audit: breadcrumb and back-calm colours pass token-level design intent; numeric contrast ratios require browser or dedicated tooling.
+- Screen-reader and keyboard testing: not done in this session — requires human QA.
+- Hindi/Marathi native-speaker review of `get-help.html` draft translations: **not complete**.
+- Women's health, research clinical sign-off: **not complete** — pages remain noindex draft.
+
+
 
 ## 1. Mission
 

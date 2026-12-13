@@ -168,3 +168,35 @@ The homepage has been brought into line with the simple-first direction above:
 - On desktop they use compact horizontal image-and-copy cards in a two-column row. On tablet they use one row per card; on small mobile they stack image above copy.
 - This ordering makes both photo paths visible in the main homepage exploration area without hiding or replacing Understand, Try something small, Find a person, urgent support or secondary navigation.
 - The photo section remains optional and contains no promise of a clinical or emotional outcome.
+
+
+## Breadcrumb navigation, Back to calm links and access-map.js improvements · 13 December 2026
+
+### Breadcrumb navigation
+
+All 17 non-index HTML pages now carry `<nav aria-label="Breadcrumb"><ol>` structure immediately after their `<main>` opening tag. The last `<li>` has `aria-current="page"`. The homepage (`index.html`) deliberately has no breadcrumb.
+
+CSS is in `site.css` under the comment `Task 11 / 13`. It uses `--muted`, `--ink`, `--focus`, `--surface`, `--line` tokens. The `›` separator is a CSS pseudo-element (`:before` on `li+li`) so it stays out of the accessibility tree. Tonight-mode overrides use `#9DBDAE` (muted teal) for links and `#E8E2D6` for the current-page item. `prefers-reduced-motion` is respected on the `.back-calm` transition.
+
+Pages with inline-style layouts (relationships, check-ins, reading-library, yoga-and-breath, wellbeing) use `.breadcrumb.wrap` to inherit horizontal containment.
+
+### Back to calm
+
+Five deep pages (yoga-and-breath, womens-health, research, community, gentle-activities) carry `<a class="back-calm">← Back to home</a>` after the breadcrumb. It links to `index.html`. It is a secondary convenience route — not an emergency link. It must not be positioned to resemble crisis support content.
+
+### Access Map JS
+
+- Count now reads `data.services.length` (derived) rather than the hardcoded literal `25`.
+- Separator fixed: original had double-encoded UTF-8 middot (`┬╖`); new code uses `\u00b7`.
+- Null-safety added to all field reads.
+- All DOM text written via `textContent` — no HTML injection path exists.
+- Dataset schema has no cost or language fields; no filters for those were added.
+
+### Language selector
+
+The existing `id="support-language"` selector on `get-help.html` remains the only language control. It presents English (reference), Hindi (draft) and Marathi (draft) with a visible draft disclosure. No site-wide switcher was added — none is appropriate without a complete reviewed translation.
+
+### .gitignore
+
+Created `.gitignore` at repository root. Protects `.env.local`, `.vercel/`, `design-system-original.patch`, `*.patch`, `node_modules/`, `.DS_Store`. Preserves `.env.example` with `!`.
+
