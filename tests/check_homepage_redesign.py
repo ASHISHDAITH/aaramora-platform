@@ -37,15 +37,23 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
         self.assertIn("body.home-page[data-theme=\"tonight\"]", stylesheet)
 
-    def test_homepage_photo_cards_appear_before_map_of_small_steps_pathways(self):
+    def test_homepage_primary_pathways_precede_optional_pause_cards(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         section = home.split('<section class="pathways"', 1)[1].split("</section>", 1)[0]
-        self.assertLess(section.index('id="moment-title"'), section.index('class="steps-journey"'))
-        self.assertLess(section.index('src="/assets/home/relaxation.webp"'), section.index('class="steps-journey"'))
-        self.assertLess(section.index('src="/assets/home/encouragement.webp"'), section.index('class="steps-journey"'))
+        journey_position = section.index('class="steps-journey"')
+        pause_position = section.index('id="moment-title"')
+        self.assertLess(journey_position, pause_position)
+        self.assertLess(journey_position, section.index('src="/assets/home/relaxation.webp"'))
+        self.assertLess(journey_position, section.index('src="/assets/home/encouragement.webp"'))
         self.assertIn("There is no single right place to begin.", section)
         self.assertIn('aria-label="Three pathways"', section)
         self.assertIn("Find a person", section)
+
+    def test_homepage_explains_choice_without_pressure(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Every option is optional. No account is needed.", home)
+        self.assertIn("Would a quiet moment help?", home)
+        self.assertIn("You can try a gentle activity, browse something encouraging, or skip this section.", home)
 
     def test_homepage_has_relaxation_and_motivation_photo_cards(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -129,9 +137,24 @@ class HomepageReleaseTests(unittest.TestCase):
         script = (ROOT / "site.js").read_text(encoding="utf-8")
         for feature in ("tonight-toggle", "safety-plan-form", "words-library", "appointment-form", "appointment-bridge"):
             self.assertIn(feature, page)
-        for forbidden in ("localStorage", "sessionStorage", "sendBeacon", "XMLHttpRequest"):
+        self.assertIn('localStorage.getItem(THEME_PREFERENCE_KEY)', script)
+        self.assertIn('localStorage.setItem(THEME_PREFERENCE_KEY,value)', script)
+        self.assertNotIn("sessionStorage", script)
+        for forbidden in ("sendBeacon", "XMLHttpRequest"):
             self.assertNotIn(forbidden, script)
+        for private_field in ("plan-signs", "plan-steps", "plan-people", "appt-main", "appt-when", "appt-impact"):
+            self.assertNotIn('localStorage.setItem("' + private_field, script)
         self.assertIn("window.print()", script)
+
+    def test_homepage_support_routes_are_visible_before_the_header(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        support = home.index('<div class="support-ribbon">')
+        header = home.index('<header class="site-header">')
+        self.assertLess(support, header)
+        ribbon = home[support:header]
+        self.assertIn('href="tel:14416"', ribbon)
+        self.assertIn('href="tel:112"', ribbon)
+        self.assertIn("source checked 24 Nov 2026", ribbon)
 
     def test_feedback_link_is_untracked_and_discloses_mailto_limit(self):
         for filename in ("index.html","get-help.html","access-map.html","tools.html","trust.html","privacy.html"):
