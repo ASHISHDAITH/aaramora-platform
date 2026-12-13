@@ -728,3 +728,7 @@ body[data-theme="tonight"] .help-first-step{background:#27372F;border-color:#90B
 
 .guide-accordion,.condition-accordion{scroll-margin-top:104px}
 .guide-accordion>summary:focus-visible,.condition-accordion>summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+.concept-review-note{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:.76rem;line-height:1.45;color:var(--muted)}
+.concept-review-note a{text-underline-offset:3px}
+body[data-theme="tonight"] .concept-review-note{border-top-color:#48564C;color:#C0BAB0}
