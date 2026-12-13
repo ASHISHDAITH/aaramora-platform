@@ -20,7 +20,7 @@ class PageAudit(HTMLParser):
         if tag == "a" and attrs.get("href", "").startswith("#"):
             self.fragments.append(attrs["href"][1:])
         if tag in {"script", "img", "iframe", "link"}:
-            if tag == "link" and "canonical" in attrs.get("rel", "").lower():
+            if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
                 return
             source = attrs.get("src") or (attrs.get("href") if tag == "link" else "")
             if source.startswith(("http://", "https://")):

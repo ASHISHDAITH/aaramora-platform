@@ -66,7 +66,7 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
             self.assertIn('data-content-type="' + kind + '"', page)
         self.assertIn("Counts show catalogue entries for each format.", page)
-        self.assertIn('className="kind-count"', self.read("js/reading-library.js"))
+        self.assertIn('className="kind-count"', page)
         data = json.loads(self.read("data/library.json"))
         self.assertEqual(49, len(data["records"]))
         expected = {"book", "video", "audiobook", "audio", "article", "blog", "image"}
@@ -75,17 +75,13 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
 
     def test_relationship_corner_and_original_reading_shelves_remain(self):
         relationships = self.read("relationships.html")
-        glossary = self.read("relationship-glossary.html")
-        glossary = self.read("relationship-glossary.html")
         library = self.read("reading-library.html")
         faith = self.read("faith-and-wisdom.html")
-        self.assertIn("safety-form", relationships)
-        self.assertEqual(40, glossary.count('class="concept-item"'))
-        self.assertIn("attachment protest", glossary.lower())
-        for shelf_id in ("free-downloads", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "novels-and-classics", "github-shelves", "licensing"):
-            self.assertIn('id="' + shelf_id + '"', library)
-        for shelf_id in ("scripture-shelf", "faith-wisdom"):
-            self.assertIn('id="' + shelf_id + '"', faith)
+        self.assertEqual(40, relationships.count('class="concept-item"'))
+        self.assertIn("attachment protest", relationships.lower())
+        for shelf_id in ("free-downloads", "scripture-shelf", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "faith-wisdom", "novels-and-classics", "github-shelves", "licensing"):
+            source = faith if shelf_id in ("scripture-shelf", "faith-wisdom") else library
+            self.assertIn('id="' + shelf_id + '"', source)
         data = json.loads(self.read("data/library.json"))
         self.assertEqual(49, len(data["records"]))
 

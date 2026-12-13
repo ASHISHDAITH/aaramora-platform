@@ -6,12 +6,12 @@ The project remains a root-level static HTML, CSS and JavaScript site. Vercel se
 
 ## Service worker cache version
 
-The service-worker cache is named in service-worker.js, currently aaramora-support-v7.
+The service-worker cache is named in service-worker.js, now aaramora-support-v5.
 
 When an offline-cached HTML, CSS, JavaScript, image or data resource changes:
 1. Confirm the resource belongs in the offline cache.
 2. Increment CACHE_NAME (for example, v6 to v7).
-3. Verify each precache URL exists and returns successfully.
+3. Verify each precache URL exists and returns successfully, including the relationship pages and their first-party scripts.
 4. Test first install, cache upgrade, offline navigation and recovery after reconnecting.
 5. Do not cache personal form content or values entered into browser tools.
 

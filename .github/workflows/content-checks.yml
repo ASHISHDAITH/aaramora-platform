@@ -35,6 +35,7 @@ jobs:
           node --check js/reading-library.js
           node --check js/relationships.js
           node --check scripts/check-public-site.js
+          node --check service-worker.js
       - name: Build the empty approved-only retrieval index (no model calls)
         run: python scripts/build_reviewed_corpus.py --output /tmp/aaramora-rag-approved-index.json
       - name: Check local lexical retrieval (no model/network calls)

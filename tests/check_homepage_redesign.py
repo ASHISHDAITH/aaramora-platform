@@ -110,9 +110,9 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_relationship_corner_and_reading_library_are_top_level_routes(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        for target in ("/relationships", "/reading-library"):
-            self.assertIn('href="' + target + '"', home)
-            self.assertTrue((ROOT / (target.lstrip("/") + ".html")).is_file())
+        for href, filename in (("/relationships", "relationships.html"), ("/reading-library", "reading-library.html")):
+            self.assertIn('href="' + href + '"', home)
+            self.assertTrue((ROOT / filename).is_file())
 
     def test_no_unapproved_public_crisis_number_or_blank_alternative(self):
         for path in ROOT.glob("*.html"):
@@ -128,7 +128,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_crisis_page_is_precached_for_offline_fallback(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        for resource in ('"/get-help"', '"/offline.html"', '"/site.css"', '"/site.js"'):
+        for resource in ('"/get-help.html"', '"/offline.html"', '"/site.css"', '"/site.js"'):
             self.assertIn(resource, worker)
         self.assertTrue((ROOT / "offline.html").is_file())
 

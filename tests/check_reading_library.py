@@ -5,8 +5,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
-FAITH = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
-SCRIPT = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
+FAITH_HTML = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
+ALL_READING_HTML = HTML + FAITH_HTML
 
 
 class ReadingLibraryChecks(unittest.TestCase):
@@ -17,7 +17,8 @@ class ReadingLibraryChecks(unittest.TestCase):
             "novels-and-classics", "github-shelves", "licensing",
         ):
             with self.subTest(anchor=anchor):
-                self.assertIn(f'id="{anchor}"', HTML + FAITH)
+                source = FAITH_HTML if anchor in ("scripture-shelf", "faith-wisdom") else HTML
+                self.assertIn(f'id="{anchor}"', source)
 
     def test_original_resources_and_reuse_rules_remain(self):
         for phrase in (
@@ -26,7 +27,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             "World English Bible", "Dhammapada", "Our reuse checklist", "Never bypass DRM",
         ):
             with self.subTest(phrase=phrase):
-                self.assertIn(phrase, HTML + FAITH)
+                self.assertIn(phrase, ALL_READING_HTML)
 
     def test_existing_hero_and_credit_remain(self):
         self.assertIn("assets/reading-library-book-still-life.webp", HTML)
@@ -49,17 +50,17 @@ class ReadingLibraryChecks(unittest.TestCase):
         ):
             with self.subTest(marker=marker):
                 self.assertIn(f'id="{marker}"', HTML)
-        self.assertIn('fetch(url,{cache:"no-cache"})', SCRIPT)
-        self.assertIn('data/library.json', SCRIPT)
+        self.assertIn('fetch(url,{cache:"no-cache"})', HTML)
+        self.assertIn('data/library.json', HTML)
         self.assertIn("For reflection and cultural reading, not as treatment.", HTML)
 
     def test_format_navigation_has_seven_clear_resource_categories(self):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
             with self.subTest(kind=kind):
                 self.assertIn(f'data-content-type="{kind}"', HTML)
-                self.assertIn(f'data-content-type-link="{kind}"', HTML + SCRIPT)
-        self.assertIn("selectedContentType", SCRIPT)
-        self.assertIn("kindLabels", SCRIPT)
+                self.assertIn(f'data-content-type-link="{kind}"', HTML)
+        self.assertIn("selectedContentType", HTML)
+        self.assertIn("kindLabels", HTML)
 
     def test_header_is_opaque_and_support_contacts_are_grouped(self):
         self.assertIn("background:var(--paper)!important", HTML)
@@ -77,6 +78,11 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_focused_skip_link_uses_own_topbar_row(self):
         self.assertIn(".skip-link:focus{position:relative;left:auto;top:auto;display:inline-flex;flex-basis:100%;width:max-content;margin-bottom:4px}", HTML)
+
+    def test_start_here_entry_point_and_first_party_filter_script(self):
+        self.assertIn('id="start-here-title"', HTML)
+        self.assertIn('src="/js/reading-library.js"', HTML)
+        self.assertIn('href="/faith-and-wisdom"', HTML)
 
     def test_internal_fragment_links_resolve(self):
         ids = set(re.findall(r'\bid="([^"]+)"', HTML))

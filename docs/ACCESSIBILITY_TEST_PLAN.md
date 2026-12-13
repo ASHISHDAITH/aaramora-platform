@@ -1,55 +1,72 @@
-# Accessibility test plan
+# AARAMORA accessibility test plan
 
-Target: WCAG 2.2 AA. Automated checks are a starting point, not evidence of a completed accessibility audit.
+Target: WCAG 2.2 AA. This checklist is a test plan, not a claim that a formal audit has passed.
 
 ## Browser matrix
 
-Run all active pages at:
-- 320 × 800, Day mode
-- 320 × 800, Tonight mode
-- 1280 × 900, Day mode
-- 1280 × 900, Tonight mode
+Run current Chromium and Firefox desktop; include Safari/iOS and Chrome/Android for the human review. Test 320 CSS px and 1280 CSS px. Repeat each route in Day and Tonight themes.
 
-Check no horizontal clipping, 200% zoom reflow, skip link visibility, meaningful landmarks, one page-level H1, keyboard-only navigation, Escape-to-close menu, visible focus, sticky-header focus offset, 44 × 44 CSS pixel targets where practical, accordion/filter/timer/form keyboard use, live-region announcements, correct Hindi/Marathi language metadata, image dimensions and alternative text, accurate video captions, forced-colors mode, prefers-contrast and reduced motion.
+## Pages and states
 
-## Playwright and axe outline
+- [ ] Home, Get Help, Understand, Tools, Check-ins, Relationships, Reading Library, Yoga & Breath, Gentle Activities, Access Map, Trust and Privacy.
+- [ ] Draft pages remain noindex and are clearly labelled Draft.
+- [ ] Navigation collapsed and expanded at 320px.
+- [ ] Every native details/summary guide closed and open.
+- [ ] Relationship glossary search: match, no match, clear.
+- [ ] Reading catalogue: JavaScript enabled and disabled, filter results and empty state.
+- [ ] Safety Plan: all fields blank, partial fields, copy, download, print and cancel/confirm clear.
+- [ ] Gentle Activities: timer start/pause/reset and thought field refresh/leave behaviour.
+- [ ] Offline banner online/offline; Get Help and Tools served from the service-worker cache.
 
-The repository does not currently include Playwright or axe. Add them as development-only dependencies only after approving that tooling change:
+## Keyboard and screen reader
 
-```sh
-npm install --save-dev @playwright/test @axe-core/playwright
-npx playwright install chromium
-```
+- [ ] Tab order follows the visual reading order.
+- [ ] Skip link is first and moves focus to the main content.
+- [ ] Focus remains visible on all controls in both themes.
+- [ ] Menus open/close with keyboard; Escape closes the mobile menu.
+- [ ] Tables use caption/headers and are scrollable without trapping focus.
+- [ ] Copy, filter and timer status messages use an appropriate live region.
+- [ ] Forms have programmatic labels and instructions.
+- [ ] Test with NVDA + Firefox/Chrome, VoiceOver + Safari and TalkBack + Chrome.
+- [ ] All meaningful images have useful alt text; decorative SVGs are hidden from assistive technology.
+- [ ] Video has captions and a transcript where speech is present.
 
-Example outline to adapt after the test harness is installed:
+## Visual and interaction checks
 
-```js
-import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+- [ ] No horizontal scrolling at 320 CSS px in either theme.
+- [ ] Text remains usable at 200% and 400% zoom.
+- [ ] Minimum 44×44 CSS px interactive targets where feasible.
+- [ ] Text contrast 4.5:1 normal and 3:1 large.
+- [ ] Forced-colors mode preserves visible boundaries and focus.
+- [ ] `prefers-contrast: more` increases clarity without hiding content.
+- [ ] `prefers-reduced-motion: reduce` removes nonessential transitions and smooth scrolling.
+- [ ] No layout shift from images or font loading.
+- [ ] No auto-playing sound, flashing or required motion.
+- [ ] Crisis numbers remain readable and tappable without JavaScript.
 
-const routes = ["/", "/get-help", "/wellbeing", "/tools", "/relationships",
-  "/reading-library", "/yoga-and-breath", "/gentle-activities",
-  "/access-map", "/trust", "/privacy"];
-const sizes = [{ width: 320, height: 800 }, { width: 1280, height: 900 }];
+## Self-hosted font handoff
 
-for (const size of sizes) {
-  for (const theme of ["day", "tonight"]) {
-    for (const route of routes) {
-      test("accessibility: " + route + " " + size.width + " " + theme, async ({ page }) => {
-        await page.setViewportSize(size);
-        await page.goto(route);
-        if (theme === "tonight") await page.locator("#tonight-toggle").click();
-        await expect(page.locator("main h1")).toHaveCount(1);
-        const results = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-          .analyze();
-        expect(results.violations).toEqual([]);
-      });
-    }
-  }
+The live source currently uses system fonts and has no WOFF2 bundle. Do not add a remote font service. After checking the licences and downloading the official WOFF2 files, place the chosen static files under `assets/fonts/` and add a local `@font-face` declaration, for example:
+
+```css
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/assets/fonts/atkinson-hyperlegible-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/assets/fonts/atkinson-hyperlegible-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
 }
 ```
 
-Adapt the outline to the rendered page structure before treating it as runnable. Review axe findings manually. Automated checks cannot judge clinical accuracy, safety, correct focus order or whether language is understandable under distress.
+Download the regular and bold WOFF2 static files from the official Atkinson Hyperlegible project/release. Confirm the included licence and retain its notice. Fraunces or Source Serif can be considered separately for headings; do not substitute font files from an unverified mirror.
 
-Record browser, assistive technology, page, date, findings and retest results in the Trust Ledger. Keep clinical/safeguarding approval separate from accessibility approval.
+## Deployment cache note
+
+The service worker cache key is `aaramora-support-v4` in `service-worker.js`. Increment the trailing version (`v5`, `v6`, and so on) whenever cached core content or asset paths change. The activation handler removes older `aaramora-` caches.

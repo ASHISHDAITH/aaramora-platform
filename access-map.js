@@ -9,11 +9,10 @@ const p=document.createElement("p");
 p.textContent=[f.area,f.address].filter(Boolean).join(" \u00b7 ");
 const a=document.createElement("a");a.href=f.map||"#";a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open location map";
 card.append(h,p,a);facilities.append(card);});
-const search=document.getElementById("service-search"),area=document.getElementById("area-filter"),type=document.getElementById("type-filter"),count=document.getElementById("service-count"),chips=[...document.querySelectorAll("[data-type-chip]")];
+const search=document.getElementById("service-search"),area=document.getElementById("area-filter"),type=document.getElementById("type-filter"),count=document.getElementById("service-count");
 [...new Set((data.facilities||[]).map(f=>f.area).filter(Boolean))].sort().forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;area.append(o);});
 function render(){
 const q=(search.value||"").toLowerCase(),ar=area.value,ty=type.value;
-chips.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.typeChip===ty)));
 const rows=(data.services||[]).filter(s=>{
 const text=[s.service,s.facility,s.category,s.area,s.note].filter(Boolean).join(" ").toLowerCase();
 return(!q||text.includes(q))&&(!ar||s.area===ar)&&(!ty||s.type===ty);});
@@ -32,12 +31,9 @@ if(s.officialSourceUrl){
 const src=document.createElement("a");src.href=s.officialSourceUrl;src.target="_blank";src.rel="noopener noreferrer";src.textContent="Official service page";actions.append(src);}
 if(s.mapUrl){
 const ml=document.createElement("a");ml.href=s.mapUrl;ml.target="_blank";ml.rel="noopener noreferrer";ml.textContent="Map";actions.append(ml);}
-const verifiedDetails=document.createDocumentFragment();
-const optionalFields=[["Phone",s.phone],["OPD hours",s.opdHours],["Cost",s.cost],["Languages",s.languages]];
-// TODO: Populate optional contact and access fields only after checking each provider’s current official information.
-optionalFields.forEach(([label,value])=>{if(!value||!String(value).trim())return;const detail=document.createElement("p");detail.className="service-meta";const strong=document.createElement("strong");strong.textContent=label+": ";detail.append(strong,document.createTextNode(String(value)));verifiedDetails.append(detail);});
-card.append(meta,h,note,loc,verifiedDetails,actions);services.append(card);});
+const extras=[["Phone",s.phone],["OPD hours",s.opdHours],["Cost",s.cost],["Languages",Array.isArray(s.languages)?s.languages.join(", "):s.languages]].filter(([,value])=>String(value||"").trim());
+if(extras.length){const dl=document.createElement("dl");dl.className="service-extra-meta";extras.forEach(([label,value])=>{const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;row.append(dt,dd);dl.append(row);});card.append(dl);}
+card.append(meta,h,note,loc,actions);services.append(card);});
 if(!rows.length){const msg=document.createElement("p");msg.className="filter-empty";msg.textContent="No service matches those filters. Try removing a filter.";services.append(msg);}}
 [search,area,type].forEach(el=>{el.addEventListener("input",render);el.addEventListener("change",render);});
-chips.forEach(button=>button.addEventListener("click",()=>{type.value=button.dataset.typeChip||"";render();}));
 render();}).catch(()=>{if(services)services.textContent="The service directory could not be loaded. For immediate mental-health support call 14416, or 112 in an emergency.";});})();

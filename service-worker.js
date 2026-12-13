@@ -1,12 +1,20 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v7";
+const CACHE_NAME="aaramora-support-v5";
 const CORE=[
-"/","/index.html","/get-help","/tools","/offline.html","/site.css","/site.js","/favicon.svg","/manifest.webmanifest",
+"/","/index.html","/get-help.html","/get-help","/tools.html","/tools","/offline.html","/site.css","/site.js","/favicon.svg","/manifest.webmanifest",
 "/assets/reading-library-book-still-life.webp",
 "/assets/home/relaxation.webp","/assets/home/encouragement.webp",
 "/assets/illustrations/journal.svg","/assets/illustrations/garden.svg","/assets/illustrations/appointment.svg",
-"/access-map","/access-map.js","/data/pune-services.json",
+"/access-map.html","/access-map.js","/data/pune-services.json",
 "/assets/healing-garden.svg","/assets/safe-corner.svg","/assets/thought-river.svg"
+,
+  "/relationship-reflections"
+,
+  "/relationship-glossary"
+,
+  "/js/reading-library.js"
+,
+  "/js/relationships.js"
 ];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME)

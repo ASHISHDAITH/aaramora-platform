@@ -6,9 +6,7 @@ from scripts.check_library_links import request_url
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
-FAITH = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
-SCRIPT = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
-CSS = (ROOT / "site.css").read_text(encoding="utf-8")
+FAITH_HTML = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
 DATA = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "data" / "library.schema.json").read_text(encoding="utf-8"))
 
@@ -80,7 +78,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
         for marker in ("catalogue-language", "catalogue-tradition", "catalogue-access", "catalogue-rights", "catalogue-level", "catalogue-format", "catalogue-results"):
             with self.subTest(marker=marker):
                 self.assertIn(f'id="{marker}"', HTML)
-        self.assertIn("data/library.json", SCRIPT)
+        self.assertIn("data/library.json", HTML)
 
  
     def test_individual_edition_records_cover_specific_languages(self):
@@ -158,8 +156,8 @@ class MultilingualCatalogueTests(unittest.TestCase):
                     self.assertEqual(native_title, records[record_id]["titleNative"])
                     self.assertIn("titleDisplaySuffix", records[record_id])
         self.assertEqual("rtl", records["ur-diwan-e-ghalib-wikisource"]["titleDirection"])
-        self.assertIn("titleLanguage", SCRIPT)
-        self.assertIn('aria-label="Open official source for ', HTML + SCRIPT)
+        self.assertIn("titleLanguage", HTML)
+        self.assertIn('aria-label="Open official source for ', HTML)
 
 
     def test_language_aliases_allow_canonical_and_variant_names_to_match(self):
@@ -226,23 +224,23 @@ class MultilingualCatalogueTests(unittest.TestCase):
                        'data-content-type="article"', 'data-content-type="blog"',
                        'data-content-type="image"', 'selectedContentType'):
             with self.subTest(marker=marker):
-                self.assertIn(marker, HTML + SCRIPT)
-        self.assertIn('record.contentTypes||[]', SCRIPT)
+                self.assertIn(marker, HTML)
+        self.assertIn('record.contentTypes||[]', HTML)
         self.assertIn('data-content-type-link="book"', HTML)
         self.assertIn('data-content-type-link="image"', HTML)
         self.assertIn('data-content-type-link="audio"', HTML)
         self.assertIn('data-content-type-link="audio"', HTML)
 
     def test_forced_colors_and_minimum_link_targets_are_present(self):
-        self.assertIn("@media(forced-colors:active)", CSS)
+        self.assertIn("@media(forced-colors:active)", HTML)
         self.assertIn(".top .wrap a,.navlinks a{display:inline-flex;align-items:center;min-height:32px}", HTML)
-        self.assertIn("Language coverage source ", HTML + SCRIPT)
+        self.assertIn('aria-label="Language coverage source ', HTML)
 
 
     def test_language_alias_filter_uses_loaded_catalogue_map(self):
-        self.assertIn("let languageAliasesMap = {}", SCRIPT)
-        self.assertIn("languageAliasesMap = data.languageAliases || {}", SCRIPT)
-        self.assertIn("const aliases = languageAliasesMap", SCRIPT)
+        self.assertIn("let languageAliasesMap = {}", HTML)
+        self.assertIn("languageAliasesMap = data.languageAliases || {}", HTML)
+        self.assertIn("const aliases = languageAliasesMap", HTML)
         self.assertNotIn("const aliases = data.languageAliases || {}", HTML)
 
     def test_keyboard_focus_scroll_padding_clears_sticky_header(self):
@@ -251,7 +249,8 @@ class MultilingualCatalogueTests(unittest.TestCase):
     def test_no_original_section_removed(self):
         for anchor in ("free-downloads", "scripture-shelf", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "faith-wisdom", "novels-and-classics", "github-shelves", "licensing"):
             with self.subTest(anchor=anchor):
-                self.assertIn(f'id="{anchor}"', HTML + FAITH)
+                source = FAITH_HTML if anchor in ("scripture-shelf", "faith-wisdom") else HTML
+                self.assertIn(f'id="{anchor}"', source)
         self.assertIn("OpenStax", HTML)
         self.assertIn("Attachment in Adulthood", HTML)
         self.assertIn("Our reuse checklist", HTML)

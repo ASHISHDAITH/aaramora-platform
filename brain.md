@@ -479,3 +479,13 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - The Node site checker now includes all three noindex draft pages and separately audits `404.html` and `offline.html`.
 - Latest checked head: `cda7b547cbd63a0303e73e1c626c269521cbfc22`; content/safety CI passed (122 tests), retrieval CI passed (6 tests), site invariant workflow passed.
 - These CI results do not mean visual, browser, screen-reader, clinical, safeguarding or production deployment checks are complete.
+
+
+## Relationships split and PR conflict resolution · 14 December 2026
+
+- Rebased the site-completion work on the current `main` after PR #32 was merged. Kept newer main versions of shared safety, privacy, provider-data, homepage, offline and security files instead of replacing them with older branch snapshots.
+- Split Relationship Corner into Safety First (`relationships.html`), Reflections (`relationship-reflections.html`) and the searchable Glossary (`relationship-glossary.html`). All 40 glossary terms and nine relationship guides remain present with pending review status.
+- Added first-party relationship and Reading Library scripts, a Start Here list, and source/review links.
+- Added the missing review notes, Trust Ledger entries, sitemap routes, public-site invariant checker and CI integration.
+- Merged non-conflicting CSS additions into the current main stylesheet; retained current main rules where selectors already existed.
+- This is a review-branch change only. Clinical, safeguarding, browser, screen-reader and human review remain pending. No production deployment is claimed.
