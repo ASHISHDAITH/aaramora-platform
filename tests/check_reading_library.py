@@ -5,6 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+SCRIPT = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 
 
 class ReadingLibraryChecks(unittest.TestCase):
@@ -47,17 +48,17 @@ class ReadingLibraryChecks(unittest.TestCase):
         ):
             with self.subTest(marker=marker):
                 self.assertIn(f'id="{marker}"', HTML)
-        self.assertIn('fetch(url,{cache:"no-cache"})', HTML)
-        self.assertIn('data/library.json', HTML)
+        self.assertIn('fetch(url,{cache:"no-cache"})', SCRIPT)
+        self.assertIn('data/library.json', SCRIPT)
         self.assertIn("For reflection and cultural reading, not as treatment.", HTML)
 
     def test_format_navigation_has_seven_clear_resource_categories(self):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
             with self.subTest(kind=kind):
                 self.assertIn(f'data-content-type="{kind}"', HTML)
-                self.assertIn(f'data-content-type-link="{kind}"', HTML)
-        self.assertIn("selectedContentType", HTML)
-        self.assertIn("kindLabels", HTML)
+                self.assertIn(f'data-content-type-link="{kind}"', HTML + SCRIPT)
+        self.assertIn("selectedContentType", SCRIPT)
+        self.assertIn("kindLabels", SCRIPT)
 
     def test_header_is_opaque_and_support_contacts_are_grouped(self):
         self.assertIn("background:var(--paper)!important", HTML)
