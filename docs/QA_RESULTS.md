@@ -303,3 +303,13 @@ This is an additive quality release. No original page, relationship concept, rea
 - Manual browser/device review, keyboard-only and human screen-reader review, 200%/400% zoom, full mobile/desktop visual checks, formal WCAG 2.2 AA review, production CSP verification, named clinical/safeguarding/yoga/native-language review remain outstanding.
 - No production deployment was included or verified for this branch. Do not describe this branch as live.
 - The shared-partial build migration (`src/partials/` + `build.mjs` + `dist/`) remains incomplete because that structure was absent from the checked repository and no matching local source bundle was supplied. The current root-level static source remains authoritative in this branch.
+
+
+## All-page crisis-route and draft-indexing verification · 13 December 2026
+
+- Tested branch head: `cda7b547cbd63a0303e73e1c626c269521cbfc22`.
+- Content checks [run 49141343232](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/49141343232): **success**. Website/content/safety suite: **122 tests passed**; retrieval suite: **6 tests passed**; approved-only empty index build and Reading Library catalogue validation passed.
+- Site invariant workflow [run 49141343238](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/49141343238): **success**. It checks 17 main and draft pages plus the 404 and offline utility pages.
+- The checker now requires both tappable `tel:14416` and `tel:112` crisis routes, title, canonical and one H1 on main/draft pages; it requires noindex for the three draft routes, review notes on the core guide pages, a main skip target, and the banned-phrase/empty-mailto scan.
+- Corrected the support strips on About, Trust, Privacy, Research, Community and Offline so both contact routes are clickable. Women's Health, Research and Community remain noindex.
+- Manual device/browser, formal WCAG 2.2 AA, clinical, safeguarding, native-language and production-deployment reviews remain pending. CI is not a substitute for those reviews.
