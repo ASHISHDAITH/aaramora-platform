@@ -76,6 +76,7 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
     def test_relationship_corner_and_original_reading_shelves_remain(self):
         relationships = self.read("relationships.html")
         glossary = self.read("relationship-glossary.html")
+        glossary = self.read("relationship-glossary.html")
         library = self.read("reading-library.html")
         faith = self.read("faith-and-wisdom.html")
         self.assertIn("safety-form", relationships)
