@@ -27,6 +27,14 @@ jobs:
         run: python -m unittest discover -s tests -p 'check_*.py' -v
       - name: Run public-site structure and copy checks
         run: node scripts/check-public-site.js
+      - name: Check first-party JavaScript syntax
+        run: |
+          node --check site.js
+          node --check access-map.js
+          node --check js/check-ins.js
+          node --check js/reading-library.js
+          node --check js/relationships.js
+          node --check scripts/check-public-site.js
       - name: Build the empty approved-only retrieval index (no model calls)
         run: python scripts/build_reviewed_corpus.py --output /tmp/aaramora-rag-approved-index.json
       - name: Check local lexical retrieval (no model/network calls)
