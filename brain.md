@@ -398,3 +398,17 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - GitHub Actions run 998 for PR #28 completed successfully: website content and safety checks, approved-only retrieval-index build, local lexical retrieval checks, and reading-library catalogue validation all passed.
 - PR #28 remains open for review; the test correction has not been merged. It changes tests only and does not require a new production deployment.
 - Visual browser review at desktop/tablet/mobile, keyboard-only checks, and manual screen-reader/zoom review remain separate open quality gates. Do not claim WCAG 2.2 AA certification.
+
+
+## Calm-first visitor experience · 13 December 2026
+
+A focused first-visit improvement was prepared on `feat/calm-first-visit-experience`.
+
+- The homepage exposes the existing approved national human-support routes in a top support ribbon before the sticky header: Tele-MANAS 14416 and Emergency 112. The existing help section and service details remain in place.
+- The primary three-pathway journey now appears immediately after its heading. Optional pause/encouragement photo cards have moved below those primary choices, reducing competition at the first decision point without removing content.
+- The pathway introduction explicitly states: "Every option is optional. No account is needed."
+- The optional pause heading and description use direct language and make skipping clear.
+- Day/Tonight appearance choice is remembered on the visitor's device under the non-personal local-storage key `aaramora-theme`. Only `day` or `tonight` is stored. Form entries, safety-plan text, appointment notes and relationship reflections remain unpersisted and are never written to this preference.
+- Privacy and Trust pages disclose the appearance preference. The shared static architecture, existing routes, crisis wording, content, images, and no-account model remain.
+- Tests were updated to verify support-route placement, primary-choice order, optionality, and the narrow theme-preference storage boundary.
+- This branch is for review. Do not deploy until CI and visual checks pass. Manual desktop/mobile, keyboard, screen-reader and zoom reviews remain separate and are not claimed.
