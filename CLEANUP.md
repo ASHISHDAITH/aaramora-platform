@@ -43,3 +43,10 @@ This pass does not invent a second source tree or switch Vercel to a generated `
 - Added Faith and Wisdom to the public sitemap and the Node site invariant check.
 - Reordered Yoga and Breath to put the safety note first, followed by practices and draft transcripts/audio information, then the evidence section.
 - Converted all four Yoga evidence cards into collapsed native `details` disclosures. Evidence remains available without JavaScript.
+
+
+## All-page crisis contact and noindex checker follow-up
+
+- About, Trust, Privacy, Research, Community and Offline now show tappable Tele-MANAS 14416 and Emergency 112 links in their support area.
+- The Node checker covers all 17 main/draft pages and separately checks 404 and offline utility pages for crisis links, titles, landmarks, H1 count and noindex status.
+- Current CI checks on 13 December 2026 passed: 122 content/safety tests, six retrieval tests and the additional site-invariant workflow.
