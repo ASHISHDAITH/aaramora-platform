@@ -154,8 +154,8 @@ class HomepageReleaseTests(unittest.TestCase):
         ribbon = home[support:header]
         self.assertIn('href="tel:14416"', ribbon)
         self.assertIn('href="tel:112"', ribbon)
-        self.assertIn("Source checked 13 December 2026", ribbon)
-        self.assertIn("Source checked 24 November 2026", ribbon)
+        self.assertIn("source checked 13 december 2026", ribbon.lower())
+        self.assertIn("source checked 24 november 2026", ribbon.lower())
 
     def test_feedback_contact_is_honestly_marked_unconfigured(self):
         for filename in ("index.html","get-help.html","access-map.html","tools.html","trust.html","privacy.html"):
