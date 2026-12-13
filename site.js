@@ -44,5 +44,18 @@ if(timerDisplay){
  reset?.addEventListener("click",()=>{if(timerHandle!==null)window.clearInterval(timerHandle);timerHandle=null;secondsLeft=300;updateTimer();if(status)status.textContent="Timer reset.";});
  updateTimer();
 }
+const networkBanner=document.createElement("div");
+networkBanner.className="offline-banner";
+networkBanner.setAttribute("role","status");
+networkBanner.setAttribute("aria-live","polite");
+networkBanner.textContent="Your connection appears to be offline. Cached support pages may still open; external links may need a connection.";
+function syncNetworkBanner(){
+ if(!navigator.onLine){
+  if(!networkBanner.isConnected)document.body.insertBefore(networkBanner,document.body.firstChild);
+ }else if(networkBanner.isConnected){networkBanner.remove();}
+}
+window.addEventListener("offline",syncNetworkBanner);
+window.addEventListener("online",syncNetworkBanner);
+syncNetworkBanner();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));
 })();
