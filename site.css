@@ -738,3 +738,9 @@ body[data-theme="tonight"] .concept-review-note{border-top-color:#48564C;color:#
 body[data-theme="tonight"] .review-register thead th{background:#354238;color:#F6F0E1}body[data-theme="tonight"] .review-register th,body[data-theme="tonight"] .review-register td{border-color:#49564D}
 @media(forced-colors:active){.review-register th,.review-register td,.activity-timer button{border:1px solid CanvasText}.activity-timer button:focus-visible{outline:2px solid Highlight}}
 @media(prefers-contrast:more){.review-register th,.review-register td,.activity-timer button{border-width:2px}.status-pill{border-width:2px}}
+
+/* First-party offline status notice. */
+.offline-banner{position:relative;z-index:20;padding:12px 18px;background:var(--surface);color:var(--ink);border-bottom:2px solid var(--focus);font-size:.95rem;text-align:center}
+body[data-theme="tonight"] .offline-banner{background:#25382F;color:#F7F2E8;border-color:#C4D8CF}
+@media(forced-colors:active){.offline-banner{border:2px solid CanvasText;background:Canvas;color:CanvasText}}
+@media(prefers-contrast:more){.offline-banner{border-bottom-width:3px;font-weight:700}}
