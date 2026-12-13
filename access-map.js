@@ -9,10 +9,11 @@ const p=document.createElement("p");
 p.textContent=[f.area,f.address].filter(Boolean).join(" \u00b7 ");
 const a=document.createElement("a");a.href=f.map||"#";a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open location map";
 card.append(h,p,a);facilities.append(card);});
-const search=document.getElementById("service-search"),area=document.getElementById("area-filter"),type=document.getElementById("type-filter"),count=document.getElementById("service-count");
+const search=document.getElementById("service-search"),area=document.getElementById("area-filter"),type=document.getElementById("type-filter"),count=document.getElementById("service-count"),chips=[...document.querySelectorAll("[data-type-chip]")];
 [...new Set((data.facilities||[]).map(f=>f.area).filter(Boolean))].sort().forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;area.append(o);});
 function render(){
 const q=(search.value||"").toLowerCase(),ar=area.value,ty=type.value;
+chips.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.typeChip===ty)));
 const rows=(data.services||[]).filter(s=>{
 const text=[s.service,s.facility,s.category,s.area,s.note].filter(Boolean).join(" ").toLowerCase();
 return(!q||text.includes(q))&&(!ar||s.area===ar)&&(!ty||s.type===ty);});
@@ -38,4 +39,5 @@ optionalFields.forEach(([label,value])=>{if(!value||!String(value).trim())return
 card.append(meta,h,note,loc,verifiedDetails,actions);services.append(card);});
 if(!rows.length){const msg=document.createElement("p");msg.className="filter-empty";msg.textContent="No service matches those filters. Try removing a filter.";services.append(msg);}}
 [search,area,type].forEach(el=>{el.addEventListener("input",render);el.addEventListener("change",render);});
+chips.forEach(button=>button.addEventListener("click",()=>{type.value=button.dataset.typeChip||"";render();}));
 render();}).catch(()=>{if(services)services.textContent="The service directory could not be loaded. For immediate mental-health support call 14416, or 112 in an emergency.";});})();
