@@ -35,3 +35,11 @@ This pass does not invent a second source tree or switch Vercel to a generated `
 - Complete the full 320px/1280px keyboard, zoom, forced-colors and screen-reader checks in `docs/ACCESSIBILITY_TEST_PLAN.md`.
 - Add WOFF2 assets only after selecting and checking licences for the exact font files. No font assets were fabricated or pulled from a third-party runtime.
 - Perform a full manual check of the CSP against every live page and media route before production deployment.
+
+
+## Follow-up page improvements · 13 December 2026
+
+- Moved the sacred-text and faith/wisdom shelves out of Reading Library into the standalone `faith-and-wisdom.html` page. Reading Library now links to that route rather than duplicating the shelves.
+- Added Faith and Wisdom to the public sitemap and the Node site invariant check.
+- Reordered Yoga and Breath to put the safety note first, followed by practices and draft transcripts/audio information, then the evidence section.
+- Converted all four Yoga evidence cards into collapsed native `details` disclosures. Evidence remains available without JavaScript.
