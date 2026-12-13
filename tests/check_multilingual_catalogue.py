@@ -6,6 +6,7 @@ from scripts.check_library_links import request_url
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+LIBRARY_JS = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 FAITH_HTML = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
 DATA = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "data" / "library.schema.json").read_text(encoding="utf-8"))
@@ -219,17 +220,15 @@ class MultilingualCatalogueTests(unittest.TestCase):
     def test_content_format_filters_exist_and_are_connected_to_records(self):
         for marker in ('id="catalogue-kind-filter"', 'data-content-type="book"',
                        'data-content-type="video"', 'data-content-type="audiobook"',
-                       'data-content-type="audio"',
-                       'data-content-type="audio"',
-                       'data-content-type="article"', 'data-content-type="blog"',
-                       'data-content-type="image"', 'selectedContentType'):
+                       'data-content-type="audio"', 'data-content-type="article"',
+                       'data-content-type="blog"', 'data-content-type="image"',
+                       'data-content-type-link="book"', 'data-content-type-link="image"',
+                       'data-content-type-link="audio"'):
             with self.subTest(marker=marker):
                 self.assertIn(marker, HTML)
-        self.assertIn('record.contentTypes||[]', HTML)
-        self.assertIn('data-content-type-link="book"', HTML)
-        self.assertIn('data-content-type-link="image"', HTML)
-        self.assertIn('data-content-type-link="audio"', HTML)
-        self.assertIn('data-content-type-link="audio"', HTML)
+        for marker in ("selectedContentType", "record.contentTypes||[]"):
+            with self.subTest(controller_marker=marker):
+                self.assertIn(marker, LIBRARY_JS)
 
     def test_forced_colors_and_minimum_link_targets_are_present(self):
         self.assertIn("@media(forced-colors:active)", HTML)
@@ -238,10 +237,10 @@ class MultilingualCatalogueTests(unittest.TestCase):
 
 
     def test_language_alias_filter_uses_loaded_catalogue_map(self):
-        self.assertIn("let languageAliasesMap = {}", HTML)
-        self.assertIn("languageAliasesMap = data.languageAliases || {}", HTML)
-        self.assertIn("const aliases = languageAliasesMap", HTML)
-        self.assertNotIn("const aliases = data.languageAliases || {}", HTML)
+        self.assertIn("let languageAliasesMap = {}", LIBRARY_JS)
+        self.assertIn("languageAliasesMap = data.languageAliases || {}", LIBRARY_JS)
+        self.assertIn("const aliases = languageAliasesMap", LIBRARY_JS)
+        self.assertNotIn("const aliases = data.languageAliases || {}", LIBRARY_JS)
 
     def test_keyboard_focus_scroll_padding_clears_sticky_header(self):
         self.assertIn("scroll-padding-top:180px", HTML)
