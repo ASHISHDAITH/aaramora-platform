@@ -151,13 +151,11 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_find_a_person_pathway_opens_the_pune_access_map(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        match = re.search(
-            r'<a class="step-path step-path--find" href="access-map\\.html"[^>]*>(.*?)</a>',
-            home,
-            re.DOTALL,
+        anchor_start = home.index(
+            '<a class="step-path step-path--find" href="access-map.html"'
         )
-        self.assertIsNotNone(match, "Find a person pathway must link to the Pune Access Map")
-        pathway = match.group(1)
+        anchor_end = home.index("</a>", anchor_start)
+        pathway = home[anchor_start:anchor_end]
         self.assertIn("Find a person", pathway)
         self.assertIn("25 Pune service listings", pathway)
 
