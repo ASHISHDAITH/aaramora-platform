@@ -2,6 +2,7 @@ from pathlib import Path
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 PAGE=(ROOT/"relationships.html").read_text(encoding="utf-8")
+GLOSSARY=(ROOT/"relationship-glossary.html").read_text(encoding="utf-8")
 class RelationshipSupportTests(unittest.TestCase):
     def test_relationship_resource_page_is_preserved(self):
         self.assertTrue((ROOT/"relationships.html").is_file())
@@ -24,13 +25,13 @@ class RelationshipSupportTests(unittest.TestCase):
 
     def test_relationship_guides_are_collapsed_accordions_with_review_status(self):
         self.assertEqual(9,PAGE.count('class="guide guide-accordion"'))
-        self.assertEqual(9,PAGE.count('class="guide-review-note"'))
+        self.assertEqual(9,GLOSSARY.count('class="guide-review-note"'))
         self.assertIn("Clinical and safeguarding review: pending",PAGE)
         self.assertIn("Next source check: 24 December 2026",PAGE)
 
     def test_all_40_glossary_terms_remain_native_accordions_with_review_status(self):
-        self.assertEqual(40,PAGE.count('class="concept-item"'))
-        self.assertEqual(40,PAGE.count('class="concept-review-note"'))
+        self.assertEqual(40,GLOSSARY.count('class="concept-item"'))
+        self.assertEqual(40,GLOSSARY.count('class="concept-review-note"'))
         self.assertIn("Clinical and safeguarding review: pending",PAGE)
         self.assertIn("Next source check: 24 December 2026",PAGE)
 if __name__=="__main__":
