@@ -703,3 +703,26 @@ body.home-page[data-theme="tonight"] .done-today a{color:#9DC4A2}
 .guide-review-note a{text-underline-offset:3px}
 body[data-theme="tonight"] .guide-review-note{border-top-color:#48564C;color:#C0BAB0}
 body[data-theme="tonight"] .guide-accordion>summary:after{color:#C8DFCC}
+
+
+/* Native Understand guide accordions. */
+.condition-accordion{min-width:0;scroll-margin-top:104px}
+.condition-accordion>summary{position:relative;display:grid;gap:4px;list-style:none;cursor:pointer;padding:17px 48px 17px 19px;border:1px solid var(--line);border-radius:18px;background:#FFFEFA}
+.condition-accordion>summary::-webkit-details-marker{display:none}
+.condition-accordion>summary:after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.35rem;color:#688071}
+.condition-accordion[open]>summary{border-radius:18px 18px 0 0;border-bottom:0}
+.condition-accordion[open]>summary:after{content:"−"}
+.condition-accordion-title{font:500 1.35rem/1.2 Georgia,serif;color:#29483A}
+.condition-accordion-cue{font-size:0}
+.condition-accordion>.condition-card{margin:0;border-radius:0 0 18px 18px}
+.guide-review-note{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.78rem;line-height:1.5;color:var(--muted)}
+.guide-review-note a{text-underline-offset:3px}
+.urgent-support-link,.help-first-step{margin:12px 0 18px;padding:12px 15px;border-left:3px solid var(--forest);border-radius:0 12px 12px 0;background:#EAF0E7;color:#40584A;font-size:.9rem}
+.footer-feedback-note{display:inline-block;color:var(--muted);font-size:.82rem}
+body[data-theme="tonight"] .condition-accordion>summary{background:#27372F;border-color:#49564D;color:#F6F0E1}
+body[data-theme="tonight"] .condition-accordion-title{color:#F3EBD9}
+body[data-theme="tonight"] .condition-accordion>summary:after{color:#C8DFCC}
+body[data-theme="tonight"] .guide-review-note{border-top-color:#48564C;color:#C0BAB0}
+body[data-theme="tonight"] .urgent-support-link,
+body[data-theme="tonight"] .help-first-step{background:#27372F;border-color:#90B19A;color:#E3EBDC}
+@media(prefers-reduced-motion:reduce){.condition-accordion>summary:after{transform:none}}
