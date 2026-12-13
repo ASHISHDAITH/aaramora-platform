@@ -4,7 +4,7 @@
   "sourceCheckedAt": "2026-11-24",
   "serviceCount": 25,
   "facilityCount": 10,
-  "verificationNote": "These are 25 service listings transcribed from official government or provider pages. They are not a ranking or endorsement. AARAMORA has not independently confirmed today's appointment capacity, fees, wait times, walk-in access, clinical quality or eligibility. Confirm those details directly with the provider before travelling. AFMC's public page does not establish civilian eligibility. No local crisis telephone numbers are published in this directory.",
+  "verificationNote": "These are 25 service listings transcribed from official government or provider pages. They are not a ranking or endorsement. AARAMORA has not independently confirmed today's appointment capacity, fees, wait times, walk-in access, clinical quality or eligibility. Confirm those details directly with the provider before travelling. AFMC's public page does not establish civilian eligibility. No local crisis telephone numbers are published in this directory. Phone numbers, OPD hours, cost and language details remain blank unless confirmed directly by the provider.",
   "facilities": [
     {
       "id": "rmh",
@@ -101,7 +101,11 @@
       "officialSourceUrl": "https://pune.gov.in/en/public-utility/regional-mental-hospital/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Regional%20Mental%20Hospital%20Pune%20Vishrantwadi%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-02",
@@ -116,7 +120,11 @@
       "officialSourceUrl": "https://bjgmcpune.com/department-of-psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=BJ%20Government%20Medical%20College%20%C2%B7%20Sassoon%20General%20Hospitals%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-03",
@@ -131,7 +139,11 @@
       "officialSourceUrl": "https://bjgmcpune.com/department-of-psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=BJ%20Government%20Medical%20College%20%C2%B7%20Sassoon%20General%20Hospitals%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-04",
@@ -146,7 +158,11 @@
       "officialSourceUrl": "https://bjgmcpune.com/department-of-psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=BJ%20Government%20Medical%20College%20%C2%B7%20Sassoon%20General%20Hospitals%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-05",
@@ -161,7 +177,11 @@
       "officialSourceUrl": "https://bjgmcpune.com/department-of-psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=BJ%20Government%20Medical%20College%20%C2%B7%20Sassoon%20General%20Hospitals%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-06",
@@ -176,7 +196,11 @@
       "officialSourceUrl": "https://bjgmcpune.com/department-of-psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=BJ%20Government%20Medical%20College%20%C2%B7%20Sassoon%20General%20Hospitals%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-07",
@@ -191,7 +215,11 @@
       "officialSourceUrl": "https://bjgmcpune.com/department-of-psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=BJ%20Government%20Medical%20College%20%C2%B7%20Sassoon%20General%20Hospitals%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-08",
@@ -206,7 +234,11 @@
       "officialSourceUrl": "https://bjgmcpune.com/department-of-psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=BJ%20Government%20Medical%20College%20%C2%B7%20Sassoon%20General%20Hospitals%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-09",
@@ -221,7 +253,11 @@
       "officialSourceUrl": "https://bjgmcpune.com/department-of-psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=BJ%20Government%20Medical%20College%20%C2%B7%20Sassoon%20General%20Hospitals%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-10",
@@ -236,7 +272,11 @@
       "officialSourceUrl": "https://medical.dpu.edu.in/psychiatry-services-offered.aspx",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20D.%20Y.%20Patil%20Medical%20College%2C%20Hospital%20%26%20Research%20Centre%20Pimpri%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-11",
@@ -251,7 +291,11 @@
       "officialSourceUrl": "https://medical.dpu.edu.in/psychiatry-services-offered.aspx",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20D.%20Y.%20Patil%20Medical%20College%2C%20Hospital%20%26%20Research%20Centre%20Pimpri%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-12",
@@ -266,7 +310,11 @@
       "officialSourceUrl": "https://medical.dpu.edu.in/psychiatry-services-offered.aspx",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20D.%20Y.%20Patil%20Medical%20College%2C%20Hospital%20%26%20Research%20Centre%20Pimpri%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-13",
@@ -281,7 +329,11 @@
       "officialSourceUrl": "https://medical.dpu.edu.in/psychiatry-services-offered.aspx",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20D.%20Y.%20Patil%20Medical%20College%2C%20Hospital%20%26%20Research%20Centre%20Pimpri%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-14",
@@ -296,7 +348,11 @@
       "officialSourceUrl": "https://medical.dpu.edu.in/psychiatry-services-offered.aspx",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dr.%20D.%20Y.%20Patil%20Medical%20College%2C%20Hospital%20%26%20Research%20Centre%20Pimpri%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-15",
@@ -311,7 +367,11 @@
       "officialSourceUrl": "https://afmc.nic.in/Psychiatry",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Armed%20Forces%20Medical%20College%20%C2%B7%20Department%20of%20Psychiatry%20Wanowrie%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-16",
@@ -326,7 +386,11 @@
       "officialSourceUrl": "https://afmc.nic.in/Psychiatry",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Armed%20Forces%20Medical%20College%20%C2%B7%20Department%20of%20Psychiatry%20Wanowrie%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-17",
@@ -341,7 +405,11 @@
       "officialSourceUrl": "https://afmc.nic.in/Psychiatry",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Armed%20Forces%20Medical%20College%20%C2%B7%20Department%20of%20Psychiatry%20Wanowrie%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-18",
@@ -356,7 +424,11 @@
       "officialSourceUrl": "https://afmc.nic.in/Psychiatry",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Armed%20Forces%20Medical%20College%20%C2%B7%20Department%20of%20Psychiatry%20Wanowrie%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-19",
@@ -371,7 +443,11 @@
       "officialSourceUrl": "https://www.kemhospitalpune.org/specialities/psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=KEM%20Hospital%20Pune%20%C2%B7%20Psychiatry%20Unit%20Rasta%20Peth%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-20",
@@ -386,7 +462,11 @@
       "officialSourceUrl": "https://www.kemhospitalpune.org/specialities/psychiatry/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=KEM%20Hospital%20Pune%20%C2%B7%20Psychiatry%20Unit%20Rasta%20Peth%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-21",
@@ -401,7 +481,11 @@
       "officialSourceUrl": "https://www.jehangirhospital.com/psychiatry-sp/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jehangir%20Hospital%20%C2%B7%20Psychiatry%20Unit%20Pune%20Station%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-22",
@@ -416,7 +500,11 @@
       "officialSourceUrl": "https://www.noblehrc.com/department/mental-health",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Noble%20Hospitals%20%C2%B7%20Mental%20Health%20Department%20Hadapsar%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-23",
@@ -431,7 +519,11 @@
       "officialSourceUrl": "https://iphpune.org/counseling-sessions.php",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Institute%20for%20Psychological%20Health%20Pune%20Karvenagar%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-24",
@@ -446,7 +538,11 @@
       "officialSourceUrl": "https://www.unipune.ac.in/university_files/std_health.htm",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Savitribai%20Phule%20Pune%20University%20%C2%B7%20Students%E2%80%99%20Health%20Services%20Ganeshkhind%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     },
     {
       "id": "pune-25",
@@ -461,7 +557,11 @@
       "officialSourceUrl": "https://connectingngo.org/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Connecting%20Trust%20Camp%20Pune%20India",
       "lastSourceCheck": "2026-11-24",
-      "status": "official-page-listed"
+      "status": "official-page-listed",
+      "phone": "",
+      "opdHours": "",
+      "cost": "",
+      "languages": []
     }
   ]
 }

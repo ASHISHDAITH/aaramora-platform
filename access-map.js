@@ -31,6 +31,8 @@ if(s.officialSourceUrl){
 const src=document.createElement("a");src.href=s.officialSourceUrl;src.target="_blank";src.rel="noopener noreferrer";src.textContent="Official service page";actions.append(src);}
 if(s.mapUrl){
 const ml=document.createElement("a");ml.href=s.mapUrl;ml.target="_blank";ml.rel="noopener noreferrer";ml.textContent="Map";actions.append(ml);}
+const extras=[["Phone",s.phone],["OPD hours",s.opdHours],["Cost",s.cost],["Languages",Array.isArray(s.languages)?s.languages.join(", "):s.languages]].filter(([,value])=>String(value||"").trim());
+if(extras.length){const dl=document.createElement("dl");dl.className="service-extra-meta";extras.forEach(([label,value])=>{const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;row.append(dt,dd);dl.append(row);});card.append(dl);}
 card.append(meta,h,note,loc,actions);services.append(card);});
 if(!rows.length){const msg=document.createElement("p");msg.className="filter-empty";msg.textContent="No service matches those filters. Try removing a filter.";services.append(msg);}}
 [search,area,type].forEach(el=>{el.addEventListener("input",render);el.addEventListener("change",render);});
