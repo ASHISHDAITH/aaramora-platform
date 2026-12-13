@@ -16,7 +16,22 @@ class RelationshipSupportTests(unittest.TestCase):
     def test_shared_navigation_has_six_primary_items(self):
         nav=PAGE.split('<nav class="main-nav"',1)[1].split("</nav>",1)[0]
         self.assertEqual(nav.count("<a "),6)
-    def test_support_numbers_have_verification_date(self):
-        self.assertIn("Last verified 24 November 2026",PAGE)
+    def test_support_numbers_have_source_checked_date(self):
+        self.assertIn("Source checked 24 November 2026",PAGE)
+
+    def test_unreviewed_181_reference_is_absent(self):
+        self.assertNotIn("181",PAGE)
+
+    def test_relationship_guides_are_collapsed_accordions_with_review_status(self):
+        self.assertEqual(9,PAGE.count('class="guide guide-accordion"'))
+        self.assertEqual(9,PAGE.count('class="guide-review-note"'))
+        self.assertIn("Clinical and safeguarding review: pending",PAGE)
+        self.assertIn("Next source check: 24 December 2026",PAGE)
+
+    def test_all_40_glossary_terms_remain_native_accordions_with_review_status(self):
+        self.assertEqual(40,PAGE.count('class="concept-item"'))
+        self.assertEqual(40,PAGE.count('class="concept-review-note"'))
+        self.assertIn("Clinical and safeguarding review: pending",PAGE)
+        self.assertIn("Next source check: 24 December 2026",PAGE)
 if __name__=="__main__":
     unittest.main()

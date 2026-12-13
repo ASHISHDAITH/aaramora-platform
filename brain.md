@@ -259,7 +259,7 @@ This is an additive quality release. No original page, relationship concept, rea
 
 ### 1. Current baseline to preserve
 
-The latest reported production release is source commit `7da5fda5c648ac25477684e9996324e472791385`, Vercel deployment `dpl_EwEu3vXSSvSS8J6wQqNEX6JLduxE` (READY), with the stable alias above. GitHub content-check run `45410648378` is reported successful.
+The latest confirmed production deployment before PR #29 is source commit `9a7d8b1` (Vercel deployment `dpl_99qJf9qVyrzBKPBjfFANP44HPUas`, READY) on the stable alias above. PR #29 is merged to main at `27062f8`; the newer calm-first changes were previewed, but no production deployment of `27062f8` is recorded.
 
 Preserve all existing source files and content, including:
 - The static HTML/CSS/JavaScript architecture and existing routes.
@@ -414,7 +414,7 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - Root cause was stale test expectations for the superseded `.pathway-grid`, the previous heading, and three external illustration image paths. The merged homepage intentionally uses `.steps-journey`, the heading `There is no single right place to begin.`, and three inline SVG illustrations.
 - PR #28 updates the regression tests to verify the live structure, the order of homepage photo cards, inline illustrations, and the preserved `wellbeing.html`, `tools.html`, and `access-map.html` destinations.
 - GitHub Actions run 998 for PR #28 completed successfully: website content and safety checks, approved-only retrieval-index build, local lexical retrieval checks, and reading-library catalogue validation all passed.
-- PR #28 remains open for review; the test correction has not been merged. It changes tests only and does not require a new production deployment.
+- PR #28 was merged to main at `36312e6`; its test-only correction did not require a production redeployment.
 - Visual browser review at desktop/tablet/mobile, keyboard-only checks, and manual screen-reader/zoom review remain separate open quality gates. Do not claim WCAG 2.2 AA certification.
 
 
@@ -430,3 +430,20 @@ A focused first-visit improvement was prepared on `feat/calm-first-visit-experie
 - Privacy and Trust pages disclose the appearance preference. The shared static architecture, existing routes, crisis wording, content, images, and no-account model remain.
 - Tests were updated to verify support-route placement, primary-choice order, optionality, and the narrow theme-preference storage boundary.
 - This branch is for review. Do not deploy until CI and visual checks pass. Manual desktop/mobile, keyboard, screen-reader and zoom reviews remain separate and are not claimed.
+
+
+## Crisis information and editorial clarity pass · 13 December 2026
+
+Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
+
+- Tele-MANAS 14416 official DGHS and Tele-MANAS service pages were checked on 13 December 2026. Public support copy states that the service is free, available 24×7 and described as available in 20 Indian languages. It is national tele-mental-health support, not a dedicated suicide-only line. Named human review remains pending.
+- ERSS 112 remains source-checked 24 November 2026; its check date was not advanced without a new verification.
+- The Get Help page gives a direct 14416 route for mental-health support and a direct 112 route for immediate danger. The Understand page links to Get Help.
+- The proposed direct suicide/self-harm paragraph is stored only in docs/CONTENT_GOVERNANCE.md as a draft. It is not public copy. A named qualified clinician and safeguarding reviewer must approve the exact wording before publication.
+- The 10 main Understand guides now use native collapsed-by-default details accordions with a source link, author and explicit pending clinical-review line.
+- The nine Relationship Corner guides now use native accordions with pending clinical and safeguarding review lines. The 40 glossary terms were already native details accordions and remain intact.
+- The Relationships public page no longer includes 181. Only the approved national routes, 14416 and 112, remain.
+- Public implementation notes were removed or rewritten: About file paths/manifest note, Yoga internal rubric note, homepage relocation notes on Research and Women's Health, and the Reading Library future-build tools panel. General AI-ingestion and rights restrictions remain in project documentation and item-specific source notices.
+- Source wording uses Source checked [date]. Empty mailto links were replaced by a visible notice because no monitored feedback email address has been provided. Do not invent a public contact address.
+- The codebase remains a static multi-page HTML/CSS/JavaScript site. There is no src/partials folder or build.mjs; no new template compiler or build system was introduced.
+- PR/CI, visual review at desktop/tablet/mobile, keyboard testing, screen-reader/zoom review and production deployment remain pending for this branch.

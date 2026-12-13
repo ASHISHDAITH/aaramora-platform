@@ -212,3 +212,14 @@ The homepage now makes immediate human support visible above the sticky header, 
 - Day/Tonight selection is remembered as the single non-personal key `aaramora-theme` in the visitor's own browser. The value is limited to `day` or `tonight`; it is not uploaded. If browser storage is unavailable, the toggle still works for the current page.
 - Tool entries, safety-plan text, appointment notes and relationship reflections remain unpersisted and are not sent to AARAMORA.
 - The optional pause content is secondary and skippable. No countdown, score, streak, forced disclosure or autoplay is introduced.
+
+
+## Editorial cleanup and guide scannability · 13 December 2026
+
+- The Get Help page links directly to Tele-MANAS 14416 and Emergency 112. Tele-MANAS copy states free 24×7 availability and 20 Indian languages based on its official service page; named human review remains pending. The 112 source date remains 24 November 2026.
+- The Understand page links to human support from its introduction. Its 10 main guides are native collapsed-by-default details accordions, each with a visible author, pending clinical-review status, linked supporting research and next source-check date.
+- The nine Relationship Corner guide cards are native accordions with pending clinical and safeguarding review status. Its 40-term concept glossary was already implemented with native details elements and is preserved.
+- Footer feedback does not open an empty mailto draft. Until a real monitored address is supplied, the footer states that a feedback contact is not configured.
+- Public implementation notes have been removed from About, Reading Library, Yoga & Breath, Research and Women's Health. Rights and source-ingestion restrictions remain in internal docs and item-specific notices.
+- Suicide/self-harm public wording is not published. The suggested paragraph is a review draft only in docs/CONTENT_GOVERNANCE.md, awaiting named clinician and safeguarding approval.
+- No shared-template/build system was added: current production remains static multi-page HTML/CSS/JavaScript.
