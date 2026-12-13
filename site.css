@@ -732,3 +732,32 @@ body[data-theme="tonight"] .help-first-step{background:#27372F;border-color:#90B
 .concept-review-note{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:.76rem;line-height:1.45;color:var(--muted)}
 .concept-review-note a{text-underline-offset:3px}
 body[data-theme="tonight"] .concept-review-note{border-top-color:#48564C;color:#C0BAB0}
+
+/* Trust register and compact responsive tables. */
+.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.table-scroll table{width:100%;border-collapse:collapse;min-width:760px;font-size:.84rem}
+.table-scroll th,.table-scroll td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.table-scroll th{background:#E9EEE6;color:#314D40;font-weight:800}
+.table-scroll tr:last-child th,.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll a{font-weight:750;text-underline-offset:3px}
+body[data-theme="tonight"] .table-scroll{background:#27372F;border-color:#49564D}
+body[data-theme="tonight"] .table-scroll th{background:#35463C;color:#F3EBD9}
+body[data-theme="tonight"] .table-scroll td{color:#E6E0D2;border-bottom-color:#49564D}
+@media(forced-colors:active){
+ .table-scroll,.table-scroll th,.table-scroll td{border:1px solid CanvasText}
+ .table-scroll th{background:Canvas;color:CanvasText}
+ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid Highlight}
+}
+@media(prefers-contrast:more){
+ .table-scroll,.content-panel,.quick-card{border-width:2px}
+ .guide-review-note,.footer-note{color:CanvasText}
+}
+
+/* Provider metadata appears only after a source owner confirms the value. */
+.service-extra-meta{display:grid;gap:6px;margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.84rem}
+.service-extra-meta>div{display:grid;grid-template-columns:minmax(82px,.35fr) 1fr;gap:10px}
+.service-extra-meta dt{font-weight:800;color:var(--muted)}
+.service-extra-meta dd{margin:0;color:var(--ink)}
+body[data-theme="tonight"] .service-extra-meta{background:#27372F;border-color:#49564D}
+body[data-theme="tonight"] .service-extra-meta dt{color:#D6DCCC}
+body[data-theme="tonight"] .service-extra-meta dd{color:#F6F0E1}
