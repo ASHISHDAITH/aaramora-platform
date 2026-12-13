@@ -3,7 +3,34 @@
 **Last updated:** 13 December 2026  
 **Current state:** Static website prototype; chatbot and model integration disabled.
 
-## Design system tasks 10–15 implementation · 13 December 2026
+## Homepage: A Map of Small Steps · 13 December 2026
+
+Replaced the three-card `.pathway-grid` on `index.html` with a distinctive asymmetric journey layout (`.steps-journey`).
+
+**What changed:**
+- `.pathway-grid` and three `.pathway` anchor elements removed from `index.html`.
+- New `.steps-journey` element with three `.step-path` anchors replaces them. Each has a step number, inline SVG illustration (no external asset dependency), label, description and call-to-action text.
+- Destinations unchanged: `wellbeing.html`, `tools.html`, `access-map.html`.
+- All existing copy preserved; new editorial heading "There is no single right place to begin." replaces "Where would you like to begin?".
+- Eyebrow updated from "Choose what feels useful" to "A map of small steps".
+
+**Visual direction:**
+- Asymmetric stepped layout: each pathway shifts 32px further right at desktop (0 / 32px / 64px), creating a journey feeling rather than a grid.
+- Thin vertical contour line in the left margin connects the three steps.
+- Each step has its own inline SVG illustration: layered pages (Understand), botanical bloom (Try something small), two figures with a meeting-point glow (Find a person).
+- Warm sage/ivory illustration backgrounds, forest green text, ochre accent.
+- Hover: subtle background tint + 2px lift on illustration block.
+- Tonight mode: dark forest palette throughout.
+- Mobile: asymmetry collapses to a clean vertical sequence; illustration hidden at 400px and below to preserve readability.
+- `prefers-reduced-motion`: all transitions disabled.
+
+**Files changed:** `index.html`, `site.css`.
+
+**Tests after this change:** 83 + 64 + 18 + 17 = 182 checks, 0 failures.
+
+**Not committed yet** — awaiting owner approval before push.
+
+
 
 Implemented on branch `feat/design-system-tasks-10-15-clean`, based on `origin/main`.
 
