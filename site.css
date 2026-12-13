@@ -686,3 +686,20 @@ body.home-page[data-theme="tonight"] .hero-trust-nudge{color:#8AA89E}
 body.home-page[data-theme="tonight"] .done-today{border-top-color:#3D5248}
 body.home-page[data-theme="tonight"] .done-today p{color:#9DBDAE}
 body.home-page[data-theme="tonight"] .done-today a{color:#9DC4A2}
+
+
+/* Native guide accordions: keyboard-operable and available without JavaScript. */
+.guide.guide-accordion{padding:0;overflow:hidden}
+.guide-accordion>summary{display:grid;gap:6px;position:relative;list-style:none;cursor:pointer;padding:17px 48px 17px 18px}
+.guide-accordion>summary::-webkit-details-marker{display:none}
+.guide-accordion>summary:after{content:"+";position:absolute;right:17px;top:16px;font-size:1.25rem;color:#688071}
+.guide-accordion[open]>summary{border-bottom:1px solid var(--line)}
+.guide-accordion[open]>summary:after{content:"−"}
+.guide-summary-title{font:500 1.2rem/1.25 Georgia,serif;color:#2C4A3B}
+.guide-summary-description{font-size:.88rem;color:#58675E}
+.guide-summary-cue{font-size:0}
+.guide-accordion-body{padding:2px 18px 18px}
+.guide-review-note{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.78rem;line-height:1.5;color:var(--muted)}
+.guide-review-note a{text-underline-offset:3px}
+body[data-theme="tonight"] .guide-review-note{border-top-color:#48564C;color:#C0BAB0}
+body[data-theme="tonight"] .guide-accordion>summary:after{color:#C8DFCC}
