@@ -222,3 +222,10 @@ The current source catalogue contains 49 records, including 23 additions to the 
 The page hero now uses the original AARAMORA still-life artwork stored at `assets/reading-library-book-still-life.webp`. The Pexels image by Esra Erdem remains in the image-discovery catalogue with its separate licence and attribution record, not as the page hero.
 
 The new Project Gutenberg Audio Books record links to the official provider catalogue. Its public-domain claim is US-specific and must be checked per title, narrator and territory. The OpenStax Psychology record now explicitly records the publisher's separate no-LLM/no-generative-AI-ingestion restriction without OpenStax's permission, alongside CC BY 4.0 attribution conditions.
+
+
+## Public-page cleanup and source-rights policy · 13 December 2026
+
+The public-facing “Useful tools for a later build” implementation-reference panel was removed because it was developer documentation, not reader guidance. The site remains a static HTML/CSS/JavaScript application; no new framework or build pipeline was introduced.
+
+Internal rights and ingestion policy: AARAMORA links to source repositories and preserves notices. It does not mass-download repositories, scrape restricted websites, mirror copyrighted books or ingest texts that prohibit AI dataset use. Source-specific restrictions remain binding. The OpenStax Psychology 2e preface restriction is an item-level notice and must not be generalized to other OpenStax titles without checking their current terms.
