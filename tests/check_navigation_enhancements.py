@@ -3,6 +3,7 @@ import json
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+LIBRARY_JS = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 
 class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
     def read(self, name):
@@ -66,19 +67,26 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
             self.assertIn('data-content-type="' + kind + '"', page)
         self.assertIn("Counts show catalogue entries for each format.", page)
-        self.assertIn('className="kind-count"', page)
+        self.assertIn('badge.className="kind-count"', LIBRARY_JS)
         data = json.loads(self.read("data/library.json"))
         self.assertEqual(49, len(data["records"]))
         expected = {"book", "video", "audiobook", "audio", "article", "blog", "image"}
         available = {kind for record in data["records"] for kind in record.get("contentTypes", [])}
         self.assertEqual(expected, available)
 
-    def test_relationship_corner_and_original_reading_shelves_remain(self):
+    def test_relationship_corner_split_and_original_reading_shelves_remain(self):
         relationships = self.read("relationships.html")
+        reflections = self.read("relationship-reflections.html")
+        glossary = self.read("relationship-glossary.html")
         library = self.read("reading-library.html")
         faith = self.read("faith-and-wisdom.html")
-        self.assertEqual(40, relationships.count('class="concept-item"'))
-        self.assertIn("attachment protest", relationships.lower())
+        self.assertIn("safety comes before relationship advice", relationships.lower())
+        self.assertIn("/relationship-reflections", relationships)
+        self.assertIn("/relationship-glossary", relationships)
+        self.assertIn("attachment protest", glossary.lower())
+        self.assertEqual(40, glossary.count('class="concept-item"'))
+        self.assertIn("reflect on what happens between you", reflections.lower())
+        self.assertIn('id="start-here-title"', library)
         for shelf_id in ("free-downloads", "scripture-shelf", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "faith-wisdom", "novels-and-classics", "github-shelves", "licensing"):
             source = faith if shelf_id in ("scripture-shelf", "faith-wisdom") else library
             self.assertIn('id="' + shelf_id + '"', source)

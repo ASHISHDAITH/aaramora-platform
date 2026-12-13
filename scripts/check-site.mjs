@@ -3,13 +3,13 @@ import { resolve } from "node:path";
 
 const pages = [
   "index.html", "get-help.html", "wellbeing.html", "tools.html",
-  "check-ins.html", "relationships.html", "reading-library.html", "faith-and-wisdom.html",
+  "check-ins.html", "relationships.html", "relationship-reflections.html", "relationship-glossary.html", "reading-library.html", "faith-and-wisdom.html",
   "yoga-and-breath.html", "gentle-activities.html", "access-map.html",
   "trust.html", "privacy.html", "about.html",
   "womens-health.html", "research.html", "community.html"
 ];
 const draftPages = new Set(["womens-health.html", "research.html", "community.html"]);
-const guidePages = new Set(["wellbeing.html", "relationships.html", "yoga-and-breath.html", "gentle-activities.html"]);
+const guidePages = new Set(["wellbeing.html", "tools.html", "check-ins.html", "relationships.html", "relationship-reflections.html", "relationship-glossary.html", "reading-library.html", "yoga-and-breath.html", "gentle-activities.html", "access-map.html", "womens-health.html", "research.html"]);
 const bannedPhrases = ["repository", "uploaded research report", "rubric was not found", "later build", "ai research corpus", "todo in visible text"];
 const failures = [];
 
@@ -30,7 +30,7 @@ for (const page of pages) {
   ];
   for (const [passed, reason] of checks) if (!passed) failures.push(page + ": " + reason);
   if (draftPages.has(page) && !lower.includes('name="robots" content="noindex,follow"')) failures.push(page + ": draft page must remain noindex");
-  if (guidePages.has(page) && !lower.includes("guide-review-note") && !lower.includes("concept-review-note")) failures.push(page + ": missing visible author/review note");
+  if (guidePages.has(page) && !lower.includes("review-note") && !lower.includes("guide-review-note") && !lower.includes("concept-review-note")) failures.push(page + ": missing visible author/review note");
 }
 
 for (const page of ["404.html", "offline.html"]) {

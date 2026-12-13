@@ -5,6 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+LIBRARY_JS = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 FAITH_HTML = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
 ALL_READING_HTML = HTML + FAITH_HTML
 
@@ -50,8 +51,8 @@ class ReadingLibraryChecks(unittest.TestCase):
         ):
             with self.subTest(marker=marker):
                 self.assertIn(f'id="{marker}"', HTML)
-        self.assertIn('fetch(url,{cache:"no-cache"})', HTML)
-        self.assertIn('data/library.json', HTML)
+        self.assertIn('fetch(url,{cache:"no-cache"})', LIBRARY_JS)
+        self.assertIn('const url = "data/library.json"', LIBRARY_JS)
         self.assertIn("For reflection and cultural reading, not as treatment.", HTML)
 
     def test_format_navigation_has_seven_clear_resource_categories(self):
@@ -59,8 +60,8 @@ class ReadingLibraryChecks(unittest.TestCase):
             with self.subTest(kind=kind):
                 self.assertIn(f'data-content-type="{kind}"', HTML)
                 self.assertIn(f'data-content-type-link="{kind}"', HTML)
-        self.assertIn("selectedContentType", HTML)
-        self.assertIn("kindLabels", HTML)
+        self.assertIn("selectedContentType", LIBRARY_JS)
+        self.assertIn("kindLabels", LIBRARY_JS)
 
     def test_header_is_opaque_and_support_contacts_are_grouped(self):
         self.assertIn("background:var(--paper)!important", HTML)
@@ -78,6 +79,11 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_focused_skip_link_uses_own_topbar_row(self):
         self.assertIn(".skip-link:focus{position:relative;left:auto;top:auto;display:inline-flex;flex-basis:100%;width:max-content;margin-bottom:4px}", HTML)
+
+    def test_start_here_entry_point_and_first_party_filter_script(self):
+        self.assertIn('id="start-here-title"', HTML)
+        self.assertIn('src="/js/reading-library.js"', HTML)
+        self.assertIn('href="/faith-and-wisdom"', HTML)
 
     def test_internal_fragment_links_resolve(self):
         ids = set(re.findall(r'\bid="([^"]+)"', HTML))

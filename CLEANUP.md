@@ -28,9 +28,9 @@ This pass does not invent a second source tree or switch Vercel to a generated `
 - Assign named clinical and safeguarding reviewers and enter their approved names and dates in the Trust Ledger.
 - Review the exact public suicide/self-harm wording before adding a section to Get Help. No new crisis wording is published in this change.
 - Supply the current local source bundle before introducing `src/partials/` and `build.mjs`; do not overwrite newer unpushed files.
-- Complete the Relationships split into Safety First, Reflections and Glossary as separately maintained pages.
-- Move Faith and Wisdom to its own Reading Library page.
-- Reorder Yoga and Breath to Safety, Practices, Audio, Evidence; collapse Evidence blocks.
+- [x] Split Relationships into Safety First, Reflections and Glossary as separately maintained pages.
+- [x] Move Faith and Wisdom to its own Reading Library page.
+- [x] Reorder Yoga and Breath to Safety, Practices, Audio, Evidence; collapse Evidence blocks.
 - Add empty, optional phone, OPD hours, cost and language fields to Access Map data only after the source-data schema and verification process are agreed.
 - Complete the full 320px/1280px keyboard, zoom, forced-colors and screen-reader checks in `docs/ACCESSIBILITY_TEST_PLAN.md`.
 - Add WOFF2 assets only after selecting and checking licences for the exact font files. No font assets were fabricated or pulled from a third-party runtime.

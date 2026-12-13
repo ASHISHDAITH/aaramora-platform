@@ -1,12 +1,21 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v4";
+const CACHE_NAME="aaramora-support-v5";
 const CORE=[
-"/","/index.html","/get-help.html","/get-help","/tools.html","/tools","/offline.html","/site.css","/site.js","/favicon.svg","/manifest.webmanifest",
+"/","/index.html","/get-help.html","/get-help","/check-ins.html","/check-ins","/tools.html","/tools","/offline.html","/site.css","/site.js","/favicon.svg","/manifest.webmanifest",
 "/assets/reading-library-book-still-life.webp",
 "/assets/home/relaxation.webp","/assets/home/encouragement.webp",
 "/assets/illustrations/journal.svg","/assets/illustrations/garden.svg","/assets/illustrations/appointment.svg",
 "/access-map.html","/access-map.js","/data/pune-services.json",
 "/assets/healing-garden.svg","/assets/safe-corner.svg","/assets/thought-river.svg"
+,
+  "/relationship-reflections"
+,
+  "/relationship-glossary"
+,
+  "/js/check-ins.js",
+  "/js/reading-library.js"
+,
+  "/js/relationships.js"
 ];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME)
@@ -27,7 +36,7 @@ self.addEventListener("fetch",event=>{
   event.respondWith(fetch(request).then(response=>{
    if(response&&response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));}
    return response;
-  }).catch(()=>caches.match(request).then(hit=>hit||caches.match("/offline.html")));
+  }).catch(()=>caches.match(request).then(hit=>hit||caches.match("/offline.html"))));
   return;
  }
  event.respondWith(caches.match(request).then(hit=>hit||fetch(request).then(response=>{
