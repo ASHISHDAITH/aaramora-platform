@@ -13,6 +13,11 @@
 design-system-original.patch
 *.patch
 
+# Temporary check output files
+check-output.txt
+check-results.txt
+run-all-checks.js
+
 # Node
 node_modules/
 npm-debug.log*
