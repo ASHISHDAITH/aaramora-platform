@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 const pages = [
   "index.html", "get-help.html", "wellbeing.html", "tools.html",
-  "check-ins.html", "relationships.html", "reading-library.html",
+  "check-ins.html", "relationships.html", "reading-library.html", "faith-and-wisdom.html",
   "yoga-and-breath.html", "gentle-activities.html", "access-map.html",
   "trust.html", "privacy.html", "about.html"
 ];
