@@ -9,7 +9,7 @@ const pages = [
  "trust.html","wellbeing.html","womens-health.html","yoga-and-breath.html","404.html"
 ];
 const guidePages = [
- "wellbeing.html","tools.html","check-ins.html","relationships.html",
+ "wellbeing.html","tools.html","check-ins.html","relationships.html","relationship-reflections.html","relationship-glossary.html",
  "reading-library.html","yoga-and-breath.html","gentle-activities.html",
  "access-map.html","womens-health.html","research.html"
 ];
