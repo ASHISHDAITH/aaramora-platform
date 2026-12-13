@@ -24,10 +24,10 @@ class RelationshipSupportTests(unittest.TestCase):
         self.assertNotIn("181",PAGE)
 
     def test_relationship_guides_are_collapsed_accordions_with_review_status(self):
-        self.assertEqual(9,PAGE.count('class="guide guide-accordion"'))
+        self.assertEqual(9,GLOSSARY.count('class="guide guide-accordion"'))
         self.assertEqual(9,GLOSSARY.count('class="guide-review-note"'))
-        self.assertIn("Clinical and safeguarding review: pending",PAGE)
-        self.assertIn("Next source check: 24 December 2026",PAGE)
+        self.assertIn("Clinical and safeguarding review: pending",GLOSSARY)
+        self.assertIn("Next source check: 24 December 2026",GLOSSARY)
 
     def test_all_40_glossary_terms_remain_native_accordions_with_review_status(self):
         self.assertEqual(40,GLOSSARY.count('class="concept-item"'))
