@@ -3,6 +3,24 @@
 **Last updated:** 13 December 2026  
 **Current state:** Static website prototype; chatbot and model integration disabled.
 
+## Homepage: emotional safety enhancements · 13 December 2026
+
+Added three small copy and layout additions to `index.html` without removing anything.
+
+**What was added:**
+
+1. **Hero trust nudge** (`.hero-trust-nudge`) — a single sentence below the two hero CTAs: "No account needed. Nothing you write here is saved or sent anywhere." Addresses privacy anxiety at the first moment of arrival. 82px font, muted green, max-width 460px so it doesn't overpower the CTAs.
+
+2. **Support section copy** — enhanced the sub-heading from "These government services are separate from AARAMORA" to "These are government services staffed by real people. AARAMORA cannot receive alerts or dispatch help — these numbers connect you directly." Makes the human reality of 14416 and 112 clearer without changing the information.
+
+3. **Done for today note** (`.done-today`) — added at the bottom of the pathways section, inside a `role="note"` div: "Done for today? That is completely fine. You can come back whenever it feels right — or not at all. If you need someone to talk to now, find support here." Directly implements the strategy report recommendation to celebrate visitors who leave rather than pressuring continued engagement.
+
+**CSS added:** `.hero-trust-nudge` and `.done-today` with tonight-mode overrides. Both scoped to `.home-page`.
+
+**Files changed:** `index.html`, `site.css`.  
+**Tests:** 34 enhancement checks, 83 + 64 + 18 existing checks — all pass, 0 failures.  
+**Central product principle applied:** A person should never feel they have another task to complete, that something is wrong with them, or that they must keep using the site to get better.
+
 ## Homepage: A Map of Small Steps · 13 December 2026
 
 Replaced the three-card `.pathway-grid` on `index.html` with a distinctive asymmetric journey layout (`.steps-journey`).

@@ -651,3 +651,37 @@ body[data-theme="tonight"] .back-calm:hover{background:#27432F;border-color:#5A7
  .home-page .moment-photo img{height:100%;min-height:0;aspect-ratio:16/9}
  .home-page .moment-content{padding:16px}
 }
+
+
+/* ── Homepage: trust nudge and done-today note ── */
+.home-page .hero-trust-nudge{
+  margin:14px 0 0;
+  font-size:.82rem;
+  color:#7A8C82;
+  line-height:1.5;
+  max-width:460px;
+}
+body.home-page[data-theme="tonight"] .hero-trust-nudge{color:#8AA89E}
+
+.home-page .done-today{
+  margin:38px 0 0;
+  padding:20px 24px;
+  border-top:1px solid #D8E2D6;
+  text-align:center;
+}
+.home-page .done-today p{
+  margin:0;
+  font-size:.9rem;
+  line-height:1.65;
+  color:#6A7B70;
+  max-width:56ch;
+  margin-inline:auto;
+}
+.home-page .done-today a{
+  color:#305C45;
+  font-weight:700;
+  text-underline-offset:3px;
+}
+body.home-page[data-theme="tonight"] .done-today{border-top-color:#3D5248}
+body.home-page[data-theme="tonight"] .done-today p{color:#9DBDAE}
+body.home-page[data-theme="tonight"] .done-today a{color:#9DC4A2}
