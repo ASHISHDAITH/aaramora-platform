@@ -37,13 +37,14 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
         self.assertIn("body.home-page[data-theme=\"tonight\"]", stylesheet)
 
-    def test_homepage_photo_cards_appear_before_main_pathway_cards(self):
+    def test_homepage_photo_cards_appear_before_map_of_small_steps_pathways(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         section = home.split('<section class="pathways"', 1)[1].split("</section>", 1)[0]
-        self.assertLess(section.index('id="moment-title"'), section.index('class="pathway-grid"'))
-        self.assertLess(section.index('src="/assets/home/relaxation.webp"'), section.index('class="pathway-grid"'))
-        self.assertLess(section.index('src="/assets/home/encouragement.webp"'), section.index('class="pathway-grid"'))
-        self.assertIn("Where would you like to begin?", section)
+        self.assertLess(section.index('id="moment-title"'), section.index('class="steps-journey"'))
+        self.assertLess(section.index('src="/assets/home/relaxation.webp"'), section.index('class="steps-journey"'))
+        self.assertLess(section.index('src="/assets/home/encouragement.webp"'), section.index('class="steps-journey"'))
+        self.assertIn("There is no single right place to begin.", section)
+        self.assertIn('aria-label="Three pathways"', section)
         self.assertIn("Find a person", section)
 
     def test_homepage_has_relaxation_and_motivation_photo_cards(self):
@@ -64,15 +65,20 @@ class HomepageReleaseTests(unittest.TestCase):
         for asset in ('"/assets/home/relaxation.webp"', '"/assets/home/encouragement.webp"'):
             self.assertIn(asset, worker)
 
-    def test_homepage_assets_are_first_party_and_original(self):
+    def test_homepage_pathway_illustrations_are_inline_and_first_party(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('src="https://', home)
         self.assertNotIn('poster="https://', home)
         for text in ("cdn.jsdelivr.net", "images.unsplash.com", "unsplash.com"):
             self.assertNotIn(text, home)
-        for asset in ("assets/illustrations/journal.svg", "assets/illustrations/garden.svg", "assets/illustrations/appointment.svg"):
-            self.assertIn(asset, home)
-            self.assertTrue((ROOT / asset).is_file())
+
+        journey = home.split('<div class="steps-journey"', 1)[1].split('<nav class="extra-start-links"', 1)[0]
+        self.assertEqual(3, journey.count('class="step-art"'))
+        self.assertEqual(3, journey.count("<svg "))
+        for destination in ("wellbeing.html", "tools.html", "access-map.html"):
+            self.assertIn('href="' + destination + '"', journey)
+        for title in ("Understand", "Try something small", "Find a person"):
+            self.assertIn(title, journey)
 
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -144,10 +150,14 @@ class HomepageReleaseTests(unittest.TestCase):
                 self.assertTrue(('id="'+target+'"' in page) or ("id='"+target+"'" in page), path.name)
 
     def test_find_a_person_pathway_opens_the_pune_access_map(self):
-        home=(ROOT/"index.html").read_text(encoding="utf-8")
-        before=home.split("<h3>Find a person</h3>",1)[0][-350:]
-        self.assertIn('href="access-map.html"',before)
-        self.assertIn("25 Pune service listings",home)
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        anchor_start = home.index(
+            '<a class="step-path step-path--find" href="access-map.html"'
+        )
+        anchor_end = home.index("</a>", anchor_start)
+        pathway = home[anchor_start:anchor_end]
+        self.assertIn("Find a person", pathway)
+        self.assertIn("25 Pune service listings", pathway)
 
     def test_offline_support_card_has_a_quick_exit(self):
         page=(ROOT/"offline.html").read_text(encoding="utf-8")

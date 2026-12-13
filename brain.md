@@ -28,11 +28,11 @@ Replaced the three-card `.pathway-grid` on `index.html` with a distinctive asymm
 
 **Tests after this change:** 83 + 64 + 18 + 17 = 182 checks, 0 failures.
 
-**Not committed yet** — awaiting owner approval before push.
+**Release status:** merged into `main` through PR #27 (merge commit `9a7d8b1`). Published to production at `https://aaramora-platform.vercel.app` by Vercel deployment `dpl_99qJf9qVyrzBKPBjfFANP44HPUas` (READY). Live homepage smoke check confirms the `.steps-journey` markup and new heading; the old `.pathway-grid` is absent. The shared stylesheet, site script, Get Help page, Access Map page, and both homepage photo assets returned HTTP 200.
 
 
 
-Implemented on branch `feat/design-system-tasks-10-15-clean`, based on `origin/main`.
+Merged from branch `feat/homepage-map-of-small-steps`; production is serving merge commit `9a7d8b1`.
 
 ### What was implemented
 
@@ -388,3 +388,13 @@ This section records the move to Kiro as the primary coding IDE. It does not ass
 - The relaxation and encouragement photo cards were moved from below the “A smaller first step” links to directly below the main pathways introduction, before the three primary illustrated route cards.
 - Cards are compact horizontal image-and-copy layouts on desktop/tablet and become stacked image cards on narrow mobile.
 - Existing primary routes, help information and all secondary sections remain. The adjustment changes presentation order only.
+
+
+## Homepage redesign CI regression follow-up · 13 December 2026
+
+- GitHub Actions run 992 on merge commit `9a7d8b1` executed 115 Python tests and reported 2 failures plus 1 error in `tests/check_homepage_redesign.py`.
+- Root cause was stale test expectations for the superseded `.pathway-grid`, the previous heading, and three external illustration image paths. The merged homepage intentionally uses `.steps-journey`, the heading `There is no single right place to begin.`, and three inline SVG illustrations.
+- PR #28 updates the regression tests to verify the live structure, the order of homepage photo cards, inline illustrations, and the preserved `wellbeing.html`, `tools.html`, and `access-map.html` destinations.
+- GitHub Actions run 998 for PR #28 completed successfully: website content and safety checks, approved-only retrieval-index build, local lexical retrieval checks, and reading-library catalogue validation all passed.
+- PR #28 remains open for review; the test correction has not been merged. It changes tests only and does not require a new production deployment.
+- Visual browser review at desktop/tablet/mobile, keyboard-only checks, and manual screen-reader/zoom review remain separate open quality gates. Do not claim WCAG 2.2 AA certification.
