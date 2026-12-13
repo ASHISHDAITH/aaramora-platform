@@ -6,6 +6,7 @@ from scripts.check_library_links import request_url
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+FAITH = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
 SCRIPT = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 CSS = (ROOT / "site.css").read_text(encoding="utf-8")
 DATA = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
@@ -250,7 +251,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
     def test_no_original_section_removed(self):
         for anchor in ("free-downloads", "scripture-shelf", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "faith-wisdom", "novels-and-classics", "github-shelves", "licensing"):
             with self.subTest(anchor=anchor):
-                self.assertIn(f'id="{anchor}"', HTML)
+                self.assertIn(f'id="{anchor}"', HTML + FAITH)
         self.assertIn("OpenStax", HTML)
         self.assertIn("Attachment in Adulthood", HTML)
         self.assertIn("Our reuse checklist", HTML)
