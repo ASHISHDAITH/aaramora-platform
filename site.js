@@ -33,5 +33,16 @@ function safetyPlanText(){const rows=safetyPlanFields.map(([label,id])=>{const v
 document.querySelectorAll("[data-safety-plan-action]").forEach(btn=>btn.addEventListener("click",async()=>{const content=safetyPlanText();if(btn.dataset.safetyPlanAction==="copy"){try{await navigator.clipboard.writeText(content);if(safetyStatus)safetyStatus.textContent="Safety plan copied to the clipboard.";}catch{if(safetyStatus)safetyStatus.textContent="Copy is unavailable in this browser. You can use Download .txt instead.";}}else if(btn.dataset.safetyPlanAction==="download"){try{const blob=new Blob([content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="aaramora-safety-plan.txt";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);if(safetyStatus)safetyStatus.textContent="A text file was prepared on this device. Check your downloads.";}catch{if(safetyStatus)safetyStatus.textContent="Download is unavailable in this browser.";}}}));
 bindPrint("appointment-form","appointment-output",[["What I want help with","appt-main"],["When it started and what changed","appt-when"],["Effect on daily life","appt-impact"],["Patterns or triggers","appt-pattern"],["Medicines, supplements and past care","appt-meds"],["Questions","appt-questions"],["Access needs or preferences","appt-support"]]);
 document.querySelectorAll("[data-print]").forEach(btn=>btn.addEventListener("click",()=>{const el=document.getElementById(btn.dataset.print);if(!el)return;document.querySelectorAll(".print-output").forEach(node=>node.classList.toggle("active-print",node===el));document.body.classList.add("printing-summary");window.print();document.body.classList.remove("printing-summary");el.classList.remove("active-print");}));
+const timerDisplay=document.getElementById("activity-timer-display");
+if(timerDisplay){
+ let secondsLeft=300,timerHandle=null;
+ const status=document.getElementById("activity-timer-status");
+ const updateTimer=()=>{const mm=String(Math.floor(secondsLeft/60)).padStart(2,"0"),ss=String(secondsLeft%60).padStart(2,"0");timerDisplay.textContent=mm+":"+ss;};
+ const start=document.getElementById("activity-timer-start"),pause=document.getElementById("activity-timer-pause"),reset=document.getElementById("activity-timer-reset");
+ start?.addEventListener("click",()=>{if(timerHandle!==null||secondsLeft===0)return;if(status)status.textContent="Timer running. You can pause or reset at any time.";timerHandle=window.setInterval(()=>{secondsLeft=Math.max(0,secondsLeft-1);updateTimer();if(secondsLeft===0){window.clearInterval(timerHandle);timerHandle=null;if(status)status.textContent="The five minutes are complete. You can stop here or continue at your own pace."; }},1000);});
+ pause?.addEventListener("click",()=>{if(timerHandle!==null){window.clearInterval(timerHandle);timerHandle=null;if(status)status.textContent="Paused. Start again whenever you like."; }});
+ reset?.addEventListener("click",()=>{if(timerHandle!==null)window.clearInterval(timerHandle);timerHandle=null;secondsLeft=300;updateTimer();if(status)status.textContent="Timer reset.";});
+ updateTimer();
+}
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));
 })();
