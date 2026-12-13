@@ -747,3 +747,6 @@ body[data-theme="tonight"] .offline-banner{background:#25382F;color:#F7F2E8;bord
 
 /* Yoga evidence disclosures: native, keyboard-operable accordions. */
 .evidence-card>summary{display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;min-height:44px;list-style:revert;padding:0 0 8px}.evidence-card>summary h3{margin:0}.evidence-card>summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:6px}.evidence-card[open]>summary{margin-bottom:10px}
+
+/* Access Map service-type filter chips. */
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.filter-chip{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:750;cursor:pointer}.filter-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}.filter-chip:focus-visible{outline:3px solid var(--focus);outline-offset:3px}body[data-theme="tonight"] .filter-chip{background:#27372F;border-color:#49564D;color:#F6F0E1}body[data-theme="tonight"] .filter-chip[aria-pressed="true"]{background:#527B69;border-color:#83A895;color:#fff}
