@@ -6,6 +6,8 @@ from scripts.check_library_links import request_url
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+SCRIPT = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
+CSS = (ROOT / "site.css").read_text(encoding="utf-8")
 DATA = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "data" / "library.schema.json").read_text(encoding="utf-8"))
 
@@ -77,7 +79,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
         for marker in ("catalogue-language", "catalogue-tradition", "catalogue-access", "catalogue-rights", "catalogue-level", "catalogue-format", "catalogue-results"):
             with self.subTest(marker=marker):
                 self.assertIn(f'id="{marker}"', HTML)
-        self.assertIn("data/library.json", HTML)
+        self.assertIn("data/library.json", SCRIPT)
 
  
     def test_individual_edition_records_cover_specific_languages(self):
@@ -155,7 +157,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
                     self.assertEqual(native_title, records[record_id]["titleNative"])
                     self.assertIn("titleDisplaySuffix", records[record_id])
         self.assertEqual("rtl", records["ur-diwan-e-ghalib-wikisource"]["titleDirection"])
-        self.assertIn("titleLanguage", HTML)
+        self.assertIn("titleLanguage", SCRIPT)
         self.assertIn('aria-label="Open official source for ', HTML)
 
 
@@ -223,23 +225,23 @@ class MultilingualCatalogueTests(unittest.TestCase):
                        'data-content-type="article"', 'data-content-type="blog"',
                        'data-content-type="image"', 'selectedContentType'):
             with self.subTest(marker=marker):
-                self.assertIn(marker, HTML)
-        self.assertIn('record.contentTypes||[]', HTML)
+                self.assertIn(marker, HTML + SCRIPT)
+        self.assertIn('record.contentTypes||[]', SCRIPT)
         self.assertIn('data-content-type-link="book"', HTML)
         self.assertIn('data-content-type-link="image"', HTML)
         self.assertIn('data-content-type-link="audio"', HTML)
         self.assertIn('data-content-type-link="audio"', HTML)
 
     def test_forced_colors_and_minimum_link_targets_are_present(self):
-        self.assertIn("@media(forced-colors:active)", HTML)
+        self.assertIn("@media(forced-colors:active)", CSS)
         self.assertIn(".top .wrap a,.navlinks a{display:inline-flex;align-items:center;min-height:32px}", HTML)
-        self.assertIn('aria-label="Language coverage source ', HTML)
+        self.assertIn("Language coverage source ", HTML + SCRIPT)
 
 
     def test_language_alias_filter_uses_loaded_catalogue_map(self):
-        self.assertIn("let languageAliasesMap = {}", HTML)
-        self.assertIn("languageAliasesMap = data.languageAliases || {}", HTML)
-        self.assertIn("const aliases = languageAliasesMap", HTML)
+        self.assertIn("let languageAliasesMap = {}", SCRIPT)
+        self.assertIn("languageAliasesMap = data.languageAliases || {}", SCRIPT)
+        self.assertIn("const aliases = languageAliasesMap", SCRIPT)
         self.assertNotIn("const aliases = data.languageAliases || {}", HTML)
 
     def test_keyboard_focus_scroll_padding_clears_sticky_header(self):
