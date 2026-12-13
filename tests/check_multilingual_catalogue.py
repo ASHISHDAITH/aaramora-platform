@@ -158,7 +158,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
                     self.assertIn("titleDisplaySuffix", records[record_id])
         self.assertEqual("rtl", records["ur-diwan-e-ghalib-wikisource"]["titleDirection"])
         self.assertIn("titleLanguage", SCRIPT)
-        self.assertIn('aria-label="Open official source for ', HTML)
+        self.assertIn('aria-label="Open official source for ', HTML + SCRIPT)
 
 
     def test_language_aliases_allow_canonical_and_variant_names_to_match(self):
