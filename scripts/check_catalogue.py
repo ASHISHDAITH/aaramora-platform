@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "library.json"
 SCHEMA_PATH = ROOT / "data" / "library.schema.json"
 HTML_PATH = ROOT / "reading-library.html"
+SCRIPT_PATH = ROOT / "js" / "reading-library.js"
 
 SCHEDULED_LANGUAGES = {
     "Assamese", "Bengali", "Bodo", "Dogri", "Gujarati", "Hindi", "Kannada", "Kashmiri",
@@ -55,12 +56,13 @@ def check_date(value: object, label: str) -> None:
 
 
 def main() -> int:
-    for path in (DATA_PATH, SCHEMA_PATH, HTML_PATH):
+    for path in (DATA_PATH, SCHEMA_PATH, HTML_PATH, SCRIPT_PATH):
         require(path.is_file(), f"Required file missing: {path.relative_to(ROOT)}")
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     html = HTML_PATH.read_text(encoding="utf-8")
+    page_script = SCRIPT_PATH.read_text(encoding="utf-8")
 
     for field in ("schemaVersion", "lastReviewedAt", "editorialPolicy", "languageGroups", "records"):
         require(field in data, f"Catalogue root is missing {field}")
@@ -158,8 +160,9 @@ def main() -> int:
         check_date(verification["nextReviewAt"], f"{label}.verification.nextReviewAt")
         require(bool(verification["method"].strip()), f"{label}.verification.method is empty")
 
-    for marker in ('id="language-catalogue"', 'id="catalogue-language"', 'data/library.json'):
+    for marker in ('id="language-catalogue"', 'id="catalogue-language"'):
         require(marker in html, f"reading-library.html is missing {marker}")
+    require("data/library.json" in page_script, "js/reading-library.js is missing the catalogue data path")
     type_totals = {kind: sum(kind in record["contentTypes"] for record in records) for kind in sorted(CONTENT_TYPES)}
     require(all(type_totals.values()), "All six format categories must have at least one resource")
     print(f"Catalogue valid: {len(records)} catalogue entries, {len(groups)} language groups, "

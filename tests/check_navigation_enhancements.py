@@ -28,17 +28,17 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
                 continue
             nav = self.main_nav(page)
             self.assertEqual(6, nav.count("<a "), path.name)
-            self.assertIn('href="relationships.html"', nav, path.name)
-            self.assertIn('href="reading-library.html"', nav, path.name)
+            self.assertIn('href="/relationships"', nav, path.name)
+            self.assertIn('href="/reading-library"', nav, path.name)
 
     def test_current_navigation_destination_is_identified(self):
         targets = {
-            "get-help.html": "get-help.html",
-            "relationships.html": "relationships.html",
-            "reading-library.html": "reading-library.html",
-            "tools.html": "tools.html",
-            "trust.html": "trust.html",
-            "wellbeing.html": "wellbeing.html",
+            "get-help.html": "/get-help",
+            "relationships.html": "/relationships",
+            "reading-library.html": "/reading-library",
+            "tools.html": "/tools",
+            "trust.html": "/trust",
+            "wellbeing.html": "/wellbeing",
         }
         for filename, target in targets.items():
             nav = self.main_nav(self.read(filename))
@@ -54,8 +54,8 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
 
     def test_homepage_exposes_both_existing_learning_destinations(self):
         home = self.read("index.html")
-        self.assertIn('href="relationships.html">Explore Relationship Corner', home)
-        self.assertIn('href="reading-library.html">Browse the Reading Library', home)
+        self.assertIn('href="/relationships">Explore Relationship Corner', home)
+        self.assertIn('href="/reading-library">Browse the Reading Library', home)
         self.assertIn("40 relationship concepts", home)
         self.assertIn("49 source-linked catalogue entries", home)
         self.assertIn("A book does not ask you to hurry; it simply leaves the next page open.", home)
@@ -66,7 +66,7 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
             self.assertIn('data-content-type="' + kind + '"', page)
         self.assertIn("Counts show catalogue entries for each format.", page)
-        self.assertIn('className="kind-count"', page)
+        self.assertIn('className="kind-count"', self.read("js/reading-library.js"))
         data = json.loads(self.read("data/library.json"))
         self.assertEqual(49, len(data["records"]))
         expected = {"book", "video", "audiobook", "audio", "article", "blog", "image"}
@@ -75,11 +75,17 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
 
     def test_relationship_corner_and_original_reading_shelves_remain(self):
         relationships = self.read("relationships.html")
+        glossary = self.read("relationship-glossary.html")
+        glossary = self.read("relationship-glossary.html")
         library = self.read("reading-library.html")
-        self.assertEqual(40, relationships.count('class="concept-item"'))
-        self.assertIn("attachment protest", relationships.lower())
-        for shelf_id in ("free-downloads", "scripture-shelf", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "faith-wisdom", "novels-and-classics", "github-shelves", "licensing"):
+        faith = self.read("faith-and-wisdom.html")
+        self.assertIn("safety-form", relationships)
+        self.assertEqual(40, glossary.count('class="concept-item"'))
+        self.assertIn("attachment protest", glossary.lower())
+        for shelf_id in ("free-downloads", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "novels-and-classics", "github-shelves", "licensing"):
             self.assertIn('id="' + shelf_id + '"', library)
+        for shelf_id in ("scripture-shelf", "faith-wisdom"):
+            self.assertIn('id="' + shelf_id + '"', faith)
         data = json.loads(self.read("data/library.json"))
         self.assertEqual(49, len(data["records"]))
 

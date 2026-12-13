@@ -13,13 +13,13 @@ class HomepageReleaseTests(unittest.TestCase):
         hero = home.split('<section class="hero"', 1)[1].split("</section>", 1)[0]
         self.assertIn("You don't have to figure everything out today.", hero)
         self.assertEqual(2, hero.count('class="button'))
-        self.assertIn('href="wellbeing.html"', hero)
-        self.assertIn('href="get-help.html"', hero)
-        self.assertIn('href="about.html"', hero)
+        self.assertIn('href="/wellbeing"', hero)
+        self.assertIn('href="/get-help"', hero)
+        self.assertIn('href="/about"', hero)
         self.assertNotIn('id="hero-choices"', hero)
         nav = home.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
         self.assertEqual(6, nav.count("<a "))
-        for target in ("get-help.html", "wellbeing.html", "tools.html", "relationships.html", "reading-library.html", "trust.html"):
+        for target in ("/get-help", "/wellbeing", "/tools", "/relationships", "/reading-library", "/trust"):
             self.assertIn(target, nav)
 
     def test_homepage_hero_film_is_user_initiated_and_first_party(self):
@@ -58,8 +58,8 @@ class HomepageReleaseTests(unittest.TestCase):
     def test_homepage_has_relaxation_and_motivation_photo_cards(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         for route, asset, copy in (
-            ("gentle-activities.html", "assets/home/relaxation.webp", "Rest &amp; relaxation"),
-            ("reading-library.html", "assets/home/encouragement.webp", "Encouragement"),
+            ("/gentle-activities", "assets/home/relaxation.webp", "Rest &amp; relaxation"),
+            ("/reading-library", "assets/home/encouragement.webp", "Encouragement"),
         ):
             self.assertIn(route, home)
             self.assertIn(asset, home)
@@ -83,7 +83,7 @@ class HomepageReleaseTests(unittest.TestCase):
         journey = home.split('<div class="steps-journey"', 1)[1].split('<nav class="extra-start-links"', 1)[0]
         self.assertEqual(3, journey.count('class="step-art"'))
         self.assertEqual(3, journey.count("<svg "))
-        for destination in ("wellbeing.html", "tools.html", "access-map.html"):
+        for destination in ("/wellbeing", "/tools", "/access-map"):
             self.assertIn('href="' + destination + '"', journey)
         for title in ("Understand", "Try something small", "Find a person"):
             self.assertIn(title, journey)
@@ -105,14 +105,14 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertEqual(6, nav.count("<a "), filename)
             self.assertIn('class="menu-toggle"', page, filename)
             self.assertIn('aria-controls="site-nav"', page, filename)
-            self.assertIn('href="relationships.html"', nav, filename)
-            self.assertIn('href="reading-library.html"', nav, filename)
+            self.assertIn('href="/relationships"', nav, filename)
+            self.assertIn('href="/reading-library"', nav, filename)
 
     def test_relationship_corner_and_reading_library_are_top_level_routes(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        for target in ("relationships.html", "reading-library.html"):
+        for target in ("/relationships", "/reading-library"):
             self.assertIn('href="' + target + '"', home)
-            self.assertTrue((ROOT / target).is_file())
+            self.assertTrue((ROOT / (target.lstrip("/") + ".html")).is_file())
 
     def test_no_unapproved_public_crisis_number_or_blank_alternative(self):
         for path in ROOT.glob("*.html"):
@@ -128,7 +128,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_crisis_page_is_precached_for_offline_fallback(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        for resource in ('"/get-help.html"', '"/offline.html"', '"/site.css"', '"/site.js"'):
+        for resource in ('"/get-help"', '"/offline.html"', '"/site.css"', '"/site.js"'):
             self.assertIn(resource, worker)
         self.assertTrue((ROOT / "offline.html").is_file())
 
@@ -176,7 +176,7 @@ class HomepageReleaseTests(unittest.TestCase):
     def test_find_a_person_pathway_opens_the_pune_access_map(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         anchor_start = home.index(
-            '<a class="step-path step-path--find" href="access-map.html"'
+            '<a class="step-path step-path--find" href="/access-map"'
         )
         anchor_end = home.index("</a>", anchor_start)
         pathway = home[anchor_start:anchor_end]

@@ -5,6 +5,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+FAITH = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
+SCRIPT = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 
 
 class ReadingLibraryChecks(unittest.TestCase):
@@ -15,7 +17,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             "novels-and-classics", "github-shelves", "licensing",
         ):
             with self.subTest(anchor=anchor):
-                self.assertIn(f'id="{anchor}"', HTML)
+                self.assertIn(f'id="{anchor}"', HTML + FAITH)
 
     def test_original_resources_and_reuse_rules_remain(self):
         for phrase in (
@@ -24,7 +26,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             "World English Bible", "Dhammapada", "Our reuse checklist", "Never bypass DRM",
         ):
             with self.subTest(phrase=phrase):
-                self.assertIn(phrase, HTML)
+                self.assertIn(phrase, HTML + FAITH)
 
     def test_existing_hero_and_credit_remain(self):
         self.assertIn("assets/reading-library-book-still-life.webp", HTML)
@@ -47,17 +49,17 @@ class ReadingLibraryChecks(unittest.TestCase):
         ):
             with self.subTest(marker=marker):
                 self.assertIn(f'id="{marker}"', HTML)
-        self.assertIn('fetch(url,{cache:"no-cache"})', HTML)
-        self.assertIn('data/library.json', HTML)
+        self.assertIn('fetch(url,{cache:"no-cache"})', SCRIPT)
+        self.assertIn('data/library.json', SCRIPT)
         self.assertIn("For reflection and cultural reading, not as treatment.", HTML)
 
     def test_format_navigation_has_seven_clear_resource_categories(self):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
             with self.subTest(kind=kind):
                 self.assertIn(f'data-content-type="{kind}"', HTML)
-                self.assertIn(f'data-content-type-link="{kind}"', HTML)
-        self.assertIn("selectedContentType", HTML)
-        self.assertIn("kindLabels", HTML)
+                self.assertIn(f'data-content-type-link="{kind}"', HTML + SCRIPT)
+        self.assertIn("selectedContentType", SCRIPT)
+        self.assertIn("kindLabels", SCRIPT)
 
     def test_header_is_opaque_and_support_contacts_are_grouped(self):
         self.assertIn("background:var(--paper)!important", HTML)
