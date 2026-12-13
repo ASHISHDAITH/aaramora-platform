@@ -5,6 +5,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+FAITH_HTML = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
+ALL_READING_HTML = HTML + FAITH_HTML
 
 
 class ReadingLibraryChecks(unittest.TestCase):
@@ -15,7 +17,8 @@ class ReadingLibraryChecks(unittest.TestCase):
             "novels-and-classics", "github-shelves", "licensing",
         ):
             with self.subTest(anchor=anchor):
-                self.assertIn(f'id="{anchor}"', HTML)
+                source = FAITH_HTML if anchor in ("scripture-shelf", "faith-wisdom") else HTML
+                self.assertIn(f'id="{anchor}"', source)
 
     def test_original_resources_and_reuse_rules_remain(self):
         for phrase in (
@@ -24,7 +27,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             "World English Bible", "Dhammapada", "Our reuse checklist", "Never bypass DRM",
         ):
             with self.subTest(phrase=phrase):
-                self.assertIn(phrase, HTML)
+                self.assertIn(phrase, ALL_READING_HTML)
 
     def test_existing_hero_and_credit_remain(self):
         self.assertIn("assets/reading-library-book-still-life.webp", HTML)
