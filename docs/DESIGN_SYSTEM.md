@@ -200,3 +200,15 @@ The existing `id="support-language"` selector on `get-help.html` remains the onl
 
 Created `.gitignore` at repository root. Protects `.env.local`, `.vercel/`, `design-system-original.patch`, `*.patch`, `node_modules/`, `.DS_Store`. Preserves `.env.example` with `!`.
 
+
+
+## Calm-first visit refinements · 13 December 2026
+
+The homepage now makes immediate human support visible above the sticky header, then presents the three primary choices before optional pause and discovery content.
+
+- The homepage support ribbon repeats only the approved national routes already used on internal pages: Tele-MANAS 14416 and Emergency 112, with the existing source-check date. It does not imply that AARAMORA itself is an emergency service.
+- The first-visit pathway order is now Understand, Try something small and Find a person. Optional rest/encouragement photography appears after those primary choices so it does not interrupt the first decision.
+- The pathway note says that every option is optional and no account is needed. It does not promise that the site is a safe place or guarantee an emotional outcome.
+- Day/Tonight selection is remembered as the single non-personal key `aaramora-theme` in the visitor's own browser. The value is limited to `day` or `tonight`; it is not uploaded. If browser storage is unavailable, the toggle still works for the current page.
+- Tool entries, safety-plan text, appointment notes and relationship reflections remain unpersisted and are not sent to AARAMORA.
+- The optional pause content is secondary and skippable. No countdown, score, streak, forced disclosure or autoplay is introduced.

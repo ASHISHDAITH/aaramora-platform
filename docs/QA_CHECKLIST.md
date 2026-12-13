@@ -211,3 +211,13 @@
 - [ ] Privacy/provider retention terms reviewed before any model call.
 - [ ] Kill switch, rate limits, incident response and non-live-monitoring disclosure tested.
 - [ ] No public chatbot until every gate is signed.
+
+
+## Calm-first homepage and appearance preference
+- [ ] Homepage support ribbon appears before the sticky header and exposes working `tel:14416` and `tel:112` links.
+- [ ] The three primary pathways appear immediately after the pathway introduction; optional pause photography follows them.
+- [ ] Copy says choices are optional and no account is needed, without claiming the site guarantees safety or emotional outcomes.
+- [ ] A Day/Tonight choice carries across page navigation using only the `aaramora-theme` preference key.
+- [ ] No safety-plan, appointment, relationship reflection or other user-entered content is written to browser storage or sent to AARAMORA.
+- [ ] If browser storage is unavailable, Tonight Mode still works for the current page.
+- [ ] Optional pause and discovery sections remain skippable; no new onboarding, countdown, score or completion requirement is added.
