@@ -221,3 +221,17 @@
 - [ ] No safety-plan, appointment, relationship reflection or other user-entered content is written to browser storage or sent to AARAMORA.
 - [ ] If browser storage is unavailable, Tonight Mode still works for the current page.
 - [ ] Optional pause and discovery sections remain skippable; no new onboarding, countdown, score or completion requirement is added.
+
+
+## Crisis and editorial cleanup
+- [ ] Tele-MANAS 14416 source details and hours match the official page; source check date is current and named human review is clearly pending.
+- [ ] ERSS 112 retains its actual source-check date; do not advance it without checking the official MHA page.
+- [ ] Get Help is directly reachable from Understand, with 14416 for national mental-health support and 112 for immediate danger.
+- [ ] Suicide/self-harm wording is absent from public pages until the exact copy has named clinician and safeguarding approval.
+- [ ] The 10 Understand topic guides are native collapsed-by-default accordions with keyboard-visible summary focus and a pending clinical-review note.
+- [ ] The nine Relationship Corner guides are native accordions with pending clinical and safeguarding review; the 40 glossary concepts remain present and collapsible.
+- [ ] Relationship Corner does not publish 181 or other unreviewed additional numbers.
+- [ ] Public pages do not show internal file paths, an absent rubric explanation, uploaded-report provenance or later-build implementation notes.
+- [ ] Public support dates use Source checked [date] consistently.
+- [ ] Footer has no empty mailto link. A real contact address is added only when its owner confirms it is monitored.
+- [ ] Privacy and source-rights explanations remain accurate after editorial cleanup.
