@@ -447,3 +447,20 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - Source wording uses Source checked [date]. Empty mailto links were replaced by a visible notice because no monitored feedback email address has been provided. Do not invent a public contact address.
 - The codebase remains a static multi-page HTML/CSS/JavaScript site. There is no src/partials folder or build.mjs; no new template compiler or build system was introduced.
 - PR/CI, visual review at desktop/tablet/mobile, keyboard testing, screen-reader/zoom review and production deployment remain pending for this branch.
+
+
+## Site accessibility and navigation continuation · 13 December 2026
+
+- Branch: `feat/a-a-2026-shared-accessibility-and-safety`, based on the PR #30 merge commit.
+- Confirmed repository architecture remains root-level static HTML/CSS/JavaScript. The proposed `src/partials/` + `build.mjs` system was not in the checked repository snapshot; this branch does not create a competing `dist/` output tree.
+- Added canonical URLs and extensionless internal links for the primary public routes; updated the public sitemap and added Vercel clean-URL/security headers.
+- Updated Privacy to explain the single `aaramora-theme` local-storage preference and to distinguish browser-only tool content from technical logs a hosting provider may process. DPDP wording is cautious and is not a compliance certification.
+- Added Trust Ledger page review rows with author/reviewer/date placeholders, a changelog and explicit placeholders for the feedback address and public project attribution.
+- Expanded the planned-topic list on Understand without publishing clinical copy for substance use, bipolar conditions/psychosis, eating concerns or ADHD.
+- Updated Access Map schema with blank optional phone, OPD hours, cost and languages fields; front-end renders those fields only when a source-verified value exists. Added a “Call before you go” note.
+- Added the Safety Plan “what matters to me / reasons to stay safe” field, local copy and .txt download actions, plus a confirmation before clearing.
+- Added a Gentle Activities five-minute timer, optional 5-4-3-2-1 grounding prompt and an unsaved thought field.
+- Updated service-worker cache key to `aaramora-support-v4`; added the clean `/get-help` and `/tools` routes to the offline core cache.
+- Added `vercel.json`, `404.html`, a public-only `sitemap.xml`, `scripts/check-site.mjs`, a GitHub Actions workflow and `docs/ACCESSIBILITY_TEST_PLAN.md`.
+- Human release gates remain: confirm `[FEEDBACK_EMAIL_PENDING_CONFIRMATION]` and `[FOUNDER_OR_TEAM_NAME_PENDING_CONFIRMATION]`; assign named clinical and safeguarding reviewers; review any suicide/self-harm public copy; complete manual 320px/1280px, keyboard, screen-reader, contrast and production CSP testing.
+- Still pending from the longer brief: actual shared partial/build migration, splitting Relationships into independently maintained pages, extracting Faith and Wisdom to its own page, reordering Yoga sections, and confirming the full font assets/licences. Do not report these as done.
