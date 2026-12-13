@@ -11,8 +11,8 @@ class HealthTopicPlacementTests(unittest.TestCase):
     def test_homepage_has_no_unreviewed_womens_health_or_research_sections(self):
         self.assertNotIn('id="womens-health"',HOME)
         self.assertNotIn("evidence-note",HOME)
-        self.assertIn('href="womens-health.html"',HOME)
-        self.assertIn('href="research.html"',HOME)
+        self.assertIn('href="/womens-health"',HOME)
+        self.assertIn('href="/research"',HOME)
     def test_womens_health_page_is_prominently_marked_draft(self):
         self.assertIn("DRAFT · NOT YET REVIEWED BY A QUALIFIED WOMEN'S-HEALTH CLINICIAN",WOMEN)
         self.assertIn('id="womens-health"',WOMEN)
@@ -41,7 +41,7 @@ class HealthTopicPlacementTests(unittest.TestCase):
 
     def test_understand_links_to_human_support(self):
         self.assertIn("Need a person now?", WELLBEING)
-        self.assertIn('href="get-help.html"', WELLBEING)
+        self.assertIn('href="/get-help"', WELLBEING)
 
     def test_checkins_womens_health_tools_are_marked_draft(self):
         self.assertIn("DRAFT",CHECKINS)
