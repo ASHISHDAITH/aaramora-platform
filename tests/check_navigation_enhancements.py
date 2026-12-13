@@ -3,6 +3,7 @@ import json
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+LIBRARY_JS = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 
 class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
     def read(self, name):
@@ -66,7 +67,7 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
             self.assertIn('data-content-type="' + kind + '"', page)
         self.assertIn("Counts show catalogue entries for each format.", page)
-        self.assertIn('className="kind-count"', page)
+        self.assertIn('badge.className="kind-count"', LIBRARY_JS)
         data = json.loads(self.read("data/library.json"))
         self.assertEqual(49, len(data["records"]))
         expected = {"book", "video", "audiobook", "audio", "article", "blog", "image"}
