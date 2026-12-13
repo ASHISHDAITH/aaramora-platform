@@ -744,3 +744,6 @@ body[data-theme="tonight"] .review-register thead th{background:#354238;color:#F
 body[data-theme="tonight"] .offline-banner{background:#25382F;color:#F7F2E8;border-color:#C4D8CF}
 @media(forced-colors:active){.offline-banner{border:2px solid CanvasText;background:Canvas;color:CanvasText}}
 @media(prefers-contrast:more){.offline-banner{border-bottom-width:3px;font-weight:700}}
+
+/* Yoga evidence disclosures: native, keyboard-operable accordions. */
+.evidence-card>summary{display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;min-height:44px;list-style:revert;padding:0 0 8px}.evidence-card>summary h3{margin:0}.evidence-card>summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:6px}.evidence-card[open]>summary{margin-bottom:10px}
