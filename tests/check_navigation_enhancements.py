@@ -76,10 +76,13 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
     def test_relationship_corner_and_original_reading_shelves_remain(self):
         relationships = self.read("relationships.html")
         library = self.read("reading-library.html")
+        faith = self.read("faith-and-wisdom.html")
         self.assertEqual(40, relationships.count('class="concept-item"'))
         self.assertIn("attachment protest", relationships.lower())
-        for shelf_id in ("free-downloads", "scripture-shelf", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "faith-wisdom", "novels-and-classics", "github-shelves", "licensing"):
+        for shelf_id in ("free-downloads", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "novels-and-classics", "github-shelves", "licensing"):
             self.assertIn('id="' + shelf_id + '"', library)
+        for shelf_id in ("scripture-shelf", "faith-wisdom"):
+            self.assertIn('id="' + shelf_id + '"', faith)
         data = json.loads(self.read("data/library.json"))
         self.assertEqual(49, len(data["records"]))
 
