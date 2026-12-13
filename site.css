@@ -450,6 +450,154 @@ body.home-page[data-theme="tonight"] .moment-content>a{color:#D4E5D6}
 @media(max-width:540px){.home-page .moment-section{margin-top:28px;padding:16px;border-radius:20px}.home-page .moment-content{padding:18px}.home-page .moment-photo{aspect-ratio:16/9}}
 
 
+/* ── Homepage: A Map of Small Steps — asymmetric journey layout ── */
+.home-page .steps-journey{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin:36px 0 0;
+  position:relative;
+}
+/* vertical contour line */
+.home-page .steps-journey::before{
+  content:"";
+  position:absolute;
+  left:28px;
+  top:32px;
+  bottom:32px;
+  width:1px;
+  background:linear-gradient(to bottom,transparent,#C8D4C2 12%,#C8D4C2 88%,transparent);
+  pointer-events:none;
+}
+.home-page .step-path{
+  position:relative;
+  display:grid;
+  grid-template-columns:56px 140px 1fr;
+  align-items:center;
+  gap:0 28px;
+  padding:28px 32px 28px 0;
+  text-decoration:none;
+  color:var(--ink,#203C34);
+  border-radius:0;
+  transition:background-color .22s ease;
+  border-bottom:1px solid transparent;
+}
+.home-page .step-path:hover{
+  background:rgba(220,232,218,.22);
+  border-radius:16px;
+  border-bottom-color:transparent;
+}
+.home-page .step-path:focus-visible{
+  outline:3px solid var(--focus,#17608C);
+  outline-offset:4px;
+  border-radius:14px;
+}
+/* nudge each step to create asymmetry */
+.home-page .step-path--understand{ padding-left:0; }
+.home-page .step-path--try{ padding-left:32px; }
+.home-page .step-path--find{ padding-left:64px; }
+
+.home-page .step-num{
+  font-size:.7rem;
+  font-weight:850;
+  letter-spacing:.16em;
+  color:#8AA48E;
+  line-height:1;
+  padding-left:16px;
+  flex:0 0 auto;
+}
+.home-page .step-art{
+  flex:0 0 140px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:96px;
+  border-radius:14px;
+  background:#F0F5EE;
+  overflow:hidden;
+  transition:background-color .22s ease,transform .22s ease;
+}
+.home-page .step-path--try .step-art{ background:#F5F3EC; }
+.home-page .step-path--find .step-art{ background:#EDF3F0; }
+
+.home-page .step-path:hover .step-art{
+  background:#E6EFDF;
+  transform:translateY(-2px);
+}
+.home-page .step-path--try:hover .step-art{ background:#EDE9DC; }
+.home-page .step-path--find:hover .step-art{ background:#E0ECE6; }
+
+.home-page .step-body{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.home-page .step-label{
+  font:500 clamp(1.3rem,2.2vw,1.65rem)/1.15 var(--font-serif,Georgia,serif);
+  color:#203C34;
+  letter-spacing:-.02em;
+}
+.home-page .step-desc{
+  font-size:.9rem;
+  line-height:1.6;
+  color:#617166;
+  max-width:52ch;
+}
+.home-page .step-cta{
+  font-size:.84rem;
+  font-weight:850;
+  color:#305C45;
+  margin-top:4px;
+  transition:color .18s ease;
+}
+.home-page .step-path:hover .step-cta{ color:#1D3D2F; }
+
+/* Tonight mode */
+body.home-page[data-theme="tonight"] .steps-journey::before{
+  background:linear-gradient(to bottom,transparent,#4A5E50 12%,#4A5E50 88%,transparent);
+}
+body.home-page[data-theme="tonight"] .step-path{ color:#F3EBDD; }
+body.home-page[data-theme="tonight"] .step-path:hover{ background:rgba(50,70,55,.35); }
+body.home-page[data-theme="tonight"] .step-num{ color:#6A8E72; }
+body.home-page[data-theme="tonight"] .step-art{ background:#27372F; }
+body.home-page[data-theme="tonight"] .step-path--try .step-art{ background:#2E302A; }
+body.home-page[data-theme="tonight"] .step-path--find .step-art{ background:#263530; }
+body.home-page[data-theme="tonight"] .step-path:hover .step-art{ background:#354238; transform:translateY(-2px); }
+body.home-page[data-theme="tonight"] .step-label{ color:#F3EBDD; }
+body.home-page[data-theme="tonight"] .step-desc{ color:#C6D2C6; }
+body.home-page[data-theme="tonight"] .step-cta{ color:#9DC4A2; }
+body.home-page[data-theme="tonight"] .step-path:hover .step-cta{ color:#C6DCC8; }
+
+/* Tablet — tighten asymmetric offsets */
+@media(max-width:900px){
+  .home-page .step-path--try{ padding-left:16px; }
+  .home-page .step-path--find{ padding-left:32px; }
+  .home-page .steps-journey::before{ left:16px; }
+}
+/* Mobile — single column, no asymmetry, contour line stays */
+@media(max-width:620px){
+  .home-page .step-path{
+    grid-template-columns:40px 100px 1fr;
+    gap:0 16px;
+    padding-left:0!important;
+    padding-right:0;
+  }
+  .home-page .step-art{ flex:0 0 100px; height:76px; }
+  .home-page .steps-journey::before{ left:12px; }
+  .home-page .step-num{ padding-left:8px; }
+}
+@media(max-width:400px){
+  .home-page .step-path{ grid-template-columns:36px 1fr; }
+  .home-page .step-art{ display:none; }
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .step-path,
+  .home-page .step-path .step-art,
+  .home-page .step-path .step-cta{ transition:none; }
+  .home-page .step-path:hover .step-art{ transform:none; }
+}
+
 /* ── Task 11 / 13: Breadcrumb navigation + Back to calm ── */
 .breadcrumb{margin:0 0 18px;padding:0}
 .breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;list-style:none;margin:0;padding:0;font-size:.8rem;color:var(--muted,#607067)}
