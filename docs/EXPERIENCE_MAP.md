@@ -2,11 +2,12 @@
 
 ## Journey A — Visitor arrives overwhelmed
 
-1. Sees the support route and service boundary immediately.
+1. Sees Tele-MANAS 14416 and Emergency 112 above the sticky header, with the platform boundary explained on the help route.
 2. Reads one calm, non-demanding headline.
-3. Chooses a small next step, looks around, or leaves.
-4. If choosing a pause, sees alternatives and can skip.
-5. Reaches a guide or human service without registration.
+3. Sees the three primary choices (Understand, Try something small, Find a person) before optional inspiration content.
+4. Chooses one route, looks around, or leaves; no account or completion step is required.
+5. If choosing a pause, sees alternatives and can skip.
+6. Can carry the Day/Tonight appearance preference across pages; tool entries remain local to the active page and are not stored.
 
 **Do not:** ask for trauma history, require a mood score, start a chatbot, require consent to tracking, or force an onboarding sequence.
 
