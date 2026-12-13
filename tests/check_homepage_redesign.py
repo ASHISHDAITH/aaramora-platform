@@ -112,7 +112,7 @@ class HomepageReleaseTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         for target in ("/relationships", "/reading-library"):
             self.assertIn('href="' + target + '"', home)
-            self.assertTrue((ROOT / target).is_file())
+            self.assertTrue((ROOT / (target.lstrip("/") + ".html")).is_file())
 
     def test_no_unapproved_public_crisis_number_or_blank_alternative(self):
         for path in ROOT.glob("*.html"):
