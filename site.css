@@ -732,3 +732,9 @@ body[data-theme="tonight"] .help-first-step{background:#27372F;border-color:#90B
 .concept-review-note{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:.76rem;line-height:1.45;color:var(--muted)}
 .concept-review-note a{text-underline-offset:3px}
 body[data-theme="tonight"] .concept-review-note{border-top-color:#48564C;color:#C0BAB0}
+
+/* Site completion pass: accessible review tables and optional activity controls. */
+.table-wrap{max-width:100%;overflow-x:auto;margin:16px 0}.review-register{width:100%;border-collapse:collapse;min-width:760px;font-size:.88rem}.review-register th,.review-register td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}.review-register thead th{background:var(--sage);font-weight:800}.review-register tbody th{font-weight:700}.activity-timer .timer-display{font-size:clamp(2rem,8vw,3rem);font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.04em;margin:8px 0}.activity-timer button{min-height:44px}.activity-timer textarea{width:100%;min-height:100px}
+body[data-theme="tonight"] .review-register thead th{background:#354238;color:#F6F0E1}body[data-theme="tonight"] .review-register th,body[data-theme="tonight"] .review-register td{border-color:#49564D}
+@media(forced-colors:active){.review-register th,.review-register td,.activity-timer button{border:1px solid CanvasText}.activity-timer button:focus-visible{outline:2px solid Highlight}}
+@media(prefers-contrast:more){.review-register th,.review-register td,.activity-timer button{border-width:2px}.status-pill{border-width:2px}}
