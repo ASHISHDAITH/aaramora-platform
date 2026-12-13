@@ -753,3 +753,9 @@ body[data-theme="tonight"] .offline-banner{background:#25382F;color:#F7F2E8;bord
 
 /* Inline SVG marks remain decorative and inherit accessible text contrast. */
 .theme-icon,.decorative-star{display:inline-block;width:1em;height:1em;flex:0 0 auto;vertical-align:middle}
+
+/* Shared accessibility refinements. */
+.quiet-button,.back-calm,.quick-exit,.tonight-floating{min-height:44px}.quick-exit{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-contrast:more){a{text-decoration-thickness:2px;text-underline-offset:3px}button,input,select,textarea{border-width:2px} :focus-visible{outline-width:4px}}
+@media(forced-colors:active){a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid Highlight;outline-offset:3px}.button,.quiet-button,.quick-exit,.filter-chip{border:1px solid ButtonText}.support-ribbon,.content-panel,.resource-card,.service-card{border:1px solid CanvasText}}
