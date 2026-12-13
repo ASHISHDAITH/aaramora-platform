@@ -40,7 +40,7 @@ class YogaAndBreathPageTests(unittest.TestCase):
 
     def test_page_is_linked_from_existing_navigation(self):
         self.assertIn('href="/yoga-and-breath"', self.home)
-        self.assertIn('href="yoga-and-breath.html"', self.wellbeing)
+        self.assertIn('href="/yoga-and-breath"', self.wellbeing)
 
     def test_core_sections_and_evidence_sources_exist(self):
         for section in ("evidence", "practices", "safety"):
