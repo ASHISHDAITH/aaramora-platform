@@ -73,12 +73,19 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         available = {kind for record in data["records"] for kind in record.get("contentTypes", [])}
         self.assertEqual(expected, available)
 
-    def test_relationship_corner_and_original_reading_shelves_remain(self):
+    def test_relationship_corner_split_and_original_reading_shelves_remain(self):
         relationships = self.read("relationships.html")
+        reflections = self.read("relationship-reflections.html")
+        glossary = self.read("relationship-glossary.html")
         library = self.read("reading-library.html")
         faith = self.read("faith-and-wisdom.html")
-        self.assertEqual(40, relationships.count('class="concept-item"'))
-        self.assertIn("attachment protest", relationships.lower())
+        self.assertIn("safety comes before relationship advice", relationships.lower())
+        self.assertIn("/relationship-reflections", relationships)
+        self.assertIn("/relationship-glossary", relationships)
+        self.assertIn("attachment protest", glossary.lower())
+        self.assertEqual(40, glossary.count('class="concept-item"'))
+        self.assertIn("reflect on what happens between you", reflections.lower())
+        self.assertIn('id="start-here-title"', library)
         for shelf_id in ("free-downloads", "scripture-shelf", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "faith-wisdom", "novels-and-classics", "github-shelves", "licensing"):
             source = faith if shelf_id in ("scripture-shelf", "faith-wisdom") else library
             self.assertIn('id="' + shelf_id + '"', source)
