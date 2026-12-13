@@ -5,6 +5,7 @@ HOME=(ROOT/"index.html").read_text(encoding="utf-8")
 WOMEN=(ROOT/"womens-health.html").read_text(encoding="utf-8")
 RESEARCH=(ROOT/"research.html").read_text(encoding="utf-8")
 HELP=(ROOT/"get-help.html").read_text(encoding="utf-8")
+WELLBEING=(ROOT/"wellbeing.html").read_text(encoding="utf-8")
 CHECKINS=(ROOT/"check-ins.html").read_text(encoding="utf-8")
 class HealthTopicPlacementTests(unittest.TestCase):
     def test_homepage_has_no_unreviewed_womens_health_or_research_sections(self):
@@ -31,6 +32,17 @@ class HealthTopicPlacementTests(unittest.TestCase):
         self.assertIn("postpartum psychosis can be a medical emergency",HOME.lower())
         self.assertIn('id="postpartum-psychosis"',HELP)
         self.assertIn('href="tel:112"',HELP)
+    def test_understand_guides_are_native_accordions_with_review_status(self):
+        self.assertEqual(10, WELLBEING.count('class="condition-accordion"'))
+        self.assertEqual(10, WELLBEING.count('class="guide-review-note"'))
+        self.assertIn("Clinical review: pending", WELLBEING)
+        self.assertIn("Next source check: 24 December 2026", WELLBEING)
+        self.assertIn("MENTAL_WELLBEING_AND_WOMENS_HEALTH_RESEARCH.md", WELLBEING)
+
+    def test_understand_links_to_human_support(self):
+        self.assertIn("Need a person now?", WELLBEING)
+        self.assertIn('href="get-help.html"', WELLBEING)
+
     def test_checkins_womens_health_tools_are_marked_draft(self):
         self.assertIn("DRAFT",CHECKINS)
         self.assertIn("CLINICIAN-REVIEWED",CHECKINS)
