@@ -31,6 +31,9 @@ if(s.officialSourceUrl){
 const src=document.createElement("a");src.href=s.officialSourceUrl;src.target="_blank";src.rel="noopener noreferrer";src.textContent="Official service page";actions.append(src);}
 if(s.mapUrl){
 const ml=document.createElement("a");ml.href=s.mapUrl;ml.target="_blank";ml.rel="noopener noreferrer";ml.textContent="Map";actions.append(ml);}
+const verifiedDetails=[["Phone",s.phone],["OPD hours",s.opdHours],["Cost",s.cost],["Languages",s.languages]];
+// TODO: Populate phone, OPD hours, cost and languages only after checking each provider’s current official information.
+verifiedDetails.forEach(([label,value])=>{if(!value||!String(value).trim())return;const detail=document.createElement("p");detail.className="service-meta";const strong=document.createElement("strong");strong.textContent=label+": ";detail.append(strong,document.createTextNode(String(value)));card.append(detail);});
 card.append(meta,h,note,loc,actions);services.append(card);});
 if(!rows.length){const msg=document.createElement("p");msg.className="filter-empty";msg.textContent="No service matches those filters. Try removing a filter.";services.append(msg);}}
 [search,area,type].forEach(el=>{el.addEventListener("input",render);el.addEventListener("change",render);});
