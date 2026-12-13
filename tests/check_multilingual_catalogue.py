@@ -233,7 +233,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
     def test_forced_colors_and_minimum_link_targets_are_present(self):
         self.assertIn("@media(forced-colors:active)", HTML)
         self.assertIn(".top .wrap a,.navlinks a{display:inline-flex;align-items:center;min-height:32px}", HTML)
-        self.assertIn('aria-label="Language coverage source ', HTML)
+        self.assertIn('Language coverage source', LIBRARY_JS)
 
 
     def test_language_alias_filter_uses_loaded_catalogue_map(self):
