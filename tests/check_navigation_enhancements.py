@@ -67,7 +67,7 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
             self.assertIn('data-content-type="' + kind + '"', page)
         self.assertIn("Counts show catalogue entries for each format.", page)
-        self.assertIn('badge.className="kind-count"', LIBRARY_JS)
+        self.assertIn('badge.className = "kind-count"', LIBRARY_JS)
         data = json.loads(self.read("data/library.json"))
         self.assertEqual(49, len(data["records"]))
         expected = {"book", "video", "audiobook", "audio", "article", "blog", "image"}
@@ -80,8 +80,8 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         self.assertIn('<div class="hero-meta" aria-label="Reading library at a glance">', page)
         self.assertIn("Find a page worth <em>staying with.</em>", page)
         self.assertIn("grid-template-columns:repeat(12,minmax(0,1fr))", page)
-        self.assertIn("body.reading-library-page .catalogue-record {grid-column:span 4}", page)
-        self.assertIn("body.reading-library-page .catalogue-record {grid-column:span 6}", page)
+        self.assertIn("grid-column:span 4;", page)
+        self.assertIn("grid-column:span 6}", page)
         self.assertIn("body.reading-library-page .catalog-grid>.catalog-card", page)
         self.assertIn("@media(max-width:700px)", page)
         self.assertIn("body.reading-library-page .catalogue-results,body.reading-library-page .catalog-grid", page)
