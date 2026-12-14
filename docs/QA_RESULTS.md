@@ -475,3 +475,9 @@ Production was not changed. Do not merge or claim a production release from this
 - Added regression tests for seven destinations, image provenance wording and service-worker precaching. These tests are pending the GitHub Actions run on the follow-up branch; no result is claimed before CI completes.
 - Advanced the service-worker cache to v10 and added all seven local preview images to the core offline cache.
 - Manual review still required for keyboard-only use, assistive technology, 200%/400% zoom, forced colours, device layouts and qualified cultural/religious review.
+
+
+### Jewish tradition image provenance follow-up
+- The previous Jewish preview referenced `torah-scroll-photograph.webp`, which was absent from the repository tree and could make the service-worker install fail because `cache.addAll()` rejects a missing core asset.
+- Replaced that missing path with the existing `tanakh-jps-1917-title-page.webp` asset. The card now describes it as a JPS 1917 title page and explicitly leaves image provenance / edition-rights confirmation as a manual review item; no licence claim is made.
+- Updated both Reading Library and Faith and Wisdom image references, the offline cache, and regression assertions. Confirm the asset's original source file and rights before production release.
