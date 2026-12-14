@@ -80,7 +80,7 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         self.assertIn('<div class="hero-meta" aria-label="Reading library at a glance">', page)
         self.assertIn("Find a page worth <em>staying with.</em>", page)
         self.assertIn("body.reading-library-page .catalogue-results{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px", page)
-        self.assertIn("body.reading-library-page .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}", page)
+        self.assertIn("body.reading-library-page .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px", page)
         self.assertIn("@media(max-width:700px)", page)
         self.assertIn("body.reading-library-page .catalogue-results,body.reading-library-page .catalog-grid", page)
         data = json.loads(self.read("data/library.json"))
