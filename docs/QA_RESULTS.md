@@ -376,3 +376,26 @@ The Reading Library page defines its editorial layout in an inline style block b
 
 ### Verification status
 This is a source-level correction. Verify the generated preview visually at desktop, tablet and 700px/420px mobile widths, in Day and Tonight modes. Confirm 49 catalogue records, all shelf anchors, combined filters, search, reset, rights/source visibility and no horizontal overflow. Do not describe rendered-browser or assistive-technology checks as complete until actually run.
+
+
+## Reading Library reference-led editorial finish · 14 December 2026
+
+### Implemented on the focused Reading Library branch
+- Added a page-specific `reading-library-page` body class and an editorial hero treatment using the existing copy, original still-life image, two existing CTAs and visible pending-review note. The hero now includes factual catalogue context: 49 source-linked entries, seven formats and four language groups.
+- Refined the entry-point links and shelf navigation into a quiet editorial index, format filters into restrained chips, and catalogue search/filter controls into a consistent filter panel.
+- Refined result cards with clear entry indexing, stronger serif titles, separate provenance/rights and review notes, and more discoverable source actions. Rights and accessibility detail remains visible.
+- Curated resources, book shelves, language coverage and licensing sections use a consistent warm paper / sage / forest visual hierarchy.
+- Responsive rules: catalogue grid 3/2/1 columns at desktop/tablet/mobile; curated shelves 2/2/1; filter toolbar 3/2/1. Reduced-motion and forced-colour treatments are included for the new page-specific interactions and styling.
+- Existing static architecture remains unchanged. No changes to shared `site.css`, `site.js`, `js/reading-library.js` or `data/library.json` in this visual pass.
+
+### Preservation checks before release
+- Canonical catalogue remains 49 records with 49 unique IDs, four language groups and all seven existing content types.
+- All current shelf anchors, existing external sources, rights and review information, search/filter/sort/reset controls, language coverage details, Tonight Mode, support ribbon, Quick Exit and footer remain present.
+- Added a source-level regression test for the editorial structure and catalogue baseline. GitHub Actions must complete against the updated branch before release.
+
+### Still required
+- Open the updated preview and inspect rendered 1440px desktop, 900px tablet and 390px/360px mobile layouts, plus Day and Tonight modes.
+- Test all format chips, combined filters, language aliases, sorting, reset and fallback shelves after data-load failure.
+- Confirm no horizontal overflow, clipped rights text or layout shift at 320px, 200%/400% zoom and forced colours.
+- Run browser performance/Lighthouse checks and real keyboard/screen-reader checks.
+- Specialist clinical, safeguarding, native-language, cultural/religious and independent accessibility reviews remain pending. This source change is not a WCAG certification or clinical approval.
