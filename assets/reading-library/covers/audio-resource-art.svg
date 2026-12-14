@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+<title id="title">Audio &amp; audiobooks</title><desc id="desc">Original AARAMORA source-category illustration for Audio &amp; audiobooks. Not a publisher book cover.</desc>
+<rect width="600" height="900" fill="#E8EEE6"/><rect x="22" y="22" width="556" height="856" rx="8" fill="none" stroke="#D9E1D8" stroke-width="2"/>
+<text x="300" y="100" text-anchor="middle" fill="#203C34" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">AARAMORA · SOURCE INDEX</text>
+<path d="M80 160 H520" stroke="#D9E1D8" stroke-width="2"/>
+<g><path d="M170 430 V390 A130 130 0 0 1 430 390 V430" stroke="#203C34" stroke-width="24" fill="none"/><rect x="150" y="410" width="72" height="160" rx="30" fill="#20483D"/><rect x="378" y="410" width="72" height="160" rx="30" fill="#20483D"/><path d="M260 520 Q300 455 340 520 Q370 570 400 535" fill="none" stroke="#A65C45" stroke-width="12"/></g>
+<path d="M110 700 H490" stroke="#A65C45" stroke-width="3"/>
+<text x="300" y="765" text-anchor="middle" fill="#203C34" font-family="Georgia,serif" font-size="34">Audio &amp; audiobooks</text>
+<text x="300" y="820" text-anchor="middle" fill="#536157" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">DIGITAL RESOURCE · NOT A BOOK COVER</text>
+</svg>
