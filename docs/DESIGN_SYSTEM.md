@@ -302,3 +302,12 @@ Imagery: only source-matched local covers, title pages and manuscript folios are
 - Static cards (`.grid`, `.books`, `.catalog-grid`) use 3 columns desktop, 2 tablet and 1 mobile. Quick browse uses the same 3/2/1 rhythm. Dynamic result cards use a large image-first stage and preserve source, edition, access and rights detail.
 - Image policy: authentic source title pages, covers and folios are identified as the specific source image; AARAMORA original art must explicitly say it is not a publisher cover; category illustrations must say they represent a directory/resource type and are not book covers. No generated art may be presented as a specific commercial edition.
 - User journey: subject/shelf choice → search and relevant filters → image-led record → access method and licence/provenance. “Read”, “borrow” and “download” remain distinct from any purchase or redistribution permission.
+
+
+## Research and agent tooling · 15 December 2026
+
+- `docs/BOOK_WEBSITE_BENCHMARK.md` records 17 retailer/publisher/library/archive references, including India/Indic sources and the UX patterns adapted for AARAMORA.
+- `docs/BOOK_CATALOGUE_TAXONOMY.md` and `data/reading-library-taxonomy.json` define a proposed tradition/subject/content-form/language/script/edition/access/rights model. It is a proposal, not an auto-classification of the existing 49 records.
+- `docs/COVER_IMAGE_SOURCE_STRATEGY.md` defines exact-edition artwork matching and API/rights rules.
+- The original warm-paper/ink/forest/sage/parchment/border tokens remain locked. Benchmark research must not import retailer brand identities or checkout affordances.
+- Repo-local Codex skills live in `.agents/skills/`; Codex project agents live in `.codex/agents/`; Copilot profiles live separately in `.github/agents/`.
