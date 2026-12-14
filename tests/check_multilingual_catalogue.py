@@ -234,7 +234,9 @@ class MultilingualCatalogueTests(unittest.TestCase):
 
     def test_forced_colors_and_minimum_link_targets_are_present(self):
         self.assertRegex(CSS, r"@media\s*\(forced-colors:\s*active\)")
-        self.assertIn(".top .wrap a,.navlinks a{display:inline-flex;align-items:center;min-height:32px}", SITE_CSS)
+        self.assertIn("class=\"support-links\"", HTML)
+        self.assertIn(".support-link", CSS)
+        self.assertIn("min-height:44px", CSS)
         self.assertIn('Language coverage source', LIBRARY_JS)
 
 
