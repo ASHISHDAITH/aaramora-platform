@@ -1,8 +1,15 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v9";
+const CACHE_NAME="aaramora-support-v10";
 const CORE=[
 "/","/index.html","/get-help.html","/get-help","/check-ins.html","/check-ins","/tools.html","/tools","/offline.html","/site.css","/site.js","/favicon.svg","/manifest.webmanifest",
 "/assets/reading-library-book-still-life.webp",
+"/assets/reading-library/covers/jnaneshwari-title-page.webp",
+"/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp",
+"/assets/reading-library/covers/quran-manuscript-folio.webp",
+"/assets/reading-library/covers/world-english-bible-title-page.webp",
+"/assets/reading-library/covers/buddhist-manuscript-folio.webp",
+"/assets/reading-library/covers/kalpa-sutra-jain-page.webp",
+"/assets/reading-library/covers/torah-scroll-photograph.webp",
 "/assets/home/relaxation.webp","/assets/home/encouragement.webp",
 "/assets/home/pathway-understand.webp","/assets/home/pathway-try.webp","/assets/home/pathway-find.webp",
 "/assets/illustrations/journal.svg","/assets/illustrations/garden.svg","/assets/illustrations/appointment.svg",
