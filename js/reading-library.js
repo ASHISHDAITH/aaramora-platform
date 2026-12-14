@@ -63,13 +63,13 @@
   // Only show artwork when the image belongs to the exact work/folio in this record.
   // A platform or multi-tradition catalogue must never receive a generic cover.
   const coverArtByRecord = {
-    "pa-guru-granth-sahib-folio-1": {
-      src:"/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp",
-      alt:"Opening folio from the exact Guru Granth Sahib Ji PDF linked by this record.",
-      label:"Selected source folio · not a jacket cover",
-      credit:"Wikimedia Commons · source file page",
-      creditUrl:"https://commons.wikimedia.org/wiki/File:Guru_Granth_Sahib_Ji.pdf"
-    }
+    "hi-ramcharitmanas-wikisource": {src:"/assets/reading-library/covers/ramcharitmanas-illustrated-page.webp",alt:"Illustrated opening plate from the digitized Ramcharitmanas source edition.",label:"Illustrated opening plate · source scan, not a modern jacket",credit:"Hindi Wikisource source edition",creditUrl:"https://hi.wikisource.org/wiki/रामचरितमानस"},
+    "mr-jnaneshwari-wikisource": {src:"/assets/reading-library/covers/jnaneshwari-title-page.webp",alt:"Devanagari title page of the 1894 Jnaneshwari edition.",label:"1894 Marathi edition title page",credit:"Marathi Wikisource source edition",creditUrl:"https://mr.wikisource.org/wiki/ज्ञानेश्वरी"},
+    "bn-gitanjali-1913-wikisource": {src:"/assets/reading-library/covers/gitanjali-bengali-1913-cover.webp",alt:"Cover artwork associated with the Bengali 1913 Gitanjali edition.",label:"Bengali 1913 edition cover",credit:"Bengali Wikisource source edition",creditUrl:"https://bn.wikisource.org/wiki/গীতাঞ্জলি_(১৯১৩)"},
+    "pa-guru-granth-sahib-folio-1": {src:"/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp",alt:"Opening folio from the exact Guru Granth Sahib Ji PDF linked by this record.",label:"Selected source folio · not a jacket cover",credit:"Wikimedia Commons source file",creditUrl:"https://commons.wikimedia.org/wiki/File:Guru_Granth_Sahib_Ji.pdf"},
+    "or-odia-bhagabata-skandha-1": {src:"/assets/reading-library/covers/odia-bhagabata-title-page.webp",alt:"Odia title page of the digitized Bhagabata edition by Jagannatha Dasa.",label:"Odia Bhagabata title page · first Skandha record",credit:"Odia Wikisource source edition",creditUrl:"https://or.wikisource.org/wiki/ଓଡ଼ିଆ_ଭାଗବତ/୧"},
+    "ta-thirukkural-project-madurai": {src:"/assets/reading-library/covers/tirukkural-project-madurai-title-page.webp",alt:"Title page artwork for the Project Madurai Tamil Unicode edition of the Tirukkural.",label:"Project Madurai title page",credit:"Project Madurai source edition",creditUrl:"https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html"},
+    "openstax-psychology-cc-by": {src:"/assets/reading-library/covers/openstax-psychology-2e-title-page.webp",alt:"Title page of the official OpenStax Psychology 2e textbook.",label:"Official OpenStax Psychology 2e title page",credit:"OpenStax · official textbook edition",creditUrl:"https://openstax.org/details/books/psychology-2e"}
   };
   const kindButtons = Array.from(document.querySelectorAll("#catalogue-kind-filter [data-content-type]"));
 
@@ -165,110 +165,39 @@
   }
 
   function renderCard(record,index) {
-    const languages = record.languages || [];
-    const scripts = record.scripts || [];
-    const subjects = record.subjects || [];
-    const formats = record.access?.formats || [];
-    const contributors = (record.contributors || [])
-      .map(item => [item.name,item.role].filter(Boolean).join(" · "))
-      .filter(Boolean);
-    const sourceName = record.provenance?.sourceName || "";
-    const kindMarkup = (record.contentTypes || [])
-      .map(kind => '<span class="record-kind-tag">'+esc(kindLabels[kind] || kind)+'</span>')
-      .join("");
-    const accessUrl = safeUrl(record.access?.url);
-    const policyUrl = safeUrl(record.rights?.policyUrl);
-    const provenanceUrl = safeUrl(record.provenance?.sourceUrl);
-    const links = [];
-    const linkContext = esc(record.title);
-
-    if (accessUrl) {
-      links.push('<a href="'+esc(accessUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Open official source for '+linkContext+' (opens in a new tab)">Open official source</a>');
-    }
-    if (policyUrl) {
-      links.push('<a href="'+esc(policyUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Read rights and access terms for '+linkContext+' (opens in a new tab)">Rights and access terms</a>');
-    }
-    if (provenanceUrl && provenanceUrl !== accessUrl && provenanceUrl !== policyUrl) {
-      links.push('<a href="'+esc(provenanceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Read provenance source for '+linkContext+' (opens in a new tab)">Source information</a>');
-    }
-
+    const languages=record.languages||[],scripts=record.scripts||[],subjects=record.subjects||[],formats=record.access?.formats||[];
+    const contributors=(record.contributors||[]).map(item=>[item.name,item.role].filter(Boolean).join(" · ")).filter(Boolean);
+    const sourceName=record.provenance?.sourceName||"";
+    const kindMarkup=(record.contentTypes||[]).map(kind=>'<span class="record-kind-tag">'+esc(kindLabels[kind]||kind)+'</span>').join("");
+    const accessUrl=safeUrl(record.access?.url),policyUrl=safeUrl(record.rights?.policyUrl),provenanceUrl=safeUrl(record.provenance?.sourceUrl);
+    const links=[],linkContext=esc(record.title);
+    if(accessUrl)links.push('<a href="'+esc(accessUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Open official source for '+linkContext+' (opens in a new tab)">Open official source</a>');
+    if(policyUrl)links.push('<a href="'+esc(policyUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Read rights and access terms for '+linkContext+' (opens in a new tab)">Rights and access terms</a>');
+    if(provenanceUrl&&provenanceUrl!==accessUrl&&provenanceUrl!==policyUrl)links.push('<a href="'+esc(provenanceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Read provenance source for '+linkContext+' (opens in a new tab)">Source information</a>');
     let titleMarkup;
-    const titleId = "catalogue-title-" + esc(record.id);
-    if (record.titleNative && record.titleLanguage) {
-      const direction = record.titleDirection === "rtl" ? "rtl" : "ltr";
-      const suffix = record.titleDisplaySuffix
-        ? '<span lang="en" dir="ltr"> · '+esc(record.titleDisplaySuffix)+'</span>'
-        : "";
-      titleMarkup = '<h3 id="'+titleId+'"><bdi lang="'+esc(record.titleLanguage)+'" dir="'+direction+'">'+esc(record.titleNative)+'</bdi>'+suffix+'</h3>';
+    const titleId="catalogue-title-"+esc(record.id);
+    if(record.titleNative&&record.titleLanguage){
+      const direction=record.titleDirection==="rtl"?"rtl":"ltr";
+      const suffix=record.titleDisplaySuffix?'<span lang="en" dir="ltr"> · '+esc(record.titleDisplaySuffix)+'</span>':"";
+      titleMarkup='<h3 id="'+titleId+'"><bdi lang="'+esc(record.titleLanguage)+'" dir="'+direction+'">'+esc(record.titleNative)+'</bdi>'+suffix+'</h3>';
     } else {
-      const languageAttr = record.titleLanguage ? ' lang="'+esc(record.titleLanguage)+'"' : "";
-      titleMarkup = '<h3 id="'+titleId+'"'+languageAttr+'>'+esc(record.title)+'</h3>';
+      const languageAttr=record.titleLanguage?' lang="'+esc(record.titleLanguage)+'"':"";
+      titleMarkup='<h3 id="'+titleId+'"'+languageAttr+'>'+esc(record.title)+'</h3>';
     }
-
-    const contributorMarkup = contributors.length
-      ? '<p class="record-contributors"><strong>Contributors:</strong> '+contributors.map(esc).join("; ")+'</p>'
-      : "";
-    const sourceMarkup = sourceName
-      ? '<p class="record-source-line"><strong>Source:</strong> '+esc(sourceName)+'</p>'
-      : "";
-
-    const metaItem = (label,value,wide=false) => value
-      ? '<div class="record-meta-item'+(wide?' is-wide':'')+'"><span class="record-meta-label">'+esc(label)+'</span><p class="record-meta-value">'+esc(value)+'</p></div>'
-      : "";
-
-    const rights = record.rights || {};
-    const access = record.access || {};
-    const accessibility = record.accessibility || {};
-    const editorial = record.editorialReview || {};
-    const verification = record.verification || {};
-    const rightsMarkup =
-      '<div class="record-rights-panel"><p class="record-panel-eyebrow">Rights and reuse</p>' +
-      '<p><strong>Licence:</strong> '+esc(rights.licence || "Not recorded")+'</p>' +
-      (rights.jurisdiction ? '<p><strong>Jurisdiction:</strong> '+esc(rights.jurisdiction)+'</p>' : "") +
-      '<p><strong>Reuse:</strong> '+esc(rights.reuse || "Check the original source before reuse.")+'</p>' +
-      (rights.notes ? '<p>'+esc(rights.notes)+'</p>' : "") +
-      '</div>';
-    const cover = coverArtByRecord[record.id];
-    const coverMarkup = cover
-      ? '<figure class="record-cover"><img src="'+esc(cover.src)+'" alt="'+esc(cover.alt)+'" loading="lazy" decoding="async" width="300" height="420"><figcaption><span>'+esc(cover.label)+'</span><a href="'+esc(cover.creditUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(cover.credit)+'</a></figcaption></figure>'
-      : "";
-    const reviewMarkup =
-      '<div class="record-review-panel"><p class="record-panel-eyebrow">Editorial review</p>' +
-      '<p>'+esc(editorial.note || "Native-language and cultural review remains pending.")+'</p>' +
-      '<div class="record-review-status" aria-label="Review status">' +
-      '<span>Language: '+displayStatus(editorial.nativeLanguage)+'</span>' +
-      '<span>Culture: '+displayStatus(editorial.culturalContext)+'</span>' +
-      '<span>Accessibility: '+displayStatus(editorial.accessibility)+'</span>' +
-      '</div></div>';
-
-    return '<article class="catalogue-record" data-record-id="'+esc(record.id)+'" aria-labelledby="'+titleId+'">' +
-      '<p class="record-index" aria-hidden="true">AARAMORA / READING INDEX</p>' +
-      coverMarkup +
-      '<div class="record-kinds" aria-label="Content formats">'+kindMarkup+'</div>' +
-      '<div class="record-tags"><span class="record-access-label">'+esc(access.label || "Access details at source")+'</span><span class="record-rights-status">'+esc(String(rights.status || "rights to check").replace(/-/g," "))+'</span></div>' +
-      titleMarkup +
-      (record.editionTitle ? '<p class="record-subtitle">'+esc(record.editionTitle)+'</p>' : "") +
-      contributorMarkup + sourceMarkup +
-      '<p class="record-description">'+esc(access.notes || "See the linked source for access details.")+'</p>' +
-      '<div class="record-meta-grid">' +
-      metaItem("Languages",languages.join(" · ") || record.languageCoverageLabel) +
-      metaItem("Scripts",scripts.join(" · ")) +
-      metaItem("Subjects",subjects.join(" · "),true) +
-      metaItem("Available formats",formats.join(" · ")) +
-      metaItem("Accessibility",[
-        accessibility.searchableText,
-        accessibility.reflowable,
-        accessibility.screenReaderNotes,
-        (accessibility.formats || []).join(" · ")
-      ].filter(Boolean).join(" · "),true) +
-      '</div>' +
-      rightsMarkup + reviewMarkup +
-      '<div class="record-actions">'+links.join("")+'</div>' +
-      '<p class="record-verified">Source record checked '+esc(dateLabel(verification.checkedAt))+' · Review due '+esc(dateLabel(verification.nextReviewAt)) +
-      (verification.method ? '<span class="record-verification-method">'+esc(verification.method)+'</span>' : "") +
-      '</p></article>';
+    const contributorMarkup=contributors.length?'<p class="record-contributors"><strong>Contributors:</strong> '+contributors.map(esc).join("; ")+'</p>':"";
+    const sourceMarkup=sourceName?'<p class="record-source-line"><strong>Source:</strong> '+esc(sourceName)+'</p>':"";
+    const metaItem=(label,value,wide=false)=>value?'<div class="record-meta-item'+(wide?' is-wide':'')+'"><span class="record-meta-label">'+esc(label)+'</span><p class="record-meta-value">'+esc(value)+'</p></div>':"";
+    const rights=record.rights||{},access=record.access||{},accessibility=record.accessibility||{},editorial=record.editorialReview||{},verification=record.verification||{};
+    const cover=coverArtByRecord[record.id];
+    const coverMarkup=cover?'<figure class="record-cover"><img src="'+esc(cover.src)+'" alt="'+esc(cover.alt)+'" loading="lazy" decoding="async" width="300" height="420"><figcaption><span>'+esc(cover.label)+'</span><a href="'+esc(cover.creditUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(cover.credit)+'</a></figcaption></figure>':"";
+    const titleBlock='<div class="record-heading"><div class="record-tags"><span class="record-access-label">'+esc(access.label||"Access details at source")+'</span><span class="record-rights-status">'+esc(String(rights.status||"rights to check").replace(/-/g," "))+'</span></div>'+titleMarkup+(record.editionTitle?'<p class="record-subtitle">'+esc(record.editionTitle)+'</p>':"")+contributorMarkup+sourceMarkup+'</div>';
+    const accessibilityValue=[accessibility.searchableText,accessibility.reflowable,accessibility.screenReaderNotes,(accessibility.formats||[]).join(" · ")].filter(Boolean).join(" · ");
+    const rightsMarkup='<details class="record-disclosure"><summary>Rights and reuse <span>Licence details</span></summary><div class="record-rights-panel"><p><strong>Licence:</strong> '+esc(rights.licence||"Not recorded")+'</p>'+(rights.jurisdiction?'<p><strong>Jurisdiction:</strong> '+esc(rights.jurisdiction)+'</p>':"")+'<p><strong>Reuse:</strong> '+esc(rights.reuse||"Check the original source before reuse.")+'</p>'+(rights.notes?'<p>'+esc(rights.notes)+'</p>':"")+'</div></details>';
+    const editionMarkup='<details class="record-disclosure"><summary>Edition, language and accessibility <span>Full metadata</span></summary><div class="record-meta-grid">'+metaItem("Languages",languages.join(" · ")||record.languageCoverageLabel)+metaItem("Scripts",scripts.join(" · "))+metaItem("Subjects",subjects.join(" · "),true)+metaItem("Available formats",formats.join(" · "))+metaItem("Accessibility",accessibilityValue,true)+'</div></details>';
+    const reviewMarkup='<details class="record-disclosure"><summary>Editorial review <span>Current review state</span></summary><div class="record-review-panel"><p>'+esc(editorial.note||"Native-language and cultural review remains pending.")+'</p><div class="record-review-status" aria-label="Review status"><span>Language: '+displayStatus(editorial.nativeLanguage)+'</span><span>Culture: '+displayStatus(editorial.culturalContext)+'</span><span>Accessibility: '+displayStatus(editorial.accessibility)+'</span></div></div></details>';
+    const leadClass=coverMarkup?"record-lead":"record-lead no-cover";
+    return '<article class="catalogue-record" data-record-id="'+esc(record.id)+'" aria-labelledby="'+titleId+'"><div class="record-topline"><p class="record-index" aria-hidden="true">AARAMORA / '+String(index+1).padStart(2,"0")+'</p><div class="record-kinds" aria-label="Content formats">'+kindMarkup+'</div></div><div class="'+leadClass+'">'+coverMarkup+titleBlock+'</div><p class="record-description">'+esc(access.notes||"See the linked source for access details.")+'</p>'+editionMarkup+rightsMarkup+reviewMarkup+'<div class="record-actions">'+links.join("")+'</div><p class="record-verified">Source record checked '+esc(dateLabel(verification.checkedAt))+' · Review due '+esc(dateLabel(verification.nextReviewAt))+(verification.method?'<span class="record-verification-method">'+esc(verification.method)+'</span>':"")+'</p></article>';
   }
-
   function renderLanguageGroups(groups) {
     els.groups.innerHTML = groups.map(group => {
       const links = (group.sourceUrls || [])

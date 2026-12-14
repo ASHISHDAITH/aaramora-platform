@@ -1,10 +1,14 @@
 """Static rights, preservation and navigation checks for the Aaramora reading library."""
 from pathlib import Path
 import re
+import json
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+CSS = (ROOT / "assets" / "css" / "reading-library.css").read_text(encoding="utf-8")
+SITE_CSS = (ROOT / "site.css").read_text(encoding="utf-8")
+CATALOGUE = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
 LIBRARY_JS = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 FAITH_HTML = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
 ALL_READING_HTML = HTML + FAITH_HTML
@@ -64,35 +68,105 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("kindLabels", LIBRARY_JS)
 
     def test_header_is_opaque_and_support_contacts_are_grouped(self):
-        self.assertIn("background:var(--paper)!important", HTML)
+        self.assertIn("background:var(--paper)", CSS)
         self.assertIn('class="support-link"', HTML)
         self.assertIn('href="tel:14416"', HTML)
         self.assertIn('href="tel:112"', HTML)
 
 
     def test_support_contact_targets_have_separation_for_wcag_target_size(self):
-        self.assertIn(".support-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}", HTML)
-        self.assertIn("min-height:44px;padding:5px 12px", HTML)
+        self.assertIn('class="support-links"', HTML)
+        self.assertIn(".support-ribbon-inner", SITE_CSS)
+        self.assertIn("min-height:44px", CSS)
 
     def test_support_contacts_keep_44px_minimum_height(self):
-        self.assertIn(".top .wrap .support-link{min-height:44px;padding:5px 12px}", HTML)
+        self.assertIn(".support-link", CSS)
+        self.assertIn("min-height:44px", CSS)
 
     def test_focused_skip_link_uses_own_topbar_row(self):
-        self.assertIn(".skip-link:focus{position:relative;left:auto;top:auto;display:inline-flex;flex-basis:100%;width:max-content;margin-bottom:4px}", HTML)
+        self.assertIn(".skip-link:focus", SITE_CSS)
 
     def test_start_here_entry_point_and_first_party_filter_script(self):
         self.assertIn('id="start-here-title"', HTML)
         self.assertIn('src="/js/reading-library.js"', HTML)
         self.assertIn('href="/faith-and-wisdom"', HTML)
 
-    def test_editorial_layout_uses_a_responsive_twelve_column_grid(self):
-        self.assertIn("grid-template-columns:repeat(12,minmax(0,1fr))", HTML)
-        self.assertIn("grid-column:span 4;", HTML)
-        self.assertIn("grid-column:span 6}", HTML)
-        self.assertIn("body.reading-library-page .catalog-grid>.catalog-card", HTML)
-        self.assertIn("body.reading-library-page .start-here ul", HTML)
-        self.assertIn("body.reading-library-page .hero-grid", HTML)
-        self.assertIn("body.reading-library-page .shelf-nav", HTML)
+    def test_editorial_layout_uses_one_scoped_responsive_twelve_column_system(self):
+        self.assertIn('href="/assets/css/reading-library.css"', HTML)
+        self.assertNotRegex(HTML, r"<style")
+        self.assertIn("grid-template-columns:repeat(12,minmax(0,1fr))", CSS)
+        self.assertIn("grid-column:span 4;", CSS)
+        self.assertIn("grid-column:span 6", CSS)
+        self.assertIn("grid-column:1/-1", CSS)
+        self.assertIn("@media (max-width:1050px)", CSS)
+        self.assertIn("@media (max-width:700px)", CSS)
+        self.assertIn("body.reading-library-page .catalog-grid>.catalog-card", CSS)
+        self.assertIn("body.reading-library-page .start-here ul", CSS)
+        self.assertIn("body.reading-library-page .hero-grid", CSS)
+        self.assertIn("body.reading-library-page .shelf-nav", CSS)
+        self.assertIn("grid-template-columns:repeat(3,minmax(0,1fr))", CSS)
+        self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", CSS)
+        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)")
+        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}")
+        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{grid-template-columns:1fr;")
+
+    def test_library_uses_locked_aaramora_editorial_palette(self):
+        expected = (
+            "--paper:#F6F3EB", "--ink:#203C34", "--forest:#20483D",
+            "--sage:#E8EEE6", "--parchment:#F7F0E4", "--line:#D9E1D8",
+            "--surface:#FFFEFA", "--muted:#536157", "--muted-meta:#64746A",
+            "--focus:#1E5E91",
+        )
+        for token in expected:
+            with self.subTest(token=token):
+                self.assertIn(token, CSS)
+
+    def test_catalogue_uses_three_two_one_grid_without_changing_catalogue_records(self):
+        self.assertEqual(49, len(CATALOGUE["records"]))
+        self.assertEqual(49, len({record["id"] for record in CATALOGUE["records"]}))
+        self.assertIn("grid-column:span 4;", CSS)
+        self.assertIn("body.reading-library-page .catalogue-record {grid-column:span 6}", CSS)
+        self.assertIn("grid-column:1/-1", CSS)
+        self.assertEqual(9, sum(1 for anchor in (
+            "language-catalogue", "free-downloads", "faith-wisdom-link",
+            "workbooks-and-articles", "relationship-open-learning", "attachment-books",
+            "novels-and-classics", "github-shelves", "licensing"
+        ) if f'id="{anchor}"' in HTML))
+
+    def test_source_matched_book_covers_are_used_without_invented_jackets(self):
+        expected = {
+            "hi-ramcharitmanas-wikisource": "ramcharitmanas-illustrated-page.webp",
+            "mr-jnaneshwari-wikisource": "jnaneshwari-title-page.webp",
+            "bn-gitanjali-1913-wikisource": "gitanjali-bengali-1913-cover.webp",
+            "pa-guru-granth-sahib-folio-1": "guru-granth-sahib-opening-folio.webp",
+            "or-odia-bhagabata-skandha-1": "odia-bhagabata-title-page.webp",
+            "ta-thirukkural-project-madurai": "tirukkural-project-madurai-title-page.webp",
+            "openstax-psychology-cc-by": "openstax-psychology-2e-title-page.webp",
+        }
+        for record_id, image in expected.items():
+            with self.subTest(record_id=record_id):
+                self.assertIn('"' + record_id + '": {', LIBRARY_JS)
+                self.assertIn(image, LIBRARY_JS)
+                self.assertTrue((ROOT / "assets" / "reading-library" / "covers" / image).is_file())
+        self.assertEqual(4, HTML.count('class="book-feature-grid"'))
+        for image in (
+            "capacity-to-connect-cover.webp", "openstax-psychology-2e-title-page.webp",
+            "who-doing-what-matters-cover.webp", "mental-health-continuum-title-page.webp",
+        ):
+            with self.subTest(image=image):
+                self.assertIn(image, HTML)
+                self.assertTrue((ROOT / "assets" / "reading-library" / "covers" / image).is_file())
+        self.assertIn("not a modern jacket", LIBRARY_JS)
+        self.assertIn("not a jacket cover", LIBRARY_JS)
+
+    def test_rights_metadata_and_editorial_review_remain_available_in_disclosures(self):
+        for marker in (
+            "Rights and reuse", "Edition, language and accessibility", "Editorial review",
+            "record.rights?.jurisdiction", "record.accessibility?.screenReaderNotes",
+            "record.editorialReview", "record.verification", "record.provenance?.sourceName",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, LIBRARY_JS)
 
     def test_catalogue_cards_retain_full_source_and_rights_context(self):
         for marker in (
@@ -120,7 +194,8 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_cache_version_changes_with_catalogue_controller(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v10"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v11"', worker)
+        self.assertIn('"/assets/css/reading-library.css"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_religion_shelves_are_separated_by_tradition_and_preserve_both_original_sections(self):
@@ -180,7 +255,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v10"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v11"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):

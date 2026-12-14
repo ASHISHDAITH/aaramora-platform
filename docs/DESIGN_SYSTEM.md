@@ -278,3 +278,18 @@ The Reading Library exposes seven visual entry cards in a three-column desktop g
 
 
 Jewish tradition preview currently uses the repository's JPS 1917 Tanakh title-page asset. Its source-file provenance and edition rights remain a manual release check; the interface does not claim a licence until that review is recorded.
+
+
+## Reading Library: consolidated editorial grid
+
+A dedicated page stylesheet, /assets/css/reading-library.css, is loaded after shared /site.css. Shared navigation, support, footer and Tonight Mode remain global.
+
+Palette: warm paper #F6F3EB, deep ink #203C34, forest #20483D, sage #E8EEE6, parchment #F7F0E4, border #D9E1D8, surface #FFFEFA, muted text #536157, metadata #64746A, focus #1E5E91.
+
+Grid: 1200px max width, 12-column internal layout. Hero 7:5 desktop. Catalogue 3 desktop / 2 tablet / 1 mobile. Curated resource and book shelves 2 desktop/tablet / 1 mobile. Faith & Wisdom index 3/2/1.
+
+Catalogue details: front of each card keeps format, access and rights status, title, edition, contributors and source identity visible. Full language/script, subject, format, accessibility, item rights/reuse and editorial review remain in accessible details/summary disclosures.
+
+Imagery: only source-matched local covers, title pages and manuscript folios are used. Captions identify source folios as folios, not jackets. No generated or invented edition covers. Copyrighted titles without cleared exact-edition artwork remain bibliography cards.
+
+- Catalogue filter toolbar has three equal columns on desktop, two on tablet and one on mobile; search spans two columns on desktop and the full row on tablet/mobile.
