@@ -70,10 +70,16 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_homepage_photos_are_cached_for_repeat_and_offline_visits(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        for asset in ('"/assets/home/relaxation.webp"', '"/assets/home/encouragement.webp"'):
+        for asset in (
+            '"/assets/home/relaxation.webp"',
+            '"/assets/home/encouragement.webp"',
+            '"/assets/home/pathway-understand.webp"',
+            '"/assets/home/pathway-try.webp"',
+            '"/assets/home/pathway-find.webp"',
+        ):
             self.assertIn(asset, worker)
 
-    def test_homepage_pathway_illustrations_are_inline_and_first_party(self):
+    def test_homepage_pathways_use_first_party_photo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('src="https://', home)
         self.assertNotIn('poster="https://', home)
@@ -82,11 +88,27 @@ class HomepageReleaseTests(unittest.TestCase):
 
         journey = home.split('<div class="steps-journey"', 1)[1].split('<nav class="extra-start-links"', 1)[0]
         self.assertEqual(3, journey.count('class="step-art"'))
-        self.assertEqual(3, journey.count("<svg "))
+        photo_assets = (
+            "/assets/home/pathway-understand.webp",
+            "/assets/home/pathway-try.webp",
+            "/assets/home/pathway-find.webp",
+        )
+        for asset in photo_assets:
+            with self.subTest(asset=asset):
+                self.assertIn('src="' + asset + '"', journey)
+                self.assertTrue((ROOT / asset.lstrip("/")).is_file())
+        self.assertEqual(3, journey.count('alt=""'))
+        self.assertEqual(3, journey.count('loading="lazy"'))
         for destination in ("/wellbeing", "/tools", "/access-map"):
             self.assertIn('href="' + destination + '"', journey)
         for title in ("Understand", "Try something small", "Find a person"):
             self.assertIn(title, journey)
+
+        self.assertIn('moment-photo--relaxation', home)
+        self.assertIn('moment-photo--encouragement', home)
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".home-page .moment-photo--relaxation img{object-position:78% center}", stylesheet)
+        self.assertIn(".home-page .moment-photo--encouragement img{object-position:18% center}", stylesheet)
 
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
