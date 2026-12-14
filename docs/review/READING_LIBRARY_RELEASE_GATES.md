@@ -1,7 +1,7 @@
 # Reading Library release gates
 
 Last updated: 14 December 2026
-Branch: `feat/reading-library-editorial-system`
+Status: merged to `main` at `6ba296924d3df30c88809211ea4f8045fa6d7752` (PR #43)
 
 This register distinguishes automated evidence from human approval. A passing static test is not a WCAG conformance claim or a cultural/religious endorsement.
 
@@ -36,3 +36,13 @@ This register distinguishes automated evidence from human approval. A passing st
 ## Release rule
 
 Do not mark these gates complete based on automated checks alone. Do not merge as fully reviewed or publish a conformance statement until the rights and independent human-review gates are signed off. Preview deployment may be used for review; production deployment remains a separate approval.
+
+
+## Production verification — 14 December 2026
+
+- Production Vercel deployment for the merge commit above is `READY`.
+- `/reading-library` and `/faith-and-wisdom` returned HTTP 200.
+- All nine tradition-related image assets and the Reading Library hero image returned HTTP 200 with `image/webp`.
+- The live pages contain all seven tradition sections and meaningful image alt text. The served source contains desktop/tablet/mobile CSS breakpoints, reduced-motion rules, visible focus styles and forced-colour fallbacks.
+- GitHub Actions push workflows for the production merge commit passed.
+- No real browser device emulation, 200%/400% zoom, keyboard, NVDA, VoiceOver or TalkBack session was performed during this verification. These remain open manual sign-off gates, along with India-specific rights review and independent cultural review.
