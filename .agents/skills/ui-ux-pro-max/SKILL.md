@@ -251,4 +251,4 @@ Read `references/pro-rules.md` and run through its canonical Pre-Delivery Checkl
 - Do not use the `html-tailwind` stack as if the project used Tailwind. It does not. Do not recommend React/Next.js components for the existing Reading Library unless an explicit architecture change is requested.
 - The chosen AARAMORA palette is a locked project constraint: paper `#F6F3EB`, ink `#203C34`, forest `#20483D`, sage `#E8EEE6`, parchment `#F7F0E4`, quiet border `#D9E1D8`. Use the skill to validate hierarchy, contrast and interaction, not to replace these tokens.
 - Do not persist a new design system that overwrites the current AARAMORA design tokens without a separate review.
-- Only installed CSV domains are supported. See `LOCAL-INSTALL.md` before invoking a domain or stack search.
+- Only installed CSV domains are supported. See `LOCAL-INSTALL.md` before invoking a domain or stack search. The Google Fonts catalogue and `google-fonts` domain are not installed in this project copy.
