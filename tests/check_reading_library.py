@@ -106,9 +106,9 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("body.reading-library-page .shelf-nav", CSS)
         self.assertIn("grid-template-columns:repeat(3,minmax(0,1fr))", CSS)
         self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", CSS)
-        self.assertRegex(CSS, r"body\\.reading-library-page \\.catalogue-toolbar\\s*\\{[^}]*grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)")
-        self.assertRegex(CSS, r"body\\.reading-library-page \\.catalogue-toolbar\\s*\\{grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)\\}")
-        self.assertRegex(CSS, r"body\\.reading-library-page \\.catalogue-toolbar\\s*\\{grid-template-columns:1fr;")
+        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)")
+        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}")
+        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{grid-template-columns:1fr;")
 
     def test_library_uses_locked_aaramora_editorial_palette(self):
         expected = (
