@@ -1331,3 +1331,11 @@ body.home-page[data-theme="tonight"] .site-footer a{color:#C6DDC8}
   .home-page .step-path:hover{transform:none}
   .home-page .step-path:hover .step-art img{transform:none}
 }
+
+
+/* Homepage photo crop refinement: preserve the intended subjects in the pathway and pause imagery. */
+.home-page .step-path--understand .step-art img{object-position:center 54%}
+.home-page .step-path--try .step-art img{object-position:68% center}
+.home-page .step-path--find .step-art img{object-position:28% center}
+.home-page .moment-card:first-child .moment-photo img{object-position:76% center}
+.home-page .moment-card:nth-child(2) .moment-photo img{object-position:28% center}
