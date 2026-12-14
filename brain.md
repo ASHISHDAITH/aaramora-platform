@@ -637,3 +637,9 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Desktop uses a consistent three-column grid, tablet two columns and mobile one column. Images use `object-fit: contain` to preserve page proportions.
 - Advanced the service-worker cache to v10 and precached the seven local preview images for offline availability. Catalogue JSON, all 49 IDs, original shelves and static architecture remain unchanged.
 - Automated regression tests added for all seven destinations, artwork disclosures and offline image precaching. CI must pass before merge. Keyboard/screen-reader, forced-colour, zoom and independent cultural review remain manual release gates.
+
+
+### Jewish tradition image provenance follow-up
+- The previous Jewish preview referenced `torah-scroll-photograph.webp`, which was absent from the repository tree and could make the service-worker install fail because `cache.addAll()` rejects a missing core asset.
+- Replaced that missing path with the existing `tanakh-jps-1917-title-page.webp` asset. The card now describes it as a JPS 1917 title page and explicitly leaves image provenance / edition-rights confirmation as a manual review item; no licence claim is made.
+- Updated both Reading Library and Faith and Wisdom image references, the offline cache, and regression assertions. Confirm the asset's original source file and rights before production release.
