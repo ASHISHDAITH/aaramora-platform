@@ -648,3 +648,11 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 ### Reading Library release-gate follow-up — 14 December 2026
 - The JPS 1917 title-page preview now links to its Wikimedia Commons source record. Commons identifies the 1917 scan as sourced from Internet Archive, authored by the Jewish Publication Society of America and public domain in the United States, while warning that other countries may differ. India-specific legal review and exact local asset correspondence remain open.
 - `docs/review/READING_LIBRARY_RELEASE_GATES.md` is the current source of truth for remaining rights, independent cultural/religious review, keyboard, screen-reader, zoom and forced-colour gates. Automated assertions are evidence only, not human approval or WCAG certification.
+
+
+### Reading Library production verification — 14 December 2026
+- PR #43 merged and closed. Production `main` commit: `6ba296924d3df30c88809211ea4f8045fa6d7752`. Vercel production deployment for this exact commit reports `READY`.
+- Live `/reading-library` and `/faith-and-wisdom` both returned HTTP 200. Nine tradition-related WebP image assets plus the Reading Library hero image returned HTTP 200.
+- Live HTML includes all seven tradition sections, descriptive alt text, skip links and visible-focus styling. Source CSS includes desktop/tablet/mobile breakpoints, reduced-motion and forced-colour fallbacks. Reading Library filter/search/sort handlers remain present in `js/reading-library.js`.
+- GitHub Actions push workflows on the merge commit passed (Content checks and AARAMORA site checks).
+- Static/source and HTTP checks are complete. Do not describe real device viewport rendering, 200%/400% zoom, keyboard-only, NVDA/VoiceOver/TalkBack, India-specific image rights or independent cultural review as completed. Those remain open manual gates in `docs/review/READING_LIBRARY_RELEASE_GATES.md`.
