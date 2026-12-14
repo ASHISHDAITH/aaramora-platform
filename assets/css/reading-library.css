@@ -256,6 +256,245 @@ body.reading-library-page .quote-card p {
   text-transform:uppercase;
 }
 
+
+/* Bookshop-inspired discovery layer: fast shelves, cover art and clear resource types. */
+body.reading-library-page .quick-browse {
+  padding:34px 0 40px;
+  background:var(--paper);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+body.reading-library-page .quick-browse-heading {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:8px 24px;
+  align-items:end;
+  margin-bottom:20px;
+}
+body.reading-library-page .quick-browse-heading .eyebrow {grid-column:1/-1}
+body.reading-library-page .quick-browse-heading h2 {
+  grid-column:1/span 6;
+  margin:0;
+  color:var(--ink);
+  font:500 clamp(1.8rem,3vw,2.45rem)/1.08 Georgia,"Times New Roman",serif;
+  letter-spacing:-.03em;
+}
+body.reading-library-page .quick-browse-heading p {
+  grid-column:7/span 6;
+  max-width:620px;
+  margin:0;
+  color:var(--muted);
+  font-size:.86rem;
+  line-height:1.65;
+}
+body.reading-library-page .quick-browse-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+body.reading-library-page .quick-browse-card {
+  position:relative;
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  overflow:hidden;
+  padding:0 18px 17px;
+  border:1px solid var(--line);
+  border-radius:3px 14px 14px 14px;
+  background:var(--surface);
+  color:var(--ink);
+  text-decoration:none;
+  box-shadow:0 3px 14px rgba(32,60,52,.035);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+body.reading-library-page .quick-browse-card:hover {
+  transform:translateY(-2px);
+  border-color:#B6C6B7;
+  box-shadow:0 9px 22px rgba(32,60,52,.075);
+}
+body.reading-library-page .quick-browse-card img {
+  display:block;
+  width:calc(100% + 36px);
+  height:142px;
+  margin:0 -18px 15px;
+  padding:13px 18px;
+  object-fit:contain;
+  background:var(--sage);
+  border-bottom:1px solid var(--line);
+}
+body.reading-library-page .quick-browse-count {
+  display:block;
+  margin:0 0 8px;
+  color:var(--muted-meta);
+  font-size:.62rem;
+  font-weight:850;
+  letter-spacing:.15em;
+}
+body.reading-library-page .quick-browse-card strong {
+  display:block;
+  margin:0 0 6px;
+  color:var(--ink);
+  font:500 1.22rem/1.2 Georgia,"Times New Roman",serif;
+}
+body.reading-library-page .quick-browse-card>span:not(.quick-browse-count):not(.quick-browse-link) {
+  color:var(--muted);
+  font-size:.78rem;
+  line-height:1.5;
+}
+body.reading-library-page .quick-browse-link {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:auto;
+  padding-top:15px;
+  color:var(--forest);
+  font-size:.73rem;
+  font-weight:850;
+}
+body.reading-library-page[data-theme="tonight"] .quick-browse-card {
+  background:var(--surface);
+  color:var(--ink);
+}
+body.reading-library-page[data-theme="tonight"] .quick-browse-card img {background:#24362E}
+
+/* Static shelves: every specific book has artwork, while source portals are identified as directories. */
+body.reading-library-page .shelf-card-art {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  margin:calc(-1 * var(--library-card-padding)) calc(-1 * var(--library-card-padding)) 16px;
+  padding:12px 16px 9px;
+  border-bottom:1px solid var(--line);
+  background:var(--sage);
+}
+body.reading-library-page .shelf-card-art.is-book {min-height:248px}
+body.reading-library-page .shelf-card-art.is-source {min-height:178px}
+body.reading-library-page .shelf-card-art img {
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:220px;
+  object-fit:contain;
+  object-position:center;
+}
+body.reading-library-page .shelf-card-art.is-source img {height:150px}
+body.reading-library-page .shelf-card-art figcaption {
+  align-self:flex-end;
+  max-width:100%;
+  margin-left:12px;
+  color:var(--muted-meta);
+  font-size:.6rem;
+  line-height:1.35;
+}
+body.reading-library-page[data-theme="tonight"] .shelf-card-art {background:#24362E;border-color:#49584E}
+body.reading-library-page .card h3,
+body.reading-library-page .catalog-card h3,
+body.reading-library-page .book h3 {max-width:34ch}
+body.reading-library-page .card-actions {padding-top:14px}
+body.reading-library-page .card-actions a {min-height:40px}
+body.reading-library-page .card .tag,
+body.reading-library-page .catalog-card .tag,
+body.reading-library-page .book .tag {margin-bottom:4px}
+
+/* Dynamic catalogue: large, centered book image first, title and source below. */
+body.reading-library-page .catalogue-record {
+  gap:13px;
+  padding:0 17px 17px;
+}
+body.reading-library-page .record-cover-stage {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin:0 -17px;
+  padding:15px 18px 10px;
+  border-bottom:1px solid var(--line);
+  background:var(--sage);
+}
+body.reading-library-page .record-cover-stage.is-book {min-height:272px}
+body.reading-library-page .record-cover-stage.is-source {min-height:198px}
+body.reading-library-page .record-cover-stage img {
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:230px;
+  object-fit:contain;
+  object-position:center;
+}
+body.reading-library-page .record-cover-stage.is-source img {height:166px}
+body.reading-library-page .record-cover-stage figcaption {
+  width:100%;
+  margin-top:8px;
+  color:var(--muted-meta);
+  font-size:.61rem;
+  line-height:1.4;
+  text-align:center;
+}
+body.reading-library-page .record-cover-stage figcaption a {
+  color:var(--forest);
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+body.reading-library-page .record-topline {align-items:flex-start}
+body.reading-library-page .record-heading {width:100%}
+body.reading-library-page .record-lead,
+body.reading-library-page .record-lead.no-cover {
+  display:block;
+  min-width:0;
+}
+body.reading-library-page .catalogue-record .record-heading h3 {
+  font-size:clamp(1.22rem,1.35vw,1.48rem);
+  line-height:1.2;
+}
+body.reading-library-page .record-description {min-height:3.5em}
+body.reading-library-page .record-disclosure {margin-top:1px}
+body.reading-library-page .record-actions {gap:8px 12px}
+body.reading-library-page[data-theme="tonight"] .record-cover-stage {background:#24362E;border-color:#49584E}
+@media (max-width:900px) {
+  body.reading-library-page .quick-browse-heading h2,
+  body.reading-library-page .quick-browse-heading p {grid-column:1/-1}
+}
+@media (max-width:700px) {
+  body.reading-library-page .quick-browse-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  body.reading-library-page .quick-browse-card {padding:0 13px 14px}
+  body.reading-library-page .quick-browse-card img {
+    width:calc(100% + 26px);
+    height:116px;
+    margin:0 -13px 12px;
+    padding:10px 13px;
+  }
+  body.reading-library-page .quick-browse-card strong {font-size:1.08rem}
+  body.reading-library-page .shelf-card-art {margin:calc(-1 * var(--library-card-padding)) calc(-1 * var(--library-card-padding)) 13px}
+}
+@media (max-width:420px) {
+  body.reading-library-page .quick-browse-grid {grid-template-columns:1fr}
+  body.reading-library-page .quick-browse-card {display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:13px;align-items:center}
+  body.reading-library-page .quick-browse-card img {
+    grid-column:1;
+    grid-row:1/5;
+    width:78px;
+    height:100px;
+    margin:0;
+    padding:8px;
+    border:0;
+    border-right:1px solid var(--line);
+  }
+  body.reading-library-page .quick-browse-count,
+  body.reading-library-page .quick-browse-card strong,
+  body.reading-library-page .quick-browse-card>span:not(.quick-browse-count):not(.quick-browse-link),
+  body.reading-library-page .quick-browse-link {grid-column:2}
+  body.reading-library-page .quick-browse-link {padding-top:7px}
+  body.reading-library-page .shelf-card-art.is-book {min-height:220px}
+  body.reading-library-page .shelf-card-art img {height:196px}
+  body.reading-library-page .record-cover-stage.is-book {min-height:224px}
+  body.reading-library-page .record-cover-stage img {height:190px}
+}
+
 /* Start-here and shelf navigation. */
 body.reading-library-page .start-here {
   padding:33px 0 30px;
@@ -890,7 +1129,7 @@ body.reading-library-page .catalog-grid {
 }
 body.reading-library-page .grid>.card,
 body.reading-library-page .books>.book,
-body.reading-library-page .catalog-grid>.catalog-card {grid-column:span 6}
+body.reading-library-page .catalog-grid>.catalog-card {grid-column:span 4}
 body.reading-library-page .card,
 body.reading-library-page .catalog-card,
 body.reading-library-page .book {
@@ -1182,6 +1421,9 @@ body.reading-library-page[data-theme="tonight"] .tradition-index-image {backgrou
    curated shelves stay 2 / 2 / 1. */
 @media (max-width:1050px) {
   body.reading-library-page .catalogue-record {grid-column:span 6}
+  body.reading-library-page .grid>.card,
+  body.reading-library-page .books>.book,
+  body.reading-library-page .catalog-grid>.catalog-card {grid-column:span 6}
   body.reading-library-page .catalogue-toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
   body.reading-library-page .catalogue-search-field {grid-column:1/-1}
   body.reading-library-page .catalogue-field {grid-column:auto}
