@@ -123,6 +123,63 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn('const CACHE_NAME="aaramora-support-v8"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
+    def test_religion_shelves_are_separated_by_tradition_and_preserve_both_original_sections(self):
+        for anchor in (
+            "scripture-shelf", "faith-wisdom",
+            "tradition-hindu", "tradition-sikh", "tradition-islamic",
+            "tradition-christian", "tradition-buddhist", "tradition-jain",
+            "tradition-jewish", "tradition-cross-library",
+            "tradition-jewish-reader",
+        ):
+            with self.subTest(anchor=anchor):
+                self.assertIn('id="' + anchor + '"', FAITH_HTML)
+        for label in ("Hindu", "Sikh", "Islamic", "Christian", "Buddhist", "Jain", "Jewish", "Cross-tradition"):
+            with self.subTest(label=label):
+                self.assertIn(">" + label + "<", FAITH_HTML)
+        self.assertIn('aria-label="Browse spiritual reading by tradition"', FAITH_HTML)
+        self.assertIn("faith-and-wisdom-page", FAITH_HTML)
+
+    def test_spiritual_artwork_is_source_linked_and_never_fabricated(self):
+        for asset in (
+            "ramcharitmanas-illustrated-page.webp",
+            "jnaneshwari-title-page.webp",
+            "odia-bhagabata-title-page.webp",
+            "guru-granth-sahib-opening-folio.webp",
+            "quran-manuscript-folio.webp",
+            "buddhist-manuscript-folio.webp",
+            "kalpa-sutra-jain-page.webp",
+            "torah-scroll-photograph.webp",
+            "world-english-bible-title-page.webp",
+        ):
+            with self.subTest(asset=asset):
+                self.assertIn("/assets/reading-library/covers/" + asset, FAITH_HTML)
+        self.assertIn("Davidbena", FAITH_HTML)
+        self.assertIn("CC BY-SA 4.0", FAITH_HTML)
+        self.assertIn("not a modern cover", FAITH_HTML)
+        self.assertIn("not a printed jacket", FAITH_HTML)
+        self.assertIn("not the Dhammapada edition", FAITH_HTML)
+        self.assertIn('loading="lazy"', FAITH_HTML)
+        self.assertIn('decoding="async"', FAITH_HTML)
+
+    def test_jewish_text_versions_keep_their_item_level_rights_boundary(self):
+        self.assertIn("https://www.sefaria.org/texts", FAITH_HTML)
+        self.assertIn("About This Text", FAITH_HTML)
+        self.assertIn("language edition", FAITH_HTML)
+        self.assertIn("Wikimedia Commons · CC BY-SA 4.0", FAITH_HTML)
+
+    def test_dynamic_folio_art_is_mapped_only_to_the_matching_source_record(self):
+        self.assertIn('"pa-guru-granth-sahib-folio-1": {', LIBRARY_JS)
+        self.assertIn("coverArtByRecord[record.id]", LIBRARY_JS)
+        self.assertIn("not a jacket cover", LIBRARY_JS)
+        for broad_index in ("wikisource-multilingual", "open-library-discovery", "gretil-indian-texts"):
+            with self.subTest(broad_index=broad_index):
+                self.assertNotIn('"' + broad_index + '": {', LIBRARY_JS)
+
+    def test_service_worker_refreshes_spiritual_artwork_cache(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('const CACHE_NAME="aaramora-support-v9"', worker)
+        self.assertIn('"/js/reading-library.js"', worker)
+
     def test_internal_fragment_links_resolve(self):
         ids = set(re.findall(r'\bid="([^"]+)"', HTML))
         fragments = re.findall(r'href="#([^"]+)"', HTML)
