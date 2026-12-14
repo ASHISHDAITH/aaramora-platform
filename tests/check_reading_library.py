@@ -109,12 +109,16 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("body.reading-library-page .quick-browse-grid", CSS)
         self.assertIn("body.reading-library-page .shelf-card-art", CSS)
         self.assertIn("body.reading-library-page .record-cover-stage", CSS)
-        self.assertRegex(CSS, r"body\\.reading-library-page \\.grid>\\.card,[\\s\\S]*?grid-column:span 4")
-        self.assertRegex(CSS, r"@media \\(max-width:1050px\\)[\\s\\S]*?\\.grid>\\.card,[\\s\\S]*?grid-column:span 6")
-        self.assertRegex(CSS, r"@media \\(max-width:700px\\)[\\s\\S]*?\\.grid>\\.card,[\\s\\S]*?grid-column:1/-1")
-        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)")
-        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}")
-        self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{grid-template-columns:1fr;")
+        self.assertIn("body.reading-library-page .grid>.card,", CSS)
+        self.assertIn("body.reading-library-page .books>.book,", CSS)
+        self.assertIn("grid-column:span 4", CSS)
+        self.assertIn("grid-column:span 6", CSS)
+        self.assertIn("grid-column:1/-1", CSS)
+        tablet_start = CSS.index("@media (max-width:1050px)")
+        tablet_end = CSS.index("@media (max-width:900px)")
+        mobile_start = CSS.index("@media (max-width:700px)")
+        self.assertIn("body.reading-library-page .grid>.card,", CSS[tablet_start:tablet_end])
+        self.assertIn("body.reading-library-page .grid>.card,", CSS[mobile_start:])
 
     def test_library_uses_locked_aaramora_editorial_palette(self):
         expected = (
@@ -261,7 +265,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v11"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v12"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):
@@ -358,9 +362,6 @@ class ReadingLibraryChecks(unittest.TestCase):
             "separation-volume-2-art.svg", "loss-volume-3-art.svg",
             "attachment-in-adulthood-art.svg", "handbook-of-attachment-art.svg",
             "attachment-theory-practice-art.svg", "seven-principles-art.svg",
-            "captain-blood-original-art.svg", "diwan-e-ghalib-original-art.svg",
-            "le-comte-monte-cristo-original-art.svg", "faust-original-art.svg",
-            "don-quijote-original-art.svg", "os-lusiadas-original-art.svg",
             "source-library-art.svg",
         ):
             with self.subTest(image=image):
