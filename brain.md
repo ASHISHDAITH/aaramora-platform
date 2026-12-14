@@ -536,3 +536,14 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - Deployed catalogue verified at 49 records and four language groups. Live markup includes the 44px support-link target, 24px support-contact gap and opaque page-header override.
 - Remaining manual gates: responsive rendered screenshots at desktop/tablet/600/390/360/320 CSS px; Day and Tonight rendered checks; keyboard, screen-reader, forced-colour and 200%/400% zoom testing; Lighthouse/performance review; independent assistive-technology, cultural/religious, native-language, clinical and safeguarding review. These are not certified by CI or HTTP checks.
 - The site remains a static, privacy-first information and support-navigation prototype. No clinical approval, WCAG certification or AI runtime activation is implied.
+
+
+## Consolidated calm-first release QA status · 14 December 2026
+
+- Rechecked the current production source at `4653188cabc76682cbd708ab63569e77abff5bb1`; Vercel production deployment `dpl_8YrfigpeHbLrSWK9yncVcrkbeSCr` is READY and its source SHA matches `main`.
+- Content checks run 49211465622 passed: 123 website content/safety tests, 6 reviewed-corpus retrieval tests, approved-only empty index build and 49-record catalogue validation.
+- AARAMORA site checks run 49211465672 passed for 19 main/draft pages plus 404 and offline utility pages.
+- Source-level homepage checks confirmed one H1, a working main skip-link target, no missing image alt attributes, non-autoplay hero video with native controls, visible 14416/112 call routes, responsive CSS, focus-visible styles, reduced-motion and forced-colour handling, increased-contrast handling, and 44px touch-target rules.
+- Vercel reported no production runtime error clusters in the preceding 24 hours. This is not a complete uptime or browser monitoring report.
+- Remaining gates are still open: rendered screenshots at desktop/tablet/600/390/360/320 CSS px; Day/Tonight visual comparison; real keyboard and NVDA/VoiceOver/TalkBack testing; 200%/400% zoom and forced-colour browser testing; Lighthouse/Core Web Vitals; independent WCAG 2.2 AA, cultural/religious, native-language, clinical and safeguarding review; and production CSP/network/privacy review.
+- Do not claim visual, assistive-technology, performance, WCAG, clinical or safeguarding sign-off from CI/source checks. Preserve the static architecture, routes, crisis contacts and privacy boundaries.

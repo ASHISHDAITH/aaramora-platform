@@ -336,3 +336,27 @@ This is an additive quality release. No original page, relationship concept, rea
 - Live markup checks confirm the opaque page header override, 24px support-contact spacing and 44px minimum support-link target height are present in the deployed page.
 - This was an HTTP/source smoke check, not a rendered-browser visual audit. Desktop/tablet/mobile screenshots, Day/Tonight rendered comparison, keyboard-only and human screen-reader testing, forced-colour, 200%/400% zoom, Lighthouse/performance review and independent accessibility/cultural/language/clinical/safeguarding review remain open. No WCAG certification or specialist sign-off is claimed.
 - No further content or catalogue changes were made during verification. The static, privacy-first architecture and existing data/runtime files remain as described in the PR.
+
+
+## Consolidated calm-first release QA status · 14 December 2026
+
+### Verified against current production source
+- Tested source commit: `4653188cabc76682cbd708ab63569e77abff5bb1` on `main`.
+- Vercel production deployment `dpl_8YrfigpeHbLrSWK9yncVcrkbeSCr` is READY, targets production, and reports the same source SHA. Stable alias: https://aaramora-platform.vercel.app.
+- GitHub Content checks [run 49211465622](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/49211465622): **success**. Website content/safety suite: **123 tests passed**; reviewed-corpus retrieval suite: **6 tests passed**; approved-only empty retrieval-index build and 49-record catalogue validation passed.
+- AARAMORA site checks [run 49211465672](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/49211465672): **success**. Site invariants passed for 19 main/draft pages plus 404 and offline utility pages.
+- Production Vercel runtime error query for the preceding 24 hours returned no error clusters. The preceding 50-minute error/fatal function-log query returned no entries; the static site may not emit function logs for ordinary page delivery.
+- Homepage source inspection: one H1, one main landmark with a real skip-link target, no image without an alt attribute, native hero-video controls with `preload="none"`, visible `tel:14416` and `tel:112` support links, and Quick Exit link.
+- Stylesheet inspection confirms responsive breakpoints, visible keyboard focus styles, reduced-motion handling, forced-colour handling, increased-contrast handling, Tonight Mode styling and 44px minimum touch-target rules.
+- Homepage regression tests explicitly cover responsive/reduced-motion behaviour, support-route visibility, optional pause ordering, pathway photo assets, no-pressure copy, skip-link targets and privacy of user-entered tool content.
+
+### Still open: must not be marked complete from source checks
+- Rendered visual review and screenshots at desktop, tablet, and small Android widths (including 600/390/360/320 CSS px).
+- Rendered Day/Tonight comparison at those sizes.
+- Real keyboard-only interaction and human screen-reader testing with NVDA, VoiceOver and TalkBack.
+- 200% and 400% browser zoom plus Windows forced-colour review in a real browser.
+- Lighthouse/Core Web Vitals run against the live page on representative mobile and desktop profiles.
+- Independent accessibility/WCAG 2.2 AA review, native-language and cultural/religious review, and qualified clinical/safeguarding review.
+- Production CSP/network-traffic and privacy/security review.
+
+**Boundary:** CI, source inspection and Vercel deployment metadata are not a rendered-browser audit, assistive-technology test, Lighthouse report, legal privacy certification, WCAG conformance claim, clinical approval or safeguarding sign-off. No content, crisis route, user-entry storage, network integration, or static architecture changes were made as part of this QA pass.
