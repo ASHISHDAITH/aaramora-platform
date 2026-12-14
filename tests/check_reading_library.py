@@ -155,7 +155,7 @@ class ReadingLibraryChecks(unittest.TestCase):
                 self.assertIn("/assets/reading-library/covers/" + asset, FAITH_HTML)
         self.assertIn("View source, author, date and rights record", FAITH_HTML)
         self.assertIn("local-law review is still required", FAITH_HTML)
-        self.assertIn("Do not reuse or redistribute the image until that review is recorded.", FAITH_HTML)
+        self.assertIn("local preview asset as cleared for production redistribution", FAITH_HTML)
         self.assertIn("not a modern cover", FAITH_HTML)
         self.assertIn("not a printed jacket", FAITH_HTML)
         self.assertIn("not the Dhammapada edition", FAITH_HTML)
@@ -233,6 +233,25 @@ class ReadingLibraryChecks(unittest.TestCase):
             with self.subTest(image=image):
                 self.assertIn(image, worker)
 
+
+    def test_tradition_visuals_have_alt_text_and_accessibility_fallbacks(self):
+        expected_images = (
+            "jnaneshwari-title-page.webp",
+            "guru-granth-sahib-opening-folio.webp",
+            "quran-manuscript-folio.webp",
+            "world-english-bible-title-page.webp",
+            "buddhist-manuscript-folio.webp",
+            "kalpa-sutra-jain-page.webp",
+            "tanakh-jps-1917-title-page.webp",
+        )
+        for image in expected_images:
+            with self.subTest(image=image):
+                pattern = r'<img[^>]*src="/assets/reading-library/covers/' + re.escape(image) + r'"[^>]*alt="[^"]+"'
+                self.assertRegex(FAITH_HTML, pattern)
+        self.assertIn("@media(forced-colors:active)", FAITH_HTML)
+        self.assertIn(":focus-visible{outline:3px solid Highlight", FAITH_HTML)
+        self.assertIn("@media(max-width:390px)", FAITH_HTML)
+        self.assertIn("min-height:44px", FAITH_HTML)
 
 if __name__ == "__main__":
     unittest.main()
