@@ -85,11 +85,151 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn('src="/js/reading-library.js"', HTML)
         self.assertIn('href="/faith-and-wisdom"', HTML)
 
+    def test_editorial_layout_uses_a_responsive_twelve_column_grid(self):
+        self.assertIn("grid-template-columns:repeat(12,minmax(0,1fr))", HTML)
+        self.assertIn("grid-column:span 4;", HTML)
+        self.assertIn("grid-column:span 6}", HTML)
+        self.assertIn("body.reading-library-page .catalog-grid>.catalog-card", HTML)
+        self.assertIn("body.reading-library-page .start-here ul", HTML)
+        self.assertIn("body.reading-library-page .hero-grid", HTML)
+        self.assertIn("body.reading-library-page .shelf-nav", HTML)
+
+    def test_catalogue_cards_retain_full_source_and_rights_context(self):
+        for marker in (
+            "record.contributors", "record.provenance?.sourceName",
+            "record.access?.formats", "record.rights?.jurisdiction",
+            "record.accessibility?.screenReaderNotes", "record.verification",
+            "record.editorialReview", "record.languages", "record.scripts",
+            "record.subjects", "record-rights-panel", "record-review-panel",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, LIBRARY_JS)
+
+    def test_catalogue_search_indexes_source_and_contributor_metadata(self):
+        for marker in ("contributorSearch", "record.provenance?.sourceName", "record.provenance?.sourceUrl"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, LIBRARY_JS)
+        self.assertIn("new MutationObserver", LIBRARY_JS)
+        self.assertIn("article.catalogue-record", LIBRARY_JS)
+
+    def test_catalogue_has_accessible_empty_and_loading_states(self):
+        self.assertIn('aria-busy="true"', HTML)
+        self.assertIn('role="status" aria-live="polite"', HTML)
+        self.assertIn("catalogue-empty", LIBRARY_JS)
+        self.assertIn('setAttribute("aria-busy","false")', LIBRARY_JS)
+
+    def test_service_worker_cache_version_changes_with_catalogue_controller(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('const CACHE_NAME="aaramora-support-v10"', worker)
+        self.assertIn('"/js/reading-library.js"', worker)
+
+    def test_religion_shelves_are_separated_by_tradition_and_preserve_both_original_sections(self):
+        for anchor in (
+            "scripture-shelf", "faith-wisdom",
+            "tradition-hindu", "tradition-sikh", "tradition-islamic",
+            "tradition-christian", "tradition-buddhist", "tradition-jain",
+            "tradition-jewish", "tradition-cross-library",
+            "tradition-jewish-reader",
+        ):
+            with self.subTest(anchor=anchor):
+                self.assertIn('id="' + anchor + '"', FAITH_HTML)
+        for label in ("Hindu", "Sikh", "Islamic", "Christian", "Buddhist", "Jain", "Jewish", "Cross-tradition"):
+            with self.subTest(label=label):
+                self.assertIn(">" + label + "<", FAITH_HTML)
+        self.assertIn('aria-label="Browse spiritual reading by tradition"', FAITH_HTML)
+        self.assertIn("faith-and-wisdom-page", FAITH_HTML)
+
+    def test_spiritual_artwork_is_source_linked_and_never_fabricated(self):
+        for asset in (
+            "ramcharitmanas-illustrated-page.webp",
+            "jnaneshwari-title-page.webp",
+            "odia-bhagabata-title-page.webp",
+            "guru-granth-sahib-opening-folio.webp",
+            "quran-manuscript-folio.webp",
+            "buddhist-manuscript-folio.webp",
+            "kalpa-sutra-jain-page.webp",
+            "tanakh-jps-1917-title-page.webp",
+            "world-english-bible-title-page.webp",
+        ):
+            with self.subTest(asset=asset):
+                self.assertIn("/assets/reading-library/covers/" + asset, FAITH_HTML)
+        self.assertIn("source-file provenance not yet confirmed", FAITH_HTML)
+        self.assertIn("Do not reuse or redistribute the image until that review is recorded.", FAITH_HTML)
+        self.assertIn("not a modern cover", FAITH_HTML)
+        self.assertIn("not a printed jacket", FAITH_HTML)
+        self.assertIn("not the Dhammapada edition", FAITH_HTML)
+        self.assertIn('loading="lazy"', FAITH_HTML)
+        self.assertIn('decoding="async"', FAITH_HTML)
+
+    def test_jewish_text_versions_keep_their_item_level_rights_boundary(self):
+        self.assertIn("https://www.sefaria.org/texts", FAITH_HTML)
+        self.assertIn("About This Text", FAITH_HTML)
+        self.assertIn("language edition", FAITH_HTML)
+        self.assertIn("JPS Tanakh 1917 title page", FAITH_HTML)
+        self.assertIn("source-file provenance and edition-rights review", FAITH_HTML)
+
+    def test_dynamic_folio_art_is_mapped_only_to_the_matching_source_record(self):
+        self.assertIn('"pa-guru-granth-sahib-folio-1": {', LIBRARY_JS)
+        self.assertIn("coverArtByRecord[record.id]", LIBRARY_JS)
+        self.assertIn("not a jacket cover", LIBRARY_JS)
+        for broad_index in ("wikisource-multilingual", "open-library-discovery", "gretil-indian-texts"):
+            with self.subTest(broad_index=broad_index):
+                self.assertNotIn('"' + broad_index + '": {', LIBRARY_JS)
+
+    def test_service_worker_refreshes_spiritual_artwork_cache(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('const CACHE_NAME="aaramora-support-v10"', worker)
+        self.assertIn('"/js/reading-library.js"', worker)
+
     def test_internal_fragment_links_resolve(self):
         ids = set(re.findall(r'\bid="([^"]+)"', HTML))
         fragments = re.findall(r'href="#([^"]+)"', HTML)
         missing = sorted(set(fragments) - ids)
         self.assertEqual([], missing, f"Unresolved page fragments: {missing}")
+
+
+    def test_reading_library_has_seven_visual_tradition_entry_points(self):
+        expected = {
+            "hindu": "jnaneshwari-title-page.webp",
+            "sikh": "guru-granth-sahib-opening-folio.webp",
+            "islamic": "quran-manuscript-folio.webp",
+            "christian": "world-english-bible-title-page.webp",
+            "buddhist": "buddhist-manuscript-folio.webp",
+            "jain": "kalpa-sutra-jain-page.webp",
+            "jewish": "tanakh-jps-1917-title-page.webp",
+        }
+        for tradition, image in expected.items():
+            with self.subTest(tradition=tradition):
+                self.assertIn('/faith-and-wisdom#tradition-' + tradition, HTML)
+                self.assertIn('/assets/reading-library/covers/' + image, HTML)
+                self.assertIn('id="tradition-' + tradition + '"', FAITH_HTML)
+                self.assertTrue((ROOT / "assets/reading-library/covers" / image).is_file())
+        self.assertEqual(7, HTML.count('class="tradition-index-card"'))
+
+    def test_tradition_previews_identify_historical_art_without_faking_covers(self):
+        for disclosure in (
+            "not a printed jacket",
+            "not a modern edition cover",
+            "not the Dhammapada edition",
+            "image provenance and edition rights need final review",
+            "source title page, manuscript folio or contextual image",
+        ):
+            with self.subTest(disclosure=disclosure):
+                self.assertIn(disclosure, HTML)
+
+    def test_tradition_preview_art_is_precached_for_offline_reading(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        for image in (
+            "jnaneshwari-title-page.webp",
+            "guru-granth-sahib-opening-folio.webp",
+            "quran-manuscript-folio.webp",
+            "world-english-bible-title-page.webp",
+            "buddhist-manuscript-folio.webp",
+            "kalpa-sutra-jain-page.webp",
+            "tanakh-jps-1917-title-page.webp",
+        ):
+            with self.subTest(image=image):
+                self.assertIn(image, worker)
 
 
 if __name__ == "__main__":

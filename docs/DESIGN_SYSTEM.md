@@ -223,3 +223,58 @@ The homepage now makes immediate human support visible above the sticky header, 
 - Public implementation notes have been removed from About, Reading Library, Yoga & Breath, Research and Women's Health. Rights and source-ingestion restrictions remain in internal docs and item-specific notices.
 - Suicide/self-harm public wording is not published. The suggested paragraph is a review draft only in docs/CONTENT_GOVERNANCE.md, awaiting named clinician and safeguarding approval.
 - No shared-template/build system was added: current production remains static multi-page HTML/CSS/JavaScript.
+
+
+## Reading Library editorial publication system · 14 December 2026
+
+The Reading Library uses a page-scoped publication system that extends, rather than replaces, the AARAMORA site identity. The local scope is `body.reading-library-page` because shared `site.css` is loaded after the page's inline styles.
+
+### Locked Reading Library tokens
+
+| Token | Value | Use |
+|---|---|---|
+| Paper | `#F6F3EB` | Reading Library page background |
+| Ink | `#203C34` | Primary text and display headings |
+| Forest | `#20483D` | Primary actions and selected formats |
+| Sage | `#E8EEE6` | Filter surface and supporting panels |
+| Parchment | `#F7F0E4` | Rights, source restrictions and disclosures |
+| Quiet border | `#D9E1D8` | Rules and card boundaries |
+| Warm surface | `#FFFEFA` | Catalogue, resource and book cards |
+| Focus | `#1E5E91` | Keyboard focus |
+| Secondary text | `#536157` | Descriptive copy |
+| Muted metadata | `#64746A` | Eyebrows, captions and source metadata |
+
+These values are re-declared on `body.reading-library-page` to prevent later-loaded shared root tokens from silently changing the Reading Library palette. Georgia is the editorial display face; the existing system sans stack with Indic fallbacks remains for body text and controls. No remote font is loaded.
+
+### 12-column composition
+
+- Main reading container: maximum 1200px, 28px desktop gutters.
+- Hero: 7:5 desktop split; one column below 900px.
+- Section heading: 12-column asymmetric layout; title spans seven columns, summary spans five, then both stack at tablet widths.
+- Catalogue cards: span 4 columns on desktop, span 6 at tablet/narrow desktop, span all 12 on mobile.
+- Curated resource and attachment-book cards: span 6 columns on desktop/tablet, span all 12 on mobile.
+- Filter toolbar: prominent search spans eight columns and the remaining controls span four on desktop; search full-width and filters two-column on tablet; all fields full-width on mobile.
+- Language coverage: two columns desktop/tablet and one column mobile.
+- Start-here links are a numbered editorial index, while shelf navigation is a horizontally scrollable, keyboard-focusable row of 44px pills.
+
+### Resource-card information hierarchy
+
+Each dynamic source entry preserves its complete original data and presents the available fields in this order: editorial index; format and access/rights labels; title (native script where supplied); edition; contributors and source name; source description; languages, scripts, subjects, available formats and accessibility details; rights/jurisdiction/reuse; editorial review states; official access, rights-policy and provenance links; checked and next-review dates and verification method.
+
+A field is shown only when the source record provides it, apart from explicit fallback language. Missing contributors, publishers, edition details or images are not fabricated. Long licensing and review information remains visible instead of being clipped to force equal-height cards.
+
+### Day and Tonight
+
+Day mode uses the token values above. Tonight mode keeps the shared site theme and applies page-specific overrides to the hero, metadata, filter panel, format chips, results, rights/review panels, curated cards, book shelves and footer. New hover and transition treatments respect `prefers-reduced-motion`. Forced-colour overrides retain visible boundaries and inherited system colours.
+
+### Technical constraints
+
+The implementation stays static HTML/CSS/JavaScript. Catalogue data continues to be loaded from `data/library.json`; content-type counts are computed from those records; filters compose without changing record content; general-library search re-applies after asynchronous catalogue insertion; and no visitor query or mental-health data is sent to a service. The service-worker cache version is advanced whenever the first-party Reading Library controller changes.
+
+
+## Faith and Wisdom tradition index
+
+The Reading Library exposes seven visual entry cards in a three-column desktop grid, two columns at tablet and one column on mobile. Each card links to its matching tradition anchor on the canonical Faith and Wisdom page. Artwork is constrained with `object-fit: contain` so title pages and manuscript folios retain their proportions. Captions distinguish a specific edition title page from a historical folio or contextual photograph; no generic or generated image is presented as a publisher cover. The index is navigation only and does not duplicate canonical catalogue records.
+
+
+Jewish tradition preview currently uses the repository's JPS 1917 Tanakh title-page asset. Its source-file provenance and edition rights remain a manual release check; the interface does not claim a licence until that review is recorded.

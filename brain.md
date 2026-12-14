@@ -568,3 +568,78 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - No record, record ID, format, language group, shelf ID, source URL, rights statement, review status, support route or existing interaction was intentionally removed or rewritten. No generated book-cover art, remote font or external runtime dependency was added.
 - Added a source-level regression test for the page class, hero metadata, responsive grid rules and 49/49/4 catalogue baseline.
 - Source tests and deployment preview checks must pass on this exact branch. Browser-rendered review at desktop/tablet/mobile, Day/Tonight comparison, keyboard and human screen-reader checks, zoom/forced-colour review, performance audit, and independent clinical/safeguarding/language/cultural/accessibility reviews remain open until performed.
+
+
+## Reading Library editorial system implementation · 14 December 2026
+
+This is the full reference-led follow-up implementation. It supersedes the earlier small cascade-only and 2026-12-14 reference-led notes above where those notes describe the old renderer or say the catalogue JavaScript was untouched.
+
+### Repository and scope
+- Branch: `feat/reading-library-editorial-system`, created from main commit `2ef4d23667ef7f0c09580a996dfa735b16c8ac77` (PR #41 merge).
+- Kept the static HTML/CSS/JavaScript architecture. Changed `reading-library.html`, `js/reading-library.js`, `service-worker.js`, and Reading Library regression tests only, plus this project memory and the QA/design documentation.
+- `site.css`, `site.js`, `data/library.json`, `data/library.schema.json`, `faith-and-wisdom.html`, all original resource descriptions, external source links, IDs and shelf order are untouched.
+- The original image `assets/reading-library-book-still-life.webp` remains the only hero photograph. No fake book covers, remote fonts, external scripts or runtime dependencies were introduced.
+
+### Visual system
+- Replaced the old cascade fix block with a single page-scoped editorial system. Page tokens are explicitly reasserted on `body.reading-library-page` so the later-loaded shared stylesheet cannot override the approved Reading Library paper, ink, forest, sage, parchment, border, surface or focus colours.
+- The desktop Reading Room hero uses a 7:5 grid, original photograph, Georgia headline, existing introduction and pending-review note, existing two actions, original reading note and 49/7/4 factual metadata row.
+- Start-here content is an editorial numbered index. Shelf navigation uses horizontally scrollable pill links. Section headers use an asymmetric 12-column composition.
+- The catalogue, filters, curated shelves and book cards use a 12-column conceptual grid. Desktop catalogue cards span four columns, tablet cards span six, and mobile cards span all twelve. Curated resource/book cards span six columns on desktop/tablet and all twelve on mobile. Filter fields use 8/4-column desktop layout, two-column tablet layout and one-column mobile layout.
+- Resource cards distinguish format, access, rights, title, edition, contributors, source, description, language, script, subjects, available formats, accessibility, full reuse terms, editorial review state and source verification dates. Long rights/review information remains visible; card content is not truncated to fake uniform height.
+
+### Catalogue controller
+- Catalogue records are rendered using the existing canonical JSON. The data file is not modified.
+- Search now indexes native and transliterated titles, edition, contributors and roles, source name and URLs, language/script/subjects/traditions, access, formats, rights and accessibility metadata.
+- All existing filters still combine, including the seven content-type chips, language aliases, tradition, access, rights, reading level and file format. Sorting, reset, counts, no-results and load-error states remain available.
+- The page-wide search now queries the current DOM entries when the search is run and observes the asynchronous catalogue region so an active query also applies to records inserted after fetch.
+- The seven format counts still overlap where a record has more than one content type.
+- The service-worker cache is bumped from `aaramora-support-v7` to `aaramora-support-v8` so the changed first-party controller is not indefinitely masked by a stale cache.
+
+### Preservation
+- Canonical catalogue JSON remains 49 records, 49 unique IDs, four language groups and all seven content formats.
+- The original shelf anchors remain: `free-downloads`, `workbooks-and-articles`, `relationship-open-learning`, `attachment-books`, `novels-and-classics`, `github-shelves` and `licensing` on the Reading Library; `scripture-shelf` and `faith-wisdom` remain on the separate Faith and Wisdom page.
+- Support links remain Tele-MANAS 14416 and Emergency 112; the shared navigation, active Library state, Quick Exit, Tonight Mode, review-status language, footer, privacy boundary and rights notices remain.
+
+### Verification performed against exact branch head `b9e5df0d5797c2ca2cf78b4073643e70c8c63374`
+- `node --check site.js`: passed.
+- `node --check js/reading-library.js`: passed.
+- `python3 -m unittest discover -s tests -p 'check_*.py' -v`: 129 tests passed.
+- `node scripts/check-site.mjs`: passed for 19 main/draft pages plus 404/offline utility pages.
+- `node scripts/check-public-site.js`: passed for 21 pages.
+- `python3 scripts/check_catalogue.py`: passed; 49 records, four language groups, 22 scheduled Indian languages and all seven formats with the existing per-format counts.
+- Chromium against a local static server of this exact branch head rendered 49 unique catalogue cards with no page/console errors. At 1440px the hero computed to 661.5px / 472.5px inside a 1200px container; catalogue cards measured 385px across three columns; curated shelf cards measured 589px across two columns; the filter panel used a 12-column desktop grid.
+- Responsive browser checks at 1440, 1280, 1024, 900, 768, 600, 390, 360 and 320 CSS px recorded no page-level horizontal overflow.
+- Interaction checks: Video chip returned 8 records; combined Hindi + Hindu filters returned 2; reset restored 49 and the All button state; recently verified sort selected successfully; a no-match query displayed the empty state; library-wide search for BaniDB returned 2 visible records and clearing it restored all 49; Tonight Mode switched the body and resource-card surfaces to the dark palette and returned to Day mode; both support routes, Quick Exit and Tonight control were present.
+- Forced-colour mode was emulated in Chromium. The page ran without browser console/page errors. This does not replace manual keyboard/focus inspection in an actual high-contrast operating system.
+
+### Deployment and remaining gates
+- A fresh Vercel deployment for the latest branch head was not available during this pass: the Vercel integration returned a team build-rate-limit error. The previously created preview deployment is for an earlier commit and must not be represented as the latest branch preview.
+- No production deployment or merge was performed. Production remains at the prior main deployment until the pull request is reviewed and merged.
+- Still required: real keyboard-only walkthrough; NVDA/VoiceOver/TalkBack; 200% and 400% browser zoom at actual browser zoom settings; a focus-visible screenshot in forced-colour mode; Lighthouse/Core Web Vitals; independent accessibility, native-language, cultural/religious, clinical and safeguarding reviews. No WCAG certification or clinical/safeguarding approval is claimed.
+
+
+## Manual Vercel preview deployment recovery · 14 December 2026
+
+- Git-triggered Vercel preview was rate-limited at the team's Hobby deployment quota (Vercel bot reported `api-deployments-free-per-day`, retry in 24 hours). The PR's four GitHub Actions checks passed.
+- Recovered a safe preview using Vercel's deployment API with the existing GitHub connection and the exact PR head commit `270ce1e59742afc6795cc77986a4623f60e9871e`. The request omitted a production target and resolved as a preview.
+- Deployment `dpl_FknTVLZWexU83Mk6rG15gFPGhqP9` reached READY. Unique deployment URL: `https://aaramora-platform-bftbrqbsw-httpsgithubcomefigma54-devpp.vercel.app`. Branch alias: `https://aaramora-platform-git-feat-5fbaa7-httpsgithubcomefigma54-devpp.vercel.app`.
+- The branch alias returns HTTP 200 and serves the latest editorial page. Page HTML, Reading Library controller, shared CSS/JS, catalogue JSON and service worker return HTTP 200. The browser loads 49 records with 49 unique IDs, approved paper token `#F6F3EB`, correct editorial grid, and both national support contacts.
+- Chromium on the hosted preview reported 49 records and 49 unique IDs; original hero image loaded; Tele-MANAS 14416, Emergency 112 and Quick Exit present; no failed network responses or browser console errors.
+- GitHub combined status for the deployed commit now reports Vercel success. Vercel also posted the READY preview link in PR #42. The previous rate-limit failure comment is historical and superseded by this later successful deployment.
+- This is a preview only. No production alias or production deployment was changed.
+
+
+## Reading Library · seven-tradition visual entry shelf · 14 December 2026
+
+- Added a visual tradition index to the Reading Library's Faith and Wisdom entry section, linking directly to the seven existing tradition anchors on `faith-and-wisdom.html`: Hindu, Sikh, Islamic, Christian, Buddhist, Jain and Jewish.
+- The index uses only existing repository artwork and keeps its real identity visible: edition title pages, manuscript folios and contextual photographs are labelled accurately; it does not present historical folios or generic imagery as modern publisher jackets.
+- Each card is a navigation preview, not a duplicate catalogue record. The detailed Faith and Wisdom page remains the canonical home for tradition-specific descriptions, edition notes, source links and rights explanations.
+- Desktop uses a consistent three-column grid, tablet two columns and mobile one column. Images use `object-fit: contain` to preserve page proportions.
+- Advanced the service-worker cache to v10 and precached the seven local preview images for offline availability. Catalogue JSON, all 49 IDs, original shelves and static architecture remain unchanged.
+- Automated regression tests added for all seven destinations, artwork disclosures and offline image precaching. CI must pass before merge. Keyboard/screen-reader, forced-colour, zoom and independent cultural review remain manual release gates.
+
+
+### Jewish tradition image provenance follow-up
+- The previous Jewish preview referenced `torah-scroll-photograph.webp`, which was absent from the repository tree and could make the service-worker install fail because `cache.addAll()` rejects a missing core asset.
+- Replaced that missing path with the existing `tanakh-jps-1917-title-page.webp` asset. The card now describes it as a JPS 1917 title page and explicitly leaves image provenance / edition-rights confirmation as a manual review item; no licence claim is made.
+- Updated both Reading Library and Faith and Wisdom image references, the offline cache, and regression assertions. Confirm the asset's original source file and rights before production release.

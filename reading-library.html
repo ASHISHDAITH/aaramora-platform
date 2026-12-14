@@ -194,167 +194,1053 @@ header{background:var(--paper)!important}
  :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
 }
 
-/* Reading Library cascade correction.
-   This page loads the shared stylesheet after its page-specific styles.
-   Higher-specificity page selectors keep the locked editorial layout intact. */
-body .wrap{width:min(1200px,calc(100% - 48px))}
-body .hero{padding:58px 0 52px}
-body .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,58px)}
-body .hero h1{font:500 clamp(3rem,5.5vw,5rem)/.99 Georgia,serif;letter-spacing:-.045em}
-body .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
-body .catalog-grid>.catalog-card{height:100%}
-@media(max-width:900px){
-  body .hero-grid{grid-template-columns:1fr;gap:28px}
-  body .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Reading Library · editorial publication system.
+   Scoped locally because shared site.css follows this inline stylesheet. */
+body.reading-library-page {
+  /* Keep the approved Reading Library palette stable after shared site.css loads. */
+  --paper:#F6F3EB;
+  --ink:#203C34;
+  --forest:#20483D;
+  --sage:#E8EEE6;
+  --parchment:#F7F0E4;
+  --line:#D9E1D8;
+  --muted:#536157;
+  --surface:#FFFEFA;
+  --focus:#1E5E91;
+  --library-container:1200px;
+  --library-gutter:28px;
+  --library-grid-gap:22px;
+  --library-card-radius:3px 14px 14px 14px;
+  --library-section-space:76px;
+  --library-card-padding:22px;
+  background:var(--paper);
+  color:var(--ink);
 }
-@media(max-width:700px){
-  body .wrap{width:calc(100% - 32px)}
-  body .hero{padding:38px 0 34px}
-  body .hero h1{font-size:clamp(2.7rem,11vw,4.1rem)}
-  body .catalog-grid{grid-template-columns:1fr}
+body.reading-library-page .wrap {
+  width:min(var(--library-container),calc(100% - 56px));
+  margin-inline:auto;
+}
+body.reading-library-page .hero {
+  padding:clamp(48px,5.8vw,76px) 0 clamp(48px,5.6vw,72px);
+}
+body.reading-library-page .hero-grid {
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  align-items:center;
+  gap:clamp(34px,4.6vw,66px);
+}
+body.reading-library-page .hero-copy {min-width:0}
+body.reading-library-page .hero-kicker {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  padding-bottom:13px;
+  border-bottom:1px solid var(--line);
+}
+body.reading-library-page .hero .eyebrow {
+  color:#64796A;
+  font-size:.68rem;
+  letter-spacing:.2em;
+}
+body.reading-library-page .hero-kicker-note {
+  color:#778277;
+  font-size:.63rem;
+  font-weight:750;
+  letter-spacing:.16em;
+}
+body.reading-library-page .hero h1 {
+  max-width:11ch;
+  margin:22px 0 20px;
+  color:var(--ink);
+  font:500 clamp(3.2rem,5.7vw,5rem)/.99 Georgia,"Times New Roman",serif;
+  letter-spacing:-.052em;
+}
+body.reading-library-page .hero h1 em {
+  color:#58745F;
+  font-weight:400;
+}
+body.reading-library-page .hero .lead {
+  max-width:610px;
+  margin:0;
+  color:#4F6257;
+  font-size:1rem;
+  line-height:1.82;
+}
+body.reading-library-page .review-note {
+  max-width:620px;
+  margin:19px 0 0;
+  padding:12px 15px;
+  border:1px solid #E2D8C5;
+  border-left:3px solid #A78F6E;
+  border-radius:2px 10px 10px 2px;
+  background:var(--parchment);
+  color:#5D5145;
+  font-size:.78rem;
+  line-height:1.58;
+}
+body.reading-library-page .review-note p {margin:0 0 5px}
+body.reading-library-page .review-note a {
+  font-weight:750;
+  text-underline-offset:3px;
+}
+body.reading-library-page .hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:21px;
+}
+body.reading-library-page .hero-actions .button {
+  min-height:46px;
+  padding:10px 17px;
+  border-radius:3px;
+  font-size:.82rem;
+  letter-spacing:.025em;
+}
+body.reading-library-page .hero-photo {
+  width:100%;
+  max-width:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+body.reading-library-page .hero-photo img {
+  display:block;
+  width:100%;
+  height:clamp(320px,31vw,410px);
+  object-fit:cover;
+  object-position:center 50%;
+  border:1px solid #D9D5C8;
+  border-radius:2px;
+  box-shadow:0 18px 42px rgba(45,54,43,.11);
+}
+body.reading-library-page .hero-photo figcaption {
+  padding:0 2px;
+  color:#68756B;
+  font-size:.72rem;
+  letter-spacing:.035em;
+}
+body.reading-library-page .quote-card {
+  margin-top:4px;
+  padding:13px 16px;
+  border:0;
+  border-left:2px solid #93A992;
+  border-radius:0 2px 2px 0;
+  background:#E8EEE6;
+}
+body.reading-library-page .quote-card blockquote {
+  color:#29483A;
+  font-size:1.02rem;
+  line-height:1.48;
+}
+body.reading-library-page .quote-card p {
+  margin:7px 0 0;
+  color:#68756B;
+  font-size:.62rem;
+  letter-spacing:.15em;
+}
+body.reading-library-page .hero-meta {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  color:#69766C;
+  font-size:.69rem;
+  line-height:1.45;
+}
+body.reading-library-page .hero-meta span {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+body.reading-library-page .hero-meta strong {
+  color:var(--ink);
+  font:500 1.35rem/1.1 Georgia,serif;
+  font-variant-numeric:tabular-nums;
+}
+body.reading-library-page .start-here {
+  padding:35px 0 31px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+body.reading-library-page .start-here .section-head {
+  display:block;
+  max-width:none;
+  margin:0 0 18px;
+}
+body.reading-library-page .start-here h2 {
+  margin:6px 0 0;
+  color:var(--ink);
+  font:500 clamp(1.8rem,2.8vw,2.25rem)/1.08 Georgia,serif;
+}
+body.reading-library-page .start-here ul {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px 22px;
+  padding:0;
+  margin:0;
+  list-style:none;
+  counter-reset:start-here;
+}
+body.reading-library-page .start-here li {
+  min-width:0;
+  counter-increment:start-here;
+  margin:0;
+  padding:12px 0 2px;
+  border-top:1px solid #C9D4C9;
+}
+body.reading-library-page .start-here li::before {
+  content:"0" counter(start-here);
+  display:block;
+  margin-bottom:5px;
+  color:#7B8A7B;
+  font:500 .76rem Georgia,serif;
+  letter-spacing:.08em;
+}
+body.reading-library-page .start-here li a {
+  display:inline;
+  color:#355647;
+  font-size:.83rem;
+  line-height:1.5;
+  font-weight:650;
+  text-decoration:none;
+  text-underline-offset:3px;
+}
+body.reading-library-page .start-here li a:hover {text-decoration:underline}
+body.reading-library-page .shelf-nav {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  padding:20px 0 24px;
+  border-bottom:1px solid var(--line);
+  scrollbar-width:thin;
+  scrollbar-color:#AAB9AA transparent;
+}
+body.reading-library-page .shelf-nav a {
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid #CBD6CB;
+  border-radius:999px;
+  background:transparent;
+  color:#365647;
+  font-size:.75rem;
+  font-weight:750;
+  letter-spacing:.02em;
+  text-decoration:none;
+}
+body.reading-library-page .shelf-nav a:hover {
+  background:var(--sage);
+  border-color:#9EB29F;
+}
+body.reading-library-page .section {
+  padding:var(--library-section-space) 0;
+  scroll-margin-top:110px;
+}
+body.reading-library-page .section.alt {
+  background:#EFEEE7;
+  border-block:1px solid #E5E3D9;
+}
+body.reading-library-page .section-head {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  align-items:end;
+  column-gap:24px;
+  row-gap:8px;
+  max-width:none;
+  margin:0 0 28px;
+}
+body.reading-library-page .section-head .eyebrow {grid-column:1/-1}
+body.reading-library-page .section-head h2 {
+  grid-column:1/span 7;
+  margin:6px 0 0;
+  color:var(--ink);
+  font:500 clamp(2.05rem,3.55vw,3rem)/1.08 Georgia,serif;
+  letter-spacing:-.035em;
+}
+body.reading-library-page .section-head .lead {
+  grid-column:8/span 5;
+  max-width:620px;
+  margin:0;
+  color:#536157;
+  font-size:.92rem;
+  line-height:1.78;
+}
+body.reading-library-page .catalogue-notice {
+  margin:24px 0;
+  padding:15px 18px;
+  border:1px solid #E2D8C5;
+  border-left:3px solid #A78F6E;
+  border-radius:2px 10px 10px 2px;
+  background:var(--parchment);
+  color:#5D5145;
+  font-size:.84rem;
+  line-height:1.68;
+}
+body.reading-library-page .catalogue-notice strong {
+  display:block;
+  margin:0 0 3px;
+  color:#4E4135;
+  font:500 1.05rem Georgia,serif;
+}
+body.reading-library-page .catalogue-kind-filter {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:0 0 8px;
+  padding:16px 0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+}
+body.reading-library-page .catalogue-kind-label {
+  flex:0 0 100%;
+  margin:0 0 4px;
+  color:#66766A;
+  font-size:.65rem;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+body.reading-library-page .kind-chip {
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid #C8D3C8;
+  border-radius:999px;
+  background:#FFFEFA;
+  color:#365647;
+  font:700 .77rem/1.25 Arial,"Noto Sans",system-ui,sans-serif;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+body.reading-library-page .kind-chip:hover {
+  border-color:#91A994;
+  background:#E8EEE6;
+}
+body.reading-library-page .kind-chip.is-active,
+body.reading-library-page .kind-chip[aria-pressed="true"] {
+  border-color:var(--forest);
+  background:var(--forest);
+  color:#fff;
+}
+body.reading-library-page .kind-count {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  margin-left:6px;
+  padding:2px 5px;
+  border-radius:999px;
+  background:rgba(255,255,255,.19);
+  font-size:.66rem;
+  font-variant-numeric:tabular-nums;
+}
+body.reading-library-page .format-count-note {
+  margin:5px 0 18px;
+  color:#6A776D;
+  font-size:.72rem;
+  line-height:1.6;
+}
+body.reading-library-page .catalogue-toolbar {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:15px;
+  align-items:end;
+  padding:20px;
+  border:1px solid #D5DED1;
+  border-radius:2px 14px 14px 14px;
+  background:#E8EEE6;
+}
+body.reading-library-page .catalogue-field {
+  display:flex;
+  flex-direction:column;
+  grid-column:span 4;
+  gap:6px;
+  min-width:0;
+}
+body.reading-library-page .catalogue-field.catalogue-search-field {grid-column:span 8}
+body.reading-library-page .catalogue-field label,
+body.reading-library-page .catalogue-sort-label {
+  color:#4C6254;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+body.reading-library-page .catalogue-field input,
+body.reading-library-page .catalogue-field select,
+body.reading-library-page .catalogue-actions select {
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  padding:10px 12px;
+  border:1px solid #C5D1C5;
+  border-radius:3px;
+  background:#FFFEFA;
+  color:var(--ink);
+  font:inherit;
+  font-size:.86rem;
+}
+body.reading-library-page .catalogue-field input::placeholder {color:#829083}
+body.reading-library-page .catalogue-actions {
+  display:grid;
+  grid-column:span 4;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  grid-template-rows:auto auto;
+  align-items:end;
+  gap:5px 10px;
+  min-width:0;
+}
+body.reading-library-page .catalogue-actions .button {
+  grid-column:1;
+  grid-row:1/span 2;
+  min-height:46px;
+  padding:8px 11px;
+  border-radius:3px;
+  font-size:.78rem;
+}
+body.reading-library-page .catalogue-sort-label {grid-column:2;grid-row:1}
+body.reading-library-page .catalogue-actions select {grid-column:2;grid-row:2;min-height:46px}
+body.reading-library-page .catalogue-status {
+  min-height:1.5em;
+  margin:17px 0 10px;
+  color:#53665A;
+  font-size:.82rem;
+  font-weight:650;
+}
+body.reading-library-page .language-coverage {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:12px;
+  margin:18px 0 22px;
+}
+body.reading-library-page .language-coverage details {
+  grid-column:span 6;
+  min-width:0;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:2px 10px 10px 10px;
+  background:#FFFEFA;
+}
+body.reading-library-page .language-coverage details[open] {border-color:#A8BDAA}
+body.reading-library-page .language-coverage summary {
+  color:#365647;
+  font-size:.82rem;
+  font-weight:800;
+  cursor:pointer;
+}
+body.reading-library-page .language-coverage p {
+  margin:8px 0 0;
+  color:#536157;
+  font-size:.81rem;
+  line-height:1.65;
+}
+body.reading-library-page .language-source-links a {
+  margin-right:8px;
+  font-weight:750;
+  text-underline-offset:3px;
+}
+body.reading-library-page .catalogue-results {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  align-items:start;
+  gap:22px;
+  margin-top:20px;
+  counter-reset:catalogue-entry;
+}
+body.reading-library-page .catalogue-record {
+  display:flex;
+  grid-column:span 4;
+  flex-direction:column;
+  align-self:start;
+  gap:11px;
+  min-width:0;
+  padding:19px 19px 17px;
+  border:1px solid #D8E0D7;
+  border-top:2px solid #9EAF9F;
+  border-radius:2px 12px 12px 12px;
+  background:#FFFEFA;
+  box-shadow:0 3px 12px rgba(32,60,52,.035);
+  counter-increment:catalogue-entry;
+  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+body.reading-library-page .catalogue-record:hover {
+  border-color:#B7C6B8;
+  box-shadow:0 8px 22px rgba(32,60,52,.065);
+  transform:translateY(-2px);
+}
+body.reading-library-page .record-index {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0;
+  padding:0 0 9px;
+  border-bottom:1px solid #E7EBE3;
+  color:#718174;
+  font-size:.61rem;
+  font-weight:850;
+  letter-spacing:.16em;
+}
+body.reading-library-page .record-index::after {
+  content:"ENTRY " counter(catalogue-entry,decimal-leading-zero);
+  color:#879487;
+  font:500 .7rem Georgia,serif;
+  letter-spacing:.07em;
+}
+body.reading-library-page .record-kinds,
+body.reading-library-page .record-tags {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+body.reading-library-page .record-kind-tag {
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+  padding:4px 8px;
+  border-radius:2px;
+  background:#E6EDE4;
+  color:#355647;
+  font-size:.61rem;
+  font-weight:850;
+  letter-spacing:.07em;
+  line-height:1.25;
+  text-transform:uppercase;
+}
+body.reading-library-page .record-access-label,
+body.reading-library-page .record-rights-status {
+  display:inline-flex;
+  align-items:center;
+  min-height:25px;
+  padding:4px 8px;
+  border:1px solid #D7E0D6;
+  border-radius:999px;
+  background:#F5F7F1;
+  color:#4C6254;
+  font-size:.62rem;
+  font-weight:750;
+  line-height:1.35;
+}
+body.reading-library-page .record-rights-status {
+  border-color:#E2D8C5;
+  background:#F7F0E4;
+  color:#655742;
+}
+body.reading-library-page .catalogue-record h3 {
+  margin:0;
+  color:#263F34;
+  font:500 clamp(1.16rem,1.45vw,1.38rem)/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:-.018em;
+  overflow-wrap:anywhere;
+}
+body.reading-library-page .record-subtitle {
+  margin:-5px 0 0;
+  color:#6A776D;
+  font-size:.74rem;
+  line-height:1.5;
+}
+body.reading-library-page .record-contributors,
+body.reading-library-page .record-source-line {
+  margin:0;
+  color:#536157;
+  font-size:.75rem;
+  line-height:1.55;
+}
+body.reading-library-page .record-source-line strong,
+body.reading-library-page .record-contributors strong {color:#40584A}
+body.reading-library-page .record-description {
+  margin:0;
+  color:#4E5F54;
+  font-size:.82rem;
+  line-height:1.62;
+  overflow-wrap:anywhere;
+}
+body.reading-library-page .record-meta-grid {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:10px 13px;
+  padding-top:11px;
+  border-top:1px solid #E5EAE2;
+}
+body.reading-library-page .record-meta-item {
+  grid-column:span 6;
+  min-width:0;
+}
+body.reading-library-page .record-meta-item.is-wide {grid-column:1/-1}
+body.reading-library-page .record-meta-label {
+  display:block;
+  margin:0 0 4px;
+  color:#7A887B;
+  font-size:.59rem;
+  font-weight:850;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+body.reading-library-page .record-meta-value {
+  margin:0;
+  color:#536157;
+  font-size:.73rem;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+body.reading-library-page .record-rights-panel,
+body.reading-library-page .record-review-panel {
+  padding:11px 12px;
+  border:1px solid #E4DDCE;
+  border-radius:2px 9px 9px 9px;
+  background:#F7F0E4;
+  color:#5D5145;
+}
+body.reading-library-page .record-review-panel {
+  border-color:#D8E2D7;
+  background:#EDF2EA;
+  color:#4D5F53;
+}
+body.reading-library-page .record-panel-eyebrow {
+  margin:0 0 5px;
+  font-size:.61rem;
+  font-weight:850;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+body.reading-library-page .record-rights-panel p,
+body.reading-library-page .record-review-panel p {
+  margin:4px 0 0;
+  font-size:.74rem;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+body.reading-library-page .record-review-panel .record-review-status {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px 9px;
+  margin-top:8px;
+  font-size:.62rem;
+  font-weight:800;
+}
+body.reading-library-page .record-review-status span {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+body.reading-library-page .record-review-status span::before {
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#B18A57;
+}
+body.reading-library-page .record-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 15px;
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid #E6EAE3;
+}
+body.reading-library-page .record-actions a {
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  padding:5px 0;
+  color:#315A43;
+  font-size:.75rem;
+  font-weight:800;
+  line-height:1.4;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+body.reading-library-page .record-actions a:hover {color:#1E4834}
+body.reading-library-page .record-verified {
+  margin:0;
+  color:#748176;
+  font-size:.63rem;
+  line-height:1.55;
+}
+body.reading-library-page .record-verification-method {
+  display:block;
+  margin-top:3px;
+  color:#7B877D;
+  font-size:.62rem;
+  line-height:1.45;
+}
+body.reading-library-page .catalogue-empty {
+  grid-column:1/-1;
+  padding:28px;
+  border:1px dashed #AFC0B0;
+  background:#FFFEFA;
+}
+body.reading-library-page .catalogue-empty h3 {
+  margin:0 0 7px;
+  font:500 1.5rem Georgia,serif;
+}
+body.reading-library-page .catalogue-empty p {
+  margin:0 0 14px;
+  color:#536157;
+  font-size:.87rem;
+}
+body.reading-library-page .catalogue-empty button {
+  min-height:44px;
+  padding:9px 14px;
+  border:1px solid var(--forest);
+  border-radius:3px;
+  background:var(--forest);
+  color:#fff;
+  font-weight:750;
+}
+body.reading-library-page .catalog-grid,
+body.reading-library-page .grid,
+body.reading-library-page .books {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  align-items:start;
+  gap:22px;
+}
+body.reading-library-page .catalog-grid>.catalog-card,
+body.reading-library-page .grid>.card,
+body.reading-library-page .books>.book {grid-column:span 6}
+body.reading-library-page .card,
+body.reading-library-page .catalog-card,
+body.reading-library-page .book {
+  min-width:0;
+  padding:22px 23px;
+  border:1px solid #D8E0D7;
+  border-top:2px solid #AAB9AA;
+  border-radius:2px 13px 13px 13px;
+  background:#FFFEFA;
+  box-shadow:0 3px 14px rgba(32,60,52,.035);
+}
+body.reading-library-page .card::before,
+body.reading-library-page .catalog-card::before,
+body.reading-library-page .book::before {
+  display:block;
+  margin:0 0 12px;
+  color:#7B897B;
+  font-size:.61rem;
+  font-weight:850;
+  letter-spacing:.16em;
+}
+body.reading-library-page .card h3,
+body.reading-library-page .catalog-card h3,
+body.reading-library-page .book h3 {
+  margin:5px 0 10px;
+  color:#273F34;
+  font:500 clamp(1.25rem,1.65vw,1.55rem)/1.19 Georgia,"Times New Roman",serif;
+  letter-spacing:-.022em;
+  overflow-wrap:anywhere;
+}
+body.reading-library-page .card p,
+body.reading-library-page .catalog-card p,
+body.reading-library-page .book p {
+  color:#536157;
+  font-size:.85rem;
+  line-height:1.68;
+  overflow-wrap:anywhere;
+}
+body.reading-library-page .card p.licence,
+body.reading-library-page .catalog-card p.licence {
+  margin:12px 0 0;
+  padding:12px 13px;
+  border:1px solid #E6DDCD;
+  border-radius:2px 8px 8px 8px;
+  background:#F7F0E4;
+  color:#5D5145;
+  font-size:.77rem;
+  line-height:1.6;
+}
+body.reading-library-page .tag {
+  display:inline-flex;
+  align-self:flex-start;
+  padding:5px 9px;
+  border:1px solid #D8E1D5;
+  border-radius:2px;
+  background:#E8EEE6;
+  color:#355647;
+  font-size:.62rem;
+  font-weight:850;
+  letter-spacing:.07em;
+  line-height:1.5;
+}
+body.reading-library-page .card-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px 15px;
+  margin-top:13px;
+}
+body.reading-library-page .card-actions a,
+body.reading-library-page .book>a {
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  color:#315A43;
+  font-size:.78rem;
+  font-weight:800;
+  line-height:1.45;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+body.reading-library-page .book .author {
+  margin:0 0 8px;
+  color:#68776B;
+  font-size:.76rem;
+}
+body.reading-library-page .book p:not(.author) {margin:8px 0}
+body.reading-library-page .notice {
+  margin:22px 0 0;
+  padding:18px 20px;
+  border:1px solid #E2D8C5;
+  border-left:3px solid #A78F6E;
+  border-radius:2px 10px 10px 2px;
+  background:#F7F0E4;
+  color:#5D5145;
+  font-size:.83rem;
+  line-height:1.65;
+}
+body.reading-library-page .policy {
+  padding:22px 24px;
+  border:1px solid #D5DED1;
+  border-radius:2px 13px 13px 13px;
+  background:#E8EEE6;
+}
+body.reading-library-page .policy ul {padding-left:21px;margin:0}
+body.reading-library-page .policy li {
+  margin:8px 0;
+  color:#4F6257;
+  font-size:.85rem;
+  line-height:1.65;
+}
+body.reading-library-page .library-search {
+  display:grid;
+  gap:7px;
+  max-width:800px;
+  margin:0 0 21px;
+  padding:15px 17px;
+  border:1px solid #D5DED1;
+  border-left:3px solid #8FA58F;
+  border-radius:2px 12px 12px 12px;
+  background:#E8EEE6;
+}
+body.reading-library-page .library-search label {
+  color:#40584A;
+  font-size:.7rem;
+  font-weight:850;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+body.reading-library-page .library-search input {
+  width:100%;
+  min-height:46px;
+  padding:10px 12px;
+  border:1px solid #C8D4C8;
+  border-radius:3px;
+  background:#FFFEFA;
+  color:var(--ink);
+  font:inherit;
+  font-size:.87rem;
+}
+body.reading-library-page article[hidden] {display:none!important}
+body.reading-library-page .footer {
+  border-top:1px solid var(--line);
+}
+body.reading-library-page a:focus-visible,
+body.reading-library-page button:focus-visible,
+body.reading-library-page input:focus-visible,
+body.reading-library-page select:focus-visible,
+body.reading-library-page summary:focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:3px;
+}
+@media(max-width:1050px) {
+  body.reading-library-page .catalogue-record {grid-column:span 6}
+  body.reading-library-page .catalogue-search-field {grid-column:span 12}
+  body.reading-library-page .catalogue-field:not(.catalogue-search-field) {grid-column:span 6}
+  body.reading-library-page .catalogue-actions {grid-column:span 6}
+}
+@media(max-width:900px) {
+  body.reading-library-page .hero-grid {grid-template-columns:1fr;gap:30px}
+  body.reading-library-page .hero-copy {max-width:820px}
+  body.reading-library-page .hero-photo {max-width:820px}
+  body.reading-library-page .hero-photo img {height:clamp(300px,44vw,400px)}
+}
+@media(max-width:800px) {
+  body.reading-library-page .section-head h2,
+  body.reading-library-page .section-head .lead {grid-column:1/-1}
+  body.reading-library-page .section-head {row-gap:10px}
+}
+@media(max-width:700px) {
+  body.reading-library-page {--library-section-space:54px;--library-card-padding:18px}
+  body.reading-library-page .wrap {width:calc(100% - 32px)}
+  body.reading-library-page .hero {padding:39px 0 43px}
+  body.reading-library-page .hero h1 {max-width:10.5ch;font-size:clamp(2.65rem,10.8vw,3.85rem)}
+  body.reading-library-page .hero-photo img {height:clamp(235px,66vw,300px)}
+  body.reading-library-page .hero-actions {align-items:stretch}
+  body.reading-library-page .hero-actions .button {flex:1 1 190px}
+  body.reading-library-page .hero-meta {gap:9px}
+  body.reading-library-page .hero-meta strong {font-size:1.2rem}
+  body.reading-library-page .start-here ul {grid-template-columns:1fr;gap:5px}
+  body.reading-library-page .start-here li {padding:9px 0}
+  body.reading-library-page .shelf-nav {padding:15px 0 19px}
+  body.reading-library-page .catalogue-record,
+  body.reading-library-page .catalog-grid>.catalog-card,
+  body.reading-library-page .grid>.card,
+  body.reading-library-page .books>.book {grid-column:1/-1}
+  body.reading-library-page .catalogue-search-field,
+  body.reading-library-page .catalogue-field:not(.catalogue-search-field),
+  body.reading-library-page .catalogue-actions {grid-column:1/-1}
+  body.reading-library-page .catalogue-toolbar {gap:12px;padding:15px}
+  body.reading-library-page .catalogue-actions {grid-template-columns:1fr 1.2fr}
+  body.reading-library-page .language-coverage details {grid-column:1/-1}
+  body.reading-library-page .record-meta-item {grid-column:1/-1}
+  body.reading-library-page .card,
+  body.reading-library-page .catalog-card,
+  body.reading-library-page .book {padding:19px}
+}
+@media(max-width:390px) {
+  body.reading-library-page .hero-meta {grid-template-columns:1fr 1fr}
+  body.reading-library-page .hero-meta span:last-child {grid-column:1/-1}
+  body.reading-library-page .record-index {letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.reading-library-page .kind-chip,
+  body.reading-library-page .catalogue-record {transition:none}
+  body.reading-library-page .catalogue-record:hover {transform:none}
+}
+@media(forced-colors:active) {
+  body.reading-library-page .hero-meta,
+  body.reading-library-page .catalogue-record,
+  body.reading-library-page .catalog-grid>.catalog-card,
+  body.reading-library-page .grid>.card,
+  body.reading-library-page .books>.book,
+  body.reading-library-page .record-rights-panel,
+  body.reading-library-page .record-review-panel {border:1px solid CanvasText}
+  body.reading-library-page .record-index::after,
+  body.reading-library-page .record-meta-label {color:CanvasText}
+  body.reading-library-page .record-kind-tag,
+  body.reading-library-page .record-access-label,
+  body.reading-library-page .record-rights-status {border:1px solid CanvasText;color:CanvasText;background:Canvas}
+}
+body.reading-library-page[data-theme="tonight"] .hero-kicker-note,
+body.reading-library-page[data-theme="tonight"] .hero-meta {color:#C0BAB0}
+body.reading-library-page[data-theme="tonight"] .hero-kicker {border-color:#49564D}
+body.reading-library-page[data-theme="tonight"] .hero h1 em {color:#A8C7B0}
+body.reading-library-page[data-theme="tonight"] .hero-meta {border-color:#49564D}
+body.reading-library-page[data-theme="tonight"] .hero-meta strong {color:#F3EBD9}
+body.reading-library-page[data-theme="tonight"] .quote-card {background:#26382E}
+body.reading-library-page[data-theme="tonight"] .quote-card blockquote {color:#E4EBDf}
+body.reading-library-page[data-theme="tonight"] .start-here,
+body.reading-library-page[data-theme="tonight"] .shelf-nav {border-color:#49564D}
+body.reading-library-page[data-theme="tonight"] .start-here li {border-color:#49564D}
+body.reading-library-page[data-theme="tonight"] .start-here li a,
+body.reading-library-page[data-theme="tonight"] .shelf-nav a {color:#C8D9CC}
+body.reading-library-page[data-theme="tonight"] .start-here li::before {color:#9DBDAE}
+body.reading-library-page[data-theme="tonight"] .section.alt {background:#182420;border-color:#31443A}
+body.reading-library-page[data-theme="tonight"] .section-head h2,
+body.reading-library-page[data-theme="tonight"] .catalogue-record h3,
+body.reading-library-page[data-theme="tonight"] .card h3,
+body.reading-library-page[data-theme="tonight"] .catalog-card h3,
+body.reading-library-page[data-theme="tonight"] .book h3 {color:#F3EBD9}
+body.reading-library-page[data-theme="tonight"] .section-head .lead,
+body.reading-library-page[data-theme="tonight"] .catalogue-status,
+body.reading-library-page[data-theme="tonight"] .record-description,
+body.reading-library-page[data-theme="tonight"] .record-meta-value,
+body.reading-library-page[data-theme="tonight"] .record-contributors,
+body.reading-library-page[data-theme="tonight"] .record-source-line,
+body.reading-library-page[data-theme="tonight"] .catalogue-record p,
+body.reading-library-page[data-theme="tonight"] .card p,
+body.reading-library-page[data-theme="tonight"] .catalog-card p,
+body.reading-library-page[data-theme="tonight"] .book p {color:#C8C2B4}
+body.reading-library-page[data-theme="tonight"] .review-note,
+body.reading-library-page[data-theme="tonight"] .catalogue-notice,
+body.reading-library-page[data-theme="tonight"] .record-rights-panel,
+body.reading-library-page[data-theme="tonight"] .card p.licence,
+body.reading-library-page[data-theme="tonight"] .catalog-card p.licence,
+body.reading-library-page[data-theme="tonight"] .notice {background:#2A1F14;border-color:#574839;color:#D6CCBA}
+body.reading-library-page[data-theme="tonight"] .review-note strong,
+body.reading-library-page[data-theme="tonight"] .catalogue-notice strong {color:#E8DECB}
+body.reading-library-page[data-theme="tonight"] .record-review-panel,
+body.reading-library-page[data-theme="tonight"] .catalogue-toolbar,
+body.reading-library-page[data-theme="tonight"] .library-search,
+body.reading-library-page[data-theme="tonight"] .policy {background:#1B2923;border-color:#3D5248;color:#D6DCCC}
+body.reading-library-page[data-theme="tonight"] .record-rights-panel p,
+body.reading-library-page[data-theme="tonight"] .record-review-panel p {color:#D6CCBA}
+body.reading-library-page[data-theme="tonight"] .record-review-status {color:#D6DCCC}
+body.reading-library-page[data-theme="tonight"] .record-index,
+body.reading-library-page[data-theme="tonight"] .record-index::after,
+body.reading-library-page[data-theme="tonight"] .record-meta-label,
+body.reading-library-page[data-theme="tonight"] .record-verified,
+body.reading-library-page[data-theme="tonight"] .record-verification-method {color:#9DBDAE}
+body.reading-library-page[data-theme="tonight"] .record-kinds {color:#C8D9CC}
+body.reading-library-page[data-theme="tonight"] .record-kind-tag,
+body.reading-library-page[data-theme="tonight"] .record-access-label,
+body.reading-library-page[data-theme="tonight"] .record-rights-status,
+body.reading-library-page[data-theme="tonight"] .record-tags .record-tag {background:#1E3029;border-color:#49564D;color:#C8D9CC}
+body.reading-library-page[data-theme="tonight"] .catalogue-record,
+body.reading-library-page[data-theme="tonight"] .card,
+body.reading-library-page[data-theme="tonight"] .catalog-card,
+body.reading-library-page[data-theme="tonight"] .book,
+body.reading-library-page[data-theme="tonight"] .language-coverage details {background:#27372F;border-color:#49564D}
+body.reading-library-page[data-theme="tonight"] .catalogue-field label,
+body.reading-library-page[data-theme="tonight"] .catalogue-sort-label,
+body.reading-library-page[data-theme="tonight"] .library-search label {color:#C8D9CC}
+body.reading-library-page[data-theme="tonight"] .catalogue-field input,
+body.reading-library-page[data-theme="tonight"] .catalogue-field select,
+body.reading-library-page[data-theme="tonight"] .catalogue-actions select,
+body.reading-library-page[data-theme="tonight"] .library-search input {background:#1E3029;border-color:#49564D;color:#E8E2D6}
+body.reading-library-page[data-theme="tonight"] .catalogue-actions .button,
+body.reading-library-page[data-theme="tonight"] .catalogue-empty button {background:#E5EBDC;border-color:#E5EBDC;color:#1B2923}
+body.reading-library-page[data-theme="tonight"] .record-actions {border-color:#48564C}
+body.reading-library-page[data-theme="tonight"] .record-actions a,
+body.reading-library-page[data-theme="tonight"] .card-actions a,
+body.reading-library-page[data-theme="tonight"] .book>a {color:#B9D6BE}
+body.reading-library-page[data-theme="tonight"] .catalogue-empty {background:#27372F;border-color:#687E6A;color:#E8E2D6}
+body.reading-library-page[data-theme="tonight"] .catalogue-empty p {color:#C8C2B4}
+@media(prefers-reduced-motion:reduce) {
+  body.reading-library-page * {scroll-behavior:auto}
 }
 
-
-/* Editorial Reading Library finish · scoped to this page only */
-body.reading-library-page{background:var(--paper);color:var(--ink)}
-body.reading-library-page .hero{padding:clamp(48px,6vw,82px) 0 clamp(52px,6vw,76px)}
-body.reading-library-page .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(34px,5vw,72px);align-items:center}
-body.reading-library-page .hero-copy{min-width:0}
-body.reading-library-page .hero .eyebrow{font-size:.7rem;letter-spacing:.2em;color:#64796A}
-body.reading-library-page .hero h1{max-width:12ch;margin:18px 0 22px;font:500 clamp(3.35rem,6.1vw,5.5rem)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.055em;color:var(--ink)}
-body.reading-library-page .hero h1 em{font-weight:400;color:#55745F}
-body.reading-library-page .hero .lead{max-width:600px;font-size:1.03rem;line-height:1.82;color:#506156}
-body.reading-library-page .review-note{max-width:610px;margin:20px 0 0;padding:12px 15px;border-radius:2px 12px 12px 2px;border:1px solid #E3D8C5;border-left:3px solid #A78F6E;background:var(--parchment);color:#5D5145;font-size:.8rem;line-height:1.6}
-body.reading-library-page .review-note p{margin:0 0 5px}
-body.reading-library-page .review-note a{font-weight:750;text-underline-offset:3px}
-body.reading-library-page .hero-actions{margin-top:22px;gap:11px}
-body.reading-library-page .hero-actions .button{border-radius:3px;min-height:48px;padding:11px 19px;letter-spacing:.01em}
-body.reading-library-page .hero-photo{max-width:none;gap:11px;padding:0;border:0;border-radius:2px;background:transparent}
-body.reading-library-page .hero-photo img{height:clamp(340px,37vw,470px);object-fit:cover;object-position:center 52%;border-radius:2px;box-shadow:0 18px 42px rgba(45,54,43,.12)}
-body.reading-library-page .hero-photo figcaption{font-size:.73rem;letter-spacing:.035em;color:#647267;padding:0}
-body.reading-library-page .quote-card{margin-top:5px;padding:13px 17px;border-radius:0 2px 2px 0;border-left-width:2px;background:#E8EEE6}
-body.reading-library-page .quote-card blockquote{font-size:1.04rem}
-body.reading-library-page .quote-card p{font-size:.66rem;letter-spacing:.14em}
-body.reading-library-page .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:#69766C;font-size:.73rem;letter-spacing:.035em}
-body.reading-library-page .hero-meta span{display:inline-flex;align-items:baseline;gap:6px}
-body.reading-library-page .hero-meta strong{font:500 1.18rem Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
-body.reading-library-page .start-here{padding:28px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-body.reading-library-page .start-here .section-head{max-width:none}
-body.reading-library-page .start-here h2{font:500 clamp(1.7rem,2.8vw,2.2rem)/1.1 Georgia,serif;margin:5px 0 12px}
-body.reading-library-page .start-here ul{list-style:none;padding:0;margin:15px 0 0;display:flex;gap:9px;flex-wrap:wrap}
-body.reading-library-page .start-here li{margin:0}
-body.reading-library-page .start-here li a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;border:1px solid #CFD9CE;border-radius:999px;background:var(--surface);font-size:.82rem;text-decoration:none;color:#365647}
-body.reading-library-page .start-here li a:hover{background:var(--sage);border-color:#A9BBAA}
-body.reading-library-page .shelf-nav{gap:8px;padding:18px 0 24px;border-bottom:1px solid var(--line)}
-body.reading-library-page .shelf-nav a{min-height:40px;padding:7px 13px;border-radius:999px;background:transparent;border-color:#CBD5CA;font-size:.76rem;letter-spacing:.025em}
-body.reading-library-page .shelf-nav a:hover{background:var(--sage);border-color:#9EB29F}
-body.reading-library-page .section{padding:clamp(54px,6vw,82px) 0}
-body.reading-library-page .section.alt{background:#EFEEE7;border-block:1px solid #E5E3D9}
-body.reading-library-page .section-head{max-width:880px;margin-bottom:28px}
-body.reading-library-page .section-head .eyebrow{font-size:.68rem;letter-spacing:.19em}
-body.reading-library-page .section-head h2{font-size:clamp(2.15rem,3.8vw,3.05rem);line-height:1.06;letter-spacing:-.04em;margin:10px 0 15px}
-body.reading-library-page .section-head .lead{max-width:790px;font-size:.98rem;line-height:1.8}
-body.reading-library-page .catalogue-notice{margin:24px 0;padding:16px 19px;border-radius:3px 12px 12px 3px;border-left:3px solid #A78F6E;background:var(--parchment);line-height:1.65;font-size:.86rem}
-body.reading-library-page .catalogue-kind-filter{gap:9px;padding:15px 0;margin:0 0 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
-body.reading-library-page .catalogue-kind-label{width:100%;margin:0 0 2px;font-size:.66rem;letter-spacing:.17em;color:#69776C}
-body.reading-library-page .kind-chip{min-height:42px;padding:8px 14px;border-radius:999px;background:var(--surface);border-color:#CAD5CA;color:#385747;font-size:.81rem}
-body.reading-library-page .kind-chip.is-active,body.reading-library-page .kind-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
-body.reading-library-page .format-count-note{margin:7px 0 20px;font-size:.76rem;color:#67756A}
-body.reading-library-page .catalogue-toolbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:20px;background:#E8EEE6;border:1px solid #D8E0D6;border-radius:3px 16px 16px 16px}
-body.reading-library-page .catalogue-field{gap:7px}
-body.reading-library-page .catalogue-field label,body.reading-library-page .catalogue-sort-label{font-size:.69rem;letter-spacing:.07em;text-transform:uppercase;color:#526657}
-body.reading-library-page .catalogue-field input,body.reading-library-page .catalogue-field select,body.reading-library-page .catalogue-actions select{min-height:48px;border-radius:3px;border-color:#C8D3C8;background:#FFFEFA;font-size:.88rem}
-body.reading-library-page .catalogue-actions{gap:10px}
-body.reading-library-page .catalogue-actions .button{min-height:48px;border-radius:3px}
-body.reading-library-page .catalogue-status{margin:19px 2px 10px;font-size:.84rem;color:#53665A}
-body.reading-library-page .language-coverage{gap:12px;margin:16px 0 22px}
-body.reading-library-page .language-coverage details{border-radius:3px 12px 12px 12px;padding:15px 17px}
-body.reading-library-page .catalogue-results{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px;counter-reset:library-entry}
-body.reading-library-page .catalogue-record{counter-increment:library-entry;padding:19px 20px 18px;border-radius:3px 14px 14px 14px;box-shadow:0 5px 18px rgba(32,60,52,.045);gap:11px;transition:transform .18s ease,box-shadow .18s ease}
-body.reading-library-page .catalogue-record::before{content:"ENTRY  " counter(library-entry,decimal-leading-zero);display:block;color:#718174;font-size:.63rem;font-weight:800;letter-spacing:.17em}
-body.reading-library-page .catalogue-record:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(32,60,52,.075)}
-body.reading-library-page .catalogue-record h3{font-size:clamp(1.2rem,1.5vw,1.48rem);line-height:1.18;letter-spacing:-.02em;margin:1px 0}
-body.reading-library-page .catalogue-record .record-subtitle{font-size:.77rem;line-height:1.5;color:#667468}
-body.reading-library-page .catalogue-record p{font-size:.82rem;line-height:1.62}
-body.reading-library-page .catalogue-record .record-rights{padding:12px 13px;border:1px solid #E5E2D7;border-radius:2px 9px 9px 9px;background:#F7F0E4;color:#5D5145}
-body.reading-library-page .catalogue-record .record-review{border:1px solid #E2D8C3;border-radius:8px;background:#F5F0E5;padding:10px 12px}
-body.reading-library-page .catalogue-record .record-actions{padding-top:10px;border-top:1px solid var(--line)}
-body.reading-library-page .catalogue-record .record-actions a{min-height:40px;padding:6px 10px;border:1px solid #D4DED3;border-radius:3px;font-size:.77rem;text-decoration:none}
-body.reading-library-page .catalogue-record .record-actions a:hover{background:var(--sage)}
-body.reading-library-page .catalogue-record .record-verified{font-size:.68rem!important;line-height:1.5}
-body.reading-library-page .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
-body.reading-library-page .catalog-grid>.catalog-card{height:100%;padding:24px 25px;border-radius:3px 16px 16px 16px;box-shadow:0 4px 15px rgba(32,60,52,.035)}
-body.reading-library-page .catalog-card h3{font-size:1.48rem;line-height:1.16;letter-spacing:-.025em;margin:12px 0}
-body.reading-library-page .catalog-card p{font-size:.88rem;line-height:1.72}
-body.reading-library-page .card,body.reading-library-page .book{border-radius:3px 15px 15px 15px;box-shadow:0 4px 15px rgba(32,60,52,.035)}
-body.reading-library-page .card h3,body.reading-library-page .book h3{font-size:1.42rem;line-height:1.18}
-body.reading-library-page .books{gap:18px}
-body.reading-library-page .policy{border-radius:3px 16px 16px 16px;background:#E8EEE6}
-body.reading-library-page .footer{border-top:1px solid var(--line)}
-@media(max-width:1050px){
- body.reading-library-page .catalogue-results{grid-template-columns:repeat(2,minmax(0,1fr))}
- body.reading-library-page .hero h1{font-size:clamp(3rem,6.5vw,4.5rem)}
-}
-@media(max-width:900px){
- body.reading-library-page .hero-grid{grid-template-columns:1fr;gap:30px}
- body.reading-library-page .hero-copy{max-width:800px}
- body.reading-library-page .hero-photo{max-width:760px}
- body.reading-library-page .hero-photo img{height:clamp(300px,48vw,420px)}
- body.reading-library-page .catalogue-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
- body.reading-library-page .catalogue-search-field{grid-column:span 2}
-}
-@media(max-width:700px){
- body.reading-library-page .hero{padding:40px 0 46px}
- body.reading-library-page .hero h1{font-size:clamp(2.75rem,11vw,4.1rem);max-width:11ch}
- body.reading-library-page .hero-photo img{height:260px}
- body.reading-library-page .hero-meta{gap:9px 16px}
- body.reading-library-page .start-here ul{display:grid;grid-template-columns:1fr;gap:8px}
- body.reading-library-page .start-here li a{width:100%}
- body.reading-library-page .shelf-nav{overflow-x:auto;flex-wrap:nowrap;padding:16px 0 19px}
- body.reading-library-page .shelf-nav a{flex:0 0 auto}
- body.reading-library-page .catalogue-toolbar{grid-template-columns:1fr;padding:15px}
- body.reading-library-page .catalogue-search-field{grid-column:auto}
- body.reading-library-page .catalogue-results,body.reading-library-page .catalog-grid,body.reading-library-page .grid,body.reading-library-page .books{grid-template-columns:1fr}
- body.reading-library-page .catalogue-record{padding:19px}
- body.reading-library-page .section{padding:52px 0}
- body.reading-library-page .catalog-grid>.catalog-card{padding:21px}
-}
-@media(prefers-reduced-motion:reduce){
- body.reading-library-page .catalogue-record{transition:none}
- body.reading-library-page .catalogue-record:hover{transform:none}
-}
-@media(forced-colors:active){
- body.reading-library-page .hero-meta,body.reading-library-page .catalogue-record,body.reading-library-page .catalog-grid>.catalog-card{border:1px solid CanvasText}
- body.reading-library-page .catalogue-record::before{color:CanvasText}
-}
-body.reading-library-page[data-theme="tonight"] .hero h1 em{color:#A8C7B0}
-body.reading-library-page[data-theme="tonight"] .hero .lead,body.reading-library-page[data-theme="tonight"] .hero-meta{color:#C0BAB0}
-body.reading-library-page[data-theme="tonight"] .hero-meta{border-color:#49564D}
-body.reading-library-page[data-theme="tonight"] .hero-meta strong{color:#F3EBD9}
-body.reading-library-page[data-theme="tonight"] .start-here{border-color:#49564D}
-body.reading-library-page[data-theme="tonight"] .start-here li a{background:#27372F;border-color:#49564D;color:#C8D9CC}
-body.reading-library-page[data-theme="tonight"] .shelf-nav{border-color:#49564D}
-body.reading-library-page[data-theme="tonight"] .catalogue-notice,body.reading-library-page[data-theme="tonight"] .catalogue-record .record-rights,body.reading-library-page[data-theme="tonight"] .catalogue-record .record-review{background:#2A1F14;border-color:#574839;color:#D6CCBA}
-body.reading-library-page[data-theme="tonight"] .catalogue-record::before{color:#9DBDAE}
-body.reading-library-page[data-theme="tonight"] .catalogue-record .record-actions{border-color:#48564C}
-body.reading-library-page[data-theme="tonight"] .catalogue-record .record-actions a{border-color:#49564D;color:#C8D9CC}
-body.reading-library-page[data-theme="tonight"] .catalogue-record .record-actions a:hover{background:#1E3029}
-body.reading-library-page[data-theme="tonight"] .section.alt{background:#182420;border-color:#31443A}
-body.reading-library-page[data-theme="tonight"] .catalogue-toolbar{background:#1B2923;border-color:#3D5248}
-@media(max-width:900px){
- body.reading-library-page .catalogue-search-field{grid-column:span 2}
-}
-@media(max-width:700px){
- body.reading-library-page .catalogue-search-field{grid-column:auto}
-}
-
+/* Faith and Wisdom visual index: source artwork, not invented book jackets. */
+body.reading-library-page .tradition-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--library-grid-gap);align-items:stretch}
+body.reading-library-page .tradition-index-card{min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--library-card-radius);display:flex;flex-direction:column}
+body.reading-library-page .tradition-index-image{display:flex;align-items:center;justify-content:center;min-height:260px;aspect-ratio:4/3;padding:18px;background:#EEEAE0;border-bottom:1px solid var(--line)}
+body.reading-library-page .tradition-index-image img{display:block;width:100%;height:100%;max-height:260px;object-fit:contain;object-position:center}
+body.reading-library-page .tradition-index-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:19px 20px 20px}
+body.reading-library-page .tradition-index-label{font-size:.69rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:#65796A}
+body.reading-library-page .tradition-index-copy h3{font:500 1.25rem/1.25 Georgia,'Times New Roman',serif;margin:8px 0;color:var(--ink)}
+body.reading-library-page .tradition-index-copy h3 a{text-decoration:none;text-underline-offset:4px}
+body.reading-library-page .tradition-index-copy h3 a:hover{text-decoration:underline}
+body.reading-library-page .tradition-index-copy p{font-size:.88rem;line-height:1.6;color:var(--muted);margin:0 0 12px}
+body.reading-library-page .tradition-index-art-note{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.72rem;line-height:1.45;color:#66756A}
+body.reading-library-page .tradition-index-note{margin:20px 0 0;padding:16px 18px;border-left:3px solid #93A992;background:#E9EEE5;color:#536157;font-size:.86rem}
+@media(max-width:900px){body.reading-library-page .tradition-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body.reading-library-page .tradition-index-grid{grid-template-columns:1fr}body.reading-library-page .tradition-index-image{min-height:230px}}
 </style><link rel="stylesheet" href="/site.css"><meta property="og:type" content="website"><meta property="og:title" content="Reading Library | AARAMORA"><meta property="og:description" content="Aaramora reading library: open psychology resources, attachment books, sacred texts, public-domain classics and lawful borrowing links."><meta property="og:url" content="https://aaramora-platform.vercel.app/reading-library"><meta property="og:image" content="https://aaramora-platform.vercel.app/assets/reading-library-book-still-life.webp"><meta property="og:image:alt" content="An open antique book and a pressed flower on a quiet reading table"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aaramora-platform.vercel.app/reading-library"></head>
 <body class="reading-library-page">
 
 <a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✺</span><span>AARAMORA</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="main-nav" id="site-nav" aria-label="Main navigation"><a href="/get-help">Get help</a><a href="/wellbeing">Understand</a><a href="/tools">Tools</a><a href="/relationships">Relationships</a><a href="/reading-library" aria-current="page">Library</a><a href="/trust">Trust</a></nav><a class="quick-exit" href="about:blank" aria-label="Quick exit to a blank page">Quick exit</a></div></header><div class="support-ribbon" role="region" aria-label="Support contacts"><div class="wrap support-ribbon-inner"><div class="support-line"><strong>Need a real person now?</strong><a class="support-link" href="tel:14416">Tele-MANAS 14416</a><small class="helpline-verified">Source checked 24 November 2026</small></div><div class="support-links"><a class="support-link" href="tel:112">Emergency 112</a><small class="helpline-verified">Source checked 24 November 2026</small></div></div></div>
 <main id="main-content">
 <nav aria-label="Breadcrumb" class="breadcrumb wrap"><ol><li><a href="/">Home</a></li><li aria-current="page">Reading Library</li></ol></nav>
-<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">The reading room · AARAMORA</div><h1>Find a page worth <em>staying with.</em></h1>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="hero-kicker"><span class="eyebrow">AARAMORA · THE READING ROOM</span><span class="hero-kicker-note">A SOURCE-LINKED LIBRARY</span></div><h1>Find a page worth <em>staying with.</em></h1>
 <p class="lead">Explore mental-health workbooks, relationship books, sacred texts, thoughtful novels and open-access research. Start with a subject or tradition that matters to you. Each entry links to its original source and explains what is free to read, download or reuse.</p><aside class="review-note" role="note" aria-label="Content review status"><p><strong>Review status:</strong> Page author is pending confirmation. Clinical and safeguarding review remains pending. Sources are linked below where applicable; next review date: pending.</p><a href="/trust#review-register">View review register</a></aside><div class="hero-actions"><a class="button" href="#browse-shelves">Browse the shelves</a><a class="button alt" href="/faith-and-wisdom#faith-wisdom">Explore faith &amp; wisdom</a></div><div class="hero-meta" aria-label="Reading library at a glance"><span><strong>49</strong> source-linked entries</span><span><strong>7</strong> content formats</span><span><strong>4</strong> language groups</span></div></div><figure class="hero-photo">
 <img src="assets/reading-library-book-still-life.webp" alt="An open antique book with a dried flower on a dark wooden reading table" width="1200" height="675" fetchpriority="high" decoding="async">
 <figcaption>Original AARAMORA reading-library still life.</figcaption>
@@ -362,7 +1248,7 @@ body.reading-library-page[data-theme="tonight"] .catalogue-toolbar{background:#1
 </figure></div></section>
 
 <section class="section start-here" aria-labelledby="start-here-title"><div class="wrap"><div class="section-head"><div class="eyebrow">A gentle place to begin</div><h2 id="start-here-title">Start here</h2><ul><li><a href="#language-catalogue">Choose a format and language in the catalogue filters.</a></li><li><a href="#workbooks-and-articles">Browse workbooks and articles.</a></li><li><a href="/faith-and-wisdom">Explore Faith and Wisdom separately.</a></li></ul></div></div></section>
-<nav class="shelf-nav wrap" id="browse-shelves" aria-label="Browse by format"><a href="#language-catalogue" data-content-type-link="book">Books</a><a href="#language-catalogue" data-content-type-link="video">Videos</a><a href="#language-catalogue" data-content-type-link="audiobook">Audiobooks</a><a href="#language-catalogue" data-content-type-link="audio">Audio</a><a href="#language-catalogue" data-content-type-link="article">Articles</a><a href="#language-catalogue" data-content-type-link="blog">Blogs</a><a href="#language-catalogue" data-content-type-link="image">Images</a><a href="/faith-and-wisdom#faith-wisdom">Sacred texts</a><a href="#github-shelves">GitHub collections</a><a href="#licensing">Reuse rules</a></nav>
+<nav class="shelf-nav wrap" id="browse-shelves" aria-label="Browse shelves and formats"><a href="#language-catalogue" data-content-type-link="book">Books</a><a href="#language-catalogue" data-content-type-link="video">Videos</a><a href="#language-catalogue" data-content-type-link="audiobook">Audiobooks</a><a href="#language-catalogue" data-content-type-link="audio">Audio</a><a href="#language-catalogue" data-content-type-link="article">Articles</a><a href="#language-catalogue" data-content-type-link="blog">Blogs</a><a href="#language-catalogue" data-content-type-link="image">Images</a><a href="/faith-and-wisdom#faith-wisdom">Sacred texts</a><a href="#github-shelves">GitHub collections</a><a href="#licensing">Reuse rules</a></nav>
 
 <section class="section alt" id="language-catalogue">
   <div class="wrap">
@@ -375,7 +1261,7 @@ body.reading-library-page[data-theme="tonight"] .catalogue-toolbar{background:#1
       <strong>For reflection and cultural reading, not as treatment.</strong>
       Each entry links to its original institution. Free to read does not automatically mean free to download, reuse or redistribute. Availability, translation and rights vary by edition.
     </div>
-    <div class="catalogue-kind-filter" id="catalogue-kind-filter" role="group" aria-label="Filter resources by content type">
+    <div class="catalogue-kind-filter" id="catalogue-kind-filter" role="group" aria-label="Filter resources by content type" aria-controls="catalogue-results">
       <span class="catalogue-kind-label">Choose a format</span>
       <button type="button" class="kind-chip is-active" data-content-type="" aria-pressed="true">All formats</button>
       <button type="button" class="kind-chip" data-content-type="book" aria-pressed="false">Books</button>
@@ -457,7 +1343,7 @@ body.reading-library-page[data-theme="tonight"] .catalogue-toolbar{background:#1
     </div>
     <p id="catalogue-status" class="catalogue-status" role="status" aria-live="polite">Loading source catalogue…</p>
     <div id="catalogue-language-groups" class="language-coverage" role="group" aria-label="Language coverage"></div>
-    <div id="catalogue-results" class="catalogue-results"></div>
+    <div id="catalogue-results" class="catalogue-results" aria-busy="true"></div>
     <noscript><p class="notice">JavaScript is needed for the new catalogue filters. The original reading shelves and source links remain available below.</p></noscript>
   </div>
 </section>
@@ -471,7 +1357,20 @@ body.reading-library-page[data-theme="tonight"] .catalogue-toolbar{background:#1
 <div class="githubbox" id="github"><div class="eyebrow">Verified GitHub source</div><h3>OpenStax · osbooks-psychology</h3><p>This is OpenStax’s official source page for the Psychology 2e textbook. Its accompanying README identifies the textbook content as CC BY-NC-SA. The current book preface also states that the content may not be ingested into LLMs or AI offerings without prior written permission. The book may be read/downloaded from OpenStax under its current terms; the source project being public does not waive those terms.</p><p><a href="https://github.com/openstax/osbooks-psychology" target="_blank" rel="noopener noreferrer">Open official book-source source project</a> · <a href="https://openstax.org/books/psychology-2e/pages/preface" target="_blank" rel="noopener noreferrer">Read current publisher licence</a> · <a href="https://openstax.org/details/books/psychology-2e" target="_blank" rel="noopener noreferrer">Read / download current book</a></p></div>
 </div></section>
 
-<section class="section alt" id="faith-wisdom-link"><div class="wrap"><div class="section-head"><div class="eyebrow">Faith and wisdom</div><h2>Read across traditions, with care.</h2><p class="lead">Scripture, prayer, philosophy and classical wisdom now have a dedicated source-linked shelf.</p><p><a class="button secondary" href="/faith-and-wisdom">Explore Faith and Wisdom</a></p></div></div></section>
+<section class="section alt" id="faith-wisdom-link"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Faith · scripture · spiritual reading</div>
+<h2>Choose a tradition. Read from its sources.</h2>
+<p class="lead">A visual index to seven distinct reading shelves. Each preview is an identified source title page, manuscript folio or contextual image, never a fabricated jacket or a claim that every edition looks the same.</p>
+<p><a class="button secondary" href="/faith-and-wisdom">Explore the complete Faith and Wisdom library</a></p></div>
+<div class="tradition-index-grid" aria-label="Browse spiritual reading by tradition"><article class="tradition-index-card"><a class="tradition-index-image" href="/faith-and-wisdom#tradition-hindu" aria-label="Explore Hindu reading shelf"><img src="/assets/reading-library/covers/jnaneshwari-title-page.webp" alt="Devanagari title page of the 1894 Jnaneshwari edition" loading="lazy" decoding="async" width="340" height="480"></a><div class="tradition-index-copy"><span class="tradition-index-label">01 · Hindu</span><h3><a href="/faith-and-wisdom#tradition-hindu">Hindu scriptures and granthas</a></h3><p>Vedas, Upanishads, Gita, epics, bhakti literature and regional commentaries.</p><span class="tradition-index-art-note">1894 Jnaneshwari title page</span></div></article>
+<article class="tradition-index-card"><a class="tradition-index-image" href="/faith-and-wisdom#tradition-sikh" aria-label="Explore Sikh reading shelf"><img src="/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp" alt="Opening folio from the digitized Guru Granth Sahib Ji source PDF" loading="lazy" decoding="async" width="340" height="480"></a><div class="tradition-index-copy"><span class="tradition-index-label">02 · Sikh</span><h3><a href="/faith-and-wisdom#tradition-sikh">Guru Granth Sahib Ji and Gurbani</a></h3><p>Gurmukhi scripture, Nitnem, transliteration and source-linked translations.</p><span class="tradition-index-art-note">Opening source folio · not a printed jacket</span></div></article>
+<article class="tradition-index-card"><a class="tradition-index-image" href="/faith-and-wisdom#tradition-islamic" aria-label="Explore Islamic reading shelf"><img src="/assets/reading-library/covers/quran-manuscript-folio.webp" alt="Illuminated Qur’an manuscript folio dated 531 AH or 1137 CE" loading="lazy" decoding="async" width="340" height="480"></a><div class="tradition-index-copy"><span class="tradition-index-label">03 · Islamic</span><h3><a href="/faith-and-wisdom#tradition-islamic">The Qur’an and translated meanings</a></h3><p>Arabic text, translations, recitation and source-specific reading editions.</p><span class="tradition-index-art-note">Historical manuscript folio · not a modern edition cover</span></div></article>
+<article class="tradition-index-card"><a class="tradition-index-image" href="/faith-and-wisdom#tradition-christian" aria-label="Explore Christian reading shelf"><img src="/assets/reading-library/covers/world-english-bible-title-page.webp" alt="Title page from the official World English Bible source PDF" loading="lazy" decoding="async" width="340" height="480"></a><div class="tradition-index-copy"><span class="tradition-index-label">04 · Christian</span><h3><a href="/faith-and-wisdom#tradition-christian">Bible and Christian texts</a></h3><p>Source editions, translations and lawful reading or audio options.</p><span class="tradition-index-art-note">World English Bible title page</span></div></article>
+<article class="tradition-index-card"><a class="tradition-index-image" href="/faith-and-wisdom#tradition-buddhist" aria-label="Explore Buddhist reading shelf"><img src="/assets/reading-library/covers/buddhist-manuscript-folio.webp" alt="Palm-leaf leaf from an illuminated Buddhist manuscript, Nepal, 14th century" loading="lazy" decoding="async" width="340" height="480"></a><div class="tradition-index-copy"><span class="tradition-index-label">05 · Buddhist</span><h3><a href="/faith-and-wisdom#tradition-buddhist">Buddhist teachings and texts</a></h3><p>Pali discourses, Dhammapada editions and manuscript heritage.</p><span class="tradition-index-art-note">Contextual manuscript art · not the Dhammapada edition</span></div></article>
+<article class="tradition-index-card"><a class="tradition-index-image" href="/faith-and-wisdom#tradition-jain" aria-label="Explore Jain reading shelf"><img src="/assets/reading-library/covers/kalpa-sutra-jain-page.webp" alt="Illustrated Kalpa Sutra manuscript page from Gujarat, 15th century" loading="lazy" decoding="async" width="340" height="480"></a><div class="tradition-index-copy"><span class="tradition-index-label">06 · Jain</span><h3><a href="/faith-and-wisdom#tradition-jain">Jain Āgams and Śāstras</a></h3><p>Scriptures, commentaries, dictionaries and manuscript collections.</p><span class="tradition-index-art-note">Historical Kalpa Sūtra manuscript page</span></div></article>
+<article class="tradition-index-card"><a class="tradition-index-image" href="/faith-and-wisdom#tradition-jewish" aria-label="Explore Jewish reading shelf"><img src="/assets/reading-library/covers/tanakh-jps-1917-title-page.webp" alt="Title page from the Jewish Publication Society Tanakh, 1917 edition" loading="lazy" decoding="async" width="340" height="480"></a><div class="tradition-index-copy"><span class="tradition-index-label">07 · Jewish</span><h3><a href="/faith-and-wisdom#tradition-jewish">Torah, Tanakh and Jewish texts</a></h3><p>Source-linked scripture, rabbinic literature, commentaries and study.</p><span class="tradition-index-art-note">JPS Tanakh 1917 title page · image provenance and edition rights need final review</span></div></article></div>
+<p class="tradition-index-note">The complete shelves include edition details, language options, source links and rights notes. Spiritual reading is for personal learning and reflection; it is not a substitute for mental-health or medical care.</p>
+</div></section>
 
 <section class="section alt" id="workbooks-and-articles"><div class="wrap"><div class="section-head"><div class="eyebrow">Workbooks · articles · study</div><h2>Clear, practical reading for mental wellbeing.</h2><p class="lead">These sources offer self-help worksheets, research articles and books. Use them for learning and preparation, not as a diagnosis or a substitute for personal clinical care.</p></div><div class="catalog-grid">
 <article class="catalog-card"><span class="tag">FREE OFFICIAL WORKBOOKS · LINK TO SOURCE</span><h3>Looking After Yourself · Centre for Clinical Interventions</h3><p>Free self-help workbooks and worksheets on anxiety, depression, panic, health anxiety, sleep, self-esteem, perfectionism, distress tolerance, worry and rumination.</p><p class="licence">CCI says these resources are for information and personal use and are not a substitute for diagnosis or treatment by a qualified professional. AARAMORA links to the original downloads; its copyright notice restricts republication without permission.</p><div class="card-actions"><a href="https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself" target="_blank" rel="noopener noreferrer">Browse all workbooks</a><a href="https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Worry-and-Rumination" target="_blank" rel="noopener noreferrer">Worry &amp; rumination</a><a href="https://www.cci.health.wa.gov.au/Home/Utilities/Copyright-and-Disclaimer" target="_blank" rel="noopener noreferrer">Copyright &amp; disclaimer</a></div></article>

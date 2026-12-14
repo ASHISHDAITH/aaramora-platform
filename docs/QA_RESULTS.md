@@ -399,3 +399,85 @@ This is a source-level correction. Verify the generated preview visually at desk
 - Confirm no horizontal overflow, clipped rights text or layout shift at 320px, 200%/400% zoom and forced colours.
 - Run browser performance/Lighthouse checks and real keyboard/screen-reader checks.
 - Specialist clinical, safeguarding, native-language, cultural/religious and independent accessibility reviews remain pending. This source change is not a WCAG certification or clinical approval.
+
+
+## Reading Library editorial system · branch verification · 14 December 2026
+
+### Scope
+The reference-led implementation is on `feat/reading-library-editorial-system`. It replaces the earlier minimal cascade-only treatment with a full page-scoped editorial system. Source records, original shelf content, rights text and existing routes are preserved. No catalogue JSON, shared stylesheet, shared site controller or separate Faith and Wisdom page was changed.
+
+### Visual and responsive browser checks
+Chromium loaded the exact branch checkout from a local static server so browser verification was not based on an older Vercel deployment.
+- One H1, original AARAMORA hero image, descriptive alt text, original reading note and original support disclosure/CTAs remain.
+- 1440 CSS px: 1200px page container; hero computed to 661.5px / 472.5px (7:5); catalogue cards measured 385px wide in three columns; curated resource cards measured 589px wide in two columns; filters use a 12-column grid.
+- Widths checked: 1440, 1280, 1024, 900, 768, 600, 390, 360 and 320 CSS px. `document.documentElement.scrollWidth` matched the viewport at every tested width.
+- 390px mobile screenshot captured; the catalogue, curated shelves, book cards and filters each collapse to one column.
+- Day mode body computed colour: `rgb(246, 243, 235)` (#F6F3EB). Tonight mode body: `rgb(27, 41, 35)`; resource card: `rgb(39, 55, 47)`.
+- Reduced-motion preference was emulated. Forced-colour mode was activated in Chromium; no browser errors occurred. A keyboard focus-visible pass in a real forced-colour environment remains outstanding.
+
+### Catalogue and interaction checks
+- Live source JSON: 49 records; 49 unique IDs; four language groups; seven populated content formats.
+- Rendered catalogue: 49 cards with 49 distinct record IDs.
+- Format chip: Video returned 8 of 49 entries.
+- Combined Hindi + Hindu filters returned 2 entries.
+- Reset restored 49 entries and the All formats chip to pressed state.
+- Recently verified sort selection operated on all 49 entries.
+- A non-matching catalogue query produced the explicit empty state.
+- Library-wide search for “BaniDB” found two catalogue entries after dynamic insertion; clearing restored all 49. This verifies the MutationObserver-backed search correction.
+- Tonight Mode and Day mode both switched; Tele-MANAS 14416, Emergency 112, Quick Exit and Tonight control were present.
+- Browser page errors and console errors: none.
+
+### Automated checks
+Run against the same branch checkout:
+- `node --check site.js` — passed.
+- `node --check js/reading-library.js` — passed.
+- `python3 -m unittest discover -s tests -p 'check_*.py' -v` — 129 tests passed.
+- `node scripts/check-site.mjs` — passed, 19 main/draft pages plus 404/offline utility pages.
+- `node scripts/check-public-site.js` — passed, 21 pages.
+- `python3 scripts/check_catalogue.py` — passed, 49 records, four language groups, 22 scheduled Indian languages and seven populated content formats.
+
+### Vercel limitation / release state
+The Vercel integration returned a team build-rate-limit failure when requesting a new deployment for the final branch source commit. The last READY deployment available under this branch is older than the final CSS token correction. It must not be called the current preview. The local Chromium run above verifies the exact source commit, but does not replace a Vercel-hosted build check.
+Production was not changed. Do not merge or claim a production release from this work. Recheck Vercel preview once the team's deployment build limit permits a fresh deployment.
+
+### Outstanding manual QA
+- Browser zoom at actual 200% and 400% settings (not inferred from smaller viewport widths).
+- Keyboard-only operation through header, chips, all filters, results, disclosure groups, source links and Quick Exit.
+- NVDA, VoiceOver and TalkBack screen-reader review.
+- Focus outline captured while operating in Windows High Contrast / forced-colour mode.
+- Lighthouse/Core Web Vitals and layout-shift review.
+- Independent WCAG 2.2 AA, native-language, cultural/religious, clinical and safeguarding reviews.
+
+**Boundary:** These automated and local-browser checks do not constitute WCAG certification, assistive-technology sign-off, clinical approval or safeguarding approval.
+
+
+### Additional legacy validation scripts
+- `node node-validate.js` — passed 76 checks, zero failures on this branch; the same result was confirmed on an isolated worktree of main.
+- `node run-checks.js` — 90 passed, 5 failed on this branch. The exact same five failures were reproduced on the untouched main baseline: three missing breadcrumb assertions on `404.html` and two missing Back to calm assertions on `gentle-activities.html`. These files are outside this Reading Library branch and were not changed to mask unrelated baseline failures.
+- `git diff --check origin/main...HEAD` — passed. Local clone working tree clean after validation.
+
+
+## Manual Vercel preview deployment recovery · 14 December 2026
+
+- Git-triggered Vercel preview was rate-limited at the team's Hobby deployment quota (Vercel bot reported `api-deployments-free-per-day`, retry in 24 hours). The PR's four GitHub Actions checks passed.
+- Recovered a safe preview using Vercel's deployment API with the existing GitHub connection and the exact PR head commit `270ce1e59742afc6795cc77986a4623f60e9871e`. The request omitted a production target and resolved as a preview.
+- Deployment `dpl_FknTVLZWexU83Mk6rG15gFPGhqP9` reached READY. Unique deployment URL: `https://aaramora-platform-bftbrqbsw-httpsgithubcomefigma54-devpp.vercel.app`. Branch alias: `https://aaramora-platform-git-feat-5fbaa7-httpsgithubcomefigma54-devpp.vercel.app`.
+- The branch alias returns HTTP 200 and serves the latest editorial page. Page HTML, Reading Library controller, shared CSS/JS, catalogue JSON and service worker return HTTP 200. The browser loads 49 records with 49 unique IDs, approved paper token `#F6F3EB`, correct editorial grid, and both national support contacts.
+- Chromium on the hosted preview reported 49 records and 49 unique IDs; original hero image loaded; Tele-MANAS 14416, Emergency 112 and Quick Exit present; no failed network responses or browser console errors.
+- GitHub combined status for the deployed commit now reports Vercel success. Vercel also posted the READY preview link in PR #42. The previous rate-limit failure comment is historical and superseded by this later successful deployment.
+- This is a preview only. No production alias or production deployment was changed.
+
+
+## Reading Library tradition index · 14 December 2026
+
+- Added seven visual entry points from the Reading Library to the existing Faith and Wisdom anchors: Hindu, Sikh, Islamic, Christian, Buddhist, Jain and Jewish.
+- Reused local repository artwork only. Captions disclose when artwork is a source title page, manuscript folio or contextual photograph rather than a cover for the linked modern edition.
+- Added regression tests for seven destinations, image provenance wording and service-worker precaching. These tests are pending the GitHub Actions run on the follow-up branch; no result is claimed before CI completes.
+- Advanced the service-worker cache to v10 and added all seven local preview images to the core offline cache.
+- Manual review still required for keyboard-only use, assistive technology, 200%/400% zoom, forced colours, device layouts and qualified cultural/religious review.
+
+
+### Jewish tradition image provenance follow-up
+- The previous Jewish preview referenced `torah-scroll-photograph.webp`, which was absent from the repository tree and could make the service-worker install fail because `cache.addAll()` rejects a missing core asset.
+- Replaced that missing path with the existing `tanakh-jps-1917-title-page.webp` asset. The card now describes it as a JPS 1917 title page and explicitly leaves image provenance / edition-rights confirmation as a manual review item; no licence claim is made.
+- Updated both Reading Library and Faith and Wisdom image references, the offline cache, and regression assertions. Confirm the asset's original source file and rights before production release.
