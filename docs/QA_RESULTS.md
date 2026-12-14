@@ -399,3 +399,53 @@ This is a source-level correction. Verify the generated preview visually at desk
 - Confirm no horizontal overflow, clipped rights text or layout shift at 320px, 200%/400% zoom and forced colours.
 - Run browser performance/Lighthouse checks and real keyboard/screen-reader checks.
 - Specialist clinical, safeguarding, native-language, cultural/religious and independent accessibility reviews remain pending. This source change is not a WCAG certification or clinical approval.
+
+
+## Reading Library editorial system · branch verification · 14 December 2026
+
+### Scope
+The reference-led implementation is on `feat/reading-library-editorial-system`. It replaces the earlier minimal cascade-only treatment with a full page-scoped editorial system. Source records, original shelf content, rights text and existing routes are preserved. No catalogue JSON, shared stylesheet, shared site controller or separate Faith and Wisdom page was changed.
+
+### Visual and responsive browser checks
+Chromium loaded the exact branch checkout from a local static server so browser verification was not based on an older Vercel deployment.
+- One H1, original AARAMORA hero image, descriptive alt text, original reading note and original support disclosure/CTAs remain.
+- 1440 CSS px: 1200px page container; hero computed to 661.5px / 472.5px (7:5); catalogue cards measured 385px wide in three columns; curated resource cards measured 589px wide in two columns; filters use a 12-column grid.
+- Widths checked: 1440, 1280, 1024, 900, 768, 600, 390, 360 and 320 CSS px. `document.documentElement.scrollWidth` matched the viewport at every tested width.
+- 390px mobile screenshot captured; the catalogue, curated shelves, book cards and filters each collapse to one column.
+- Day mode body computed colour: `rgb(246, 243, 235)` (#F6F3EB). Tonight mode body: `rgb(27, 41, 35)`; resource card: `rgb(39, 55, 47)`.
+- Reduced-motion preference was emulated. Forced-colour mode was activated in Chromium; no browser errors occurred. A keyboard focus-visible pass in a real forced-colour environment remains outstanding.
+
+### Catalogue and interaction checks
+- Live source JSON: 49 records; 49 unique IDs; four language groups; seven populated content formats.
+- Rendered catalogue: 49 cards with 49 distinct record IDs.
+- Format chip: Video returned 8 of 49 entries.
+- Combined Hindi + Hindu filters returned 2 entries.
+- Reset restored 49 entries and the All formats chip to pressed state.
+- Recently verified sort selection operated on all 49 entries.
+- A non-matching catalogue query produced the explicit empty state.
+- Library-wide search for “BaniDB” found two catalogue entries after dynamic insertion; clearing restored all 49. This verifies the MutationObserver-backed search correction.
+- Tonight Mode and Day mode both switched; Tele-MANAS 14416, Emergency 112, Quick Exit and Tonight control were present.
+- Browser page errors and console errors: none.
+
+### Automated checks
+Run against the same branch checkout:
+- `node --check site.js` — passed.
+- `node --check js/reading-library.js` — passed.
+- `python3 -m unittest discover -s tests -p 'check_*.py' -v` — 129 tests passed.
+- `node scripts/check-site.mjs` — passed, 19 main/draft pages plus 404/offline utility pages.
+- `node scripts/check-public-site.js` — passed, 21 pages.
+- `python3 scripts/check_catalogue.py` — passed, 49 records, four language groups, 22 scheduled Indian languages and seven populated content formats.
+
+### Vercel limitation / release state
+The Vercel integration returned a team build-rate-limit failure when requesting a new deployment for the final branch source commit. The last READY deployment available under this branch is older than the final CSS token correction. It must not be called the current preview. The local Chromium run above verifies the exact source commit, but does not replace a Vercel-hosted build check.
+Production was not changed. Do not merge or claim a production release from this work. Recheck Vercel preview once the team's deployment build limit permits a fresh deployment.
+
+### Outstanding manual QA
+- Browser zoom at actual 200% and 400% settings (not inferred from smaller viewport widths).
+- Keyboard-only operation through header, chips, all filters, results, disclosure groups, source links and Quick Exit.
+- NVDA, VoiceOver and TalkBack screen-reader review.
+- Focus outline captured while operating in Windows High Contrast / forced-colour mode.
+- Lighthouse/Core Web Vitals and layout-shift review.
+- Independent WCAG 2.2 AA, native-language, cultural/religious, clinical and safeguarding reviews.
+
+**Boundary:** These automated and local-browser checks do not constitute WCAG certification, assistive-technology sign-off, clinical approval or safeguarding approval.
