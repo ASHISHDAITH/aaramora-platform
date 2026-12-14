@@ -68,7 +68,7 @@ class AgentInstallationChecks(unittest.TestCase):
                 self.assertTrue((base / rel).is_file(), f"Missing UI UX Pro Max file: {rel}")
         self.assertFalse((base / "data/google-fonts.csv").exists())
         local_notes = (base / "LOCAL-INSTALL.md").read_text(encoding="utf-8")
-        self.assertIn("not the project stack", local_notes)
+        self.assertIn("must not be used as an implementation recommendation", local_notes)
         self.assertIn("Google Fonts catalogue", local_notes)
 
     def test_codex_subagents_are_valid_read_only_toml_configs(self):
@@ -119,7 +119,7 @@ class AgentInstallationChecks(unittest.TestCase):
         self.assertEqual(49, len({record["id"] for record in catalogue["records"]}))
         tradition_ids = {item["id"] for item in taxonomy["traditions"]}
         self.assertTrue({"hindu", "buddhist", "jain", "sikh", "islamic", "christian", "jewish"} <= tradition_ids)
-        self.assertIn("language", taxonomy["recommendedRecordFields"]["classification"])
+        self.assertIn("languages", taxonomy["recommendedRecordFields"]["classification"])
         self.assertIn("scripts", taxonomy["recommendedRecordFields"]["classification"])
         self.assertIn("edition", taxonomy["recommendedRecordFields"])
         self.assertIn("access", taxonomy["recommendedRecordFields"])
@@ -147,7 +147,7 @@ class AgentInstallationChecks(unittest.TestCase):
         ):
             with self.subTest(source=source):
                 self.assertIn(source, benchmark)
-        self.assertIn("do not crawl", benchmark.lower())
+        self.assertIn("do not crawl the open library covers api", benchmark.lower())
         self.assertIn("not a ranking", benchmark.lower())
         self.assertIn("not permission to copy", benchmark.lower())
 
