@@ -270,3 +270,8 @@ Day mode uses the token values above. Tonight mode keeps the shared site theme a
 ### Technical constraints
 
 The implementation stays static HTML/CSS/JavaScript. Catalogue data continues to be loaded from `data/library.json`; content-type counts are computed from those records; filters compose without changing record content; general-library search re-applies after asynchronous catalogue insertion; and no visitor query or mental-health data is sent to a service. The service-worker cache version is advanced whenever the first-party Reading Library controller changes.
+
+
+## Faith and Wisdom tradition index
+
+The Reading Library exposes seven visual entry cards in a three-column desktop grid, two columns at tablet and one column on mobile. Each card links to its matching tradition anchor on the canonical Faith and Wisdom page. Artwork is constrained with `object-fit: contain` so title pages and manuscript folios retain their proportions. Captions distinguish a specific edition title page from a historical folio or contextual photograph; no generic or generated image is presented as a publisher cover. The index is navigation only and does not duplicate canonical catalogue records.
