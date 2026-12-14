@@ -115,7 +115,7 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("grid-column:span 6", CSS)
         self.assertIn("grid-column:1/-1", CSS)
         tablet_start = CSS.index("@media (max-width:1050px)")
-        tablet_end = CSS.index("@media (max-width:900px)")
+        tablet_end = CSS.index("@media (max-width:900px)", tablet_start)
         mobile_start = CSS.index("@media (max-width:700px)")
         self.assertIn("body.reading-library-page .grid>.card,", CSS[tablet_start:tablet_end])
         self.assertIn("body.reading-library-page .grid>.card,", CSS[mobile_start:])
