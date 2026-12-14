@@ -1375,3 +1375,8 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Installed project-local skills under `.agents/skills/`: Anthropic frontend-design (Apache-2.0), UI UX Pro Max (MIT, intentionally partial dataset, see LOCAL-INSTALL.md), Vercel Web Interface Guidelines (MIT reference plus AARAMORA wrapper), and three AARAMORA-authored research/cover/QA skills.
 - Added `AGENTS.md` and four Codex read-only subagent definitions under `.codex/agents/`; corresponding GitHub Copilot agent profiles live under `.github/agents/`.
 - No global Codex config, credentials or MCP secrets were added. Native Codex agent and skill formats follow current Codex documentation.
+
+
+- A second UI/UX Pro Max dataset audit confirmed Editorial Grid / Magazine and Minimalism & Swiss Style as the most relevant patterns for a publishing/library catalogue; it also surfaced the need for 4.5:1 normal-text contrast, lazy-loaded below-fold images, focus visibility with sticky headers, narrow-screen text reflow and wrapping filter chips.
+- Contrast calculation found the old metadata text #64746A below 4.5:1 on light paper/sage surfaces. Changed only the small metadata token to the existing muted colour #536157 and added an automated contrast regression test. Main chosen colour swatches remain untouched.
+- Clarified scope: benchmark includes 16 distinct organizations and 18 linked reference pages; this is a targeted sample, not full-domain scraping.
