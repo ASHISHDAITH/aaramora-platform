@@ -120,7 +120,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_cache_version_changes_with_catalogue_controller(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v8"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v10"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_religion_shelves_are_separated_by_tradition_and_preserve_both_original_sections(self):
@@ -153,8 +153,8 @@ class ReadingLibraryChecks(unittest.TestCase):
         ):
             with self.subTest(asset=asset):
                 self.assertIn("/assets/reading-library/covers/" + asset, FAITH_HTML)
-        self.assertIn("Davidbena", FAITH_HTML)
-        self.assertIn("CC BY-SA 4.0", FAITH_HTML)
+        self.assertIn("source-file provenance not yet confirmed", FAITH_HTML)
+        self.assertIn("Do not reuse or redistribute the image until that review is recorded.", FAITH_HTML)
         self.assertIn("not a modern cover", FAITH_HTML)
         self.assertIn("not a printed jacket", FAITH_HTML)
         self.assertIn("not the Dhammapada edition", FAITH_HTML)
