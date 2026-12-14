@@ -177,7 +177,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v9"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v10"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):
@@ -185,6 +185,48 @@ class ReadingLibraryChecks(unittest.TestCase):
         fragments = re.findall(r'href="#([^"]+)"', HTML)
         missing = sorted(set(fragments) - ids)
         self.assertEqual([], missing, f"Unresolved page fragments: {missing}")
+
+
+    def test_reading_library_has_seven_visual_tradition_entry_points(self):
+        expected = {
+            "hindu": "jnaneshwari-title-page.webp",
+            "sikh": "guru-granth-sahib-opening-folio.webp",
+            "islamic": "quran-manuscript-folio.webp",
+            "christian": "world-english-bible-title-page.webp",
+            "buddhist": "buddhist-manuscript-folio.webp",
+            "jain": "kalpa-sutra-jain-page.webp",
+            "jewish": "torah-scroll-photograph.webp",
+        }
+        for tradition, image in expected.items():
+            with self.subTest(tradition=tradition):
+                self.assertIn('/faith-and-wisdom#tradition-' + tradition, HTML)
+                self.assertIn('/assets/reading-library/covers/' + image, HTML)
+        self.assertEqual(7, HTML.count('class="tradition-index-card"'))
+
+    def test_tradition_previews_identify_historical_art_without_faking_covers(self):
+        for disclosure in (
+            "not a printed jacket",
+            "not a modern edition cover",
+            "not the Dhammapada edition",
+            "not a specific edition",
+            "source title page, manuscript folio or contextual image",
+        ):
+            with self.subTest(disclosure=disclosure):
+                self.assertIn(disclosure, HTML)
+
+    def test_tradition_preview_art_is_precached_for_offline_reading(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        for image in (
+            "jnaneshwari-title-page.webp",
+            "guru-granth-sahib-opening-folio.webp",
+            "quran-manuscript-folio.webp",
+            "world-english-bible-title-page.webp",
+            "buddhist-manuscript-folio.webp",
+            "kalpa-sutra-jain-page.webp",
+            "torah-scroll-photograph.webp",
+        ):
+            with self.subTest(image=image):
+                self.assertIn(image, worker)
 
 
 if __name__ == "__main__":
