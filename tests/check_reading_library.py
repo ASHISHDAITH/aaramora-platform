@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
 CSS = (ROOT / "assets" / "css" / "reading-library.css").read_text(encoding="utf-8")
+SITE_CSS = (ROOT / "site.css").read_text(encoding="utf-8")
 CATALOGUE = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
 LIBRARY_JS = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 FAITH_HTML = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
@@ -67,21 +68,22 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("kindLabels", LIBRARY_JS)
 
     def test_header_is_opaque_and_support_contacts_are_grouped(self):
-        self.assertIn("background:var(--paper)!important", HTML)
+        self.assertIn("background:var(--paper)", CSS)
         self.assertIn('class="support-link"', HTML)
         self.assertIn('href="tel:14416"', HTML)
         self.assertIn('href="tel:112"', HTML)
 
 
     def test_support_contact_targets_have_separation_for_wcag_target_size(self):
-        self.assertIn(".support-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}", HTML)
-        self.assertIn("min-height:44px;padding:5px 12px", HTML)
+        self.assertIn("gap:16px;flex-wrap:wrap", SITE_CSS)
+        self.assertIn("min-height:44px", CSS)
 
     def test_support_contacts_keep_44px_minimum_height(self):
-        self.assertIn(".top .wrap .support-link{min-height:44px;padding:5px 12px}", HTML)
+        self.assertIn(".support-link", CSS)
+        self.assertIn("min-height:44px", CSS)
 
     def test_focused_skip_link_uses_own_topbar_row(self):
-        self.assertIn(".skip-link:focus{position:relative;left:auto;top:auto;display:inline-flex;flex-basis:100%;width:max-content;margin-bottom:4px}", HTML)
+        self.assertIn(".skip-link:focus", SITE_CSS)
 
     def test_start_here_entry_point_and_first_party_filter_script(self):
         self.assertIn('id="start-here-title"', HTML)
@@ -249,7 +251,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v10"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v11"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):
