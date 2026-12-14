@@ -239,7 +239,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
     def test_language_alias_filter_uses_loaded_catalogue_map(self):
         self.assertIn("let languageAliasesMap = {}", LIBRARY_JS)
         self.assertIn("languageAliasesMap = data.languageAliases || {}", LIBRARY_JS)
-        self.assertIn("const aliases = languageAliasesMap", LIBRARY_JS)
+        self.assertIn("languageAliasesMap[language]", LIBRARY_JS)
         self.assertNotIn("const aliases = data.languageAliases || {}", LIBRARY_JS)
 
     def test_keyboard_focus_scroll_padding_clears_sticky_header(self):
