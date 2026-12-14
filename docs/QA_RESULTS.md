@@ -449,3 +449,9 @@ Production was not changed. Do not merge or claim a production release from this
 - Independent WCAG 2.2 AA, native-language, cultural/religious, clinical and safeguarding reviews.
 
 **Boundary:** These automated and local-browser checks do not constitute WCAG certification, assistive-technology sign-off, clinical approval or safeguarding approval.
+
+
+### Additional legacy validation scripts
+- `node node-validate.js` — passed 76 checks, zero failures on this branch; the same result was confirmed on an isolated worktree of main.
+- `node run-checks.js` — 90 passed, 5 failed on this branch. The exact same five failures were reproduced on the untouched main baseline: three missing breadcrumb assertions on `404.html` and two missing Back to calm assertions on `gentle-activities.html`. These files are outside this Reading Library branch and were not changed to mask unrelated baseline failures.
+- `git diff --check origin/main...HEAD` — passed. Local clone working tree clean after validation.
