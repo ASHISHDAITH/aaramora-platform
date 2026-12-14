@@ -1,8 +1,17 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v10";
+const CACHE_NAME="aaramora-support-v11";
 const CORE=[
 "/","/index.html","/get-help.html","/get-help","/check-ins.html","/check-ins","/tools.html","/tools","/offline.html","/site.css","/site.js","/favicon.svg","/manifest.webmanifest",
 "/assets/reading-library-book-still-life.webp",
+"/assets/css/reading-library.css",
+"/assets/reading-library/covers/ramcharitmanas-illustrated-page.webp",
+"/assets/reading-library/covers/gitanjali-bengali-1913-cover.webp",
+"/assets/reading-library/covers/odia-bhagabata-title-page.webp",
+"/assets/reading-library/covers/tirukkural-project-madurai-title-page.webp",
+"/assets/reading-library/covers/openstax-psychology-2e-title-page.webp",
+"/assets/reading-library/covers/capacity-to-connect-cover.webp",
+"/assets/reading-library/covers/who-doing-what-matters-cover.webp",
+"/assets/reading-library/covers/mental-health-continuum-title-page.webp",
 "/assets/reading-library/covers/jnaneshwari-title-page.webp",
 "/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp",
 "/assets/reading-library/covers/quran-manuscript-folio.webp",
