@@ -226,7 +226,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
                        'data-content-type-link="audio"'):
             with self.subTest(marker=marker):
                 self.assertIn(marker, HTML)
-        for marker in ("selectedContentType", "record.contentTypes||[]"):
+        for marker in ("selectedContentType", "record.contentTypes || []"):
             with self.subTest(controller_marker=marker):
                 self.assertIn(marker, LIBRARY_JS)
 
