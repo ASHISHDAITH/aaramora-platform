@@ -479,7 +479,7 @@ body.reading-library-page[data-theme="tonight"] .kind-chip[aria-pressed="true"] 
 /* Search and filters use a real 12-column form grid. */
 body.reading-library-page .catalogue-toolbar {
   display:grid;
-  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:13px;
   align-items:end;
   padding:18px;
@@ -492,11 +492,10 @@ body.reading-library-page .catalogue-field {
   min-width:0;
   flex-direction:column;
   gap:6px;
-  grid-column:span 2;
 }
-body.reading-library-page .catalogue-search-field {grid-column:span 4}
+body.reading-library-page .catalogue-search-field {grid-column:span 2}
 body.reading-library-page .catalogue-field:nth-child(6),
-body.reading-library-page .catalogue-field:nth-child(7) {grid-column:span 3}
+body.reading-library-page .catalogue-field:nth-child(7) {grid-column:auto}
 body.reading-library-page .catalogue-field label,
 body.reading-library-page .catalogue-sort-label {
   color:#40584B;
@@ -521,7 +520,7 @@ body.reading-library-page .catalogue-field input::placeholder {color:#7A877B;opa
 body.reading-library-page .catalogue-actions {
   display:flex;
   min-width:0;
-  grid-column:span 6;
+  grid-column:span 1;
   align-items:end;
   gap:9px;
   flex-wrap:wrap;
@@ -1183,11 +1182,12 @@ body.reading-library-page[data-theme="tonight"] .tradition-index-image {backgrou
    curated shelves stay 2 / 2 / 1. */
 @media (max-width:1050px) {
   body.reading-library-page .catalogue-record {grid-column:span 6}
-  body.reading-library-page .catalogue-search-field {grid-column:span 6}
-  body.reading-library-page .catalogue-field {grid-column:span 3}
+  body.reading-library-page .catalogue-toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.reading-library-page .catalogue-search-field {grid-column:1/-1}
+  body.reading-library-page .catalogue-field {grid-column:auto}
   body.reading-library-page .catalogue-field:nth-child(6),
-  body.reading-library-page .catalogue-field:nth-child(7) {grid-column:span 3}
-  body.reading-library-page .catalogue-actions {grid-column:span 6}
+  body.reading-library-page .catalogue-field:nth-child(7) {grid-column:auto}
+  body.reading-library-page .catalogue-actions {grid-column:1/-1}
   body.reading-library-page .section-head h2 {grid-column:1/span 7}
   body.reading-library-page .section-head .lead {grid-column:8/span 5}
 }
@@ -1217,7 +1217,7 @@ body.reading-library-page[data-theme="tonight"] .tradition-index-image {backgrou
   body.reading-library-page .grid>.card,
   body.reading-library-page .books>.book,
   body.reading-library-page .catalog-grid>.catalog-card {grid-column:1/-1}
-  body.reading-library-page .catalogue-toolbar {gap:11px;padding:14px}
+  body.reading-library-page .catalogue-toolbar {grid-template-columns:1fr;gap:11px;padding:14px}
   body.reading-library-page .catalogue-field,
   body.reading-library-page .catalogue-search-field,
   body.reading-library-page .catalogue-field:nth-child(6),
