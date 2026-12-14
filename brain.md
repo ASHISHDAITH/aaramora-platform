@@ -668,3 +668,5 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Kept all 49 JSON catalogue records and their IDs unchanged; preserved the original nine page sections and the Faith & Wisdom tradition shelves. Search, filters, sorting, reset, language aliases and source URLs retain the vanilla-JS catalogue architecture.
 - Advanced the service-worker cache to v11 and precached the new page CSS and exact local cover assets.
 - Actual 200%/400% zoom, keyboard-only and NVDA/VoiceOver/TalkBack checks remain human QA gates; static assertions do not claim those tests are completed.
+
+- Catalogue filter toolbar has three equal columns on desktop, two on tablet and one on mobile; search spans two columns on desktop and the full row on tablet/mobile.
