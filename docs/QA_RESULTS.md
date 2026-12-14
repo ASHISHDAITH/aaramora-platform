@@ -455,3 +455,14 @@ Production was not changed. Do not merge or claim a production release from this
 - `node node-validate.js` — passed 76 checks, zero failures on this branch; the same result was confirmed on an isolated worktree of main.
 - `node run-checks.js` — 90 passed, 5 failed on this branch. The exact same five failures were reproduced on the untouched main baseline: three missing breadcrumb assertions on `404.html` and two missing Back to calm assertions on `gentle-activities.html`. These files are outside this Reading Library branch and were not changed to mask unrelated baseline failures.
 - `git diff --check origin/main...HEAD` — passed. Local clone working tree clean after validation.
+
+
+## Manual Vercel preview deployment recovery · 14 December 2026
+
+- Git-triggered Vercel preview was rate-limited at the team's Hobby deployment quota (Vercel bot reported `api-deployments-free-per-day`, retry in 24 hours). The PR's four GitHub Actions checks passed.
+- Recovered a safe preview using Vercel's deployment API with the existing GitHub connection and the exact PR head commit `270ce1e59742afc6795cc77986a4623f60e9871e`. The request omitted a production target and resolved as a preview.
+- Deployment `dpl_FknTVLZWexU83Mk6rG15gFPGhqP9` reached READY. Unique deployment URL: `https://aaramora-platform-bftbrqbsw-httpsgithubcomefigma54-devpp.vercel.app`. Branch alias: `https://aaramora-platform-git-feat-5fbaa7-httpsgithubcomefigma54-devpp.vercel.app`.
+- The branch alias returns HTTP 200 and serves the latest editorial page. Page HTML, Reading Library controller, shared CSS/JS, catalogue JSON and service worker return HTTP 200. The browser loads 49 records with 49 unique IDs, approved paper token `#F6F3EB`, correct editorial grid, and both national support contacts.
+- Chromium on the hosted preview reported 49 records and 49 unique IDs; original hero image loaded; Tele-MANAS 14416, Emergency 112 and Quick Exit present; no failed network responses or browser console errors.
+- GitHub combined status for the deployed commit now reports Vercel success. Vercel also posted the READY preview link in PR #42. The previous rate-limit failure comment is historical and superseded by this later successful deployment.
+- This is a preview only. No production alias or production deployment was changed.
