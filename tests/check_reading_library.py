@@ -106,6 +106,12 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("body.reading-library-page .shelf-nav", CSS)
         self.assertIn("grid-template-columns:repeat(3,minmax(0,1fr))", CSS)
         self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", CSS)
+        self.assertIn("body.reading-library-page .quick-browse-grid", CSS)
+        self.assertIn("body.reading-library-page .shelf-card-art", CSS)
+        self.assertIn("body.reading-library-page .record-cover-stage", CSS)
+        self.assertRegex(CSS, r"body\\.reading-library-page \\.grid>\\.card,[\\s\\S]*?grid-column:span 4")
+        self.assertRegex(CSS, r"@media \\(max-width:1050px\\)[\\s\\S]*?\\.grid>\\.card,[\\s\\S]*?grid-column:span 6")
+        self.assertRegex(CSS, r"@media \\(max-width:700px\\)[\\s\\S]*?\\.grid>\\.card,[\\s\\S]*?grid-column:1/-1")
         self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)")
         self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}")
         self.assertRegex(CSS, r"body\.reading-library-page \.catalogue-toolbar\s*\{grid-template-columns:1fr;")
@@ -194,7 +200,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_cache_version_changes_with_catalogue_controller(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v11"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v12"', worker)
         self.assertIn('"/assets/css/reading-library.css"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
@@ -327,6 +333,92 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn(":focus-visible{outline:3px solid Highlight", FAITH_HTML)
         self.assertIn("@media(max-width:390px)", FAITH_HTML)
         self.assertIn("min-height:44px", FAITH_HTML)
+
+
+    def test_bookshop_discovery_structure_keeps_search_in_hero_and_has_six_visual_shelves(self):
+        self.assertEqual(1, HTML.count('id="library-search-input"'))
+        self.assertLess(HTML.index('id="library-search-input"'), HTML.index('id="quick-browse-title"'))
+        self.assertIn("Browse by interest", HTML)
+        self.assertIn('class="quick-browse-grid"', HTML)
+        for destination in (
+            "#workbooks-and-articles", "#relationship-open-learning",
+            "/faith-and-wisdom#faith-wisdom", "#free-downloads",
+            "#novels-and-classics", "#github-shelves",
+        ):
+            with self.subTest(destination=destination):
+                self.assertIn('href="' + destination + '"', HTML)
+        self.assertEqual(6, HTML.count('class="quick-browse-card"'))
+
+    def test_every_static_book_and_resource_shelf_has_a_descriptive_image(self):
+        self.assertGreaterEqual(HTML.count('class="shelf-card-art'), 28)
+        for image in (
+            "workbook-resource-art.svg", "article-resource-art.svg",
+            "open-textbook-resource-art.svg", "relationship-resource-art.svg",
+            "psychology-human-relations-art.svg", "attachment-volume-1-art.svg",
+            "separation-volume-2-art.svg", "loss-volume-3-art.svg",
+            "attachment-in-adulthood-art.svg", "handbook-of-attachment-art.svg",
+            "attachment-theory-practice-art.svg", "seven-principles-art.svg",
+            "captain-blood-original-art.svg", "diwan-e-ghalib-original-art.svg",
+            "le-comte-monte-cristo-original-art.svg", "faust-original-art.svg",
+            "don-quijote-original-art.svg", "os-lusiadas-original-art.svg",
+            "source-library-art.svg",
+        ):
+            with self.subTest(image=image):
+                self.assertIn(image, HTML)
+                self.assertTrue((ROOT / "assets" / "reading-library" / "covers" / image).is_file())
+        self.assertIn("not publisher-issued cover", HTML)
+        self.assertIn("not a book cover", HTML)
+
+    def test_dynamic_catalogue_has_source_aware_artwork_for_all_49_records(self):
+        self.assertEqual(49, len(CATALOGUE["records"]))
+        self.assertEqual(49, len({record["id"] for record in CATALOGUE["records"]}))
+        self.assertIn("getRecordArtwork(record)", LIBRARY_JS)
+        self.assertIn("const exact=coverArtByRecord[record.id]", LIBRARY_JS)
+        self.assertIn('class="record-cover-stage ', LIBRARY_JS)
+        self.assertIn("not a specific book cover", LIBRARY_JS)
+        self.assertIn("not a publisher-issued cover", LIBRARY_JS)
+        for record_id, image in (
+            ("ur-diwan-e-ghalib-wikisource", "diwan-e-ghalib-original-art.svg"),
+            ("fr-comte-monte-cristo-pg", "le-comte-monte-cristo-original-art.svg"),
+            ("de-faust-pg", "faust-original-art.svg"),
+            ("es-don-quijote-pg", "don-quijote-original-art.svg"),
+            ("pt-os-lusiadas-pg", "os-lusiadas-original-art.svg"),
+            ("standardebooks-captain-blood", "captain-blood-original-art.svg"),
+            ("quran-com-recitation-reader", "quran-manuscript-folio.webp"),
+            ("ebible-world-english-audio", "world-english-bible-title-page.webp"),
+            ("gurbani-prakash-audio", "guru-granth-sahib-opening-folio.webp"),
+            ("suttacentral-buddhist-reader", "buddhist-manuscript-folio.webp"),
+        ):
+            with self.subTest(record_id=record_id):
+                self.assertIn('"' + record_id + '": {', LIBRARY_JS)
+                self.assertIn(image, LIBRARY_JS)
+                self.assertTrue((ROOT / "assets" / "reading-library" / "covers" / image).is_file())
+        self.assertIn("source-library-art.svg", LIBRARY_JS)
+        self.assertIn("audio-resource-art.svg", LIBRARY_JS)
+        self.assertIn("article-resource-art.svg", LIBRARY_JS)
+        self.assertIn("video-resource-art.svg", LIBRARY_JS)
+        self.assertIn("image-resource-art.svg", LIBRARY_JS)
+
+    def test_all_new_bookshop_artwork_is_precached_and_cache_is_versioned(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('const CACHE_NAME="aaramora-support-v12"', worker)
+        for image in (
+            "article-resource-art.svg", "audio-resource-art.svg", "image-resource-art.svg",
+            "source-library-art.svg", "video-resource-art.svg", "workbook-resource-art.svg",
+            "open-textbook-resource-art.svg", "relationship-resource-art.svg",
+            "attachment-volume-1-art.svg", "separation-volume-2-art.svg",
+            "loss-volume-3-art.svg", "attachment-in-adulthood-art.svg",
+            "handbook-of-attachment-art.svg", "attachment-theory-practice-art.svg",
+            "seven-principles-art.svg", "psychology-human-relations-art.svg",
+            "captain-blood-original-art.svg", "diwan-e-ghalib-original-art.svg",
+            "le-comte-monte-cristo-original-art.svg", "faust-original-art.svg",
+            "don-quijote-original-art.svg", "os-lusiadas-original-art.svg",
+        ):
+            with self.subTest(image=image):
+                self.assertIn(image, worker)
+                self.assertTrue((ROOT / "assets" / "reading-library" / "covers" / image).is_file())
+        self.assertIn("library-search-input", HTML)
+        self.assertIn("applyLibrarySearch", LIBRARY_JS)
 
 if __name__ == "__main__":
     unittest.main()
