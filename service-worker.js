@@ -9,7 +9,7 @@ const CORE=[
 "/assets/reading-library/covers/world-english-bible-title-page.webp",
 "/assets/reading-library/covers/buddhist-manuscript-folio.webp",
 "/assets/reading-library/covers/kalpa-sutra-jain-page.webp",
-"/assets/reading-library/covers/torah-scroll-photograph.webp",
+"/assets/reading-library/covers/tanakh-jps-1917-title-page.webp",
 "/assets/home/relaxation.webp","/assets/home/encouragement.webp",
 "/assets/home/pathway-understand.webp","/assets/home/pathway-try.webp","/assets/home/pathway-find.webp",
 "/assets/illustrations/journal.svg","/assets/illustrations/garden.svg","/assets/illustrations/appointment.svg",
