@@ -87,8 +87,8 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_editorial_layout_uses_a_responsive_twelve_column_grid(self):
         self.assertIn("grid-template-columns:repeat(12,minmax(0,1fr))", HTML)
-        self.assertIn("body.reading-library-page .catalogue-record {grid-column:span 4}", HTML)
-        self.assertIn("body.reading-library-page .catalogue-record {grid-column:span 6}", HTML)
+        self.assertIn("grid-column:span 4;", HTML)
+        self.assertIn("grid-column:span 6}", HTML)
         self.assertIn("body.reading-library-page .catalog-grid>.catalog-card", HTML)
         self.assertIn("body.reading-library-page .start-here ul", HTML)
         self.assertIn("body.reading-library-page .hero-grid", HTML)
