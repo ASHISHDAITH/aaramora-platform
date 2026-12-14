@@ -275,3 +275,6 @@ The implementation stays static HTML/CSS/JavaScript. Catalogue data continues to
 ## Faith and Wisdom tradition index
 
 The Reading Library exposes seven visual entry cards in a three-column desktop grid, two columns at tablet and one column on mobile. Each card links to its matching tradition anchor on the canonical Faith and Wisdom page. Artwork is constrained with `object-fit: contain` so title pages and manuscript folios retain their proportions. Captions distinguish a specific edition title page from a historical folio or contextual photograph; no generic or generated image is presented as a publisher cover. The index is navigation only and does not duplicate canonical catalogue records.
+
+
+Jewish tradition preview currently uses the repository's JPS 1917 Tanakh title-page asset. Its source-file provenance and edition rights remain a manual release check; the interface does not claim a licence until that review is recorded.
