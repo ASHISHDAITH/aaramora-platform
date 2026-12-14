@@ -313,3 +313,14 @@ This is an additive quality release. No original page, relationship concept, rea
 - The checker now requires both tappable `tel:14416` and `tel:112` crisis routes, title, canonical and one H1 on main/draft pages; it requires noindex for the three draft routes, review notes on the core guide pages, a main skip target, and the banned-phrase/empty-mailto scan.
 - Corrected the support strips on About, Trust, Privacy, Research, Community and Offline so both contact routes are clickable. Women's Health, Research and Community remain noindex.
 - Manual device/browser, formal WCAG 2.2 AA, clinical, safeguarding, native-language and production-deployment reviews remain pending. CI is not a substitute for those reviews.
+
+
+## Reading Library editorial redesign candidate · 14 December 2026
+
+- Candidate branch: `feat/reading-library-editorial-redesign` (based on current `main` after homepage PR #38).
+- Scope: consolidate the page's competing inline CSS and apply the locked editorial typography, palette, spacing and responsive grid system.
+- Preservation checked before edit: `data/library.json` contains exactly 49 records, 49 unique existing IDs, four language groups and seven content types. Existing separate Faith and Wisdom route and shelf anchors remain unchanged.
+- Runtime/data files were not changed: `data/library.json`, `data/library.schema.json`, `js/reading-library.js`, catalogue validator and service worker remain untouched.
+- Original still-life hero asset, main navigation, support ribbon, Quick Exit, catalogue filters, original static shelves, source URLs, rights and review notes are retained.
+- CI, catalogue validator, responsive browser screenshots and day/night browser checks remain to be run against this exact branch. Human assistive-technology, cultural, language, clinical and safeguarding reviews remain outstanding.
+- No production deployment or merge is included.
