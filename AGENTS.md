@@ -1,0 +1,41 @@
+# AARAMORA agent instructions
+
+## Project architecture
+
+- AARAMORA is a static, privacy-first HTML/CSS/vanilla JavaScript platform. Do not introduce React, Next.js, Tailwind, backend accounts or server-side personal data into this site unless explicitly requested.
+- Keep shared navigation, skip link, Quick Exit, support contacts, footer, Tonight Mode and shared `site.css` contracts intact.
+- Read root `brain.md` and relevant files under `docs/` before making architecture, design, taxonomy, data or release changes.
+- After meaningful changes, update `brain.md` plus the corresponding design, research and QA documentation.
+
+## Agent skills
+
+Use the project-local skills under `.agents/skills/`:
+- `frontend-design` for distinctive design planning and self-critique.
+- `ui-ux-pro-max` for UI/UX pattern, UX, color, typography and interaction research. This project uses vanilla HTML/CSS/JS; do not apply Tailwind/React/Next.js implementation advice.
+- `web-design-guidelines` for final accessibility, interaction and responsive review.
+- `book-catalogue-research` for bookstore/library benchmarking and responsible source research.
+- `book-cover-provenance` for exact book image and source matching.
+- `reading-library-qa` for release gates.
+
+## Reading Library invariants
+
+- Retain the established palette: warm paper `#F6F3EB`, deep ink `#203C34`, forest `#20483D`, soft sage `#E8EEE6`, parchment `#F7F0E4`, quiet border `#D9E1D8`.
+- Preserve the 49 catalogue IDs and source links unless explicitly authorized to change the catalogue.
+- Keep tradition, subject, language, script, content type, edition and access mode distinct; do not flatten religious texts into generic “spirituality”.
+- Do not imply that online reading permits download, redistribution or reuse.
+- Do not label original AARAMORA art or category illustrations as publisher covers.
+- Do not re-use competitor book cover images, logos, text or code without permission.
+- Distinguish publisher cover, digitised title page, manuscript folio, original AARAMORA artwork and category illustration.
+- The page must work at desktop, tablet and mobile widths without disabling browser zoom.
+
+## Research and source use
+
+- Public website research is for observing information architecture and UX patterns. Do not bulk scrape, bypass access controls, or ignore site terms/API limits.
+- Prefer official catalogue/API records. Store stable identifiers, exact edition match, source link, access method, rights status and verification date.
+- Do not invent author, edition, identifier, cover URL, language, scripture classification or access rights.
+
+## Release safety
+
+- Work on a feature branch and use a pull request. Do not commit directly to `main`.
+- Do not merge or deploy to production without explicit user authorization.
+- A preview being READY is not the same as visual QA or production release.
