@@ -10,13 +10,13 @@ This is an Agent Skills-compatible project-local install for Codex and other age
 
 ## Included
 - Search engine and design-system scripts: `search.py`, `core.py`, `design_system.py`, `reasoning_contract.py`, `preview.py`
-- General search datasets for styles, colors, charts, landing pages, products, UX, typography, icons, motion, React performance and app-interface guidelines.
+- General search datasets for styles, colors, charts, landing pages, products, UX, typography, curated icons, motion, React performance and app-interface guidelines.
 - `html-tailwind` stack dataset is included upstream, but it is **not** the project stack and must not be used as an implementation recommendation for AARAMORA's vanilla HTML/CSS/JS pages.
 
 ## Intentionally not included
 - Other framework stack datasets
 - Phosphor upstream icon dumps and Google Fonts licence snapshots
-- The 1934-family Google Fonts catalogue is included as a reference dataset only; the project should still select fonts deliberately and check the exact font licence before bundling files.
+- The Google Fonts catalogue and font-licence snapshots are not installed; do not invoke the `google-fonts` domain. Curated typographic pairings in `typography.csv` are installed.
 - Upstream test fixtures and the full upstream test suite.
 
 The skill's general domain searches and design-system workflow work with the included datasets. Do not claim the omitted platform-specific datasets are installed.
