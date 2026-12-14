@@ -514,3 +514,12 @@ Production was not changed. Do not merge or claim a production release from this
 - Actual 200%/400% zoom, keyboard-only and NVDA/VoiceOver/TalkBack checks remain human QA gates; static assertions do not claim those tests are completed.
 
 - Catalogue filter toolbar has three equal columns on desktop, two on tablet and one on mobile; search spans two columns on desktop and the full row on tablet/mobile.
+
+
+## Reading Library bookshop-style gallery and category redesign · 15 December 2026
+
+- Added persistent hero search and six visual browse shelves without duplicating the global search input.
+- Static books and resource cards now show an image stage. Exact publisher/source title pages and manuscript images retain explicit provenance captions; original AARAMORA illustrations are clearly marked as original art, not publisher jackets; source-directory art is labelled as a category illustration.
+- Dynamic 49-record catalogue now renders a cover/image stage for every record: specific title page/folio/original art when matched, otherwise a resource-type illustration. It preserves record IDs, source URLs, access rights, languages, scripts, editorial-review disclosures and verification information.
+- Static shelves use 3 columns desktop / 2 tablet / 1 mobile. Palette remains unchanged. Service worker advanced from v11 to v12 and precaches all new SVG artwork.
+- Automated tests cover new browse links, source-aware image mapping, art labels, grid rules and offline assets. Actual device rendering, screen-reader and zoom QA remain manual checks.
