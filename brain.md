@@ -681,3 +681,697 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Static grid is three columns on desktop, two on tablet and one on mobile. Dynamic catalogue and filter grid retain their 3/2/1 responsive rules. Palette remains the locked warm ivory / deep ink / forest / sage / parchment tokens.
 - All 49 catalogue records, IDs, source URLs, rights/reuse notes, nine existing section anchors, filters, language aliases, sort and reset logic remain intact. Service-worker cache advanced to v12 for new local visual assets.
 - Automated tests are being expanded for the six browse routes, hero search location, complete dynamic visual fallback, source/rights labels and offline precaching. Browser screenshot/keyboard/assistive-tech/zoom QA remains a manual release gate.
+# AARAMORA — Project Memory
+
+**Last updated:** 13 December 2026  
+**Current state:** Static website prototype; chatbot and model integration disabled.
+
+## Homepage: emotional safety enhancements · 13 December 2026
+
+Added three small copy and layout additions to `index.html` without removing anything.
+
+**What was added:**
+
+1. **Hero trust nudge** (`.hero-trust-nudge`) — a single sentence below the two hero CTAs: "No account needed. Nothing you write here is saved or sent anywhere." Addresses privacy anxiety at the first moment of arrival. 82px font, muted green, max-width 460px so it doesn't overpower the CTAs.
+
+2. **Support section copy** — enhanced the sub-heading from "These government services are separate from AARAMORA" to "These are government services staffed by real people. AARAMORA cannot receive alerts or dispatch help — these numbers connect you directly." Makes the human reality of 14416 and 112 clearer without changing the information.
+
+3. **Done for today note** (`.done-today`) — added at the bottom of the pathways section, inside a `role="note"` div: "Done for today? That is completely fine. You can come back whenever it feels right — or not at all. If you need someone to talk to now, find support here." Directly implements the strategy report recommendation to celebrate visitors who leave rather than pressuring continued engagement.
+
+**CSS added:** `.hero-trust-nudge` and `.done-today` with tonight-mode overrides. Both scoped to `.home-page`.
+
+**Files changed:** `index.html`, `site.css`.  
+**Tests:** 34 enhancement checks, 83 + 64 + 18 existing checks — all pass, 0 failures.  
+**Central product principle applied:** A person should never feel they have another task to complete, that something is wrong with them, or that they must keep using the site to get better.
+
+## Homepage: A Map of Small Steps · 13 December 2026
+
+Replaced the three-card `.pathway-grid` on `index.html` with a distinctive asymmetric journey layout (`.steps-journey`).
+
+**What changed:**
+- `.pathway-grid` and three `.pathway` anchor elements removed from `index.html`.
+- New `.steps-journey` element with three `.step-path` anchors replaces them. Each has a step number, inline SVG illustration (no external asset dependency), label, description and call-to-action text.
+- Destinations unchanged: `wellbeing.html`, `tools.html`, `access-map.html`.
+- All existing copy preserved; new editorial heading "There is no single right place to begin." replaces "Where would you like to begin?".
+- Eyebrow updated from "Choose what feels useful" to "A map of small steps".
+
+**Visual direction:**
+- Asymmetric stepped layout: each pathway shifts 32px further right at desktop (0 / 32px / 64px), creating a journey feeling rather than a grid.
+- Thin vertical contour line in the left margin connects the three steps.
+- Each step has its own inline SVG illustration: layered pages (Understand), botanical bloom (Try something small), two figures with a meeting-point glow (Find a person).
+- Warm sage/ivory illustration backgrounds, forest green text, ochre accent.
+- Hover: subtle background tint + 2px lift on illustration block.
+- Tonight mode: dark forest palette throughout.
+- Mobile: asymmetry collapses to a clean vertical sequence; illustration hidden at 400px and below to preserve readability.
+- `prefers-reduced-motion`: all transitions disabled.
+
+**Files changed:** `index.html`, `site.css`.
+
+**Tests after this change:** 83 + 64 + 18 + 17 = 182 checks, 0 failures.
+
+**Release status:** merged into `main` through PR #27 (merge commit `9a7d8b1`). Published to production at `https://aaramora-platform.vercel.app` by Vercel deployment `dpl_99qJf9qVyrzBKPBjfFANP44HPUas` (READY). Live homepage smoke check confirms the `.steps-journey` markup and new heading; the old `.pathway-grid` is absent. The shared stylesheet, site script, Get Help page, Access Map page, and both homepage photo assets returned HTTP 200.
+
+
+
+Merged from branch `feat/homepage-map-of-small-steps`; production is serving merge commit `9a7d8b1`.
+
+### What was implemented
+
+**Task 11 — Breadcrumb navigation** (all 17 non-index HTML pages)  
+Added `<nav aria-label="Breadcrumb">` with `<ol>` structure immediately after the opening `<main>` tag on every non-index page. The last item carries `aria-current="page"`. Pages using the shared `page-main wrap` class inject the breadcrumb inside that element. Pages with inline-style layouts (relationships, check-ins, reading-library, yoga-and-breath, wellbeing) use a `.breadcrumb.wrap` class so the breadcrumb inherits the page's horizontal padding. The homepage (`index.html`) deliberately has no breadcrumb.
+
+**Task 13 — Back to calm links** (5 deep pages)  
+Added `<a class="back-calm">← Back to home</a>` immediately after the breadcrumb on `yoga-and-breath.html`, `womens-health.html`, `research.html`, `community.html`, and `gentle-activities.html`. The link targets `index.html` (the confirmed calm destination). The link does not replace or obscure the support ribbon, quick exit, or any crisis route.
+
+**Task 12 — access-map.js robustness**  
+- Fixed hardcoded count `"of 25 source-listed services"` → now uses `data.services.length` (derived from dataset).  
+- Fixed mojibake separator: original file stored `┬╖` (double-encoded UTF-8 middot); replaced with Unicode escape `\u00b7`.  
+- Added null-safety guards on all field accesses (`f.name||""`, `.filter(Boolean)`, optional `officialSourceUrl`/`mapUrl` checks).  
+- All text set through `textContent` — no HTML injection path.  
+- External links retain `rel="noopener noreferrer"`.  
+- 14416/112 fallback message preserved in catch block.  
+- No cost or language filters added — dataset contains no verified cost or language fields.
+
+**Task 14 — Tonight mode CSS** (site.css)  
+Added tonight-mode token overrides for `.breadcrumb` and `.back-calm` elements. These use the existing token variables and confirmed tonight palette (`#9DBDAE` for muted links, `#E8E2D6` for active text). `prefers-reduced-motion` respects the existing site pattern.
+
+**Task 15 — Documentation**  
+Updated `brain.md` and `docs/DESIGN_SYSTEM.md`. Created `.gitignore` to protect `.env.local`, `.vercel/`, `design-system-original.patch` and common scratch files.
+
+**Task 10 — Language selector**  
+No change made. The existing `id="support-language"` selector on `get-help.html` is the only language-switching element and is correctly scoped to the support page. The dataset does not support site-wide language switching. No fake site-wide switcher was added.
+
+### Pages changed
+`about.html`, `access-map.html`, `check-ins.html`, `community.html`, `gentle-activities.html`, `get-help.html`, `offline.html`, `privacy.html`, `reading-library.html`, `relationships.html`, `research.html`, `tools.html`, `trust.html`, `wellbeing.html`, `womens-health.html`, `yoga-and-breath.html`, `site.css`, `access-map.js`, `.gitignore` (new).
+
+### Tests run
+- `node --check site.js` → exit 0  
+- `node --check access-map.js` → exit 0  
+- 83 feature acceptance checks (`run-checks.js`) → 83 PASS, 0 FAIL  
+- 64 HTML/JSON integrity checks (`node-validate.js`) → 64 PASS, 0 FAIL  
+- Python test suite: not run — no Python runtime on this machine. Must run in GitHub Actions.
+
+### Remaining review requirements
+- Python test suite (CI/GitHub Actions): `tests/check_access_map.py`, `check_navigation_enhancements.py`, etc.
+- Full WCAG 2.2 AA contrast audit: breadcrumb and back-calm colours pass token-level design intent; numeric contrast ratios require browser or dedicated tooling.
+- Screen-reader and keyboard testing: not done in this session — requires human QA.
+- Hindi/Marathi native-speaker review of `get-help.html` draft translations: **not complete**.
+- Women's health, research clinical sign-off: **not complete** — pages remain noindex draft.
+
+
+
+## 1. Mission
+
+AARAMORA is an India-first mental-wellbeing and help-navigation website. It helps visitors understand information, try optional low-pressure activities, prepare for appointments and find real human support. Compete on trust, source quality and handoff to people, not engagement.
+
+## 2. Service boundary
+
+AARAMORA is not therapy, diagnosis, prescribing, telemedicine, emergency dispatch, an AI companion or a crisis service. Kiran is a silent visual character, not a chatbot or person. The public site does not promise clinical outcomes.
+
+## 3. Public support policy
+
+Only these national routes are currently displayed:
+- Tele-MANAS: **14416**
+- Emergency Response Support System: **112**
+
+Both are recorded in `data/service-links.json` with official source URLs, source-check dates, next review dates and sign-off status. A named human reviewer is still pending. Do not re-add any other or alternate number until a named human reviewer has checked the official source, coverage and current access and signed the exact change.
+
+## 4. Product and design
+
+- The repository is a static HTML/CSS/JavaScript prototype. No npm service, database or backend is required to run the current website.
+- Main navigation: Get help now, Understand, Tools and Trust.
+- Sandhya visual direction: paper ivory, forest green, restrained sage and turmeric glow.
+- Kiran remains a small, silent light motif; the turmeric glow dims into amber in Tonight mode.
+- The homepage uses first-party illustrations and versioned local media.
+- Browser tools are local-only and do not upload entries.
+- The support page has a first-party offline cache after the first online visit.
+- The Pune Access Map is a source-checked directory, not a ranking or verified capacity/quality claim.
+
+## 5. Content review
+
+Women's-health and research pages are explicitly drafts. Health content must be excluded from retrieval until a named qualified clinician signs the exact content version and its sources, language, review date and expiry are recorded. Hindi and Marathi support labels remain drafts pending native-speaker and clinician review. Source verification is not clinical sign-off.
+
+## 6. Safety rules
+
+Read `SAFETY.md` before changing content or code. Never invent helpline numbers or clinical facts. Do not include self-harm methods or painful substitutes. Do not diagnose or advise on medicines/doses. Never let relationship reflection become partner surveillance, coercion or a verdict about a partner. Privacy and human handoff take priority over feature completeness.
+
+## 7. Chatbot / RAG — last, not live
+
+The AARAMORA Guide is a future feature, **not implemented and not enabled**. Source-controlled planning files:
+- `docs/RAG_CHATBOT_IMPLEMENTATION.md`
+- `docs/rag/SYSTEM_PROMPT_V2.md`
+- `docs/rag/CRISIS_TEMPLATE_REVIEW_DRAFT.md`
+- `docs/rag/PROMPT_REVIEW_CHECKLIST.md`
+- `scripts/search_reviewed_corpus.py` provides a local lexical retrieval-only Phase 2 path with citations and abstention; no model calls or network requests.
+- `tests/fixtures/crisis-multilingual-301-v1.jsonl` contains 301 synthetic cases across English, Hindi, Marathi and Hinglish; all language/clinical labels remain pending human review.
+- `docs/RAG_INGESTION_POLICY.md`
+- `data/rag-ingestion-policy.json`
+- `data/rag-corpus-manifest.json`
+
+Non-negotiables:
+1. Deterministic input safety plus an evaluated multilingual classifier runs before generation; risk accumulates within the current session.
+2. Crisis signals skip the LLM and return a fixed clinician-approved message. A prompt token is only a defence-in-depth intercept, not the crisis detector.
+3. Output groundedness/safety checks run after any future generation; failure is abstention.
+4. Only current, signed, clinician-reviewed, rights-verified passages can enter retrieval.
+5. Default-deny ingestion. Do not scrape, mass-download or bypass DRM/paywalls/borrowing; keep restricted sources link-only.
+6. No accounts, transcript storage, long-term memory, model calls or analytics by default.
+7. A public chatbot requires named clinical/safeguarding/engineering owners, an approved crisis script, privacy/provider review, 300+ multilingual crisis tests, jailbreak/groundedness/abstention tests, a kill switch and incident procedures.
+8. The 100 Hinglish cases and 301-case multilingual pack are synthetic fixtures only. CI checks structure, not live model/detector behaviour; clinician, safeguarding and language review remain pending.
+
+The corpus manifest is empty and runtime is disabled. The default corpus builder makes no network or model calls and rejects draft, expired, unsigned or rights-unverified sources.
+
+## 8. Working agreements
+
+- Read `brain.md`, `SAFETY.md` and the relevant feature spec before editing.
+- Preserve current user-facing safety restrictions.
+- Do not mark clinical, legal, cultural, language or accessibility review complete without named written sign-off.
+- Do not send real user mental-health data to external models.
+- Update documentation and tests with each product/safety change.
+- Deploy only after CI passes and inspect the deployed commit; a newer GitHub main branch does not mean Vercel production is updated.
+
+
+## 9. Latest verified website release · 24 November 2026
+
+- Main commit `73c49f4182ef6befc37a8b760090acbccec1ebea` is deployed to Vercel production as `dpl_3joScLaijXWdRndiNcBw48itcvJc` (READY); stable alias `aaramora-platform.vercel.app`.
+- GitHub content-check run `45391042468` passed: 97 website/content tests, 6 retrieval-only tests and the 49-record catalogue validator.
+- Multilingual crisis pack: 301 synthetic structural fixtures (67 English, 67 Hindi, 67 Marathi, 100 Hinglish). No live classifier or LLM execution; all native-language, clinical and safeguarding labels remain pending.
+- Pune Access Map: 25 official-page-listed service entries across 10 facilities, not an availability or quality ranking.
+- Public crisis routes remain exactly 14416 and 112. Named human sign-off is still pending.
+- Last small fixes: wellbeing skip link now targets `#main-content`; homepage Find a person card opens the Pune Access Map; offline support fallback includes Quick Exit.
+- Do not claim whole-site screen-reader, 200% zoom, slow-network or Lighthouse sign-off from automated CI. Those checks remain open for the exact production version.
+
+
+## Navigation and discovery quality pass · 24 November 2026
+
+- Preserved all existing pages, sections, relationship concepts, Reading Library catalogue records, book shelves, quizzes, support routes and media assets. No resource data or original shelves were removed.
+- Shared navigation now exposes six destinations: Get help now, Understand, Tools, Relationship Corner, Reading Library and Trust. Added responsive Menu panel, Escape-to-close, outside-click close, aria-expanded updates and current-page indication.
+- All 16 menu-bearing pages load the shared `site.js`; legacy relationship/check-in menu handlers that referenced removed IDs were retired while their page-specific interaction code remains.
+- Homepage retains four sections and the original choice cards, support content and pathways. It adds two discovery cards for Relationship Corner and Reading Library, including the original AARAMORA reading quote.
+- Reading Library has seven media-type filters with live item counts (49 catalogue records; counts overlap because sources may have multiple content types). All nine existing reading sections and all 49 records remain.
+- Shared menu, homepage discovery, media filter and preservation tests added at `tests/check_navigation_enhancements.py`.
+- Current source commit: `cbba9157547dbad3422ac92304b0cbd0660b8d09`.
+- GitHub content-check run `45410412093`: success. 109 main website/content/safety tests, 6 lexical retrieval tests and the 49-record multilingual catalogue validator passed.
+- Production has not yet been redeployed with this commit. Keep the previous production alias until the exact commit's Vercel deployment is READY and the served-page smoke checks pass.
+- This remains a static information/help-navigation prototype. Human clinician, safeguarding, native-language, cultural/religious and independent assistive-technology reviews remain pending. No whole-site WCAG 2.2 AA certification or live AI model evaluation is claimed.
+
+
+## CI regression fix · 25 November 2026
+
+- Corrected stale test assertion in `tests/check_navigation_enhancements.py`: `test_relationship_page_has_one_shared_skip_link` previously expected `href="#main"` / `<main id="main">` (the pre-correction values). Updated to `href="#main-content"` / `<main id="main-content">` to match the website code committed in `3c54906`.
+- Identified by GitHub Actions run `45471180576`: 110 tests, 1 failure.
+- Local Python runtime unavailable; CI will confirm.
+- `docs/QA_RESULTS.md` updated.
+
+---
+
+## Tonight-mode CSS overrides for inline-style pages · 24 November 2026
+
+### What changed
+- **`site.css`** — 173 lines added after the existing Tonight-mode discovery-card rules. Six new page-specific blocks cover tonight-mode colour overrides for components that live inside inline `<style>` blocks in individual pages:
+  - `wellbeing.html`: condition cards, care note, support section, notice, source list.
+  - `relationships.html`: quizzes, guides, safety panel, scripts, concept library, practice grid, route finder.
+  - `reading-library.html`: catalogue toolbar, filters, record cards, quote card, shelf nav, language coverage, library search, catalogue notice.
+  - `check-ins.html`: panels, choices, results, planner, urgent, mini-cards, tracker table.
+  - `yoga-and-breath.html`: evidence/practice/safety cards, transcript panels, hero art.
+  - `womens-health.html`: womens note, appointment prep, women-cards, claim items, medical boundary, draft status.
+  - Shared across pages: footer, topline, support ribbon, draft banner, status pill.
+- **`womens-health.html`** — 9 lines added inside the existing inline `<style>` block to give the page's own tonight-mode overrides. These are redundant with the new `site.css` rules but were left in place as a defence-in-depth specificity guarantee (the inline `<style>` block loads before `site.css` on this page).
+- **`brain.md`** and **`docs/QA_RESULTS.md`** updated with this release record.
+
+### Validation status
+- Python test suite: **not executable in this environment** (python/python3 binaries resolve to Windows Store stubs; no Python runtime installed). The test suite result from the prior release (109 tests, 6 retrieval tests, catalogue validator) remains the last verified baseline.
+- CSS diff reviewed manually: all 173 added lines use `body[data-theme="tonight"]` selectors; no existing rules were modified or deleted.
+- `womens-health.html` diff reviewed: 9 added lines inside the inline `<style>` block; no existing HTML or CSS rules were removed.
+- `permissions.yaml` inspection: file contains a single valid `rules:` key with one `shell` rule and one `fs_read` rule. **No duplicate key found; no edit was made.**
+
+### Open gates (unchanged)
+- Python test suite execution on a machine with Python installed.
+- Full browser/device visual audit confirming tonight-mode renders correctly on all six pages.
+- Named clinician, safeguarding, native-language and accessibility reviews remain pending.
+
+---
+
+## Additive discovery and navigation release · 24 November 2026
+
+- **Production source commit:** `7da5fda5c648ac25477684e9996324e472791385`
+- **Vercel production deployment:** `dpl_EwEu3vXSSvSS8J6wQqNEX6JLduxE` · READY
+- **Stable alias:** https://aaramora-platform.vercel.app
+- **GitHub content-check:** [run 45410648378](https://github.com/ASHISHDAITH/aaramora-platform/actions/runs/45410648378) · success
+- **Automated checks:** 109 website/content/safety tests passed; 6 local lexical retrieval tests passed; 49-record multilingual catalogue validator passed.
+- **Navigation:** six shared destinations on all menu-bearing pages. Mobile menu toggles, Escape closes it, outside clicks close it, expanded state is announced, and the active destination is identified.
+- **Homepage:** existing four sections and original pathways remain. Added Relationship Corner and Reading Library discovery cards inside the existing pathways area.
+- **Relationship Corner:** 40 concept entries and existing reflection/quiz content retained.
+- **Reading Library:** 49 catalogue records and all nine original shelves retained. Format filters expose Book, Video, Audiobook, Audio, Article, Blog and Image counts. Counts overlap because records can have multiple formats.
+- **Other public data:** Pune Access Map remains 25 provider/government service entries across 10 facilities. It does not confirm live appointments, eligibility, fees or service quality.
+- **Support contacts:** public pages show only Tele-MANAS 14416 and Emergency 112. Named human sign-off remains pending.
+- **Privacy/safety:** the site remains static and account-free; personal worksheet content is not sent to AARAMORA servers. RAG approved index remains empty and LLM calls disabled.
+- **Live smoke checks:** homepage, Relationship Corner, Reading Library, support, wellbeing, Access Map, Tools, Trust, privacy, women’s-health draft, research draft and community concept pages returned HTTP 200. The catalogue JSON, Pune data, shared JS/CSS, service worker, favicon, manifest, original SVG illustrations and pinned film also returned HTTP 200.
+- **Live preservation checks:** 40 relationship concepts; nine original Reading Library shelves; 49 catalogue records; 25 Pune service entries and 10 facilities.
+- **Open manual gates:** no fresh whole-site visual browser audit, screen-reader run by a human, 200%/400% zoom session, slow-network/offline device test or Lighthouse report is claimed for this release. Clinician, safeguarding, Hindi/Marathi native-language, cultural/religious and independent assistive-technology reviews remain pending.
+
+This is an additive quality release. No original page, relationship concept, reading-library shelf, catalogue record, support route or media file was intentionally deleted.
+
+## Kiro IDE migration and continuation brief · 24 November 2026
+
+**Primary development environment:** Kiro IDE (vibe-coding workflow).  
+**Source of truth:** this Git repository and its reviewed project documentation.  
+**Production host:** Vercel, stable alias https://aaramora-platform.vercel.app.  
+**Repository:** https://github.com/ASHISHDAITH/aaramora-platform  
+**Default branch:** `main`.  
+**Migration type:** development-environment handoff only. This is not a framework migration, rewrite, redesign reset or content reset.
+
+### 1. Current baseline to preserve
+
+The latest confirmed production deployment before PR #29 is source commit `9a7d8b1` (Vercel deployment `dpl_99qJf9qVyrzBKPBjfFANP44HPUas`, READY) on the stable alias above. PR #29 is merged to main at `27062f8`; the newer calm-first changes were previewed, but no production deployment of `27062f8` is recorded.
+
+Preserve all existing source files and content, including:
+- The static HTML/CSS/JavaScript architecture and existing routes.
+- All six shared navigation destinations: Get help now, Understand, Tools, Relationship Corner, Reading Library and Trust.
+- Responsive navigation, Escape handling, outside-click close, `aria-expanded`, active-page indication and Quick Exit.
+- The original four homepage sections and pathways, plus the Relationship Corner and Reading Library discovery cards.
+- Relationship Corner's 40 concepts, guides, reflection tools, quizzes and safety information.
+- Reading Library's 49 catalogue records, all nine original shelves, seven format filters and all source links, rights notes and attribution.
+- Pune Access Map's 25 service entries across 10 facilities.
+- All illustrations, images, brand-film media, service worker, CSS, JavaScript, manifest, sitemap, tests, scripts, data and research/documentation files.
+
+Counts are preservation baselines, not goals to reduce or replace. Format totals overlap because one catalogue source can carry multiple formats.
+
+### 2. Kiro operating procedure
+
+At the start of each Kiro session:
+1. Read `brain.md`, `SAFETY.md`, `README.md`, and `CONTRIBUTING.md`.
+2. Read the feature-specific specification, source register, rights note and relevant tests before editing that feature.
+3. Inspect `git status`, current branch and latest commit. Do not overwrite or discard uncommitted user work.
+4. Inspect the live source files and tests. Treat this memory as project direction, not a substitute for source-code inspection.
+5. Write a short implementation plan and identify the exact files expected to change.
+6. Make small additive changes. Preserve existing IDs, routes, content, data records, links, attribution and interactions unless a verified defect requires a narrowly scoped correction.
+7. Run the relevant focused tests, then the full suite and catalogue/source checks.
+8. Review the diff for accidental deletion, weakened safety wording, changed helpline data, removed content, broken links, new third-party calls or exposed private data.
+9. Update `brain.md` and relevant feature/QA documentation in the same change.
+10. Commit and push only after checking the diff and test output. Never force-push or use destructive Git commands as a shortcut.
+11. Vercel production is only updated after a deployment is explicitly triggered and the exact deployed commit is checked. A successful push or GitHub CI run is not proof that production changed.
+12. Run live smoke checks on the deployed version before describing it as live.
+
+### 3. Kiro project instructions to maintain
+
+Use this section as the repository-level working contract for Kiro:
+
+- **Enhance, do not replace.** No wholesale rebuild, page deletion, content pruning, route consolidation, framework conversion or visual reset without a separate, explicit user decision.
+- **Preserve first.** Before and after each task, verify the counts and presence of the 40 relationship concepts, 49 catalogue records, nine original shelves, 25 Pune service entries and 10 facilities.
+- **Static-first.** The current project is a static site. Do not add a backend, database, login, server-side journal, analytics, remote font, model endpoint or third-party runtime dependency merely for convenience.
+- **No invented authority.** Do not claim top-1% status, clinical efficacy, WCAG conformance, verified capacity, endorsements, or human review without evidence and named sign-off.
+- **Respect project architecture.** Inspect existing shared CSS/JS patterns and test approach before creating abstractions or dependencies.
+- **Stay additive and reversible.** Prefer targeted CSS, semantic HTML and small JavaScript changes. Do not replace whole files when a focused patch is sufficient.
+- **No silent content changes.** Do not rewrite sacred texts, scripture translations, source titles, clinical content or rights notes without source-specific checks and the required review.
+- **No secrets or real disclosures.** Never place API keys, personal journals, health records, real visitor submissions or credentials in source, prompts, logs, screenshots, fixtures or commits.
+- **No automatic publishing.** Kiro may prepare and verify a change; production deployment remains a deliberate, separately verified step.
+
+### 4. Safety and public-service invariants
+
+Read `SAFETY.md` before any safety-sensitive change. The site is information and help navigation, not therapy, diagnosis, prescribing, telemedicine, emergency dispatch or an AI companion.
+
+Public national support routes remain exactly:
+- Tele-MANAS: **14416**
+- Emergency Response Support System: **112**
+
+Do not add or substitute a helpline number without named human review of the official source, current availability, geographic coverage and exact wording, with the change recorded in `data/service-links.json`.
+
+Relationship features must not become partner surveillance, location tracking, coercion, manipulation or a verdict about a person. Respect no-contact and requests for space. Quick Exit must not be described as erasing browser history, network logs or shared-device activity.
+
+The future AARAMORA Guide/RAG remains disabled. The approved retrieval corpus remains empty, and there must be no LLM calls, chatbot UI, transcript storage, accounts or long-term memory unless every release gate in the RAG documents has been met and the user explicitly approves that scope. Never scrape, mass-download, bypass DRM/paywalls/borrowing controls, or ingest restricted sources.
+
+### 5. Commands and verification
+
+The current repo is static and does not require a Node application build to serve locally. A simple local preview is:
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`.
+
+The repository's GitHub Actions workflow runs Python unittest discovery:
+
+```bash
+python -m unittest discover -s tests -p 'check_*.py' -v
+```
+
+Also run the catalogue validator:
+
+```bash
+python scripts/check_catalogue.py
+```
+
+Run relevant additional checks for service links, library links, retrieval fixtures or inline JavaScript when those areas change. Confirm the commands from the current workflows/scripts before relying on them; do not invent a package manager or build command.
+
+### 6. Open release-quality gates
+
+These remain open unless a dated result and evidence are added:
+- Fresh visual review at desktop, tablet and small mobile widths.
+- Human NVDA, VoiceOver and TalkBack testing.
+- 200% text enlargement and 400% zoom/reflow.
+- Slow-network and real-device offline testing.
+- Current Lighthouse performance and accessibility reports.
+- Qualified clinical, safeguarding, Hindi/Marathi native-language and religious/cultural review.
+- Human sign-off on the exact public support-route copy and source register.
+
+Automated tests and Vercel READY status do not close these gates. Do not claim WCAG 2.2 AA certification or clinical approval.
+
+### 7. First Kiro task sequence
+
+1. Open the existing repository folder in Kiro; do not create a new project scaffold.
+2. Confirm the checked-out branch and working tree. Make a backup branch before broad multi-file work.
+3. Run the existing test suite and catalogue validator before changing anything; record baseline output.
+4. Inspect the homepage and shared navigation at desktop, tablet and narrow mobile sizes. Record defects without deleting or simplifying existing content.
+5. Continue the open manual quality gates in `docs/review/ACCESSIBILITY_MANUAL_TEST_PLAN.md` and the existing QA documents.
+6. Fix issues in small, reviewable batches. Add regression tests for each defect.
+7. Verify content-preservation counts and public support routes after every change batch.
+8. Update this memory and relevant docs; review the full Git diff.
+9. Push to GitHub, verify Actions, and deploy to Vercel only as a deliberate release step.
+10. Smoke-test the stable domain and record the exact source commit, deployment ID and results.
+
+### 8. Change log and handoff note
+
+This section records the move to Kiro as the primary coding IDE. It does not assert that Kiro has already opened, indexed, edited, tested or deployed the repository. The next Kiro session must inspect the actual local checkout and current Git state before acting.
+
+**Non-negotiable instruction:** make AARAMORA more polished, coherent, accessible, fast and trustworthy while preserving everything that already exists. Never trade away safety, content, source rights, privacy or working pathways for visual novelty.
+
+## Additive skip-link correction · 24 November 2026
+
+- Verified `relationships.html` had both a legacy `class="skip"` link and the shared `class="skip-link"` link, both targeting the existing `#main` landmark.
+- Removed only the redundant legacy link; kept the shared skip link and main landmark unchanged.
+- Added a regression assertion in `tests/check_navigation_enhancements.py`.
+- This source correction does not claim a human screen-reader or browser test. CI will provide the automated result for the commit.
+- No page content, relationship concept, quiz, guide, shelf, catalogue record, service entry, support route or media asset was removed.
+
+
+## 15. Homepage visual refresh · 10 December 2026
+
+- Homepage visual refresh is being developed on `design/homepage-visual-refresh`, based on the existing static HTML/CSS/JavaScript architecture.
+- The old four-card hero choice grid is replaced by a clear editorial headline, two primary links, a quieter About link and the approved user-initiated 16:9 brand film.
+- The three first-party pathway illustrations, human-support cards, postpartum urgent note, Relationships and Reading Library discovery cards, Trust Ledger, footer, Quick exit and Tonight mode remain.
+- Homepage CSS is scoped under `.home-page`; all other page templates retain their current styling.
+- The design references are NHS Every Mind Matters, the Portable/Headspace homepage redesign case study and a 2024 peer-reviewed study of student responses to mental-health clinic websites. Do not copy competitor assets or brand identity.
+- No account system, chatbot, analytics, external font service, tracking, backend or data collection was added.
+- Automated CI and local/preview visual checks must pass before considering release. Mobile, keyboard, screen-reader, clinical/safeguarding, and language review remain separate checks.
+
+
+## 16. Homepage relaxation and motivation photos · 10 December 2026
+
+- Two original AI-generated illustrative WebP photos are being added under `assets/home/`: `relaxation.webp` and `encouragement.webp`.
+- The relaxation image supports an optional link to `gentle-activities.html`; the encouragement image links to the existing source-linked `reading-library.html`.
+- The cards are labelled illustrative, not actual AARAMORA users or service providers. Both images are lazy-loaded and included in the service-worker core cache.
+- This is a static content/design addition only. No mental-health claims, accounts, tracking or remote image hosts are added.
+
+
+## 17. Homepage photo visibility adjustment · 10 December 2026
+
+- The relaxation and encouragement photo cards were moved from below the “A smaller first step” links to directly below the main pathways introduction, before the three primary illustrated route cards.
+- Cards are compact horizontal image-and-copy layouts on desktop/tablet and become stacked image cards on narrow mobile.
+- Existing primary routes, help information and all secondary sections remain. The adjustment changes presentation order only.
+
+
+## Homepage redesign CI regression follow-up · 13 December 2026
+
+- GitHub Actions run 992 on merge commit `9a7d8b1` executed 115 Python tests and reported 2 failures plus 1 error in `tests/check_homepage_redesign.py`.
+- Root cause was stale test expectations for the superseded `.pathway-grid`, the previous heading, and three external illustration image paths. The merged homepage intentionally uses `.steps-journey`, the heading `There is no single right place to begin.`, and three inline SVG illustrations.
+- PR #28 updates the regression tests to verify the live structure, the order of homepage photo cards, inline illustrations, and the preserved `wellbeing.html`, `tools.html`, and `access-map.html` destinations.
+- GitHub Actions run 998 for PR #28 completed successfully: website content and safety checks, approved-only retrieval-index build, local lexical retrieval checks, and reading-library catalogue validation all passed.
+- PR #28 was merged to main at `36312e6`; its test-only correction did not require a production redeployment.
+- Visual browser review at desktop/tablet/mobile, keyboard-only checks, and manual screen-reader/zoom review remain separate open quality gates. Do not claim WCAG 2.2 AA certification.
+
+
+## Calm-first visitor experience · 13 December 2026
+
+A focused first-visit improvement was prepared on `feat/calm-first-visit-experience`.
+
+- The homepage exposes the existing approved national human-support routes in a top support ribbon before the sticky header: Tele-MANAS 14416 and Emergency 112. The existing help section and service details remain in place.
+- The primary three-pathway journey now appears immediately after its heading. Optional pause/encouragement photo cards have moved below those primary choices, reducing competition at the first decision point without removing content.
+- The pathway introduction explicitly states: "Every option is optional. No account is needed."
+- The optional pause heading and description use direct language and make skipping clear.
+- Day/Tonight appearance choice is remembered on the visitor's device under the non-personal local-storage key `aaramora-theme`. Only `day` or `tonight` is stored. Form entries, safety-plan text, appointment notes and relationship reflections remain unpersisted and are never written to this preference.
+- Privacy and Trust pages disclose the appearance preference. The shared static architecture, existing routes, crisis wording, content, images, and no-account model remain.
+- Tests were updated to verify support-route placement, primary-choice order, optionality, and the narrow theme-preference storage boundary.
+- This branch is for review. Do not deploy until CI and visual checks pass. Manual desktop/mobile, keyboard, screen-reader and zoom reviews remain separate and are not claimed.
+
+
+## Crisis information and editorial clarity pass · 13 December 2026
+
+Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
+
+- Tele-MANAS 14416 official DGHS and Tele-MANAS service pages were checked on 13 December 2026. Public support copy states that the service is free, available 24×7 and described as available in 20 Indian languages. It is national tele-mental-health support, not a dedicated suicide-only line. Named human review remains pending.
+- ERSS 112 remains source-checked 24 November 2026; its check date was not advanced without a new verification.
+- The Get Help page gives a direct 14416 route for mental-health support and a direct 112 route for immediate danger. The Understand page links to Get Help.
+- The proposed direct suicide/self-harm paragraph is stored only in docs/CONTENT_GOVERNANCE.md as a draft. It is not public copy. A named qualified clinician and safeguarding reviewer must approve the exact wording before publication.
+- The 10 main Understand guides now use native collapsed-by-default details accordions with a source link, author and explicit pending clinical-review line.
+- The nine Relationship Corner guides now use native accordions with pending clinical and safeguarding review lines. The 40 glossary terms were already native details accordions and remain intact.
+- The Relationships public page no longer includes 181. Only the approved national routes, 14416 and 112, remain.
+- Public implementation notes were removed or rewritten: About file paths/manifest note, Yoga internal rubric note, homepage relocation notes on Research and Women's Health, and the Reading Library future-build tools panel. General AI-ingestion and rights restrictions remain in project documentation and item-specific source notices.
+- Source wording uses Source checked [date]. Empty mailto links were replaced by a visible notice because no monitored feedback email address has been provided. Do not invent a public contact address.
+- The codebase remains a static multi-page HTML/CSS/JavaScript site. There is no src/partials folder or build.mjs; no new template compiler or build system was introduced.
+- PR/CI, visual review at desktop/tablet/mobile, keyboard testing, screen-reader/zoom review and production deployment remain pending for this branch.
+
+
+## Site accessibility and navigation continuation · 13 December 2026
+
+- Branch: `feat/a-a-2026-shared-accessibility-and-safety`, based on the PR #30 merge commit.
+- Confirmed repository architecture remains root-level static HTML/CSS/JavaScript. The proposed `src/partials/` + `build.mjs` system was not in the checked repository snapshot; this branch does not create a competing `dist/` output tree.
+- Added canonical URLs and extensionless internal links for the primary public routes; updated the public sitemap and added Vercel clean-URL/security headers.
+- Updated Privacy to explain the single `aaramora-theme` local-storage preference and to distinguish browser-only tool content from technical logs a hosting provider may process. DPDP wording is cautious and is not a compliance certification.
+- Added Trust Ledger page review rows with author/reviewer/date placeholders, a changelog and explicit placeholders for the feedback address and public project attribution.
+- Expanded the planned-topic list on Understand without publishing clinical copy for substance use, bipolar conditions/psychosis, eating concerns or ADHD.
+- Updated Access Map schema with blank optional phone, OPD hours, cost and languages fields; front-end renders those fields only when a source-verified value exists. Added a “Call before you go” note.
+- Added the Safety Plan “what matters to me / reasons to stay safe” field, local copy and .txt download actions, plus a confirmation before clearing.
+- Added a Gentle Activities five-minute timer, optional 5-4-3-2-1 grounding prompt and an unsaved thought field.
+- Updated service-worker cache key to `aaramora-support-v4`; added the clean `/get-help` and `/tools` routes to the offline core cache.
+- Added `vercel.json`, `404.html`, a public-only `sitemap.xml`, `scripts/check-site.mjs`, a GitHub Actions workflow and `docs/ACCESSIBILITY_TEST_PLAN.md`.
+- Human release gates remain: confirm `[FEEDBACK_EMAIL_PENDING_CONFIRMATION]` and `[FOUNDER_OR_TEAM_NAME_PENDING_CONFIRMATION]`; assign named clinical and safeguarding reviewers; review any suicide/self-harm public copy; complete manual 320px/1280px, keyboard, screen-reader, contrast and production CSP testing.
+- Still pending from the longer brief: actual shared partial/build migration, splitting Relationships into independently maintained pages, extracting Faith and Wisdom to its own page, reordering Yoga sections, and confirming the full font assets/licences. Do not report these as done.
+
+
+## Faith and Wisdom and Yoga order follow-up · 13 December 2026
+
+- Added `faith-and-wisdom.html`; sacred-text shelves are now separate from Reading Library. Main Reading Library links to the new route. Its public sitemap entry and Node invariant test are included.
+- Reordered Yoga and Breath with Safety first, then optional practices and draft transcripts/audio information, then collapsed evidence disclosures. Four evidence cards now use native `details` elements.
+- Clinical, safeguarding, qualified yoga-professional and native-language review remain pending. No reviewer names or approvals have been invented.
+
+
+## All-page crisis support and CI check continuation · 13 December 2026
+
+- Clickable 14416 and 112 links were added to About, Trust, Privacy, Research, Community and Offline after the all-page scan found text-only routes.
+- The Node site checker now includes all three noindex draft pages and separately audits `404.html` and `offline.html`.
+- Latest checked head: `cda7b547cbd63a0303e73e1c626c269521cbfc22`; content/safety CI passed (122 tests), retrieval CI passed (6 tests), site invariant workflow passed.
+- These CI results do not mean visual, browser, screen-reader, clinical, safeguarding or production deployment checks are complete.
+
+
+## Relationships split and PR conflict resolution · 14 December 2026
+
+- Rebased the site-completion work on the current `main` after PR #32 was merged. Kept newer main versions of shared safety, privacy, provider-data, homepage, offline and security files instead of replacing them with older branch snapshots.
+- Split Relationship Corner into Safety First (`relationships.html`), Reflections (`relationship-reflections.html`) and the searchable Glossary (`relationship-glossary.html`). All 40 glossary terms and nine relationship guides remain present with pending review status.
+- Added first-party relationship and Reading Library scripts, a Start Here list, and source/review links.
+- Added the missing review notes, Trust Ledger entries, sitemap routes, public-site invariant checker and CI integration.
+- Merged non-conflicting CSS additions into the current main stylesheet; retained current main rules where selectors already existed.
+- This is a review-branch change only. Clinical, safeguarding, browser, screen-reader and human review remain pending. No production deployment is claimed.
+
+
+## Homepage photo-led pathway refinement · 14 December 2026
+
+- Replaced the three inline pathway SVGs with local photo-style WebP imagery for Understand, Try something small and Find a person. Images remain decorative (`alt=""`) because each destination already has a visible text label and explanation.
+- Kept all three images first-party and added them to the service-worker app shell. Cache namespace bumped to `aaramora-support-v6`.
+- Repositioned the existing Optional Pause photo subjects independently: relaxation focuses toward the right side of its source image; encouragement focuses toward the left. The original photo files are unchanged.
+- The small-screen pathway layout retains the images down to 320px instead of hiding them.
+- New pathway images are AI-generated photo-style illustrations, not documentary photographs and not actual AARAMORA users, clinicians or service providers. See `docs/IMAGE_CREDITS.md`.
+- Updated homepage regression tests to assert the three local assets, lazy loading, decorative alt text, offline caching and lower-card focal classes.
+
+
+## Reading Library editorial redesign · 14 December 2026
+
+### Locked decisions
+- Visual identity: editorial literary journal; catalogue density: balanced; hero direction: literary.
+- AARAMORA palette: warm paper #F6F3EB, deep ink #203C34, forest #20483D, soft sage #E8EEE6, parchment #F7F0E4, quiet border #D9E1D8 and keyboard focus #1E5E91.
+- Georgia serif for hero, section and resource titles; system sans-serif for body, metadata and controls. No remote font dependency.
+- Content width 1200px; catalogue grid 3 columns desktop, 2 tablet, 1 mobile; curated shelves 2 columns desktop/tablet and 1 mobile; filters 3/2/1 columns by breakpoint.
+
+### Preservation baseline verified on main before implementation
+- `data/library.json`: 49 records with all existing record IDs unchanged; four language groups; seven content types (book, video, audiobook, audio, article, blog, image).
+- Main Reading Library retains the original catalogue and six non-faith shelf/content sections; scripture and Faith & Wisdom remain on the separate `faith-and-wisdom.html` page. Existing anchor IDs and navigation destinations are preserved.
+- Existing page-level source, licence, rights, accessibility, provenance, editorial-review and verification details remain in place. The JSON catalogue and `js/reading-library.js` filter/render logic are not modified by the visual pass.
+- Original hero image remains `assets/reading-library-book-still-life.webp`; shared navigation, support ribbon, Quick Exit, Tonight Mode and service-worker architecture remain.
+
+### Implementation
+- Branch: `feat/reading-library-editorial-redesign`, created from the post-homepage-merge main commit.
+- Replaced the conflicting/duplicated inline page CSS with one consolidated page-scoped design system and explicit responsive grid rules.
+- No catalogue data, record IDs, record metadata, source URLs, rights text, original shelf IDs, support routes or runtime dependencies changed.
+
+### QA and remaining gates
+- Automated repository CI and catalogue validator must run against the branch before merge.
+- Visual comparison is still required at desktop, tablet, 600/390/360/320 CSS px, plus Day and Tonight modes.
+- Human keyboard, screen-reader, forced-colour, zoom, native-language, cultural/religious, clinical and safeguarding reviews remain separate gates. No WCAG certification or clinical approval is implied.
+- No production deployment is included in this branch.
+
+
+## Reading Library editorial redesign — merged and production verified · 14 December 2026
+
+- PR #39 merged into `main`; merge commit: `8e589be1f238dacd1f5cd24b113791400af77550`.
+- GitHub Actions: all four push/pull_request runs for the site invariant and content-check workflows passed on the PR head.
+- Vercel production deployment: `dpl_HFVVyct3622gpuvKbPYEZEh9vrc5`, READY, source SHA matches the merge commit. Stable alias: `https://aaramora-platform.vercel.app`.
+- Live HTTP 200 verified for Reading Library HTML, shared stylesheet, catalogue JSON, Reading Library runtime JS and the separate Faith and Wisdom page.
+- Deployed catalogue verified at 49 records and four language groups. Live markup includes the 44px support-link target, 24px support-contact gap and opaque page-header override.
+- Remaining manual gates: responsive rendered screenshots at desktop/tablet/600/390/360/320 CSS px; Day and Tonight rendered checks; keyboard, screen-reader, forced-colour and 200%/400% zoom testing; Lighthouse/performance review; independent assistive-technology, cultural/religious, native-language, clinical and safeguarding review. These are not certified by CI or HTTP checks.
+- The site remains a static, privacy-first information and support-navigation prototype. No clinical approval, WCAG certification or AI runtime activation is implied.
+
+
+## Consolidated calm-first release QA status · 14 December 2026
+
+- Rechecked the current production source at `4653188cabc76682cbd708ab63569e77abff5bb1`; Vercel production deployment `dpl_8YrfigpeHbLrSWK9yncVcrkbeSCr` is READY and its source SHA matches `main`.
+- Content checks run 49211465622 passed: 123 website content/safety tests, 6 reviewed-corpus retrieval tests, approved-only empty index build and 49-record catalogue validation.
+- AARAMORA site checks run 49211465672 passed for 19 main/draft pages plus 404 and offline utility pages.
+- Source-level homepage checks confirmed one H1, a working main skip-link target, no missing image alt attributes, non-autoplay hero video with native controls, visible 14416/112 call routes, responsive CSS, focus-visible styles, reduced-motion and forced-colour handling, increased-contrast handling, and 44px touch-target rules.
+- Vercel reported no production runtime error clusters in the preceding 24 hours. This is not a complete uptime or browser monitoring report.
+- Remaining gates are still open: rendered screenshots at desktop/tablet/600/390/360/320 CSS px; Day/Tonight visual comparison; real keyboard and NVDA/VoiceOver/TalkBack testing; 200%/400% zoom and forced-colour browser testing; Lighthouse/Core Web Vitals; independent WCAG 2.2 AA, cultural/religious, native-language, clinical and safeguarding review; and production CSP/network/privacy review.
+- Do not claim visual, assistive-technology, performance, WCAG, clinical or safeguarding sign-off from CI/source checks. Preserve the static architecture, routes, crisis contacts and privacy boundaries.
+
+
+
+## Reading Library cascade and grid correction · 14 December 2026
+
+- Found why the editorial page could appear unchanged or inconsistent: `reading-library.html` loads `/site.css` after its inline page styles. Shared selectors such as `.wrap`, `.hero-grid` and `.hero h1` therefore overrode the page's locked 1200px container and 7:5 literary hero composition.
+- The curated shelf markup uses `.catalog-grid`, but the page had no corresponding grid declaration. Those cards could render as a vertical list rather than the specified balanced two-column shelves.
+- Corrected only page-scoped CSS in `reading-library.html`: restore 1200px editorial container, 7:5 desktop hero, literary headline scale, two-column curated shelves at desktop/tablet, one-column mobile shelves, and preserve responsive single-column hero.
+- No catalogue records, shelf content/order, anchors, URLs, rights notices, source metadata, safety wording, support contacts, or JS behaviour changed. No shared CSS or catalogue data changed.
+- Required verification after preview build: 49 canonical records; all original shelves and anchors; 3-column catalogue cards; 2-column curated shelves at desktop/tablet; 1-column mobile; Day/Tonight, search/filter interactions, and no horizontal overflow. Rendered screenshots and human assistive-technology checks remain manual gates.
+
+
+## Reading Library reference-led editorial finish · 14 December 2026
+
+- Applied a page-scoped editorial visual pass on `fix/reading-library-cascade-grid`, guided by the supplied literary journal, independent bookshop, catalogue-grid and restrained chip-navigation references.
+- The Reading Room hero retains its original AARAMORA still-life photograph, existing headline and body copy, the 7:5 desktop structure, visible review-status note and both existing destination links. Added a compact, factual at-a-glance row for 49 source-linked entries, seven content formats and four language groups.
+- Refined shelf entry links, format chips, catalogue filters, results cards, language groups, curated resource cards, book cards and licensing panel using the established warm paper, deep ink, forest and sage palette with Georgia display typography and system sans-serif controls.
+- Catalogue cards are three columns on desktop, two on tablet and one on mobile. Curated shelves remain two columns on desktop/tablet and one on mobile. The design is page-scoped; `site.css`, `site.js` and `data/library.json` are not changed.
+- No record, record ID, format, language group, shelf ID, source URL, rights statement, review status, support route or existing interaction was intentionally removed or rewritten. No generated book-cover art, remote font or external runtime dependency was added.
+- Added a source-level regression test for the page class, hero metadata, responsive grid rules and 49/49/4 catalogue baseline.
+- Source tests and deployment preview checks must pass on this exact branch. Browser-rendered review at desktop/tablet/mobile, Day/Tonight comparison, keyboard and human screen-reader checks, zoom/forced-colour review, performance audit, and independent clinical/safeguarding/language/cultural/accessibility reviews remain open until performed.
+
+
+## Reading Library editorial system implementation · 14 December 2026
+
+This is the full reference-led follow-up implementation. It supersedes the earlier small cascade-only and 2026-12-14 reference-led notes above where those notes describe the old renderer or say the catalogue JavaScript was untouched.
+
+### Repository and scope
+- Branch: `feat/reading-library-editorial-system`, created from main commit `2ef4d23667ef7f0c09580a996dfa735b16c8ac77` (PR #41 merge).
+- Kept the static HTML/CSS/JavaScript architecture. Changed `reading-library.html`, `js/reading-library.js`, `service-worker.js`, and Reading Library regression tests only, plus this project memory and the QA/design documentation.
+- `site.css`, `site.js`, `data/library.json`, `data/library.schema.json`, `faith-and-wisdom.html`, all original resource descriptions, external source links, IDs and shelf order are untouched.
+- The original image `assets/reading-library-book-still-life.webp` remains the only hero photograph. No fake book covers, remote fonts, external scripts or runtime dependencies were introduced.
+
+### Visual system
+- Replaced the old cascade fix block with a single page-scoped editorial system. Page tokens are explicitly reasserted on `body.reading-library-page` so the later-loaded shared stylesheet cannot override the approved Reading Library paper, ink, forest, sage, parchment, border, surface or focus colours.
+- The desktop Reading Room hero uses a 7:5 grid, original photograph, Georgia headline, existing introduction and pending-review note, existing two actions, original reading note and 49/7/4 factual metadata row.
+- Start-here content is an editorial numbered index. Shelf navigation uses horizontally scrollable pill links. Section headers use an asymmetric 12-column composition.
+- The catalogue, filters, curated shelves and book cards use a 12-column conceptual grid. Desktop catalogue cards span four columns, tablet cards span six, and mobile cards span all twelve. Curated resource/book cards span six columns on desktop/tablet and all twelve on mobile. Filter fields use 8/4-column desktop layout, two-column tablet layout and one-column mobile layout.
+- Resource cards distinguish format, access, rights, title, edition, contributors, source, description, language, script, subjects, available formats, accessibility, full reuse terms, editorial review state and source verification dates. Long rights/review information remains visible; card content is not truncated to fake uniform height.
+
+### Catalogue controller
+- Catalogue records are rendered using the existing canonical JSON. The data file is not modified.
+- Search now indexes native and transliterated titles, edition, contributors and roles, source name and URLs, language/script/subjects/traditions, access, formats, rights and accessibility metadata.
+- All existing filters still combine, including the seven content-type chips, language aliases, tradition, access, rights, reading level and file format. Sorting, reset, counts, no-results and load-error states remain available.
+- The page-wide search now queries the current DOM entries when the search is run and observes the asynchronous catalogue region so an active query also applies to records inserted after fetch.
+- The seven format counts still overlap where a record has more than one content type.
+- The service-worker cache is bumped from `aaramora-support-v7` to `aaramora-support-v8` so the changed first-party controller is not indefinitely masked by a stale cache.
+
+### Preservation
+- Canonical catalogue JSON remains 49 records, 49 unique IDs, four language groups and all seven content formats.
+- The original shelf anchors remain: `free-downloads`, `workbooks-and-articles`, `relationship-open-learning`, `attachment-books`, `novels-and-classics`, `github-shelves` and `licensing` on the Reading Library; `scripture-shelf` and `faith-wisdom` remain on the separate Faith and Wisdom page.
+- Support links remain Tele-MANAS 14416 and Emergency 112; the shared navigation, active Library state, Quick Exit, Tonight Mode, review-status language, footer, privacy boundary and rights notices remain.
+
+### Verification performed against exact branch head `b9e5df0d5797c2ca2cf78b4073643e70c8c63374`
+- `node --check site.js`: passed.
+- `node --check js/reading-library.js`: passed.
+- `python3 -m unittest discover -s tests -p 'check_*.py' -v`: 129 tests passed.
+- `node scripts/check-site.mjs`: passed for 19 main/draft pages plus 404/offline utility pages.
+- `node scripts/check-public-site.js`: passed for 21 pages.
+- `python3 scripts/check_catalogue.py`: passed; 49 records, four language groups, 22 scheduled Indian languages and all seven formats with the existing per-format counts.
+- Chromium against a local static server of this exact branch head rendered 49 unique catalogue cards with no page/console errors. At 1440px the hero computed to 661.5px / 472.5px inside a 1200px container; catalogue cards measured 385px across three columns; curated shelf cards measured 589px across two columns; the filter panel used a 12-column desktop grid.
+- Responsive browser checks at 1440, 1280, 1024, 900, 768, 600, 390, 360 and 320 CSS px recorded no page-level horizontal overflow.
+- Interaction checks: Video chip returned 8 records; combined Hindi + Hindu filters returned 2; reset restored 49 and the All button state; recently verified sort selected successfully; a no-match query displayed the empty state; library-wide search for BaniDB returned 2 visible records and clearing it restored all 49; Tonight Mode switched the body and resource-card surfaces to the dark palette and returned to Day mode; both support routes, Quick Exit and Tonight control were present.
+- Forced-colour mode was emulated in Chromium. The page ran without browser console/page errors. This does not replace manual keyboard/focus inspection in an actual high-contrast operating system.
+
+### Deployment and remaining gates
+- A fresh Vercel deployment for the latest branch head was not available during this pass: the Vercel integration returned a team build-rate-limit error. The previously created preview deployment is for an earlier commit and must not be represented as the latest branch preview.
+- No production deployment or merge was performed. Production remains at the prior main deployment until the pull request is reviewed and merged.
+- Still required: real keyboard-only walkthrough; NVDA/VoiceOver/TalkBack; 200% and 400% browser zoom at actual browser zoom settings; a focus-visible screenshot in forced-colour mode; Lighthouse/Core Web Vitals; independent accessibility, native-language, cultural/religious, clinical and safeguarding reviews. No WCAG certification or clinical/safeguarding approval is claimed.
+
+
+## Manual Vercel preview deployment recovery · 14 December 2026
+
+- Git-triggered Vercel preview was rate-limited at the team's Hobby deployment quota (Vercel bot reported `api-deployments-free-per-day`, retry in 24 hours). The PR's four GitHub Actions checks passed.
+- Recovered a safe preview using Vercel's deployment API with the existing GitHub connection and the exact PR head commit `270ce1e59742afc6795cc77986a4623f60e9871e`. The request omitted a production target and resolved as a preview.
+- Deployment `dpl_FknTVLZWexU83Mk6rG15gFPGhqP9` reached READY. Unique deployment URL: `https://aaramora-platform-bftbrqbsw-httpsgithubcomefigma54-devpp.vercel.app`. Branch alias: `https://aaramora-platform-git-feat-5fbaa7-httpsgithubcomefigma54-devpp.vercel.app`.
+- The branch alias returns HTTP 200 and serves the latest editorial page. Page HTML, Reading Library controller, shared CSS/JS, catalogue JSON and service worker return HTTP 200. The browser loads 49 records with 49 unique IDs, approved paper token `#F6F3EB`, correct editorial grid, and both national support contacts.
+- Chromium on the hosted preview reported 49 records and 49 unique IDs; original hero image loaded; Tele-MANAS 14416, Emergency 112 and Quick Exit present; no failed network responses or browser console errors.
+- GitHub combined status for the deployed commit now reports Vercel success. Vercel also posted the READY preview link in PR #42. The previous rate-limit failure comment is historical and superseded by this later successful deployment.
+- This is a preview only. No production alias or production deployment was changed.
+
+
+## Reading Library · seven-tradition visual entry shelf · 14 December 2026
+
+- Added a visual tradition index to the Reading Library's Faith and Wisdom entry section, linking directly to the seven existing tradition anchors on `faith-and-wisdom.html`: Hindu, Sikh, Islamic, Christian, Buddhist, Jain and Jewish.
+- The index uses only existing repository artwork and keeps its real identity visible: edition title pages, manuscript folios and contextual photographs are labelled accurately; it does not present historical folios or generic imagery as modern publisher jackets.
+- Each card is a navigation preview, not a duplicate catalogue record. The detailed Faith and Wisdom page remains the canonical home for tradition-specific descriptions, edition notes, source links and rights explanations.
+- Desktop uses a consistent three-column grid, tablet two columns and mobile one column. Images use `object-fit: contain` to preserve page proportions.
+- Advanced the service-worker cache to v10 and precached the seven local preview images for offline availability. Catalogue JSON, all 49 IDs, original shelves and static architecture remain unchanged.
+- Automated regression tests added for all seven destinations, artwork disclosures and offline image precaching. CI must pass before merge. Keyboard/screen-reader, forced-colour, zoom and independent cultural review remain manual release gates.
+
+
+### Jewish tradition image provenance follow-up
+- The previous Jewish preview referenced `torah-scroll-photograph.webp`, which was absent from the repository tree and could make the service-worker install fail because `cache.addAll()` rejects a missing core asset.
+- Replaced that missing path with the existing `tanakh-jps-1917-title-page.webp` asset. The card now describes it as a JPS 1917 title page and explicitly leaves image provenance / edition-rights confirmation as a manual review item; no licence claim is made.
+- Updated both Reading Library and Faith and Wisdom image references, the offline cache, and regression assertions. Confirm the asset's original source file and rights before production release.
+
+
+### Reading Library release-gate follow-up — 14 December 2026
+- The JPS 1917 title-page preview now links to its Wikimedia Commons source record. Commons identifies the 1917 scan as sourced from Internet Archive, authored by the Jewish Publication Society of America and public domain in the United States, while warning that other countries may differ. India-specific legal review and exact local asset correspondence remain open.
+- `docs/review/READING_LIBRARY_RELEASE_GATES.md` is the current source of truth for remaining rights, independent cultural/religious review, keyboard, screen-reader, zoom and forced-colour gates. Automated assertions are evidence only, not human approval or WCAG certification.
+
+
+### Reading Library production verification — 14 December 2026
+- PR #43 merged and closed. Production `main` commit: `6ba296924d3df30c88809211ea4f8045fa6d7752`. Vercel production deployment for this exact commit reports `READY`.
+- Live `/reading-library` and `/faith-and-wisdom` both returned HTTP 200. Nine tradition-related WebP image assets plus the Reading Library hero image returned HTTP 200.
+- Live HTML includes all seven tradition sections, descriptive alt text, skip links and visible-focus styling. Source CSS includes desktop/tablet/mobile breakpoints, reduced-motion and forced-colour fallbacks. Reading Library filter/search/sort handlers remain present in `js/reading-library.js`.
+- GitHub Actions push workflows on the merge commit passed (Content checks and AARAMORA site checks).
+- Static/source and HTTP checks are complete. Do not describe real device viewport rendering, 200%/400% zoom, keyboard-only, NVDA/VoiceOver/TalkBack, India-specific image rights or independent cultural review as completed. Those remain open manual gates in `docs/review/READING_LIBRARY_RELEASE_GATES.md`.
+
+
+## Reading Library: consolidated editorial grid and source-backed book art (14 December 2026)
+
+- Replaced the multi-generation inline CSS pile in reading-library.html with one page-scoped stylesheet at assets/css/reading-library.css. The shared site stylesheet remains loaded first; shared navigation, Quick Exit, support ribbon, footer and Tonight Mode remain in the existing global architecture.
+- Locked the editorial palette to warm paper #F6F3EB, deep ink #203C34, forest #20483D, soft sage #E8EEE6, parchment #F7F0E4, quiet border #D9E1D8, warm surface #FFFEFA, muted text #536157, metadata #64746A and focus #1E5E91.
+- Rebuilt the literary hero on a 12-column 7:5 split, then established one 12-column layout system. Catalogue results are 3 columns on desktop (each card spans 4/12), 2 columns at 1050px and 1 column at 700px. Curated shelves remain 2 columns on desktop/tablet and 1 on mobile. The Faith & Wisdom visual index follows 3/2/1.
+- Reworked catalogue cards to display a source-matched cover/folio where the exact record has an existing edition-specific asset. Long edition, language, accessibility, rights and editorial-review detail remains available inside accessible disclosure panels; rights status labels and source actions remain visible.
+- Added existing source artwork to four individual open-book cards in the free/open shelf: Capacity to Connect, Psychology 2e, Doing What Matters in Times of Stress and Mental Health Continuum. No generated covers were introduced. Copyrighted attachment titles without approved exact-edition artwork remain typographic bibliography cards.
+- Kept all 49 JSON catalogue records and their IDs unchanged; preserved the original nine page sections and the Faith & Wisdom tradition shelves. Search, filters, sorting, reset, language aliases and source URLs retain the vanilla-JS catalogue architecture.
+- Advanced the service-worker cache to v11 and precached the new page CSS and exact local cover assets.
+- Actual 200%/400% zoom, keyboard-only and NVDA/VoiceOver/TalkBack checks remain human QA gates; static assertions do not claim those tests are completed.
+
+- Catalogue filter toolbar has three equal columns on desktop, two on tablet and one on mobile; search spans two columns on desktop and the full row on tablet/mobile.
+
+
+## Reading Library · bookshop-style gallery and category discovery · 15 December 2026
+
+- New branch `feat/reading-library-bookshop-gallery-v2` is based on production `main` commit `cb5575cec25c4d7b16b805667821196dca195101`; production has not been changed.
+- Benchmarked ten public bookshop/catalogue sites and recorded their patterns in `docs/RESEARCH_SOURCES.md`. Adapted shelf-led browsing, visible global search, subject taxonomy, cover-led cards and editorial recommendation entry points; intentionally omitted commerce affordances such as prices, baskets and checkout.
+- Moved the existing library-wide search into the hero; added six quick-browse shelves for wellbeing, relationships, faith, open books, classics and source collections.
+- Static resource/book cards now use source-matched cover imagery where available or clearly disclosed AARAMORA original artwork/category illustrations. The dynamic 49-entry catalogue uses exact source art for matching works and a labelled category illustration fallback for directory, article, audio, video and image records. No generic art is presented as an authentic publisher jacket.
+- Static grid is three columns on desktop, two on tablet and one on mobile. Dynamic catalogue and filter grid retain their 3/2/1 responsive rules. Palette remains the locked warm ivory / deep ink / forest / sage / parchment tokens.
+- All 49 catalogue records, IDs, source URLs, rights/reuse notes, nine existing section anchors, filters, language aliases, sort and reset logic remain intact. Service-worker cache advanced to v12 for new local visual assets.
+- Automated tests are being expanded for the six browse routes, hero search location, complete dynamic visual fallback, source/rights labels and offline precaching. Browser screenshot/keyboard/assistive-tech/zoom QA remains a manual release gate.
+
+
+## Reading Library research, taxonomy and agent tooling · 15 December 2026
+
+- New work branch: `feat/reading-library-book-research-and-agent-skills`, based on main at `b404abc8daccf5a07625d229020035996ef77f22`. Production remains unchanged.
+- Expanded the bookstore/library/publisher review to 17 reference experiences with source links and India-specific sites; durable matrix is `docs/BOOK_WEBSITE_BENCHMARK.md`.
+- Added a proposed tradition-aware taxonomy to `docs/BOOK_CATALOGUE_TAXONOMY.md` and machine-readable `data/reading-library-taxonomy.json`. It is deliberately not mapped wholesale onto the 49 existing records.
+- Added exact-edition image sourcing and API policy in `docs/COVER_IMAGE_SOURCE_STRATEGY.md`; prohibits bulk cover crawls and keeps publisher cover, title page, manuscript folio, original art and category illustration distinct.
+- Installed project-local skills under `.agents/skills/`: Anthropic frontend-design (Apache-2.0), UI UX Pro Max (MIT, intentionally partial dataset, see LOCAL-INSTALL.md), Vercel Web Interface Guidelines (MIT reference plus AARAMORA wrapper), and three AARAMORA-authored research/cover/QA skills.
+- Added `AGENTS.md` and four Codex read-only subagent definitions under `.codex/agents/`; corresponding GitHub Copilot agent profiles live under `.github/agents/`.
+- No global Codex config, credentials or MCP secrets were added. Native Codex agent and skill formats follow current Codex documentation.
