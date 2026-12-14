@@ -60,6 +60,17 @@
   let loadedRecords = [];
   const allowedContentTypes = new Set(["","book","video","audiobook","audio","article","blog","image"]);
   const kindLabels = {book:"Book",video:"Video",audiobook:"Audiobook",audio:"Audio",article:"Article",blog:"Blog",image:"Image"};
+  // Only show artwork when the image belongs to the exact work/folio in this record.
+  // A platform or multi-tradition catalogue must never receive a generic cover.
+  const coverArtByRecord = {
+    "pa-guru-granth-sahib-folio-1": {
+      src:"/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp",
+      alt:"Opening folio from the exact Guru Granth Sahib Ji PDF linked by this record.",
+      label:"Selected source folio · not a jacket cover",
+      credit:"Wikimedia Commons · source file page",
+      creditUrl:"https://commons.wikimedia.org/wiki/File:Guru_Granth_Sahib_Ji.pdf"
+    }
+  };
   const kindButtons = Array.from(document.querySelectorAll("#catalogue-kind-filter [data-content-type]"));
 
   const normalise = value => String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
@@ -217,6 +228,10 @@
       '<p><strong>Reuse:</strong> '+esc(rights.reuse || "Check the original source before reuse.")+'</p>' +
       (rights.notes ? '<p>'+esc(rights.notes)+'</p>' : "") +
       '</div>';
+    const cover = coverArtByRecord[record.id];
+    const coverMarkup = cover
+      ? '<figure class="record-cover"><img src="'+esc(cover.src)+'" alt="'+esc(cover.alt)+'" loading="lazy" decoding="async" width="300" height="420"><figcaption><span>'+esc(cover.label)+'</span><a href="'+esc(cover.creditUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(cover.credit)+'</a></figcaption></figure>'
+      : "";
     const reviewMarkup =
       '<div class="record-review-panel"><p class="record-panel-eyebrow">Editorial review</p>' +
       '<p>'+esc(editorial.note || "Native-language and cultural review remains pending.")+'</p>' +
@@ -228,6 +243,7 @@
 
     return '<article class="catalogue-record" data-record-id="'+esc(record.id)+'" aria-labelledby="'+titleId+'">' +
       '<p class="record-index" aria-hidden="true">AARAMORA / READING INDEX</p>' +
+      coverMarkup +
       '<div class="record-kinds" aria-label="Content formats">'+kindMarkup+'</div>' +
       '<div class="record-tags"><span class="record-access-label">'+esc(access.label || "Access details at source")+'</span><span class="record-rights-status">'+esc(String(rights.status || "rights to check").replace(/-/g," "))+'</span></div>' +
       titleMarkup +
