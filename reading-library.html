@@ -193,6 +193,27 @@ header{background:var(--paper)!important}
  .record-tag,.kind-chip{border:1px solid CanvasText;color:CanvasText;background:Canvas}
  :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
 }
+
+/* Reading Library cascade correction.
+   This page loads the shared stylesheet after its page-specific styles.
+   Higher-specificity page selectors keep the locked editorial layout intact. */
+body .wrap{width:min(1200px,calc(100% - 48px))}
+body .hero{padding:58px 0 52px}
+body .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,58px)}
+body .hero h1{font:500 clamp(3rem,5.5vw,5rem)/.99 Georgia,serif;letter-spacing:-.045em}
+body .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+body .catalog-grid>.catalog-card{height:100%}
+@media(max-width:900px){
+  body .hero-grid{grid-template-columns:1fr;gap:28px}
+  body .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  body .wrap{width:calc(100% - 32px)}
+  body .hero{padding:38px 0 34px}
+  body .hero h1{font-size:clamp(2.7rem,11vw,4.1rem)}
+  body .catalog-grid{grid-template-columns:1fr}
+}
+
 </style><link rel="stylesheet" href="/site.css"><meta property="og:type" content="website"><meta property="og:title" content="Reading Library | AARAMORA"><meta property="og:description" content="Aaramora reading library: open psychology resources, attachment books, sacred texts, public-domain classics and lawful borrowing links."><meta property="og:url" content="https://aaramora-platform.vercel.app/reading-library"><meta property="og:image" content="https://aaramora-platform.vercel.app/assets/reading-library-book-still-life.webp"><meta property="og:image:alt" content="An open antique book and a pressed flower on a quiet reading table"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aaramora-platform.vercel.app/reading-library"></head>
 <body>
 
