@@ -311,3 +311,11 @@ Imagery: only source-matched local covers, title pages and manuscript folios are
 - `docs/COVER_IMAGE_SOURCE_STRATEGY.md` defines exact-edition artwork matching and API/rights rules.
 - The original warm-paper/ink/forest/sage/parchment/border tokens remain locked. Benchmark research must not import retailer brand identities or checkout affordances.
 - Repo-local Codex skills live in `.agents/skills/`; Codex project agents live in `.codex/agents/`; Copilot profiles live separately in `.github/agents/`.
+
+
+## UI/UX Pro Max design audit and metadata contrast · 15 December 2026
+
+- The installed dataset supports the current direction: Editorial Grid / Magazine for publishing/long-form content plus Minimalism & Swiss Style for search/filter usability. AARAMORA uses the editorial structure with restrained, functional controls, not an off-the-shelf preset.
+- No palette swatches were replaced. The small metadata token was adjusted from #64746A to the existing muted colour #536157 after contrast calculation found the former fell below 4.5:1 on paper/sage/parchment. This token-level use change keeps the chosen identity intact while meeting the small-text contrast target on the four light surfaces.
+- Typography rows suggest Cormorant Garamond + Libre Baskerville, Newsreader + Roboto and Crimson Pro + Atkinson Hyperlegible as future test candidates only. Current Georgia/Times fallback remains until font licensing and visual tests are done.
+- Design QA must continue to check text reflow, focus visibility under sticky UI, image lazy loading, reduced motion and filter-chip wrapping.
