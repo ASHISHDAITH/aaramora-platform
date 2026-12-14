@@ -76,7 +76,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_support_contact_targets_have_separation_for_wcag_target_size(self):
         self.assertIn('class="support-links"', HTML)
-        self.assertIn(".support-links", SITE_CSS)
+        self.assertIn(".support-ribbon-inner", SITE_CSS)
         self.assertIn("min-height:44px", CSS)
 
     def test_support_contacts_keep_44px_minimum_height(self):
