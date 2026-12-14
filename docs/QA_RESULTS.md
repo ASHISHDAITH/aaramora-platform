@@ -324,3 +324,15 @@ This is an additive quality release. No original page, relationship concept, rea
 - Original still-life hero asset, main navigation, support ribbon, Quick Exit, catalogue filters, original static shelves, source URLs, rights and review notes are retained.
 - CI, catalogue validator, responsive browser screenshots and day/night browser checks remain to be run against this exact branch. Human assistive-technology, cultural, language, clinical and safeguarding reviews remain outstanding.
 - No production deployment or merge is included.
+
+
+## Reading Library editorial redesign — merge and production verification · 14 December 2026
+
+- PR #39, `AARAMORA Reading Library: editorial literary redesign`, was merged into `main` at merge commit `8e589be1f238dacd1f5cd24b113791400af77550`.
+- All four GitHub Actions runs associated with the tested head completed successfully: push and pull_request runs for both `AARAMORA site checks` and `Content checks`. The site invariant job and the website content/safety, JavaScript syntax, retrieval-only and catalogue-validation steps all passed.
+- Vercel production deployment `dpl_HFVVyct3622gpuvKbPYEZEh9vrc5` is READY and its source SHA matches the merge commit. The stable alias `https://aaramora-platform.vercel.app` is assigned to that deployment.
+- Live HTTP smoke checks returned 200 for `reading-library.html`, `site.css`, `data/library.json`, `js/reading-library.js` and `faith-and-wisdom.html`.
+- The deployed catalogue JSON contains 49 records and four language groups. The deployed Reading Library HTML contains the editorial page title, literary hero, catalogue search, original still-life hero asset reference and runtime script reference.
+- Live markup checks confirm the opaque page header override, 24px support-contact spacing and 44px minimum support-link target height are present in the deployed page.
+- This was an HTTP/source smoke check, not a rendered-browser visual audit. Desktop/tablet/mobile screenshots, Day/Tonight rendered comparison, keyboard-only and human screen-reader testing, forced-colour, 200%/400% zoom, Lighthouse/performance review and independent accessibility/cultural/language/clinical/safeguarding review remain open. No WCAG certification or specialist sign-off is claimed.
+- No further content or catalogue changes were made during verification. The static, privacy-first architecture and existing data/runtime files remain as described in the PR.
