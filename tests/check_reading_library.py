@@ -85,6 +85,44 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn('src="/js/reading-library.js"', HTML)
         self.assertIn('href="/faith-and-wisdom"', HTML)
 
+    def test_editorial_layout_uses_a_responsive_twelve_column_grid(self):
+        self.assertIn("grid-template-columns:repeat(12,minmax(0,1fr))", HTML)
+        self.assertIn("body.reading-library-page .catalogue-record {grid-column:span 4}", HTML)
+        self.assertIn("body.reading-library-page .catalogue-record {grid-column:span 6}", HTML)
+        self.assertIn("body.reading-library-page .catalog-grid>.catalog-card", HTML)
+        self.assertIn("body.reading-library-page .start-here ul", HTML)
+        self.assertIn("body.reading-library-page .hero-grid", HTML)
+        self.assertIn("body.reading-library-page .shelf-nav", HTML)
+
+    def test_catalogue_cards_retain_full_source_and_rights_context(self):
+        for marker in (
+            "record.contributors", "record.provenance?.sourceName",
+            "record.access?.formats", "record.rights?.jurisdiction",
+            "record.accessibility?.screenReaderNotes", "record.verification",
+            "record.editorialReview", "record.languages", "record.scripts",
+            "record.subjects", "record-rights-panel", "record-review-panel",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, LIBRARY_JS)
+
+    def test_catalogue_search_indexes_source_and_contributor_metadata(self):
+        for marker in ("contributorSearch", "record.provenance?.sourceName", "record.provenance?.sourceUrl"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, LIBRARY_JS)
+        self.assertIn("new MutationObserver", LIBRARY_JS)
+        self.assertIn("article.catalogue-record", LIBRARY_JS)
+
+    def test_catalogue_has_accessible_empty_and_loading_states(self):
+        self.assertIn('aria-busy="true"', HTML)
+        self.assertIn('role="status" aria-live="polite"', HTML)
+        self.assertIn("catalogue-empty", LIBRARY_JS)
+        self.assertIn('setAttribute("aria-busy","false")', LIBRARY_JS)
+
+    def test_service_worker_cache_version_changes_with_catalogue_controller(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('const CACHE_NAME="aaramora-support-v8"', worker)
+        self.assertIn('"/js/reading-library.js"', worker)
+
     def test_internal_fragment_links_resolve(self):
         ids = set(re.findall(r'\bid="([^"]+)"', HTML))
         fragments = re.findall(r'href="#([^"]+)"', HTML)
