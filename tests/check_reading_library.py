@@ -148,7 +148,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             "quran-manuscript-folio.webp",
             "buddhist-manuscript-folio.webp",
             "kalpa-sutra-jain-page.webp",
-            "torah-scroll-photograph.webp",
+            "tanakh-jps-1917-title-page.webp",
             "world-english-bible-title-page.webp",
         ):
             with self.subTest(asset=asset):
@@ -195,7 +195,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             "christian": "world-english-bible-title-page.webp",
             "buddhist": "buddhist-manuscript-folio.webp",
             "jain": "kalpa-sutra-jain-page.webp",
-            "jewish": "torah-scroll-photograph.webp",
+            "jewish": "tanakh-jps-1917-title-page.webp",
         }
         for tradition, image in expected.items():
             with self.subTest(tradition=tradition):
@@ -208,7 +208,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             "not a printed jacket",
             "not a modern edition cover",
             "not the Dhammapada edition",
-            "not a specific edition",
+            "image provenance and edition rights need final review",
             "source title page, manuscript folio or contextual image",
         ):
             with self.subTest(disclosure=disclosure):
@@ -223,7 +223,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             "world-english-bible-title-page.webp",
             "buddhist-manuscript-folio.webp",
             "kalpa-sutra-jain-page.webp",
-            "torah-scroll-photograph.webp",
+            "tanakh-jps-1917-title-page.webp",
         ):
             with self.subTest(image=image):
                 self.assertIn(image, worker)
