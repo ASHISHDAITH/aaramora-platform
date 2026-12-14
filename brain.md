@@ -525,3 +525,14 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - Visual comparison is still required at desktop, tablet, 600/390/360/320 CSS px, plus Day and Tonight modes.
 - Human keyboard, screen-reader, forced-colour, zoom, native-language, cultural/religious, clinical and safeguarding reviews remain separate gates. No WCAG certification or clinical approval is implied.
 - No production deployment is included in this branch.
+
+
+## Reading Library editorial redesign — merged and production verified · 14 December 2026
+
+- PR #39 merged into `main`; merge commit: `8e589be1f238dacd1f5cd24b113791400af77550`.
+- GitHub Actions: all four push/pull_request runs for the site invariant and content-check workflows passed on the PR head.
+- Vercel production deployment: `dpl_HFVVyct3622gpuvKbPYEZEh9vrc5`, READY, source SHA matches the merge commit. Stable alias: `https://aaramora-platform.vercel.app`.
+- Live HTTP 200 verified for Reading Library HTML, shared stylesheet, catalogue JSON, Reading Library runtime JS and the separate Faith and Wisdom page.
+- Deployed catalogue verified at 49 records and four language groups. Live markup includes the 44px support-link target, 24px support-contact gap and opaque page-header override.
+- Remaining manual gates: responsive rendered screenshots at desktop/tablet/600/390/360/320 CSS px; Day and Tonight rendered checks; keyboard, screen-reader, forced-colour and 200%/400% zoom testing; Lighthouse/performance review; independent assistive-technology, cultural/religious, native-language, clinical and safeguarding review. These are not certified by CI or HTTP checks.
+- The site remains a static, privacy-first information and support-navigation prototype. No clinical approval, WCAG certification or AI runtime activation is implied.
