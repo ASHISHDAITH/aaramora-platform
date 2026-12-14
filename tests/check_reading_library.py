@@ -124,7 +124,7 @@ class ReadingLibraryChecks(unittest.TestCase):
         expected = (
             "--paper:#F6F3EB", "--ink:#203C34", "--forest:#20483D",
             "--sage:#E8EEE6", "--parchment:#F7F0E4", "--line:#D9E1D8",
-            "--surface:#FFFEFA", "--muted:#536157", "--muted-meta:#64746A",
+            "--surface:#FFFEFA", "--muted:#536157", "--muted-meta:#536157",
             "--focus:#1E5E91",
         )
         for token in expected:
