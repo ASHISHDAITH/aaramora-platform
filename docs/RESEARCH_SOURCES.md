@@ -288,3 +288,11 @@ See [READING_LIBRARY_EXPANSION.md](READING_LIBRARY_EXPANSION.md) for the complet
 - Ministry of Women and Child Development, Women Helpline 181: https://www.wcd.gov.in/women/help
   - Official WCD page describes a 24-hour toll-free service and currently states that it is operational in all States/UTs except West Bengal. Coverage and referral arrangements must not be represented as universal.
 - The source register `data/service-links.json` records the official source, displayed number, last editorial verification, next review date, caveat and editorial owner. The scheduled link checker only tests URL reachability; it does not verify staffing, service delivery or caller eligibility.
+
+
+## Jewish edition image source and territorial rights review (14 December 2026)
+
+- Wikimedia Commons, [File:JPS-1917-title.png](https://commons.wikimedia.org/wiki/File:JPS-1917-title.png): describes the scan as a page from *The Holy Scriptures According to the Masoretic Text*, commonly called the JPS 1917; date 1917; source Internet Archive; author Jewish Publication Society of America. The file page marks it public domain in the United States because it was first published before 1923.
+- Wikimedia Commons explicitly cautions that the image might not be public domain outside the United States. AARAMORA serves users in India; this source record is not a substitute for an India-specific legal determination. Keep the local preview asset's production redistribution status pending until its pixel/source correspondence and territorial rights are reviewed.
+- The JPS image is a historical title-page scan, not a modern cover. Link the image to its Commons file record and preserve source, author, date and jurisdiction information. Do not imply that Sefaria's text licences apply to this separate image.
+- Sefaria's individual text-version rights remain separate: check the About This Text panel for each translation and language edition before reuse.

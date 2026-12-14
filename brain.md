@@ -643,3 +643,8 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - The previous Jewish preview referenced `torah-scroll-photograph.webp`, which was absent from the repository tree and could make the service-worker install fail because `cache.addAll()` rejects a missing core asset.
 - Replaced that missing path with the existing `tanakh-jps-1917-title-page.webp` asset. The card now describes it as a JPS 1917 title page and explicitly leaves image provenance / edition-rights confirmation as a manual review item; no licence claim is made.
 - Updated both Reading Library and Faith and Wisdom image references, the offline cache, and regression assertions. Confirm the asset's original source file and rights before production release.
+
+
+### Reading Library release-gate follow-up — 14 December 2026
+- The JPS 1917 title-page preview now links to its Wikimedia Commons source record. Commons identifies the 1917 scan as sourced from Internet Archive, authored by the Jewish Publication Society of America and public domain in the United States, while warning that other countries may differ. India-specific legal review and exact local asset correspondence remain open.
+- `docs/review/READING_LIBRARY_RELEASE_GATES.md` is the current source of truth for remaining rights, independent cultural/religious review, keyboard, screen-reader, zoom and forced-colour gates. Automated assertions are evidence only, not human approval or WCAG certification.
