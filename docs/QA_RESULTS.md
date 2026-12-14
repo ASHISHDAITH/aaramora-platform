@@ -523,3 +523,21 @@ Production was not changed. Do not merge or claim a production release from this
 - Dynamic 49-record catalogue now renders a cover/image stage for every record: specific title page/folio/original art when matched, otherwise a resource-type illustration. It preserves record IDs, source URLs, access rights, languages, scripts, editorial-review disclosures and verification information.
 - Static shelves use 3 columns desktop / 2 tablet / 1 mobile. Palette remains unchanged. Service worker advanced from v11 to v12 and precaches all new SVG artwork.
 - Automated tests cover new browse links, source-aware image mapping, art labels, grid rules and offline assets. Actual device rendering, screen-reader and zoom QA remain manual checks.
+
+
+## Research and agent installation checks · 15 December 2026
+
+- Added a source-backed book website comparison and India-specific catalogues under `docs/BOOK_WEBSITE_BENCHMARK.md`.
+- Added a proposed tradition-specific taxonomy (documentation + JSON schema) without changing the 49 live catalogue records.
+- Added cover/image rights and exact-edition verification guidance, including Open Library no-crawl and lending/download distinctions.
+- Added 6 repo-local skill folders, 4 native Codex custom subagents, 4 GitHub Copilot custom-agent profiles and root `AGENTS.md`.
+- UI UX Pro Max is a pinned partial installation; omitted datasets are documented. No model/provider or machine-global Codex settings changed.
+- Automated test run for these new docs/agent configurations is still pending on this branch; do not claim the new branch's CI has passed until exact-commit workflows complete.
+
+
+## UI/UX Pro Max research and contrast check · 15 December 2026
+
+- Added an audit of the pinned UI/UX Pro Max data for editorial/bookshop interface patterns.
+- Calculated contrast for the small metadata colour against the light page surfaces; moved `--muted-meta` to the existing `#536157` token and added a regression test. Main palette swatches remain unchanged.
+- Added a regression test for all Codex skill folders, pinned licences, UI UX Pro Max dataset paths, four read-only Codex TOML subagents, Copilot agent profiles and taxonomy/49-record preservation.
+- The exact feature-branch CI result is still pending at documentation time. Automated source tests do not replace manual browser, zoom and assistive-technology review.

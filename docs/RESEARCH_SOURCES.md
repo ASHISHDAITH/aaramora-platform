@@ -318,3 +318,23 @@ This is a pattern review of ten public bookshop/catalogue websites, not a claim 
 - Static books and source cards use a three-column desktop / two-column tablet / one-column mobile gallery. Existing curated free books and tradition cards keep their source-true images.
 - The 49-entry catalogue keeps its filters and rights/access detail, but now each entry gets a source-appropriate visual. Exact edition covers/title pages and manuscript folios remain identified as such; original AARAMORA artwork and category illustrations are explicitly labelled as not publisher covers.
 - AARAMORA has no shopping basket or price badges. Cards lead to the original provider and make reading, borrowing and downloading status explicit.
+
+
+## Book website benchmark and design research · 15 December 2026
+
+New durable research documents:
+- `docs/BOOK_WEBSITE_BENCHMARK.md`: 17 reference experiences across international retail/publisher/library sites and India/Indic catalogues (including Bookshop.org, Barnes & Noble, ThriftBooks, Daunt, Fitzcarraldo, Strand, Open Library, Google Books, Internet Archive, Gita Press, Ramakrishna Math Pune, Ramakrishna Mission, Crossword, BooksWagon, IndCat and WorldCat).
+- `docs/BOOK_CATALOGUE_TAXONOMY.md` and `data/reading-library-taxonomy.json`: proposed separate facets for tradition, text family, subject, content form, language, script, edition, access and rights. This taxonomy has not been applied wholesale to the 49 current records.
+- `docs/COVER_IMAGE_SOURCE_STRATEGY.md`: exact-edition and image-type policy plus official Open Library / Google Books / Internet Archive source requirements.
+- Key design conclusion: AARAMORA remains a library discovery catalogue, not a checkout retailer. Keep search, layered shelves, edition identity, exact source and truthful access method. No copied competitor assets or generic spiritual category collapse.
+- Open Library explicitly prohibits crawling its Covers API; use known identifiers and comply with its rate-limit and User-Agent guidance. Google Books volume metadata can be used as a candidate lookup, but exact edition/language/author/identifiers must be verified before displaying a cover. Internet Archive loans must not be represented as unrestricted downloads.
+
+
+## Additional design-system and Codex research · 15 December 2026
+
+- UI/UX Pro Max upstream data and scripts are pinned under `.agents/skills/ui-ux-pro-max`; local scope and omissions are documented in `docs/AGENT_SKILLS.md`.
+- UI/UX Pro Max benchmark rows used: Minimalism & Swiss Style, Editorial Grid / Magazine, Magazine/Blog, Bookmark & Read-Later, Book & Reading Tracker, editorial and academic font-pairing rows, and UX guidance for contrast, lazy loading, focus visibility, text reflow and chip wrapping.
+- Open Library official developer guidance: API is not a bulk backend, use low-volume requests with an identifying User-Agent and cache; covers API says not to crawl. https://openlibrary.org/developers/api and https://openlibrary.org/dev/docs/api/covers
+- Google Books official API: field-qualified volume search and metadata including imageLinks; exact edition and language need verification. https://developers.google.com/books/docs/v1/using and https://developers.google.com/books/docs/v1/reference/volumes
+- Internet Archive/Open Library: loan availability and read/download modes vary by exact item and loan. https://openlibrary.org/help/faq/borrow and https://archivesupport.zendesk.com/hc/en-us/articles/360016554912-Borrowing-From-The-Lending-Library
+- Current Codex setup documentation: root `AGENTS.md`, project skills in `.agents/skills`, and project subagents in `.codex/agents/*.toml`, with the required `name`, `description` and `developer_instructions` fields. https://learn.chatgpt.com/docs/customization/overview and https://learn.chatgpt.com/docs/agent-configuration/subagents

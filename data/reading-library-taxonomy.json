@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed_not_mapped_to_existing_records",
+  "updatedAt": "2026-12-15",
+  "principles": [
+    "Keep tradition, text family, subject, content form, language, script, edition, access and rights as separate fields.",
+    "A work, translation, edition, manuscript folio, portal and library holding are different catalogue entities.",
+    "Do not infer a canon, school, denomination, publisher or licence unless the source record supports it.",
+    "A readable page does not imply download or redistribution permission.",
+    "A publisher cover, title page, manuscript folio, AARAMORA artwork and category illustration must be labelled distinctly."
+  ],
+  "generalShelves": [
+    {
+      "id": "literature-humanities",
+      "label": "Literature & Humanities",
+      "subjects": [
+        "fiction",
+        "poetry",
+        "essays",
+        "classics",
+        "history",
+        "biography",
+        "philosophy",
+        "reference"
+      ]
+    },
+    {
+      "id": "religion-spiritual-traditions",
+      "label": "Religion & Spiritual Traditions",
+      "facets": [
+        "tradition",
+        "text-family",
+        "practice",
+        "commentary",
+        "language",
+        "script"
+      ]
+    },
+    {
+      "id": "mind-wellbeing",
+      "label": "Mind & Wellbeing",
+      "subjects": [
+        "psychology",
+        "self-help",
+        "relationships",
+        "stress-and-emotions",
+        "workbooks",
+        "research"
+      ]
+    },
+    {
+      "id": "learning-reference",
+      "label": "Learning & Reference",
+      "subjects": [
+        "open-textbooks",
+        "study-guides",
+        "encyclopedias",
+        "research",
+        "language-learning"
+      ]
+    },
+    {
+      "id": "archives-source-collections",
+      "label": "Archives & Source Collections",
+      "subjects": [
+        "manuscripts",
+        "digital-libraries",
+        "catalogues",
+        "audio",
+        "video",
+        "articles"
+      ]
+    }
+  ],
+  "traditions": [
+    {
+      "id": "hindu",
+      "label": "Hindu traditions",
+      "families": [
+        "Vedas and Vedic recensions",
+        "Upanishads",
+        "Bhagavad Gita and commentaries",
+        "Itihasa: Ramayana and Mahabharata",
+        "Puranas",
+        "Agamas and Tantras",
+        "Vedanta and philosophical schools",
+        "Yoga and Darshana",
+        "Bhakti and saint literature",
+        "Stotra, prayer and chant",
+        "Dharma, ethics and practice"
+      ]
+    },
+    {
+      "id": "buddhist",
+      "label": "Buddhist traditions",
+      "families": [
+        "Pali Canon: Sutta, Vinaya and Abhidhamma",
+        "Theravada texts and commentaries",
+        "Mahayana sutras",
+        "Vajrayana and Tibetan texts",
+        "Zen and Chan",
+        "Buddhist philosophy",
+        "Meditation and practice",
+        "Buddhist history and biographies"
+      ]
+    },
+    {
+      "id": "jain",
+      "label": "Jain traditions",
+      "families": [
+        "Agamas and canonical literature",
+        "Tattvartha and philosophical works",
+        "Prakrit and Sanskrit Jain literature",
+        "Commentaries and scholastic works",
+        "Stavan, prayer and devotional literature",
+        "Ethics, conduct and practice"
+      ]
+    },
+    {
+      "id": "sikh",
+      "label": "Sikh traditions",
+      "families": [
+        "Guru Granth Sahib Ji",
+        "Dasam Granth literature (edition/source specified)",
+        "Gurbani, Kirtan, Paath and recitation",
+        "Janamsakhi and Sikh history",
+        "Rehat and community practice",
+        "Sikh philosophy and commentary"
+      ]
+    },
+    {
+      "id": "islamic",
+      "label": "Islamic traditions",
+      "families": [
+        "Qur'an Arabic text and recitation",
+        "Translations of the meanings (translator/language specified)",
+        "Tafsir and Qur'anic studies",
+        "Hadith collections and commentary",
+        "Seerah and prophetic biography",
+        "Fiqh and legal scholarship",
+        "Aqidah and theology",
+        "Dua and Adhkar",
+        "Sufism and spiritual literature",
+        "Islamic history and intellectual traditions"
+      ]
+    },
+    {
+      "id": "christian",
+      "label": "Christian traditions",
+      "families": [
+        "Bible editions and translations",
+        "Deuterocanonical and Apocryphal literature (tradition specified)",
+        "Biblical commentary and study",
+        "Theology and doctrine",
+        "Liturgy, prayer and hymnody",
+        "Patristic and historical writings",
+        "Devotional and practice literature",
+        "Church history"
+      ]
+    },
+    {
+      "id": "jewish",
+      "label": "Jewish traditions",
+      "families": [
+        "Tanakh: Torah, Nevi'im and Ketuvim",
+        "Mishnah and Talmud",
+        "Midrash and rabbinic literature",
+        "Halakhah and legal writing",
+        "Siddur, liturgy and prayer",
+        "Commentary and interpretation",
+        "Jewish philosophy and history"
+      ]
+    },
+    {
+      "id": "zoroastrian",
+      "label": "Zoroastrian traditions",
+      "families": [
+        "Avesta and related texts",
+        "Prayer, ritual and practice",
+        "History and commentary"
+      ]
+    },
+    {
+      "id": "bahai",
+      "label": "Bahá'í",
+      "families": [
+        "Scripture and writings",
+        "Commentary, history and devotional literature"
+      ]
+    },
+    {
+      "id": "taoist-shinto",
+      "label": "Taoist and Shinto traditions",
+      "families": [
+        "Taoist classics and commentary",
+        "Shinto texts, chronicles and practice"
+      ]
+    },
+    {
+      "id": "indigenous-community",
+      "label": "Indigenous and community traditions",
+      "families": [
+        "Community-authored publications",
+        "Documented oral traditions and narratives"
+      ]
+    },
+    {
+      "id": "interfaith",
+      "label": "Interfaith and comparative religion",
+      "families": [
+        "Comparative religion",
+        "Interfaith dialogue",
+        "Academic religious studies"
+      ]
+    }
+  ],
+  "contentForms": [
+    "scripture-or-primary-text",
+    "translation",
+    "commentary",
+    "devotional",
+    "prayer-or-hymn",
+    "philosophy",
+    "practice-guide",
+    "history-or-biography",
+    "academic-study",
+    "literature",
+    "workbook",
+    "article-or-journal",
+    "audio-recitation",
+    "video-lecture",
+    "manuscript-image",
+    "catalogue-or-source-portal"
+  ],
+  "accessTypes": [
+    "read-online",
+    "borrow",
+    "download-at-source",
+    "discovery-only",
+    "physical-library-holding",
+    "purchase-from-publisher"
+  ],
+  "rightsStatuses": [
+    "public-domain-verified",
+    "open-licence-verified",
+    "source-restricted",
+    "item-specific",
+    "copyrighted",
+    "unknown"
+  ],
+  "coverKinds": [
+    "publisher-cover",
+    "edition-title-page",
+    "manuscript-folio",
+    "aaramora-original-art",
+    "category-illustration"
+  ],
+  "recommendedRecordFields": {
+    "identity": [
+      "recordId",
+      "workTitle",
+      "titleNative",
+      "titleLanguage",
+      "titleDirection",
+      "contributors",
+      "contributorRoles"
+    ],
+    "edition": [
+      "editionTitle",
+      "editionStatement",
+      "publisher",
+      "publicationPlace",
+      "publicationYear",
+      "format",
+      "identifiers.isbn",
+      "identifiers.olid",
+      "identifiers.oclc",
+      "identifiers.lccn",
+      "identifiers.repositoryId"
+    ],
+    "classification": [
+      "traditions",
+      "textFamilyIds",
+      "subjects",
+      "contentForms",
+      "languages",
+      "scripts",
+      "translationSourceLanguage",
+      "translator",
+      "schoolOrDenomination"
+    ],
+    "access": [
+      "accessType",
+      "accessUrl",
+      "availableFormats",
+      "borrowAvailability",
+      "physicalHolding"
+    ],
+    "rights": [
+      "rightsStatus",
+      "licence",
+      "jurisdiction",
+      "reuseStatement",
+      "policyUrl"
+    ],
+    "provenance": [
+      "sourceName",
+      "sourceRecordUrl",
+      "metadataCheckedAt",
+      "metadataCheckedBy"
+    ],
+    "cover": [
+      "coverKind",
+      "imageUrl",
+      "imageSourceUrl",
+      "imageSourceId",
+      "editionMatchBasis",
+      "imageLicence",
+      "altText",
+      "caption",
+      "checkedAt"
+    ]
+  },
+  "warnings": [
+    "Do not infer a school's or denomination's canon from a broad portal category.",
+    "The current Guru Granth Sahib selected folio record is a folio, not a publisher cover for a complete scripture.",
+    "Qur'an Arabic text, translations of meanings, tafsir and audio recitations are different catalogue forms.",
+    "A Bible record should identify translation and relevant canon/tradition when applicable.",
+    "Tanakh, Torah, Nevi'im, Ketuvim, Mishnah, Talmud and Midrash are different textual families.",
+    "Do not apply underlying source-text rights to modern translations or commentaries.",
+    "AARAMORA original art and category illustrations must never be displayed as authentic publisher covers."
+  ]
+}

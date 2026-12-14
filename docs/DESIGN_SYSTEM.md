@@ -302,3 +302,20 @@ Imagery: only source-matched local covers, title pages and manuscript folios are
 - Static cards (`.grid`, `.books`, `.catalog-grid`) use 3 columns desktop, 2 tablet and 1 mobile. Quick browse uses the same 3/2/1 rhythm. Dynamic result cards use a large image-first stage and preserve source, edition, access and rights detail.
 - Image policy: authentic source title pages, covers and folios are identified as the specific source image; AARAMORA original art must explicitly say it is not a publisher cover; category illustrations must say they represent a directory/resource type and are not book covers. No generated art may be presented as a specific commercial edition.
 - User journey: subject/shelf choice → search and relevant filters → image-led record → access method and licence/provenance. “Read”, “borrow” and “download” remain distinct from any purchase or redistribution permission.
+
+
+## Research and agent tooling · 15 December 2026
+
+- `docs/BOOK_WEBSITE_BENCHMARK.md` records 17 retailer/publisher/library/archive references, including India/Indic sources and the UX patterns adapted for AARAMORA.
+- `docs/BOOK_CATALOGUE_TAXONOMY.md` and `data/reading-library-taxonomy.json` define a proposed tradition/subject/content-form/language/script/edition/access/rights model. It is a proposal, not an auto-classification of the existing 49 records.
+- `docs/COVER_IMAGE_SOURCE_STRATEGY.md` defines exact-edition artwork matching and API/rights rules.
+- The original warm-paper/ink/forest/sage/parchment/border tokens remain locked. Benchmark research must not import retailer brand identities or checkout affordances.
+- Repo-local Codex skills live in `.agents/skills/`; Codex project agents live in `.codex/agents/`; Copilot profiles live separately in `.github/agents/`.
+
+
+## UI/UX Pro Max design audit and metadata contrast · 15 December 2026
+
+- The installed dataset supports the current direction: Editorial Grid / Magazine for publishing/long-form content plus Minimalism & Swiss Style for search/filter usability. AARAMORA uses the editorial structure with restrained, functional controls, not an off-the-shelf preset.
+- No palette swatches were replaced. The small metadata token was adjusted from #64746A to the existing muted colour #536157 after contrast calculation found the former fell below 4.5:1 on paper/sage/parchment. This token-level use change keeps the chosen identity intact while meeting the small-text contrast target on the four light surfaces.
+- Typography rows suggest Cormorant Garamond + Libre Baskerville, Newsreader + Roboto and Crimson Pro + Atkinson Hyperlegible as future test candidates only. Current Georgia/Times fallback remains until font licensing and visual tests are done.
+- Design QA must continue to check text reflow, focus visibility under sticky UI, image lazy loading, reduced motion and filter-chip wrapping.
