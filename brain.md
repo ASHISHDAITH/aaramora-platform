@@ -547,3 +547,13 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - Vercel reported no production runtime error clusters in the preceding 24 hours. This is not a complete uptime or browser monitoring report.
 - Remaining gates are still open: rendered screenshots at desktop/tablet/600/390/360/320 CSS px; Day/Tonight visual comparison; real keyboard and NVDA/VoiceOver/TalkBack testing; 200%/400% zoom and forced-colour browser testing; Lighthouse/Core Web Vitals; independent WCAG 2.2 AA, cultural/religious, native-language, clinical and safeguarding review; and production CSP/network/privacy review.
 - Do not claim visual, assistive-technology, performance, WCAG, clinical or safeguarding sign-off from CI/source checks. Preserve the static architecture, routes, crisis contacts and privacy boundaries.
+
+
+
+## Reading Library cascade and grid correction · 14 December 2026
+
+- Found why the editorial page could appear unchanged or inconsistent: `reading-library.html` loads `/site.css` after its inline page styles. Shared selectors such as `.wrap`, `.hero-grid` and `.hero h1` therefore overrode the page's locked 1200px container and 7:5 literary hero composition.
+- The curated shelf markup uses `.catalog-grid`, but the page had no corresponding grid declaration. Those cards could render as a vertical list rather than the specified balanced two-column shelves.
+- Corrected only page-scoped CSS in `reading-library.html`: restore 1200px editorial container, 7:5 desktop hero, literary headline scale, two-column curated shelves at desktop/tablet, one-column mobile shelves, and preserve responsive single-column hero.
+- No catalogue records, shelf content/order, anchors, URLs, rights notices, source metadata, safety wording, support contacts, or JS behaviour changed. No shared CSS or catalogue data changed.
+- Required verification after preview build: 49 canonical records; all original shelves and anchors; 3-column catalogue cards; 2-column curated shelves at desktop/tablet; 1-column mobile; Day/Tonight, search/filter interactions, and no horizontal overflow. Rendered screenshots and human assistive-technology checks remain manual gates.
