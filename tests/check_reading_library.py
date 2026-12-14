@@ -202,6 +202,8 @@ class ReadingLibraryChecks(unittest.TestCase):
             with self.subTest(tradition=tradition):
                 self.assertIn('/faith-and-wisdom#tradition-' + tradition, HTML)
                 self.assertIn('/assets/reading-library/covers/' + image, HTML)
+                self.assertIn('id="tradition-' + tradition + '"', FAITH_HTML)
+                self.assertTrue((ROOT / "assets/reading-library/covers" / image).is_file())
         self.assertEqual(7, HTML.count('class="tradition-index-card"'))
 
     def test_tradition_previews_identify_historical_art_without_faking_covers(self):
