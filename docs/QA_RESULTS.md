@@ -488,3 +488,15 @@ Production was not changed. Do not merge or claim a production release from this
 - Replaced the generic pending-provenance note on the JPS 1917 preview with a direct Wikimedia Commons source-record link and accurate source/author/date/jurisdiction disclosure. Commons marks the scan public domain in the United States and warns that status may differ elsewhere; India-specific review remains open.
 - Added `docs/review/READING_LIBRARY_RELEASE_GATES.md` to separate evidence already present from legal, cultural, screen-reader, keyboard, zoom and forced-colour sign-offs that require human testing.
 - Extended the Reading Library static regression suite to check source disclosure, local rights caveat, image alt text, focus-visible styling, forced-colour support and narrow-screen responsive CSS. These checks do not claim that actual browser zoom or assistive-technology testing has occurred.
+
+
+## Production verification after PR #43 merge — 14 December 2026
+
+- PR #43 is merged and closed. Production `main` is at merge commit `6ba296924d3df30c88809211ea4f8045fa6d7752`.
+- Vercel reports the production deployment for that exact commit as `READY`.
+- Live HTTP fetches returned `200 OK` for `/reading-library` and `/faith-and-wisdom`.
+- Live image fetches returned `200 OK` with `image/webp` for all nine tradition-related preview images (the Ramcharitmanas, Jnaneshwari, Odia Bhagabata, Guru Granth Sahib Ji, Qur’an, World English Bible, Buddhist manuscript, Kalpa Sutra and JPS Tanakh artwork), plus the Reading Library hero image.
+- Live HTML inspection confirmed all seven tradition sections, descriptive image alt text, skip links and visible-focus rules. Source CSS contains desktop/tablet/mobile breakpoints, reduced-motion support and forced-colour fallbacks.
+- GitHub Actions push workflows for the production merge commit both completed successfully: Content checks and AARAMORA site checks.
+- Service-worker precache contains the eight image assets used on the Reading Library landing page (hero plus six religion-card covers plus Jewish preview; Faith and Wisdom has its additional Ramcharitmanas and Odia Bhagabata assets). All requested image URLs were separately fetched successfully.
+- These are production HTTP/content/CSS checks. They are not a real browser visual QA at desktop/mobile viewport sizes, a 200%/400% zoom test, assistive-technology test, legal clearance or independent cultural review. Those release gates remain open.
