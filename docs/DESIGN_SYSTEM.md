@@ -291,3 +291,5 @@ Grid: 1200px max width, 12-column internal layout. Hero 7:5 desktop. Catalogue 3
 Catalogue details: front of each card keeps format, access and rights status, title, edition, contributors and source identity visible. Full language/script, subject, format, accessibility, item rights/reuse and editorial review remain in accessible details/summary disclosures.
 
 Imagery: only source-matched local covers, title pages and manuscript folios are used. Captions identify source folios as folios, not jackets. No generated or invented edition covers. Copyrighted titles without cleared exact-edition artwork remain bibliography cards.
+
+- Catalogue filter toolbar has three equal columns on desktop, two on tablet and one on mobile; search spans two columns on desktop and the full row on tablet/mobile.
