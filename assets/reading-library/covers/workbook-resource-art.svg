@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+<title id="title">Self-help workbooks</title><desc id="desc">Original AARAMORA source-category illustration for Self-help workbooks. Not a publisher book cover.</desc>
+<rect width="600" height="900" fill="#E8EEE6"/><rect x="22" y="22" width="556" height="856" rx="8" fill="none" stroke="#D9E1D8" stroke-width="2"/>
+<text x="300" y="100" text-anchor="middle" fill="#203C34" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">AARAMORA · SOURCE INDEX</text>
+<path d="M80 160 H520" stroke="#D9E1D8" stroke-width="2"/>
+<g><rect x="140" y="275" width="260" height="350" rx="10" fill="#FFFEFA" stroke="#203C34" stroke-width="8"/><rect x="205" y="325" width="260" height="350" rx="10" fill="#E8EEE6" stroke="#A65C45" stroke-width="8"/><path d="M250 420 H420 M250 475 H390 M250 530 H410" stroke="#536157" stroke-width="10" stroke-linecap="round"/><path d="M185 370 H350" stroke="#A65C45" stroke-width="15"/></g>
+<path d="M110 700 H490" stroke="#A65C45" stroke-width="3"/>
+<text x="300" y="765" text-anchor="middle" fill="#203C34" font-family="Georgia,serif" font-size="34">Self-help workbooks</text>
+<text x="300" y="820" text-anchor="middle" fill="#536157" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">DIGITAL RESOURCE · NOT A BOOK COVER</text>
+</svg>
