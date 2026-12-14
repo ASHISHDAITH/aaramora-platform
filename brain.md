@@ -627,3 +627,13 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Chromium on the hosted preview reported 49 records and 49 unique IDs; original hero image loaded; Tele-MANAS 14416, Emergency 112 and Quick Exit present; no failed network responses or browser console errors.
 - GitHub combined status for the deployed commit now reports Vercel success. Vercel also posted the READY preview link in PR #42. The previous rate-limit failure comment is historical and superseded by this later successful deployment.
 - This is a preview only. No production alias or production deployment was changed.
+
+
+## Reading Library · seven-tradition visual entry shelf · 14 December 2026
+
+- Added a visual tradition index to the Reading Library's Faith and Wisdom entry section, linking directly to the seven existing tradition anchors on `faith-and-wisdom.html`: Hindu, Sikh, Islamic, Christian, Buddhist, Jain and Jewish.
+- The index uses only existing repository artwork and keeps its real identity visible: edition title pages, manuscript folios and contextual photographs are labelled accurately; it does not present historical folios or generic imagery as modern publisher jackets.
+- Each card is a navigation preview, not a duplicate catalogue record. The detailed Faith and Wisdom page remains the canonical home for tradition-specific descriptions, edition notes, source links and rights explanations.
+- Desktop uses a consistent three-column grid, tablet two columns and mobile one column. Images use `object-fit: contain` to preserve page proportions.
+- Advanced the service-worker cache to v10 and precached the seven local preview images for offline availability. Catalogue JSON, all 49 IDs, original shelves and static architecture remain unchanged.
+- Automated regression tests added for all seven destinations, artwork disclosures and offline image precaching. CI must pass before merge. Keyboard/screen-reader, forced-colour, zoom and independent cultural review remain manual release gates.
