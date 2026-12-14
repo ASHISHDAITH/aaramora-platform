@@ -1,5 +1,6 @@
 """Repository checks for project-local Codex skills, agents and book taxonomy."""
 from pathlib import Path
+import ast
 import json
 import tomllib
 import unittest
@@ -123,6 +124,32 @@ class AgentInstallationChecks(unittest.TestCase):
         self.assertIn("edition", taxonomy["recommendedRecordFields"])
         self.assertIn("access", taxonomy["recommendedRecordFields"])
         self.assertIn("rights", taxonomy["recommendedRecordFields"])
+
+
+    def test_installed_ui_ux_pro_max_scripts_are_valid_python(self):
+        base = ROOT / ".agents/skills/ui-ux-pro-max/scripts"
+        for filename in (
+            "search.py", "core.py", "design_system.py",
+            "reasoning_contract.py", "preview.py",
+        ):
+            path = base / filename
+            with self.subTest(script=filename):
+                ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+
+    def test_book_benchmark_has_india_and_international_sources_and_scraping_policy(self):
+        benchmark = (ROOT / "docs/BOOK_WEBSITE_BENCHMARK.md").read_text(encoding="utf-8")
+        for source in (
+            "Bookshop.org", "Barnes & Noble", "ThriftBooks", "Daunt Books",
+            "Fitzcarraldo Editions", "Strand Book Store", "Open Library",
+            "Google Books API", "Internet Archive", "Gita Press",
+            "Ramakrishna Math Pune", "Ramakrishna Mission",
+            "Crossword India", "BooksWagon India", "IndCat", "WorldCat",
+        ):
+            with self.subTest(source=source):
+                self.assertIn(source, benchmark)
+        self.assertIn("do not crawl", benchmark.lower())
+        self.assertIn("not a ranking", benchmark.lower())
+        self.assertIn("not permission to copy", benchmark.lower())
 
 if __name__ == "__main__":
     unittest.main()
