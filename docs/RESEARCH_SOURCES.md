@@ -296,3 +296,25 @@ See [READING_LIBRARY_EXPANSION.md](READING_LIBRARY_EXPANSION.md) for the complet
 - Wikimedia Commons explicitly cautions that the image might not be public domain outside the United States. AARAMORA serves users in India; this source record is not a substitute for an India-specific legal determination. Keep the local preview asset's production redistribution status pending until its pixel/source correspondence and territorial rights are reviewed.
 - The JPS image is a historical title-page scan, not a modern cover. Link the image to its Commons file record and preserve source, author, date and jurisdiction information. Do not imply that Sefaria's text licences apply to this separate image.
 - Sefaria's individual text-version rights remain separate: check the About This Text panel for each translation and language edition before reuse.
+
+## Bookshop and catalogue UX benchmark (accessed 15 December 2026)
+
+This is a pattern review of ten public bookshop/catalogue websites, not a claim that they are ranked from best to worst. The parts adapted for AARAMORA are the interaction patterns, not store branding, prices, shopping carts or copyrighted layouts.
+
+1. **Bookshop.org** — shelf-first browsing (Fiction, Nonfiction, Ebooks, Bestsellers) and curated book-pick / staff recommendation lists. This informed the six interest-based shelves and editorial entry points. [Site](https://bookshop.org/) and [best sellers list](https://bookshop.org/lists/our-best-sellers).
+2. **Barnes & Noble** — large, clear subject taxonomy (including Religion, Psychology, Poetry, Bibles & Christianity), plus filter/sort and visible author/format metadata. This informed the distinction between tradition, subject, format and access filters. [Bestselling books](https://www.barnesandnoble.com/collections/books/bestselling-books).
+3. **Waterstones** — category landing pages with bestselling shelves and clear title/author/format information. This informed the separation of curated content from the full catalogue. [Biographies category](https://www.waterstones.com/category/biography-true-stories).
+4. **ThriftBooks** — discoverable facets for product type, genre, format, condition, language and availability. AARAMORA uses relevant equivalents (content format, language, tradition, access, rights, reading level and file format), not commerce-only filters. [Browse](https://www.thriftbooks.com/browse/).
+5. **Strand Book Store** — broad taxonomy that includes Spirituality & Wellness, Religions, Philosophy & Eastern Thought, Psychology and World Languages. This informed the visible religion/spiritual categories and Indic-language shelf grouping. [Category index](https://www.strandbooks.com/browse-books-by-category) and [staff picks](https://www.strandbooks.com/collections/staff-picks-2026.html).
+6. **Daunt Books** — recommendation cards with cover imagery, title and author in a curated reading list. This informed image-first static cards and clear book metadata. [Recommended reading](https://dauntbooks.co.uk/recommended-reading/).
+7. **Fitzcarraldo Editions** — separate Fiction and Essays catalogues with consistent title/author rows, price and availability/action state. AARAMORA adapts the clarity of the listing hierarchy, replacing price/cart with its own read-online / borrow / download-at-source actions. [Essays](https://fitzcarraldoeditions.com/shop/essays/) and [Fiction](https://fitzcarraldoeditions.com/shop/fiction/).
+8. **McNally Jackson** — subject taxonomy that explicitly groups Family & Relationships, Psychology & Self-Help and Religion & Spirituality. This informed AARAMORA’s shelf names and category shortcuts. [Books and categories](https://mcnallyjackson.com/books?page=0).
+9. **Open Library** — subject exploration with a cover panel and the ability to navigate book covers by subject. This informed combining subject shelves with a cover-led catalogue. [Subjects](https://openlibrary.org/subjects) and [subject interface](https://openlibrary.org/tour/subjects).
+10. **Goodreads** — browsable genre shelves at scale. This informed predictable subject chips and clear entry points. [Genre shelves](https://www.goodreads.com/genres/list).
+
+### AARAMORA adaptation
+- Search is moved into the hero, before the reader must choose a shelf.
+- Six quick-browse cards route to Mind & Wellbeing, Relationships & Attachment, Faith & Spiritual Texts, Open Books, Classics & World Literature and Digital Libraries.
+- Static books and source cards use a three-column desktop / two-column tablet / one-column mobile gallery. Existing curated free books and tradition cards keep their source-true images.
+- The 49-entry catalogue keeps its filters and rights/access detail, but now each entry gets a source-appropriate visual. Exact edition covers/title pages and manuscript folios remain identified as such; original AARAMORA artwork and category illustrations are explicitly labelled as not publisher covers.
+- AARAMORA has no shopping basket or price badges. Cards lead to the original provider and make reading, borrowing and downloading status explicit.

@@ -293,3 +293,12 @@ Catalogue details: front of each card keeps format, access and rights status, ti
 Imagery: only source-matched local covers, title pages and manuscript folios are used. Captions identify source folios as folios, not jackets. No generated or invented edition covers. Copyrighted titles without cleared exact-edition artwork remain bibliography cards.
 
 - Catalogue filter toolbar has three equal columns on desktop, two on tablet and one on mobile; search spans two columns on desktop and the full row on tablet/mobile.
+
+
+## Bookshop-style Reading Library gallery
+
+- Page stylesheet `/assets/css/reading-library.css` retains AARAMORA warm paper `#F6F3EB`, deep ink `#203C34`, forest `#20483D`, sage `#E8EEE6`, parchment `#F7F0E4`, quiet border `#D9E1D8` and muted text `#536157`.
+- Hero now contains the global search control; below it, six image-backed browse cards link into the main shelves.
+- Static cards (`.grid`, `.books`, `.catalog-grid`) use 3 columns desktop, 2 tablet and 1 mobile. Quick browse uses the same 3/2/1 rhythm. Dynamic result cards use a large image-first stage and preserve source, edition, access and rights detail.
+- Image policy: authentic source title pages, covers and folios are identified as the specific source image; AARAMORA original art must explicitly say it is not a publisher cover; category illustrations must say they represent a directory/resource type and are not book covers. No generated art may be presented as a specific commercial edition.
+- User journey: subject/shelf choice → search and relevant filters → image-led record → access method and licence/provenance. “Read”, “borrow” and “download” remain distinct from any purchase or redistribution permission.

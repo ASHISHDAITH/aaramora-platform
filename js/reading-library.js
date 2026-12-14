@@ -63,14 +63,55 @@
   // Only show artwork when the image belongs to the exact work/folio in this record.
   // A platform or multi-tradition catalogue must never receive a generic cover.
   const coverArtByRecord = {
-    "hi-ramcharitmanas-wikisource": {src:"/assets/reading-library/covers/ramcharitmanas-illustrated-page.webp",alt:"Illustrated opening plate from the digitized Ramcharitmanas source edition.",label:"Illustrated opening plate · source scan, not a modern jacket",credit:"Hindi Wikisource source edition",creditUrl:"https://hi.wikisource.org/wiki/रामचरितमानस"},
-    "mr-jnaneshwari-wikisource": {src:"/assets/reading-library/covers/jnaneshwari-title-page.webp",alt:"Devanagari title page of the 1894 Jnaneshwari edition.",label:"1894 Marathi edition title page",credit:"Marathi Wikisource source edition",creditUrl:"https://mr.wikisource.org/wiki/ज्ञानेश्वरी"},
-    "bn-gitanjali-1913-wikisource": {src:"/assets/reading-library/covers/gitanjali-bengali-1913-cover.webp",alt:"Cover artwork associated with the Bengali 1913 Gitanjali edition.",label:"Bengali 1913 edition cover",credit:"Bengali Wikisource source edition",creditUrl:"https://bn.wikisource.org/wiki/গীতাঞ্জলি_(১৯১৩)"},
-    "pa-guru-granth-sahib-folio-1": {src:"/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp",alt:"Opening folio from the exact Guru Granth Sahib Ji PDF linked by this record.",label:"Selected source folio · not a jacket cover",credit:"Wikimedia Commons source file",creditUrl:"https://commons.wikimedia.org/wiki/File:Guru_Granth_Sahib_Ji.pdf"},
-    "or-odia-bhagabata-skandha-1": {src:"/assets/reading-library/covers/odia-bhagabata-title-page.webp",alt:"Odia title page of the digitized Bhagabata edition by Jagannatha Dasa.",label:"Odia Bhagabata title page · first Skandha record",credit:"Odia Wikisource source edition",creditUrl:"https://or.wikisource.org/wiki/ଓଡ଼ିଆ_ଭାଗବତ/୧"},
-    "ta-thirukkural-project-madurai": {src:"/assets/reading-library/covers/tirukkural-project-madurai-title-page.webp",alt:"Title page artwork for the Project Madurai Tamil Unicode edition of the Tirukkural.",label:"Project Madurai title page",credit:"Project Madurai source edition",creditUrl:"https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html"},
-    "openstax-psychology-cc-by": {src:"/assets/reading-library/covers/openstax-psychology-2e-title-page.webp",alt:"Title page of the official OpenStax Psychology 2e textbook.",label:"Official OpenStax Psychology 2e title page",credit:"OpenStax · official textbook edition",creditUrl:"https://openstax.org/details/books/psychology-2e"}
+    "hi-ramcharitmanas-wikisource": {src:"/assets/reading-library/covers/ramcharitmanas-illustrated-page.webp",alt:"Illustrated opening plate from the digitized Ramcharitmanas source edition.",label:"Illustrated opening plate · source scan, not a modern jacket",credit:"Hindi Wikisource source edition",creditUrl:"https://hi.wikisource.org/wiki/रामचरितमानस",kind:"book"},
+    "mr-jnaneshwari-wikisource": {src:"/assets/reading-library/covers/jnaneshwari-title-page.webp",alt:"Devanagari title page of the 1894 Jnaneshwari edition.",label:"1894 Marathi edition title page",credit:"Marathi Wikisource source edition",creditUrl:"https://mr.wikisource.org/wiki/ज्ञानेश्वरी",kind:"book"},
+    "bn-gitanjali-1913-wikisource": {src:"/assets/reading-library/covers/gitanjali-bengali-1913-cover.webp",alt:"Cover artwork associated with the Bengali 1913 Gitanjali edition.",label:"Bengali 1913 edition cover",credit:"Bengali Wikisource source edition",creditUrl:"https://bn.wikisource.org/wiki/গীতাঞ্জলি_(১৯১৩)",kind:"book"},
+    "pa-guru-granth-sahib-folio-1": {src:"/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp",alt:"Opening folio from the digitized Guru Granth Sahib Ji source PDF.",label:"Selected source folio · not a jacket cover",credit:"Punjabi Wikisource source edition",creditUrl:"https://pa.wikisource.org/wiki/ਪੰਨਾ:Guru_Granth_Sahib_Ji.pdf/1",kind:"book"},
+    "or-odia-bhagabata-skandha-1": {src:"/assets/reading-library/covers/odia-bhagabata-title-page.webp",alt:"Odia title page of the digitized Bhagabata edition by Jagannatha Dasa.",label:"Odia Bhagabata title page · first Skandha",credit:"Odia Wikisource source edition",creditUrl:"https://or.wikisource.org/wiki/ଓଡ଼ିଆ_ଭାଗବତ/୧",kind:"book"},
+    "ta-thirukkural-project-madurai": {src:"/assets/reading-library/covers/tirukkural-project-madurai-title-page.webp",alt:"Title page artwork for the Project Madurai Tamil Unicode edition of the Tirukkural.",label:"Project Madurai title page",credit:"Project Madurai source edition",creditUrl:"https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html",kind:"book"},
+    "openstax-psychology-cc-by": {src:"/assets/reading-library/covers/openstax-psychology-2e-title-page.webp",alt:"Title page of the official OpenStax Psychology 2e textbook.",label:"Official OpenStax Psychology 2e title page",credit:"OpenStax · official textbook edition",creditUrl:"https://openstax.org/details/books/psychology-2e",kind:"book"},
+    "ur-diwan-e-ghalib-wikisource": {src:"/assets/reading-library/covers/diwan-e-ghalib-original-art.svg",alt:"Original AARAMORA Urdu poetry shelf artwork for Diwan-e-Ghalib, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Urdu Wikisource text edition",creditUrl:"https://ur.wikisource.org/wiki/دیوان_غالب",kind:"book"},
+    "fr-comte-monte-cristo-pg": {src:"/assets/reading-library/covers/le-comte-monte-cristo-original-art.svg",alt:"Original AARAMORA shelf artwork for the French Project Gutenberg edition of Le comte de Monte-Cristo, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Project Gutenberg · French eBook 17989",creditUrl:"https://www.gutenberg.org/ebooks/17989",kind:"book"},
+    "de-faust-pg": {src:"/assets/reading-library/covers/faust-original-art.svg",alt:"Original AARAMORA shelf artwork for Goethe's Faust, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Project Gutenberg · German eBook 2229",creditUrl:"https://www.gutenberg.org/ebooks/2229",kind:"book"},
+    "es-don-quijote-pg": {src:"/assets/reading-library/covers/don-quijote-original-art.svg",alt:"Original AARAMORA shelf artwork for Don Quijote, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Project Gutenberg · Spanish eBook 2000",creditUrl:"https://www.gutenberg.org/ebooks/2000",kind:"book"},
+    "pt-os-lusiadas-pg": {src:"/assets/reading-library/covers/os-lusiadas-original-art.svg",alt:"Original AARAMORA shelf artwork for Os Lusíadas, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Project Gutenberg · Portuguese eBook 3333",creditUrl:"https://www.gutenberg.org/ebooks/3333",kind:"book"},
+    "standardebooks-captain-blood": {src:"/assets/reading-library/covers/captain-blood-original-art.svg",alt:"Original AARAMORA shelf artwork for Standard Ebooks' Captain Blood, not a Standard Ebooks cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Standard Ebooks source edition",creditUrl:"https://standardebooks.org/ebooks/rafael-sabatini/captain-blood",kind:"book"},
+    "quran-com-recitation-reader": {src:"/assets/reading-library/covers/quran-manuscript-folio.webp",alt:"Historical Qur’an manuscript folio used as contextual artwork for this reader directory; not the Quran.com edition cover.",label:"Contextual manuscript folio · not a Quran.com edition cover",credit:"Quran.com text and recitations",creditUrl:"https://quran.com/",kind:"source"},
+    "tanzil-quran-text": {src:"/assets/reading-library/covers/quran-manuscript-folio.webp",alt:"Historical Qur’an manuscript folio used as contextual artwork for the Tanzil text source; not a Tanzil cover.",label:"Contextual manuscript folio · not a Tanzil edition cover",credit:"Tanzil source text",creditUrl:"https://tanzil.net/",kind:"source"},
+    "quranenc-translation-library": {src:"/assets/reading-library/covers/quran-manuscript-folio.webp",alt:"Historical Qur’an manuscript folio used as contextual artwork for the QuranEnc translation catalogue; not an edition cover.",label:"Contextual manuscript folio · not an edition cover",credit:"QuranEnc source translations",creditUrl:"https://quranenc.com/en/home",kind:"source"},
+    "ebible-world-english-audio": {src:"/assets/reading-library/covers/world-english-bible-title-page.webp",alt:"Title page from the World English Bible source edition used for the audio listing.",label:"World English Bible source title page",credit:"eBible.org source audio",creditUrl:"https://ebible.org/webaudio/",kind:"book"},
+    "gurbani-prakash-audio": {src:"/assets/reading-library/covers/guru-granth-sahib-opening-folio.webp",alt:"Selected Guru Granth Sahib Ji folio used as contextual artwork for Gurbani Prakash audio.",label:"Selected scripture folio · contextual art, not an audio cover",credit:"Gurbani Prakash source",creditUrl:"https://gurbaniprakash.org/",kind:"source"},
+    "suttacentral-buddhist-reader": {src:"/assets/reading-library/covers/buddhist-manuscript-folio.webp",alt:"Buddhist manuscript folio used as contextual artwork for the SuttaCentral reader, not a particular translation cover.",label:"Contextual Buddhist manuscript folio · not an edition cover",credit:"SuttaCentral text library",creditUrl:"https://suttacentral.net/",kind:"source"}
   };
+
+  function getRecordArtwork(record) {
+    const exact=coverArtByRecord[record.id];
+    if(exact)return exact;
+    const types=record.contentTypes||[];
+    let asset="source-library-art.svg",label="Digital library illustration · not a specific book cover";
+    let alt="Original AARAMORA illustration representing the digital resource "+record.title+"; not a publisher-issued cover.";
+    if(types.includes("audiobook")||types.includes("audio")){
+      asset="audio-resource-art.svg";label="Audio resource illustration · not an audiobook cover";
+      alt="Original AARAMORA audio-resource illustration for "+record.title+"; not an audiobook cover.";
+    }else if(types.includes("video")){
+      asset="video-resource-art.svg";label="Video resource illustration · not a publication cover";
+      alt="Original AARAMORA video-resource illustration for "+record.title+"; not a source video thumbnail.";
+    }else if(types.includes("article")||types.includes("blog")){
+      asset="article-resource-art.svg";label="Research and article illustration · not a publication cover";
+      alt="Original AARAMORA illustration for the article resource "+record.title+"; not a journal cover.";
+    }else if(types.includes("image")){
+      asset="image-resource-art.svg";label="Image collection illustration · not a book cover";
+      alt="Original AARAMORA illustration for the image collection "+record.title+"; not an image from the source collection.";
+    }else if(types.includes("book")){
+      asset="source-library-art.svg";
+    }
+    return {
+      src:"/assets/reading-library/covers/"+asset,alt,label,
+      credit:"AARAMORA original resource artwork",
+      creditUrl:safeUrl(record.provenance?.sourceUrl)||safeUrl(record.access?.url)||"",
+      kind:"source"
+    };
+  }
   const kindButtons = Array.from(document.querySelectorAll("#catalogue-kind-filter [data-content-type]"));
 
   const normalise = value => String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
@@ -180,7 +221,7 @@
       const direction=record.titleDirection==="rtl"?"rtl":"ltr";
       const suffix=record.titleDisplaySuffix?'<span lang="en" dir="ltr"> · '+esc(record.titleDisplaySuffix)+'</span>':"";
       titleMarkup='<h3 id="'+titleId+'"><bdi lang="'+esc(record.titleLanguage)+'" dir="'+direction+'">'+esc(record.titleNative)+'</bdi>'+suffix+'</h3>';
-    } else {
+    }else{
       const languageAttr=record.titleLanguage?' lang="'+esc(record.titleLanguage)+'"':"";
       titleMarkup='<h3 id="'+titleId+'"'+languageAttr+'>'+esc(record.title)+'</h3>';
     }
@@ -188,15 +229,15 @@
     const sourceMarkup=sourceName?'<p class="record-source-line"><strong>Source:</strong> '+esc(sourceName)+'</p>':"";
     const metaItem=(label,value,wide=false)=>value?'<div class="record-meta-item'+(wide?' is-wide':'')+'"><span class="record-meta-label">'+esc(label)+'</span><p class="record-meta-value">'+esc(value)+'</p></div>':"";
     const rights=record.rights||{},access=record.access||{},accessibility=record.accessibility||{},editorial=record.editorialReview||{},verification=record.verification||{};
-    const cover=coverArtByRecord[record.id];
-    const coverMarkup=cover?'<figure class="record-cover"><img src="'+esc(cover.src)+'" alt="'+esc(cover.alt)+'" loading="lazy" decoding="async" width="300" height="420"><figcaption><span>'+esc(cover.label)+'</span><a href="'+esc(cover.creditUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(cover.credit)+'</a></figcaption></figure>':"";
+    const artwork=getRecordArtwork(record),artworkHref=safeUrl(artwork.creditUrl);
+    const artworkCredit=artworkHref?'<a href="'+esc(artworkHref)+'" target="_blank" rel="noopener noreferrer">'+esc(artwork.credit)+'</a>':'<span>'+esc(artwork.credit)+'</span>';
+    const coverMarkup='<figure class="record-cover-stage '+(artwork.kind==="book"?"is-book":"is-source")+'"><img src="'+esc(artwork.src)+'" alt="'+esc(artwork.alt)+'" loading="lazy" decoding="async" width="600" height="900"><figcaption><span>'+esc(artwork.label)+'</span>'+artworkCredit+'</figcaption></figure>';
     const titleBlock='<div class="record-heading"><div class="record-tags"><span class="record-access-label">'+esc(access.label||"Access details at source")+'</span><span class="record-rights-status">'+esc(String(rights.status||"rights to check").replace(/-/g," "))+'</span></div>'+titleMarkup+(record.editionTitle?'<p class="record-subtitle">'+esc(record.editionTitle)+'</p>':"")+contributorMarkup+sourceMarkup+'</div>';
     const accessibilityValue=[accessibility.searchableText,accessibility.reflowable,accessibility.screenReaderNotes,(accessibility.formats||[]).join(" · ")].filter(Boolean).join(" · ");
     const rightsMarkup='<details class="record-disclosure"><summary>Rights and reuse <span>Licence details</span></summary><div class="record-rights-panel"><p><strong>Licence:</strong> '+esc(rights.licence||"Not recorded")+'</p>'+(rights.jurisdiction?'<p><strong>Jurisdiction:</strong> '+esc(rights.jurisdiction)+'</p>':"")+'<p><strong>Reuse:</strong> '+esc(rights.reuse||"Check the original source before reuse.")+'</p>'+(rights.notes?'<p>'+esc(rights.notes)+'</p>':"")+'</div></details>';
     const editionMarkup='<details class="record-disclosure"><summary>Edition, language and accessibility <span>Full metadata</span></summary><div class="record-meta-grid">'+metaItem("Languages",languages.join(" · ")||record.languageCoverageLabel)+metaItem("Scripts",scripts.join(" · "))+metaItem("Subjects",subjects.join(" · "),true)+metaItem("Available formats",formats.join(" · "))+metaItem("Accessibility",accessibilityValue,true)+'</div></details>';
     const reviewMarkup='<details class="record-disclosure"><summary>Editorial review <span>Current review state</span></summary><div class="record-review-panel"><p>'+esc(editorial.note||"Native-language and cultural review remains pending.")+'</p><div class="record-review-status" aria-label="Review status"><span>Language: '+displayStatus(editorial.nativeLanguage)+'</span><span>Culture: '+displayStatus(editorial.culturalContext)+'</span><span>Accessibility: '+displayStatus(editorial.accessibility)+'</span></div></div></details>';
-    const leadClass=coverMarkup?"record-lead":"record-lead no-cover";
-    return '<article class="catalogue-record" data-record-id="'+esc(record.id)+'" aria-labelledby="'+titleId+'"><div class="record-topline"><p class="record-index" aria-hidden="true">AARAMORA / '+String(index+1).padStart(2,"0")+'</p><div class="record-kinds" aria-label="Content formats">'+kindMarkup+'</div></div><div class="'+leadClass+'">'+coverMarkup+titleBlock+'</div><p class="record-description">'+esc(access.notes||"See the linked source for access details.")+'</p>'+editionMarkup+rightsMarkup+reviewMarkup+'<div class="record-actions">'+links.join("")+'</div><p class="record-verified">Source record checked '+esc(dateLabel(verification.checkedAt))+' · Review due '+esc(dateLabel(verification.nextReviewAt))+(verification.method?'<span class="record-verification-method">'+esc(verification.method)+'</span>':"")+'</p></article>';
+    return '<article class="catalogue-record" data-record-id="'+esc(record.id)+'" aria-labelledby="'+titleId+'"><div class="record-topline"><p class="record-index" aria-hidden="true">AARAMORA / '+String(index+1).padStart(2,"0")+'</p><div class="record-kinds" aria-label="Content formats">'+kindMarkup+'</div></div>'+coverMarkup+titleBlock+'<p class="record-description">'+esc(access.notes||"See the linked source for access details.")+'</p>'+editionMarkup+rightsMarkup+reviewMarkup+'<div class="record-actions">'+links.join("")+'</div><p class="record-verified">Source record checked '+esc(dateLabel(verification.checkedAt))+' · Review due '+esc(dateLabel(verification.nextReviewAt))+(verification.method?'<span class="record-verification-method">'+esc(verification.method)+'</span>':"")+'</p></article>';
   }
   function renderLanguageGroups(groups) {
     els.groups.innerHTML = groups.map(group => {

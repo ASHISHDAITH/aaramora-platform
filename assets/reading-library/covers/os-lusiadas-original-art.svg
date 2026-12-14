@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+<title id="title">OS LUSÍADAS</title><desc id="desc">Original AARAMORA shelf artwork for OS LUSÍADAS. This is not a publisher-issued cover.</desc>
+<rect width="600" height="900" fill="#F7F0E4"/>
+<rect x="24" y="24" width="552" height="852" rx="4" fill="none" stroke="undefined" stroke-width="2"/>
+<path d="M64 74 H536 M64 826 H536" stroke="undefined" stroke-width="2"/>
+<text x="300" y="108" text-anchor="middle" fill="#203C34" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" font-weight="700">AARAMORA · READING ART</text>
+<circle cx="430" cy="255" r="48" fill="#A65C45"/>
+   <path d="M70 545 L520 545 L470 630 L130 630Z" fill="#203C34"/>
+   <path d="M265 545 V280 L440 545Z" fill="#E8EEE6" stroke="#203C34" stroke-width="4"/>
+   <path d="M260 545 V340 L100 545Z" fill="#F7F0E4" stroke="#203C34" stroke-width="4"/>
+   <path d="M260 545 V220" stroke="#203C34" stroke-width="7"/>
+   <path d="M70 660 Q150 620 230 660 T390 660 T600 650" stroke="#A65C45" stroke-width="6" fill="none"/>
+   <path d="M70 730 Q150 690 230 730 T390 730 T600 720" stroke="#203C34" stroke-width="4" fill="none"/>
+<path d="M95 640 H505" stroke="#A65C45" stroke-width="3"/>
+<text x="300" y="690" text-anchor="middle" direction="ltr" unicode-bidi="plaintext" fill="#203C34" font-family="Georgia,'Times New Roman',serif" font-size="44" font-weight="600" letter-spacing="0.5">OS LUSÍADAS</text>
+<text x="300" y="780" text-anchor="middle" fill="#203C34" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">LUÍS DE CAMÕES</text>
+<text x="300" y="848" text-anchor="middle" fill="#203C34" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">ORIGINAL AARAMORA ART · NOT PUBLISHER COVER</text>
+</svg>

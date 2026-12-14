@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+<title id="title">FAUST DER TRAGÖDIE ERSTER TEIL</title><desc id="desc">Original AARAMORA shelf artwork for FAUST DER TRAGÖDIE ERSTER TEIL. This is not a publisher-issued cover.</desc>
+<rect width="600" height="900" fill="#203C34"/>
+<rect x="24" y="24" width="552" height="852" rx="4" fill="none" stroke="undefined" stroke-width="2"/>
+<path d="M64 74 H536 M64 826 H536" stroke="undefined" stroke-width="2"/>
+<text x="300" y="108" text-anchor="middle" fill="#F6F3EB" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" font-weight="700">AARAMORA · READING ART</text>
+<path d="M120 520 V350 Q120 170 300 170 Q480 170 480 350 V520Z" fill="#38594B" stroke="#C4A77D" stroke-width="5"/>
+   <path d="M160 520 V360 Q160 220 300 220 Q440 220 440 360 V520Z" fill="#203C34" stroke="#F6F3EB" stroke-width="3"/>
+   <circle cx="375" cy="285" r="42" fill="#C4A77D"/>
+   <path d="M215 520 L260 410 L300 465 L340 375 L400 520Z" fill="#F6F3EB" opacity=".75"/>
+   <path d="M210 590 Q300 540 390 590 L445 650 H155Z" fill="#C4A77D" opacity=".8"/>
+   <path d="M250 560 L300 505 L350 560" fill="none" stroke="#38594B" stroke-width="5"/>
+<path d="M95 640 H505" stroke="#C4A77D" stroke-width="3"/>
+<text x="300" y="690" text-anchor="middle" direction="ltr" unicode-bidi="plaintext" fill="#F6F3EB" font-family="Georgia,'Times New Roman',serif" font-size="44" font-weight="600" letter-spacing="0.5">FAUST</text><text x="300" y="748" text-anchor="middle" direction="ltr" unicode-bidi="plaintext" fill="#F6F3EB" font-family="Georgia,'Times New Roman',serif" font-size="30" font-weight="600" letter-spacing="0.5">DER TRAGÖDIE ERSTER TEIL</text>
+<text x="300" y="780" text-anchor="middle" fill="#F6F3EB" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">J. W. VON GOETHE</text>
+<text x="300" y="848" text-anchor="middle" fill="#F6F3EB" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">ORIGINAL AARAMORA ART · NOT PUBLISHER COVER</text>
+</svg>
