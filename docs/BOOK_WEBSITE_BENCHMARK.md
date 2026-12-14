@@ -63,3 +63,25 @@ Each reference is classified by its service model because a retailer, a publishe
 - Internet Archive/Open Library borrowing requires the item to be borrowable. A one-hour loan may be reader-only; a 14-day loan may allow encrypted PDF/ePub download via a compatible reader. A BookReader page can be read in the browser but that does not make it a freely distributable file.
 
 Research snapshot date: 15 December 2026. Page labels, inventories and services may change. Re-verify before making production policy or commercial decisions.
+
+
+
+## UI/UX Pro Max dataset audit
+
+The installed, pinned UI/UX Pro Max datasets were queried for the AARAMORA use case rather than used as an automatic style generator.
+
+### Findings that fit this catalogue
+- The data identifies **Editorial Grid / Magazine** as an active style for publishing, editorial, journalism and long-form content. Its notes favour an asymmetric editorial grid and typography hierarchy. It lists a low accessibility risk with contrast, keyboard, visible-focus and reduced-motion requirements.
+- **Minimalism & Swiss Style** is active and adaptable, with clean grid structure, spacious layout, simple controls and clear type hierarchy. Its own usage notes require contrast verification and keyboard/focus/reduced-motion support.
+- The product dataset's **Magazine/Blog** row calls out categories, author profiles, related content and typography-focused presentation. The **Bookmark & Read-Later** row supports collections/tags and full-text search. The **Book & Reading Tracker** row includes barcode scan and progress/reading-goal features; these are not a fit for the current AARAMORA catalogue and are not being copied into it.
+- The UX dataset highlights normal-text contrast at 4.5:1, below-the-fold image lazy loading, sticky-header focus visibility, text reflow at narrow widths/zoom, and wrapping filter-chip collections. These align with the new QA skills.
+- Typography dataset candidates for later visual trials include Cormorant Garamond + Libre Baskerville for a classic literary tone, Newsreader + Roboto for news/editorial reading, and Crimson Pro + Atkinson Hyperlegible for scholarly content. No font was downloaded or added. The current Georgia/Times stack remains in place until a font trial and exact font-licence check are approved.
+
+### Contrast correction made during this research pass
+A WCAG contrast calculation on the existing CSS tokens found that `#64746A` used as small metadata text against the light surfaces measured approximately 4.19:1–4.46:1, below the 4.5:1 normal-text target on paper, sage and parchment. The light-mode `--muted-meta` token now points to the already-approved darker muted colour `#536157`; no primary palette swatch changed. A regression test checks contrast against all four light surfaces. The dark-theme metadata token remains separate.
+
+This audit does not certify the whole page. Real browser text resizing, screen-reader and keyboard checks remain necessary.
+
+## Research count clarification
+
+The benchmark covers **16 distinct organisations** across **18 linked reference pages** (multiple separate Open Library subject, cover-API and borrowing references are counted as pages, not additional organisations). It is a targeted sample, not an exhaustive scrape of every bookstore domain.
