@@ -1,5 +1,7 @@
 /* AARAMORA Reading Library · editorial design system
    Single source of truth for page layout. Shared navigation/footer remain in /site.css. */
+html {scroll-behavior:smooth;scroll-padding-top:180px;}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto;}}
 body.reading-library-page {
   --paper:#F6F3EB;
   --ink:#203C34;
