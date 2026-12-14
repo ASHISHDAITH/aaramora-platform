@@ -74,6 +74,22 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         available = {kind for record in data["records"] for kind in record.get("contentTypes", [])}
         self.assertEqual(expected, available)
 
+    def test_reading_library_editorial_layout_and_content_baseline(self):
+        page = self.read("reading-library.html")
+        self.assertIn('<body class="reading-library-page">', page)
+        self.assertIn('<div class="hero-meta" aria-label="Reading library at a glance">', page)
+        self.assertIn("Find a page worth <em>staying with.</em>", page)
+        self.assertIn("body.reading-library-page .catalogue-results{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px", page)
+        self.assertIn("body.reading-library-page .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px", page)
+        self.assertIn("@media(max-width:700px)", page)
+        self.assertIn("body.reading-library-page .catalogue-results,body.reading-library-page .catalog-grid", page)
+        data = json.loads(self.read("data/library.json"))
+        self.assertEqual(49, len(data["records"]))
+        self.assertEqual(49, len({record["id"] for record in data["records"]}))
+        self.assertEqual(4, len(data["languageGroups"]))
+        for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
+            self.assertIn('data-content-type="' + kind + '"', page)
+
     def test_relationship_corner_split_and_original_reading_shelves_remain(self):
         relationships = self.read("relationships.html")
         reflections = self.read("relationship-reflections.html")
