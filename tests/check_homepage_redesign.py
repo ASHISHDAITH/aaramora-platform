@@ -106,6 +106,9 @@ class HomepageReleaseTests(unittest.TestCase):
 
         self.assertIn('moment-photo--relaxation', home)
         self.assertIn('moment-photo--encouragement', home)
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".home-page .moment-photo--relaxation img{object-position:78% center}", stylesheet)
+        self.assertIn(".home-page .moment-photo--encouragement img{object-position:18% center}", stylesheet)
 
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
