@@ -670,3 +670,14 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Actual 200%/400% zoom, keyboard-only and NVDA/VoiceOver/TalkBack checks remain human QA gates; static assertions do not claim those tests are completed.
 
 - Catalogue filter toolbar has three equal columns on desktop, two on tablet and one on mobile; search spans two columns on desktop and the full row on tablet/mobile.
+
+
+## Reading Library · bookshop-style gallery and category discovery · 15 December 2026
+
+- New branch `feat/reading-library-bookshop-gallery-v2` is based on production `main` commit `cb5575cec25c4d7b16b805667821196dca195101`; production has not been changed.
+- Benchmarked ten public bookshop/catalogue sites and recorded their patterns in `docs/RESEARCH_SOURCES.md`. Adapted shelf-led browsing, visible global search, subject taxonomy, cover-led cards and editorial recommendation entry points; intentionally omitted commerce affordances such as prices, baskets and checkout.
+- Moved the existing library-wide search into the hero; added six quick-browse shelves for wellbeing, relationships, faith, open books, classics and source collections.
+- Static resource/book cards now use source-matched cover imagery where available or clearly disclosed AARAMORA original artwork/category illustrations. The dynamic 49-entry catalogue uses exact source art for matching works and a labelled category illustration fallback for directory, article, audio, video and image records. No generic art is presented as an authentic publisher jacket.
+- Static grid is three columns on desktop, two on tablet and one on mobile. Dynamic catalogue and filter grid retain their 3/2/1 responsive rules. Palette remains the locked warm ivory / deep ink / forest / sage / parchment tokens.
+- All 49 catalogue records, IDs, source URLs, rights/reuse notes, nine existing section anchors, filters, language aliases, sort and reset logic remain intact. Service-worker cache advanced to v12 for new local visual assets.
+- Automated tests are being expanded for the six browse routes, hero search location, complete dynamic visual fallback, source/rights labels and offline precaching. Browser screenshot/keyboard/assistive-tech/zoom QA remains a manual release gate.
