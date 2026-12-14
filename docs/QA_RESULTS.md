@@ -466,3 +466,12 @@ Production was not changed. Do not merge or claim a production release from this
 - Chromium on the hosted preview reported 49 records and 49 unique IDs; original hero image loaded; Tele-MANAS 14416, Emergency 112 and Quick Exit present; no failed network responses or browser console errors.
 - GitHub combined status for the deployed commit now reports Vercel success. Vercel also posted the READY preview link in PR #42. The previous rate-limit failure comment is historical and superseded by this later successful deployment.
 - This is a preview only. No production alias or production deployment was changed.
+
+
+## Reading Library tradition index · 14 December 2026
+
+- Added seven visual entry points from the Reading Library to the existing Faith and Wisdom anchors: Hindu, Sikh, Islamic, Christian, Buddhist, Jain and Jewish.
+- Reused local repository artwork only. Captions disclose when artwork is a source title page, manuscript folio or contextual photograph rather than a cover for the linked modern edition.
+- Added regression tests for seven destinations, image provenance wording and service-worker precaching. These tests are pending the GitHub Actions run on the follow-up branch; no result is claimed before CI completes.
+- Advanced the service-worker cache to v10 and added all seven local preview images to the core offline cache.
+- Manual review still required for keyboard-only use, assistive technology, 200%/400% zoom, forced colours, device layouts and qualified cultural/religious review.
