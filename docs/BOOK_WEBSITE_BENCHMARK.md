@@ -59,7 +59,7 @@ Each reference is classified by its service model because a retailer, a publishe
 
 - Google Books volume searches require an API key or OAuth for API use. The API supports field-specific queries such as `intitle:`, `inauthor:`, `isbn:` and `subject:`, plus pagination and sorting. A volume result is metadata, not proof of unrestricted full text.
 - Open Library APIs are intended for low-volume, human-centred book discovery, not as a bulk third-party data backend. Open Library requests caching, an identifying User-Agent and contact email for regular use; its published guidelines prohibit bulk scraping and recommend bulk data dumps for bulk use.
-- Open Library Covers API explicitly says not to crawl the endpoint. Use known stable identifiers and a courtesy link.
+- Do not crawl the Open Library Covers API. Use known stable identifiers and a courtesy link; follow the provider's published rate, caching and User-Agent requirements.
 - Internet Archive/Open Library borrowing requires the item to be borrowable. A one-hour loan may be reader-only; a 14-day loan may allow encrypted PDF/ePub download via a compatible reader. A BookReader page can be read in the browser but that does not make it a freely distributable file.
 
 Research snapshot date: 15 December 2026. Page labels, inventories and services may change. Re-verify before making production policy or commercial decisions.
