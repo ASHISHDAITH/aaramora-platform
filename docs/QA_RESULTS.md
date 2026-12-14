@@ -533,3 +533,11 @@ Production was not changed. Do not merge or claim a production release from this
 - Added 6 repo-local skill folders, 4 native Codex custom subagents, 4 GitHub Copilot custom-agent profiles and root `AGENTS.md`.
 - UI UX Pro Max is a pinned partial installation; omitted datasets are documented. No model/provider or machine-global Codex settings changed.
 - Automated test run for these new docs/agent configurations is still pending on this branch; do not claim the new branch's CI has passed until exact-commit workflows complete.
+
+
+## UI/UX Pro Max research and contrast check · 15 December 2026
+
+- Added an audit of the pinned UI/UX Pro Max data for editorial/bookshop interface patterns.
+- Calculated contrast for the small metadata colour against the light page surfaces; moved `--muted-meta` to the existing `#536157` token and added a regression test. Main palette swatches remain unchanged.
+- Added a regression test for all Codex skill folders, pinned licences, UI UX Pro Max dataset paths, four read-only Codex TOML subagents, Copilot agent profiles and taxonomy/49-record preservation.
+- The exact feature-branch CI result is still pending at documentation time. Automated source tests do not replace manual browser, zoom and assistive-technology review.
