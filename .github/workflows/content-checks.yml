@@ -2,6 +2,7 @@ name: Content checks
 
 on:
   push:
+    branches: ["main", "feat/**"]
   pull_request:
   workflow_dispatch:
 

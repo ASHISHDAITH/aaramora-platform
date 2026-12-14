@@ -499,3 +499,29 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - The small-screen pathway layout retains the images down to 320px instead of hiding them.
 - New pathway images are AI-generated photo-style illustrations, not documentary photographs and not actual AARAMORA users, clinicians or service providers. See `docs/IMAGE_CREDITS.md`.
 - Updated homepage regression tests to assert the three local assets, lazy loading, decorative alt text, offline caching and lower-card focal classes.
+
+
+## Reading Library editorial redesign · 14 December 2026
+
+### Locked decisions
+- Visual identity: editorial literary journal; catalogue density: balanced; hero direction: literary.
+- AARAMORA palette: warm paper #F6F3EB, deep ink #203C34, forest #20483D, soft sage #E8EEE6, parchment #F7F0E4, quiet border #D9E1D8 and keyboard focus #1E5E91.
+- Georgia serif for hero, section and resource titles; system sans-serif for body, metadata and controls. No remote font dependency.
+- Content width 1200px; catalogue grid 3 columns desktop, 2 tablet, 1 mobile; curated shelves 2 columns desktop/tablet and 1 mobile; filters 3/2/1 columns by breakpoint.
+
+### Preservation baseline verified on main before implementation
+- `data/library.json`: 49 records with all existing record IDs unchanged; four language groups; seven content types (book, video, audiobook, audio, article, blog, image).
+- Main Reading Library retains the original catalogue and six non-faith shelf/content sections; scripture and Faith & Wisdom remain on the separate `faith-and-wisdom.html` page. Existing anchor IDs and navigation destinations are preserved.
+- Existing page-level source, licence, rights, accessibility, provenance, editorial-review and verification details remain in place. The JSON catalogue and `js/reading-library.js` filter/render logic are not modified by the visual pass.
+- Original hero image remains `assets/reading-library-book-still-life.webp`; shared navigation, support ribbon, Quick Exit, Tonight Mode and service-worker architecture remain.
+
+### Implementation
+- Branch: `feat/reading-library-editorial-redesign`, created from the post-homepage-merge main commit.
+- Replaced the conflicting/duplicated inline page CSS with one consolidated page-scoped design system and explicit responsive grid rules.
+- No catalogue data, record IDs, record metadata, source URLs, rights text, original shelf IDs, support routes or runtime dependencies changed.
+
+### QA and remaining gates
+- Automated repository CI and catalogue validator must run against the branch before merge.
+- Visual comparison is still required at desktop, tablet, 600/390/360/320 CSS px, plus Day and Tonight modes.
+- Human keyboard, screen-reader, forced-colour, zoom, native-language, cultural/religious, clinical and safeguarding reviews remain separate gates. No WCAG certification or clinical approval is implied.
+- No production deployment is included in this branch.
