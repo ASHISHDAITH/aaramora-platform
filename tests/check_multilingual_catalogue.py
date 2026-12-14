@@ -6,6 +6,8 @@ from scripts.check_library_links import request_url
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+CSS = (ROOT / "assets" / "css" / "reading-library.css").read_text(encoding="utf-8")
+SITE_CSS = (ROOT / "site.css").read_text(encoding="utf-8")
 LIBRARY_JS = (ROOT / "js" / "reading-library.js").read_text(encoding="utf-8")
 FAITH_HTML = (ROOT / "faith-and-wisdom.html").read_text(encoding="utf-8")
 DATA = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
@@ -231,8 +233,8 @@ class MultilingualCatalogueTests(unittest.TestCase):
                 self.assertIn(marker, LIBRARY_JS)
 
     def test_forced_colors_and_minimum_link_targets_are_present(self):
-        self.assertIn("@media(forced-colors:active)", HTML)
-        self.assertIn(".top .wrap a,.navlinks a{display:inline-flex;align-items:center;min-height:32px}", HTML)
+        self.assertRegex(CSS, r"@media\s*\(forced-colors:\s*active\)")
+        self.assertIn(".top .wrap a,.navlinks a{display:inline-flex;align-items:center;min-height:32px}", SITE_CSS)
         self.assertIn('Language coverage source', LIBRARY_JS)
 
 
@@ -243,7 +245,7 @@ class MultilingualCatalogueTests(unittest.TestCase):
         self.assertNotIn("const aliases = data.languageAliases || {}", LIBRARY_JS)
 
     def test_keyboard_focus_scroll_padding_clears_sticky_header(self):
-        self.assertIn("scroll-padding-top:180px", HTML)
+        self.assertIn("scroll-padding-top:180px", CSS)
 
     def test_no_original_section_removed(self):
         for anchor in ("free-downloads", "scripture-shelf", "workbooks-and-articles", "relationship-open-learning", "attachment-books", "faith-wisdom", "novels-and-classics", "github-shelves", "licensing"):
