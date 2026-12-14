@@ -473,7 +473,7 @@ body.home-page[data-theme="tonight"] .moment-content>a{color:#D4E5D6}
 .home-page .step-path{
   position:relative;
   display:grid;
-  grid-template-columns:56px 140px 1fr;
+  grid-template-columns:56px 170px minmax(0,1fr);
   align-items:center;
   gap:0 28px;
   padding:28px 32px 28px 0;
@@ -508,17 +508,25 @@ body.home-page[data-theme="tonight"] .moment-content>a{color:#D4E5D6}
   flex:0 0 auto;
 }
 .home-page .step-art{
-  flex:0 0 140px;
+  flex:0 0 170px;
   display:flex;
   align-items:center;
   justify-content:center;
-  height:96px;
+  height:110px;
   border-radius:14px;
   background:#F0F5EE;
   overflow:hidden;
   transition:background-color .22s ease,transform .22s ease;
 }
 .home-page .step-path--try .step-art{ background:#F5F3EC; }
+.home-page .step-art img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  border-radius:inherit;
+}
 .home-page .step-path--find .step-art{ background:#EDF3F0; }
 
 .home-page .step-path:hover .step-art{
@@ -579,18 +587,22 @@ body.home-page[data-theme="tonight"] .step-path:hover .step-cta{ color:#C6DCC8; 
 /* Mobile — single column, no asymmetry, contour line stays */
 @media(max-width:620px){
   .home-page .step-path{
-    grid-template-columns:40px 100px 1fr;
+    grid-template-columns:40px 108px minmax(0,1fr);
     gap:0 16px;
     padding-left:0!important;
     padding-right:0;
   }
-  .home-page .step-art{ flex:0 0 100px; height:76px; }
+  .home-page .step-art{ flex:0 0 108px; height:80px; }
   .home-page .steps-journey::before{ left:12px; }
   .home-page .step-num{ padding-left:8px; }
 }
 @media(max-width:400px){
-  .home-page .step-path{ grid-template-columns:36px 1fr; }
-  .home-page .step-art{ display:none; }
+  .home-page .step-path{ grid-template-columns:34px 76px minmax(0,1fr); gap:0 10px; }
+  .home-page .step-art{ flex:0 0 76px; height:72px; }
+  .home-page .step-num{ padding-left:5px; }
+  .home-page .step-label{ font-size:1.08rem; }
+  .home-page .step-desc{ font-size:.8rem; line-height:1.48; }
+  .home-page .step-cta{ font-size:.78rem; }
 }
 @media(prefers-reduced-motion:reduce){
   .home-page .step-path,
@@ -630,6 +642,8 @@ body[data-theme="tonight"] .back-calm:hover{background:#27432F;border-color:#5A7
 .home-page .moment-card{display:grid;grid-template-columns:minmax(190px,.82fr) minmax(0,1.18fr);min-height:226px;border-radius:18px}
 .home-page .moment-photo{height:100%;min-height:226px;aspect-ratio:auto}
 .home-page .moment-photo img{height:100%;min-height:226px;aspect-ratio:auto;object-fit:cover}
+.home-page .moment-photo--relaxation img{object-position:78% center}
+.home-page .moment-photo--encouragement img{object-position:18% center}
 .home-page .moment-content{justify-content:center;padding:16px 18px}
 .home-page .moment-content .eyebrow{margin-bottom:5px}
 .home-page .moment-content h4{font-size:clamp(1.15rem,1.55vw,1.45rem);line-height:1.16;margin-bottom:7px}

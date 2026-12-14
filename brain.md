@@ -489,3 +489,13 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - Added the missing review notes, Trust Ledger entries, sitemap routes, public-site invariant checker and CI integration.
 - Merged non-conflicting CSS additions into the current main stylesheet; retained current main rules where selectors already existed.
 - This is a review-branch change only. Clinical, safeguarding, browser, screen-reader and human review remain pending. No production deployment is claimed.
+
+
+## Homepage photo-led pathway refinement · 14 December 2026
+
+- Replaced the three inline pathway SVGs with local photo-style WebP imagery for Understand, Try something small and Find a person. Images remain decorative (`alt=""`) because each destination already has a visible text label and explanation.
+- Kept all three images first-party and added them to the service-worker app shell. Cache namespace bumped to `aaramora-support-v6`.
+- Repositioned the existing Optional Pause photo subjects independently: relaxation focuses toward the right side of its source image; encouragement focuses toward the left. The original photo files are unchanged.
+- The small-screen pathway layout retains the images down to 320px instead of hiding them.
+- New pathway images are AI-generated photo-style illustrations, not documentary photographs and not actual AARAMORA users, clinicians or service providers. See `docs/IMAGE_CREDITS.md`.
+- Updated homepage regression tests to assert the three local assets, lazy loading, decorative alt text, offline caching and lower-card focal classes.
