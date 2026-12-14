@@ -153,7 +153,8 @@ class ReadingLibraryChecks(unittest.TestCase):
         ):
             with self.subTest(asset=asset):
                 self.assertIn("/assets/reading-library/covers/" + asset, FAITH_HTML)
-        self.assertIn("source-file provenance not yet confirmed", FAITH_HTML)
+        self.assertIn("View source, author, date and rights record", FAITH_HTML)
+        self.assertIn("local-law review is still required", FAITH_HTML)
         self.assertIn("Do not reuse or redistribute the image until that review is recorded.", FAITH_HTML)
         self.assertIn("not a modern cover", FAITH_HTML)
         self.assertIn("not a printed jacket", FAITH_HTML)
@@ -166,7 +167,8 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("About This Text", FAITH_HTML)
         self.assertIn("language edition", FAITH_HTML)
         self.assertIn("JPS Tanakh 1917 title page", FAITH_HTML)
-        self.assertIn("source-file provenance and edition-rights review", FAITH_HTML)
+        self.assertIn("public domain in the United States", FAITH_HTML)
+        self.assertIn("local-law review is still required", FAITH_HTML)
 
     def test_dynamic_folio_art_is_mapped_only_to_the_matching_source_record(self):
         self.assertIn('"pa-guru-granth-sahib-folio-1": {', LIBRARY_JS)
