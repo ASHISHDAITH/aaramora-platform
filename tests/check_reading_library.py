@@ -131,6 +131,29 @@ class ReadingLibraryChecks(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, CSS)
 
+
+    def test_small_metadata_text_meets_wcag_aa_contrast_on_light_surfaces(self):
+        def luminance(hex_color):
+            channels = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            linear = [
+                value / 12.92 if value <= 0.04045
+                else ((value + 0.055) / 1.055) ** 2.4
+                for value in channels
+            ]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+        def contrast(foreground, background):
+            lighter, darker = sorted(
+                (luminance(foreground), luminance(background)),
+                reverse=True,
+            )
+            return (lighter + 0.05) / (darker + 0.05)
+
+        self.assertIn("--muted-meta:#536157", CSS)
+        for surface in ("#F6F3EB", "#E8EEE6", "#F7F0E4", "#FFFEFA"):
+            with self.subTest(surface=surface):
+                self.assertGreaterEqual(contrast("#536157", surface), 4.5)
+
     def test_catalogue_uses_three_two_one_grid_without_changing_catalogue_records(self):
         self.assertEqual(49, len(CATALOGUE["records"]))
         self.assertEqual(49, len({record["id"] for record in CATALOGUE["records"]}))
