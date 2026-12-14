@@ -557,3 +557,14 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - Corrected only page-scoped CSS in `reading-library.html`: restore 1200px editorial container, 7:5 desktop hero, literary headline scale, two-column curated shelves at desktop/tablet, one-column mobile shelves, and preserve responsive single-column hero.
 - No catalogue records, shelf content/order, anchors, URLs, rights notices, source metadata, safety wording, support contacts, or JS behaviour changed. No shared CSS or catalogue data changed.
 - Required verification after preview build: 49 canonical records; all original shelves and anchors; 3-column catalogue cards; 2-column curated shelves at desktop/tablet; 1-column mobile; Day/Tonight, search/filter interactions, and no horizontal overflow. Rendered screenshots and human assistive-technology checks remain manual gates.
+
+
+## Reading Library reference-led editorial finish · 14 December 2026
+
+- Applied a page-scoped editorial visual pass on `fix/reading-library-cascade-grid`, guided by the supplied literary journal, independent bookshop, catalogue-grid and restrained chip-navigation references.
+- The Reading Room hero retains its original AARAMORA still-life photograph, existing headline and body copy, the 7:5 desktop structure, visible review-status note and both existing destination links. Added a compact, factual at-a-glance row for 49 source-linked entries, seven content formats and four language groups.
+- Refined shelf entry links, format chips, catalogue filters, results cards, language groups, curated resource cards, book cards and licensing panel using the established warm paper, deep ink, forest and sage palette with Georgia display typography and system sans-serif controls.
+- Catalogue cards are three columns on desktop, two on tablet and one on mobile. Curated shelves remain two columns on desktop/tablet and one on mobile. The design is page-scoped; `site.css`, `site.js` and `data/library.json` are not changed.
+- No record, record ID, format, language group, shelf ID, source URL, rights statement, review status, support route or existing interaction was intentionally removed or rewritten. No generated book-cover art, remote font or external runtime dependency was added.
+- Added a source-level regression test for the page class, hero metadata, responsive grid rules and 49/49/4 catalogue baseline.
+- Source tests and deployment preview checks must pass on this exact branch. Browser-rendered review at desktop/tablet/mobile, Day/Tonight comparison, keyboard and human screen-reader checks, zoom/forced-colour review, performance audit, and independent clinical/safeguarding/language/cultural/accessibility reviews remain open until performed.
