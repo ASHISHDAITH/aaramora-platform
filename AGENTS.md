@@ -39,3 +39,14 @@ Use the project-local skills under `.agents/skills/`:
 - Work on a feature branch and use a pull request. Do not commit directly to `main`.
 - Do not merge or deploy to production without explicit user authorization.
 - A preview being READY is not the same as visual QA or production release.
+
+
+## Codex subagents
+
+Project-scoped Codex agent definitions live under `.codex/agents/*.toml`. Use the narrowest read-only specialist for parallel research/review:
+- `book_catalogue_researcher`
+- `book_cover_curator`
+- `reading_library_design_reviewer`
+- `reading_library_quality_gate`
+
+Delegate independent read-heavy work in parallel, wait for all agents, then reconcile evidence in the main worker. Do not assign parallel write tasks to the same files. All subagents inherit the parent permission policy; the four checked-in specialists are explicitly read-only. Their native Codex config is separate from the `.github/agents/*.agent.md` GitHub Copilot profiles.
