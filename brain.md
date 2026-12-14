@@ -616,3 +616,14 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - A fresh Vercel deployment for the latest branch head was not available during this pass: the Vercel integration returned a team build-rate-limit error. The previously created preview deployment is for an earlier commit and must not be represented as the latest branch preview.
 - No production deployment or merge was performed. Production remains at the prior main deployment until the pull request is reviewed and merged.
 - Still required: real keyboard-only walkthrough; NVDA/VoiceOver/TalkBack; 200% and 400% browser zoom at actual browser zoom settings; a focus-visible screenshot in forced-colour mode; Lighthouse/Core Web Vitals; independent accessibility, native-language, cultural/religious, clinical and safeguarding reviews. No WCAG certification or clinical/safeguarding approval is claimed.
+
+
+## Manual Vercel preview deployment recovery · 14 December 2026
+
+- Git-triggered Vercel preview was rate-limited at the team's Hobby deployment quota (Vercel bot reported `api-deployments-free-per-day`, retry in 24 hours). The PR's four GitHub Actions checks passed.
+- Recovered a safe preview using Vercel's deployment API with the existing GitHub connection and the exact PR head commit `270ce1e59742afc6795cc77986a4623f60e9871e`. The request omitted a production target and resolved as a preview.
+- Deployment `dpl_FknTVLZWexU83Mk6rG15gFPGhqP9` reached READY. Unique deployment URL: `https://aaramora-platform-bftbrqbsw-httpsgithubcomefigma54-devpp.vercel.app`. Branch alias: `https://aaramora-platform-git-feat-5fbaa7-httpsgithubcomefigma54-devpp.vercel.app`.
+- The branch alias returns HTTP 200 and serves the latest editorial page. Page HTML, Reading Library controller, shared CSS/JS, catalogue JSON and service worker return HTTP 200. The browser loads 49 records with 49 unique IDs, approved paper token `#F6F3EB`, correct editorial grid, and both national support contacts.
+- Chromium on the hosted preview reported 49 records and 49 unique IDs; original hero image loaded; Tele-MANAS 14416, Emergency 112 and Quick Exit present; no failed network responses or browser console errors.
+- GitHub combined status for the deployed commit now reports Vercel success. Vercel also posted the READY preview link in PR #42. The previous rate-limit failure comment is historical and superseded by this later successful deployment.
+- This is a preview only. No production alias or production deployment was changed.
