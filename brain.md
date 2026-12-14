@@ -656,3 +656,15 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Live HTML includes all seven tradition sections, descriptive alt text, skip links and visible-focus styling. Source CSS includes desktop/tablet/mobile breakpoints, reduced-motion and forced-colour fallbacks. Reading Library filter/search/sort handlers remain present in `js/reading-library.js`.
 - GitHub Actions push workflows on the merge commit passed (Content checks and AARAMORA site checks).
 - Static/source and HTTP checks are complete. Do not describe real device viewport rendering, 200%/400% zoom, keyboard-only, NVDA/VoiceOver/TalkBack, India-specific image rights or independent cultural review as completed. Those remain open manual gates in `docs/review/READING_LIBRARY_RELEASE_GATES.md`.
+
+
+## Reading Library: consolidated editorial grid and source-backed book art (14 December 2026)
+
+- Replaced the multi-generation inline CSS pile in reading-library.html with one page-scoped stylesheet at assets/css/reading-library.css. The shared site stylesheet remains loaded first; shared navigation, Quick Exit, support ribbon, footer and Tonight Mode remain in the existing global architecture.
+- Locked the editorial palette to warm paper #F6F3EB, deep ink #203C34, forest #20483D, soft sage #E8EEE6, parchment #F7F0E4, quiet border #D9E1D8, warm surface #FFFEFA, muted text #536157, metadata #64746A and focus #1E5E91.
+- Rebuilt the literary hero on a 12-column 7:5 split, then established one 12-column layout system. Catalogue results are 3 columns on desktop (each card spans 4/12), 2 columns at 1050px and 1 column at 700px. Curated shelves remain 2 columns on desktop/tablet and 1 on mobile. The Faith & Wisdom visual index follows 3/2/1.
+- Reworked catalogue cards to display a source-matched cover/folio where the exact record has an existing edition-specific asset. Long edition, language, accessibility, rights and editorial-review detail remains available inside accessible disclosure panels; rights status labels and source actions remain visible.
+- Added existing source artwork to four individual open-book cards in the free/open shelf: Capacity to Connect, Psychology 2e, Doing What Matters in Times of Stress and Mental Health Continuum. No generated covers were introduced. Copyrighted attachment titles without approved exact-edition artwork remain typographic bibliography cards.
+- Kept all 49 JSON catalogue records and their IDs unchanged; preserved the original nine page sections and the Faith & Wisdom tradition shelves. Search, filters, sorting, reset, language aliases and source URLs retain the vanilla-JS catalogue architecture.
+- Advanced the service-worker cache to v11 and precached the new page CSS and exact local cover assets.
+- Actual 200%/400% zoom, keyboard-only and NVDA/VoiceOver/TalkBack checks remain human QA gates; static assertions do not claim those tests are completed.
