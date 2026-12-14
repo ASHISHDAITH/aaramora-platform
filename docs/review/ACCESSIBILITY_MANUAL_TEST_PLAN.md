@@ -42,3 +42,8 @@ Last prepared: 24 November 2026. This is a test plan, not a conformance statemen
 ## Record results
 
 For each run, record tester's name/permission to name publicly, assistive technology and version, OS/browser version, device, viewport/zoom, exact actions, expected/actual, severity, evidence, remediation owner, and re-test date. Do not record personal health information or infer a tester's disability. Use a compensated tester where possible.
+
+
+## 14 December 2026 follow-up
+
+The religion-first visual shelf adds seven tradition entry cards. Static regression assertions now check their destinations, local image files, non-empty alt text, focus-visible CSS, forced-colours fallback and narrow-screen CSS. This does not close the human checks above. Run the exact manual matrix against the latest preview and record evidence in `docs/review/READING_LIBRARY_RELEASE_GATES.md`; do not mark NVDA, VoiceOver, TalkBack, 200%/400% zoom or Windows forced-colours complete without a tester actually performing them.
