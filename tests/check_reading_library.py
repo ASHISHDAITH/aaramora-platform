@@ -165,7 +165,8 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("https://www.sefaria.org/texts", FAITH_HTML)
         self.assertIn("About This Text", FAITH_HTML)
         self.assertIn("language edition", FAITH_HTML)
-        self.assertIn("Wikimedia Commons · CC BY-SA 4.0", FAITH_HTML)
+        self.assertIn("JPS Tanakh 1917 title page", FAITH_HTML)
+        self.assertIn("source-file provenance and edition-rights review", FAITH_HTML)
 
     def test_dynamic_folio_art_is_mapped_only_to_the_matching_source_record(self):
         self.assertIn('"pa-guru-granth-sahib-folio-1": {', LIBRARY_JS)
