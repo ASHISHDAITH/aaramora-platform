@@ -568,3 +568,12 @@ Working branch: fix/crisis-copy-and-editorial-cleanup, based on main at 27062f8.
 - No record, record ID, format, language group, shelf ID, source URL, rights statement, review status, support route or existing interaction was intentionally removed or rewritten. No generated book-cover art, remote font or external runtime dependency was added.
 - Added a source-level regression test for the page class, hero metadata, responsive grid rules and 49/49/4 catalogue baseline.
 - Source tests and deployment preview checks must pass on this exact branch. Browser-rendered review at desktop/tablet/mobile, Day/Tonight comparison, keyboard and human screen-reader checks, zoom/forced-colour review, performance audit, and independent clinical/safeguarding/language/cultural/accessibility reviews remain open until performed.
+
+
+## Reading Library preview URL correction · 14 December 2026
+
+- The deployment URL originally supplied for this task, `https://aaramora-platform-eqqkirzmk-httpsgithubcomefigma54-devpp.vercel.app`, is an older immutable Vercel deployment. It still returns the pre-redesign Reading Library HTML and must not be used to review the current branch.
+- Current branch preview alias: `https://aaramora-platform-git-fix-r-c8aed2-httpsgithubcomefigma54-devpp.vercel.app/reading-library`. It serves the updated Reading Library page.
+- Fresh current-deployment page was opened in Chromium. Rendered checks: editorial Reading Room hero; 7:5 split grid at 1440px; 3-column catalogue; 2-column curated shelves; 49 data-rendered catalogue cards; mobile at 390px uses one column and has no horizontal overflow. Browser console/page errors: none.
+- The unique deployment preview and branch alias both returned HTTP 200 for page, shared CSS, shared JS, catalogue JS and catalogue JSON. The live catalogue remains 49 unique records across four language groups.
+- Keep production unchanged until PR #41 is explicitly merged. This correction is about selecting the correct preview URL, not a production release.
