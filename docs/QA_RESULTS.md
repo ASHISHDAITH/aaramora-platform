@@ -360,3 +360,19 @@ This is an additive quality release. No original page, relationship concept, rea
 - Production CSP/network-traffic and privacy/security review.
 
 **Boundary:** CI, source inspection and Vercel deployment metadata are not a rendered-browser audit, assistive-technology test, Lighthouse report, legal privacy certification, WCAG conformance claim, clinical approval or safeguarding sign-off. No content, crisis route, user-entry storage, network integration, or static architecture changes were made as part of this QA pass.
+
+
+
+## Reading Library layout cascade correction · 14 December 2026
+
+### Root cause found
+The Reading Library page defines its editorial layout in an inline style block but loads the shared `/site.css` after it. Equal-specificity shared rules overrode the intended page container, hero grid and hero heading scale. In addition, curated shelf markup used `.catalog-grid` without a page-level grid declaration, so the specified two-column shelf layout was not guaranteed.
+
+### Scoped correction
+- Added page-scoped higher-specificity rules in `reading-library.html` to retain the 1200px content width and 7:5 desktop literary hero.
+- Added a balanced two-column `.catalog-grid` at desktop/tablet and one column on mobile.
+- Restored the specified hero heading scale and responsive hero layout.
+- No shared stylesheet, catalogue data, source records, shelf content, links, IDs, support routes or JavaScript were changed.
+
+### Verification status
+This is a source-level correction. Verify the generated preview visually at desktop, tablet and 700px/420px mobile widths, in Day and Tonight modes. Confirm 49 catalogue records, all shelf anchors, combined filters, search, reset, rights/source visibility and no horizontal overflow. Do not describe rendered-browser or assistive-technology checks as complete until actually run.
