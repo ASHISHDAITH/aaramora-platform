@@ -270,3 +270,64 @@ The shared **4C reality check** asks visitors to consider clarity, consent, cons
 - No age group receives a diagnosis, relationship-readiness label, compatibility score, or stay/leave instruction.
 - The under-18 section is non-explicit, safety-first and directs visitors toward trusted adults/professionals; no sexual technique content is provided.
 - Threats, coercion, stalking, violence, sexual pressure and deliberate isolation are not framed as communication problems to solve jointly.
+
+
+## Insecurity, possessiveness, love marriage and family opposition in India
+
+**Added:** 16 December 2026  
+**Editorial status:** Evidence-informed educational material and general legal information. Not a diagnosis, legal opinion, safety assessment or substitute for a qualified local professional.
+
+### Insecurity is not the same as possessiveness
+
+The new problem guide separates an internal experience from outward behaviour.
+
+- **Insecurity** may involve fear of rejection, replacement, abandonment, not being valued, or uncertainty about a relationship. A delayed reply can activate that fear without proving that rejection has occurred. The page suggests distinguishing observation from interpretation, asking for a proportionate reassurance, building support outside the relationship and considering individual professional support when fear or reassurance-seeking becomes difficult to manage.
+- **Possessiveness** describes behaviours that restrict another person's autonomy as though they are owned or must be controlled. Jealousy can be an emotion; possessive behaviour involves what someone does with that emotion. The guide describes the distinction between a respectful conversation about a mutually chosen agreement and password demands, surveillance, isolation, movement control, threats or punishment for saying no.
+- The page does not label someone with an attachment style or disorder. It does not recommend surveillance as reassurance. Where possessiveness becomes intimidation, stalking, coercive control or violence, the page routes toward privacy-aware safety support rather than couples communication exercises.
+
+Research:
+- Overall, N. C., Pietromonaco, P. R. and Simpson, J. A. (2022). "Buffering and spillover of adult attachment insecurity in couple and family relationships." *Nature Reviews Psychology*, 1, 101–111. https://doi.org/10.1038/s44159-021-00011-1. This review describes how anxious expectations of rejection and avoidant beliefs about trust can shape responses in stressful interactions, and how responsive partner support may buffer some effects. These concepts are not a diagnosis or fixed personality type.
+- Evraire, L. E., Dozois, D. J. A. and Wilde, J. L. (2022). "The Contribution of Attachment Styles and Reassurance Seeking to Trust in Romantic Couples." *Europe's Journal of Psychology*, 18(1), 19–39. https://doi.org/10.5964/ejop.3059. Daily-diary research with 110 heterosexual couples; observed relationships between reassurance-seeking, attachment dimensions and trust were nuanced and sample-specific.
+- Dugal, C. et al. (2023). "Is it really that important to you? How the topics of conflict and emotional reactions to conflicts explain the associations between attachment insecurities and relationship satisfaction." *Journal of Marital and Family Therapy*, 49(1), 260–279. https://doi.org/10.1111/jmft.12621. Research with 253 mixed-gender community couples linked attachment insecurity with perceived conflict, negative post-conflict emotion and lower reported relationship satisfaction. This is association-based evidence, not proof that insecurity causes abuse or that one partner is to blame.
+- "The Price of Distrust: Trust, Anxious Attachment, Jealousy, and Partner Abuse" (2017). https://pmc.ncbi.nlm.nih.gov/articles/PMC5380380/. This research discusses distrust and monitoring behaviours as potential warning signs. The AARAMORA guide uses it to reinforce that repeated phone checks, whereabouts interrogation and surveillance should not be normalised as proof of love. It does not make a clinical or legal assessment of any visitor.
+
+### Love marriage and family opposition
+
+The new India-specific section distinguishes:
+1. Disagreement about practical compatibility or timing.
+2. Cultural/family negotiations involving caste, religion, customs, language, food, family roles or community expectations.
+3. Discrimination, coercion, threats, confinement, forced marriage, stalking or violence.
+
+It does not treat all family disagreement as abuse, and it does not treat family approval as a condition for adult consent. The section is for adults who are legally eligible to marry and freely choose each other. The age 14–18 material remains non-explicit and does not guide minors through marriage planning.
+
+### Inter-caste relationships
+
+Rafiq, S. and Sen, R. (2024). "Inter-caste/Community Marriages: Contestations and Negotiations in the Family." https://doi.org/10.1177/2455328X241253356. This article examines family contestation and negotiation around inter-caste/community marriages in India, including the role of mothers and family expectations. The page does not claim every inter-caste couple experiences the same response. It discusses caste endogamy, status concerns, family networks, social exclusion, discrimination and how couples can agree on a shared response without asking the person facing caste prejudice to absorb abuse.
+
+### Inter-religious relationships
+
+Cyriac, J. et al. (2026). "Interreligious Marriage and Psychological Well-Being: A Qualitative Exploration Through the Lens of Seligman's PERMA Model." *Journal of Marriage and Family*. https://doi.org/10.1111/jomf.70091. The authors used interpretative phenomenological analysis and purposive sampling to interview 20 interreligious married individuals across India. Participants described family rejection, pressure to convert and religious disagreement, alongside empathy, shared rituals and mutual respect. This small qualitative study is exploratory and cannot establish prevalence or predict an individual couple's experience.
+
+The visitor guide therefore prompts couples to discuss:
+- Whether either person expects the other to convert, and whether any change in belief would be freely chosen.
+- Faith practice, worship, festivals, fasting, food, ceremonies, names and funerals.
+- Whether and how future children would encounter both faith traditions, and how their own understanding could develop as they grow.
+- Family expectations, privacy, respectful participation and what to do if relatives use religious slurs or threats.
+
+### Adult autonomy and Indian legal context
+
+- *Shafin Jahan v. Asokan K.M. & Ors.*, Supreme Court of India (2018), Criminal Appeal No. 366 of 2018. Official judgment: https://api.sci.gov.in/supremecourt/2017/19702/19702_2017_Judgement_08-Mar-2018.pdf. The Court addressed adult choice of partner, personal liberty and limits on State/family interference.
+- *Laxmibai Chandaragi B. & Anr. v. State of Karnataka & Ors.*, Supreme Court of India (2021), W.P. (Criminal) No. 359/2020, 2021 INSC 67. Official judgment: https://api.sci.gov.in/supremecourt/2020/25061/25061_2020_39_31_25989_Judgement_08-Feb-2021.pdf. The judgment involved an adult couple facing family threats and police handling. The Court discussed adult choice and the need for authorities to respect that choice.
+- *Shakti Vahini v. Union of India*, Supreme Court of India (2018), W.P. (Criminal) No. 330/2018. Official judgment: https://api.sci.gov.in/supremecourt/2018/3158/3158_2018_Judgement_01-Oct-2018.pdf. The Court directed States to create district Special Cells and 24-hour helplines for harassment/threats involving inter-caste couples, and included protection/safe-house measures for couples facing opposition to inter-caste or inter-religious marriages. The page explicitly says that a judicial direction is not proof that any particular local cell or helpline is currently operational.
+- The Special Marriage Act, 1954, official India Code text: https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf. For a marriage under this Act, Section 4 contains eligibility conditions, including the stated age conditions of 21 for the male party and 18 for the female party, valid consent, no living spouse and prohibited-degree restrictions. Section 5 requires written notice to the Marriage Officer of a district where at least one party has resided for at least 30 days. Sections 6 and 7 provide for the Notice Book to be open to inspection, display of the notice at the Marriage Officer's office (with a copy forwarded to another district in certain circumstances), and a 30-day objection period on the statutory Section 4 grounds.
+- National Legal Services Authority (NALSA), "Legal Aid": https://nalsa.gov.in/legal-aid/. This page explains how to approach the appropriate Taluk Legal Services Committee, District Legal Services Authority, State Legal Services Authority or other legal-services authority depending on territorial and subject-matter jurisdiction.
+
+The page's legal summary is intentionally limited. It does not state that the Special Marriage Act is the only route, does not promise that every process is identical across states, and does not provide case-specific legal advice. The statutory notice/publication process has privacy implications; visitors facing threats are told to obtain current local advice from a qualified lawyer or Marriage Officer before proceeding.
+
+### Safety guidance
+
+The page identifies threats, physical violence, confinement, forced marriage, forced separation, stalking, seizure of phones/identity documents, social boycott threats and community intimidation as safety concerns. It does not recommend a joint family meeting or mediator when there is a credible threat. The general safety guidance includes private support, emergency response 112, and legal-aid information via NALSA. It avoids implying Tele-MANAS is a legal or specialist domestic-violence service.
+
+### Original AARAMORA guidance and evidence boundaries
+
+The "insecurity" and "possessiveness" cards, the couple-readiness checklist, family-conversation sequence and inter-caste/inter-religious discussion prompts are original AARAMORA educational writing. They are not validated assessments, legal forms or therapy protocols. No proprietary test, book chapter, paid article, case study narrative or questionnaire has been copied.
