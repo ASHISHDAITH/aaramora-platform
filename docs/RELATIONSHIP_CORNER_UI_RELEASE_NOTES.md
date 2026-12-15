@@ -190,3 +190,16 @@ The Relationship Corner reading shelf grows from 39 to 48 linked sources:
 - Moved the closing tag so all 48 reading cards share the same responsive grid. No source text, links, page claims or safety guidance were changed.
 - Strengthened the homepage regression suite to assert both 48 cards in the reading section and 48 cards inside the grid container.
 - Bumped the service-worker cache from v16 to v17 to refresh returning visitors.
+
+
+## Quiet Botanical Editorial visual refresh · 16 December 2026
+
+- Added the page-scoped stylesheet `assets/css/relationship-visual-refresh.css`.
+- Added warm-paper, forest, sage, mineral-blue, clay and soft-plum design tokens, plus distinct surface treatments for the problem library, India guide, foundations, agreement studio, age-stage cards, toolkit and reading shelf.
+- Added four credited Pexels photographs for age-stage and India-guide context. All are illustrative, carry descriptive alt text, explicit dimensions and lazy loading.
+- Added `images.pexels.com` to the image Content Security Policy and preconnected the image host. No new JavaScript, analytics or tracking was added.
+- Added the new stylesheet to the service-worker core cache and increased the cache version from v17 to v18.
+- Added regression coverage for the page CSS, image credits/alt text, image-host policy, palette tokens, responsive breakpoints, Tonight Mode and reduced-motion handling.
+- Recorded the full palette, layout rules, source credits and design-reference provenance in `docs/RELATIONSHIP_CORNER_DESIGN_DIRECTION.md`.
+- The visual review uses high-level principles from VoltAgent/awesome-design-md (Oura, Anthropic and Airbnb analyses) without copying third-party identity assets, fonts or components.
+- Manual screenshot, zoom, keyboard and assistive-technology review remains pending.
