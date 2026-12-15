@@ -53,3 +53,20 @@ The Relationship Corner regression test checks:
 - No storage, network submission, or beacon APIs in `js/relationships.js`.
 
 The test suite and Vercel preview must pass, followed by human visual review at mobile and desktop widths, before merge. Production deployment is a separate release step.
+
+## Photographic assets and editorial layout update
+
+The follow-up photo pass replaces the four SVG illustrations previously used in the Relationship Corner hero and editorial story cards with photographer-shot Unsplash images. The page displays photographer credits and an explicit note that the people pictured are not AARAMORA users, staff, or contributors.
+
+| Placement | Photographer | Photo |
+|---|---|---|
+| Hero | JD-Photos | [A couple sitting together on a sofa](https://unsplash.com/photos/a-couple-sitting-together-on-a-sofa-QUYTz7c0dos) |
+| Consent and boundaries feature | Vitaly Gariev | [Two people enjoying coffee at an outdoor cafe](https://unsplash.com/photos/two-people-enjoying-coffee-at-an-outdoor-cafe-dTLIHSWyhmc) |
+| Communication and reflection | Hannah Olinger | [Woman writing by a window](https://unsplash.com/photos/woman-sitting-in-front-of-black-table-writing-on-white-book-near-window-NXiIVnzBwZ8) |
+| Support and repair | Alexander Mass | [Two people walking through autumn leaves](https://unsplash.com/photos/two-people-walking-through-autumn-leaves-with-motion-blur-68TyR_qjyho) |
+
+The four source images are described by their photographers as free to use under the [Unsplash License](https://unsplash.com/license). Attribution is not required by that license, but the site credits each photographer and links back to Unsplash. Image use is illustrative only: it does not imply that the pictured people endorse AARAMORA, use the platform, or represent a member story. The Unsplash license does not automatically resolve separate publicity, privacy, trademark, or other third-party rights for every context; any later use as a testimonial, campaign endorsement, or personal case example requires separate rights review.
+
+The existing Content Security Policy now permits images from `https://images.unsplash.com` and does not broaden other resource directives. The page preconnects to that image host, provides descriptive alt text and responsive crops, and retains the current local-only behaviour of the relationship tools.
+
+The story section now uses an asymmetric editorial feature card beside two supporting cards on wide screens, stacking cleanly on mobile. Photo credits remain visible in both standard and Tonight Mode, and reduced-motion preferences disable hover zoom.
