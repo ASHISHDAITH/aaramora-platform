@@ -341,7 +341,9 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("not tested interventions", toolkit)
 
         shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
+        shelf_grid = shelf.split('<div class="reading-shelf-grid">', 1)[1].split('</div>', 1)[0]
         self.assertEqual(48, shelf.count('class="reading-shelf-card"'))
+        self.assertEqual(48, shelf_grid.count('class="reading-shelf-card"'))
         for source in (
             "Fight Right", "Hold Me Tight", "Set Boundaries, Find Peace",
             "10.1177/0192513X21993856", "PMC10632137", "10.1111/1467-6427.12483",
@@ -356,7 +358,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v16', worker)
+        self.assertIn('aaramora-support-v17', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
