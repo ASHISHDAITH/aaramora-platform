@@ -113,3 +113,25 @@ The visitor-facing distinctions include:
 The curated reading shelf was expanded from 11 to 22 references, including relationship-maintenance reviews, digital boundary and surveillance research, friendship-network research, sexual consent guidance, life-transition research, relationship-structure literature, and a 2026 Cambridge Handbook chapter on sexuality. All summaries are original and source-linked; no book, article, blog, commercial worksheet or proprietary instrument is reproduced.
 
 The ten-topic section and 22-item shelf are covered by new regression tests. The page remains an educational prototype, and clinical/safeguarding review is still pending.
+
+
+## Green / yellow / red flags and shared site design · 16 December 2026
+
+### Relationship Corner
+- Added a three-column flag spectrum: green flags for healthy behaviour, yellow flags for patterns needing attention, and red flags for coercion, fear, control or serious harm.
+- Added a boundary-response guide showing how to interpret a response after a boundary is stated, plus practical do/don't cards.
+- Added seven source cards for government, safety, consent, healthy-relationship and practitioner education, bringing the curated Relationship Corner reading shelf to 29 sources.
+- The copy explicitly says a flag is not a diagnosis or score. A single delayed reply or social-media interaction does not prove a person's motive; serious harm does not need to be repeated before someone can seek support.
+- The red-flag material does not recommend confrontation or joint communication exercises as a default. Existing India routes remain: 112 for immediate danger and Tele-MANAS 14416 for mental-health support (not a specialist domestic-violence service).
+
+### Shared Signal Editorial system
+- All 19 main/draft pages, plus 404/offline utility pages, load the shared `site.css`; the new shared layer therefore updates common navigation, page titles, cards, buttons, standard page heroes, and reusable feature panels across the site.
+- The visual direction takes cues from the supplied mobile references: deep navy feature surfaces, emerald/cyan signal accents, numbered cards, bold scannable headings, luminous but restrained highlights, and vertical mobile stacking.
+- AARAMORA's existing Sandhya paper/forest/sage/gold identity remains the base. The homepage and Relationship Corner retain their page-scoped hero directions; other standard page heroes gain the shared dark signal surface.
+- New reusable utilities include `.signal-panel`, `.signal-grid`, `.signal-card`, `.signal-rank`, `.signal-chip`, `.signal-track`, and `.signal-image-frame`.
+- Shared cards receive restrained elevation and hover/focus feedback. No social feed, fake likes, follower counts, autoplay, streaks, mandatory progress, analytics, or user scoring is added.
+- Keyboard focus remains visible. Hover movement is disabled under `prefers-reduced-motion`. Responsive layouts stack feature cards on smaller screens.
+- Service-worker cache has been bumped from v13 to v14 so returning visitors refresh shared styles and flag-guide markup.
+
+### Validation scope
+The branch adds regression coverage for the new flag spectrum, source cards, do/don't content, common stylesheet usage across representative site routes, and cache version. Automated checks and a Vercel preview must pass before merge. Clinical and safeguarding review remains pending.
