@@ -358,7 +358,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v16', worker)
+        self.assertIn('aaramora-support-v17', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
