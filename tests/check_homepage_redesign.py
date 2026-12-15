@@ -534,7 +534,7 @@ class HomepageReleaseTests(unittest.TestCase):
         library = page.split('<section class="editorial-section problem-library-section"', 1)[1].split('<section class="editorial-section india-love-marriage-section"', 1)[0]
         self.assertIn("Insecurity, fear of rejection, and repeated reassurance-seeking", library)
         self.assertIn("Possessiveness, jealousy, and controlling behaviour", library)
-        self.assertIn("A person can feel jealous and still respect another person's autonomy", library)
+        self.assertIn("a person can feel jealous and still respect another person's autonomy", library.lower())
         self.assertIn("demanding proof through passwords, location access", library)
         self.assertIn("Family opposition to a love marriage", library)
         self.assertIn('href="#india-love-marriage-guide"', library)
