@@ -135,3 +135,16 @@ The ten-topic section and 22-item shelf are covered by new regression tests. The
 
 ### Validation scope
 The branch adds regression coverage for the new flag spectrum, source cards, do/don't content, common stylesheet usage across representative site routes, and cache version. Automated checks and a Vercel preview must pass before merge. Clinical and safeguarding review remains pending.
+
+
+## Age-stage relationship guidance · 16 December 2026
+
+- Added an age-aware relationship section for 14–18, 18–24 and 24+. These bands are editorial navigation aids, not scientific cut-offs, maturity tests or Gen Z personality claims. Visitors at transition ages are told to use the neighbouring guide that fits their context.
+- The 14–18 section is non-explicit and focuses on first relationships, identity, school and peer pressures, digital pressure, image safety, boundaries, breakups and trusted-adult support. It does not teach sexual techniques or encourage minors to handle coercion, threats or image pressure alone.
+- The 18–24 section covers situationships, unclear commitment, ghosting/breadcrumbing, dating-app fatigue, constant-contact pressure, social-media jealousy, long-distance, study/work changes, financial dependence and mismatched relationship pace.
+- The 24+ section covers work schedules, shared future decisions, finances, household and mental labour, family/caregiving, parenting, changing intimacy and repeated repair delays. It avoids assuming marriage, cohabitation, parenting or a 50/50 task split.
+- Added three original unvalidated learning prompts: Pause / Share / Choose; Clarity / Pace / Choice; Notice / Share / Review. Added the non-scored 4C reality check: Clarity, Consent, Consistency and Care.
+- Added 10 age-stage references, bringing the Relationship Corner reading shelf to 39 sources. Research summaries state sample and setting limits, including the 14-person situationship study, pandemic-specific household fairness study, 8-study financial communication research and 165,039-person relationship satisfaction meta-analysis.
+- The page explicitly says that age groups and Gen Z are not uniform, and that coercion, threats, stalking, violence, sexual pressure and isolation should not be handled as ordinary communication problems.
+- Service worker cache increased from v14 to v15. Tests now assert 39 reading sources and verify age-specific safeguards and sources.
+- Clinical and safeguarding review remains pending.
