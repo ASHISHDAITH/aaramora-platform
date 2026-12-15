@@ -70,3 +70,46 @@ The four source images are described by their photographers as free to use under
 The existing Content Security Policy now permits images from `https://images.unsplash.com` and does not broaden other resource directives. The page preconnects to that image host, provides descriptive alt text and responsive crops, and retains the current local-only behaviour of the relationship tools.
 
 The story section now uses an asymmetric editorial feature card beside two supporting cards on wide screens, stacking cleanly on mobile. Photo credits remain visible in both standard and Tonight Mode, and reduced-motion preferences disable hover zoom.
+
+
+## Relationship problem library and practical tools
+
+**Follow-up implementation:** `feat/relationship-problem-library`  
+**Status:** Research-informed draft for review; no clinical or safeguarding sign-off is implied.
+
+The Relationship Corner now includes a searchable guide to 15 situations:
+- escalating arguments, pursue–withdraw loops, recurring disagreements, and feeling unheard;
+- jealousy and reassurance loops, broken trust, and apologies without sustained change;
+- household labour and mental load, money conflict, different desire/affection, and long-distance communication;
+- family boundaries, different future plans, breakup uncertainty, and digital control/coercion.
+
+Each guide includes what the situation may look like, what may help when both people can participate freely and safely, what can make it worse, and an optional example phrase. The guidance is not a diagnosis, guarantee, or instruction to stay or leave.
+
+Six original AARAMORA learning organisers have been added: a four-part argument decoder, repair receipt, mental-load map, distance agreement, closeness menu, and conflict reset. They are explicitly described as unvalidated educational prompts.
+
+A curated reading shelf links to three books, peer-reviewed papers, a professional position statement, practitioner articles, and WHO/safety references. The new evidence/methodology note is `docs/RELATIONSHIP_PROBLEM_LIBRARY_RESEARCH.md`. The note records source limits, sample caveats, safety boundaries, and copyright policy. No article or book text is reproduced.
+
+Problem search and category filtering run locally in the browser. The input is not saved or sent. The script is included in service-worker precache and cache version incremented to v13.
+
+The safety-oriented problem card explicitly avoids joint communication exercises and couples counselling as the default where coercion or abuse is present. It directs visitors to private support and preserves the existing 112 and Tele-MANAS 14416 information.
+
+
+## Relationship foundations and life-wide guidance
+
+The Relationship Corner adds ten expandable guides covering loyalty/agreements, boundaries/autonomy, social-media behaviour, friendships and family circles, trust/privacy, care/responsiveness, romance/affection, sexual wellbeing/consent, life transitions, and relationship-maintenance rituals.
+
+The new original worksheet is the Relationship Agreement Refresh. It guides discussion through topic definition, each person's meaning, freely chosen agreement, practical actions, review timing, and the right to revise. It is not a contract or validated tool and must not be used in coercive or unsafe situations.
+
+The visitor-facing distinctions include:
+- Loyalty is not possession; agreements must be voluntary and can be revisited.
+- Privacy is not automatically secrecy; passwords and constant location access are not proof of love.
+- Public relationship performance is not a substitute for private care.
+- Support includes both emotional responsiveness and practical responsibilities.
+- Fairness is not always identical task division; capacity and care responsibilities matter.
+- Consent is ongoing and can be withdrawn; marriage, relationship status or prior consent does not create entitlement.
+- Relationships need agreement updates as circumstances change.
+- Each partner should be able to retain friendships and trusted support.
+
+The curated reading shelf was expanded from 11 to 22 references, including relationship-maintenance reviews, digital boundary and surveillance research, friendship-network research, sexual consent guidance, life-transition research, relationship-structure literature, and a 2026 Cambridge Handbook chapter on sexuality. All summaries are original and source-linked; no book, article, blog, commercial worksheet or proprietary instrument is reproduced.
+
+The ten-topic section and 22-item shelf are covered by new regression tests. The page remains an educational prototype, and clinical/safeguarding review is still pending.
