@@ -339,7 +339,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("not tested interventions", toolkit)
 
         shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
-        self.assertEqual(29, shelf.count('class="reading-shelf-card"'))
+        self.assertEqual(39, shelf.count('class="reading-shelf-card"'))
         for source in (
             "Fight Right", "Hold Me Tight", "Set Boundaries, Find Peace",
             "10.1177/0192513X21993856", "PMC10632137", "10.1111/1467-6427.12483",
@@ -354,7 +354,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v14', worker)
+        self.assertIn('aaramora-support-v15', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -473,6 +473,58 @@ class HomepageReleaseTests(unittest.TestCase):
         ):
             page_html = (ROOT / page_name).read_text(encoding="utf-8")
             self.assertIn('href="/site.css"', page_html, page_name)
+
+
+    def test_relationship_guidance_is_age_aware_and_evidence_limited(self):
+        page = (ROOT / "relationships.html").read_text(encoding="utf-8")
+        age = page.split('id="relationship-age-stages"', 1)[1].split('<section class="editorial-section relationship-toolkit-section"', 1)[0]
+        self.assertEqual(3, age.count('class="age-stage-card age-stage-'))
+        for label in ("AGES 14–18", "AGES 18–24", "AGES 24+"):
+            self.assertIn(label, age)
+        for phrase in (
+            "Different ages. Different pressures.",
+            "learning guides, not maturity tests",
+            "Learning what respect feels like",
+            "Building a life while building connection",
+            "Keeping the relationship fair as life gets fuller",
+            "situationship uncertainty",
+            "dating-app fatigue",
+            "Ghosting or breadcrumbing",
+            "invisible labour",
+            "monthly “life admin” conversation",
+            "financial conversations",
+            "before you reply",
+            "what have we actually agreed",
+            "Who owns each task from noticing",
+            "14–18",
+            "trusted adult",
+            "school counsellor",
+            "private images",
+            "do not forward or repost",
+            "For anyone under 18",
+            "AGES 14–18",
+        ):
+            self.assertIn(phrase.lower(), age.lower())
+        self.assertIn("For immediate danger in India, call 112.", age)
+        self.assertIn("Tele-MANAS 14416 is for mental-health support, not a specialist dating-violence service.", age)
+        self.assertIn("No score, no stored answers", age)
+        self.assertIn("not a forecast for an individual couple", age)
+        self.assertIn("when there is fear, violence, coercion, stalking, sexual pressure or deliberate isolation", age.lower())
+
+        shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
+        for source in (
+            "10.1177/15248380241227457",
+            "unicef.org/india/stories/tips-parents-and-caregivers-support-adolescents",
+            "10.1111/pere.12566",
+            "10.1080/15332691.2025.2500944",
+            "10.1007/s43545-024-01042-0",
+            "10.3390/soc16020042",
+            "10.1037/bul0000342",
+            "10.1002/jcpy.1430",
+            "10.1186/s12889-025-22059-x",
+            "10.1037/cfp0000240",
+        ):
+            self.assertIn(source, shelf)
 
 if __name__ == "__main__":
     unittest.main()
