@@ -251,6 +251,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('href="/relationship-glossary#relationship-next-steps"', page)
         self.assertIn('id="relationship-final-system"', page)
         self.assertIn('body.relationship-page[data-theme="tonight"]', page)
+        self.assertIn('body.relationship-page[data-theme="tonight"] .support-route-label{color:#D8CFC0}', page)
         self.assertIn("@media(max-width:620px)", page)
         self.assertIn("@media(prefers-reduced-motion:reduce)", page)
 
