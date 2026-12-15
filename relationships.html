@@ -280,6 +280,89 @@ body.relationship-page[data-theme="tonight"] .relationship-insight-grid article>
 @media(max-width:620px){.relationship-page .foundation-index{gap:6px}.relationship-page .foundation-index a{font-size:.72rem;padding:7px 10px}.relationship-page .foundation-card summary{padding:14px;grid-template-columns:29px minmax(0,1fr) 24px;gap:9px}.relationship-page .foundation-body{padding:0 14px 15px}.relationship-page .relationship-agreement-studio{padding:18px}.relationship-page .agreement-studio-grid{grid-template-columns:1fr}.relationship-page .relationship-insight-grid{grid-template-columns:1fr 1fr}.relationship-page .relationship-insight-grid article{padding:12px}}
 @media(max-width:390px){.relationship-page .relationship-insight-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.relationship-page .foundation-card,.relationship-page .foundation-index a{transition:none}}
+
+/* Green / yellow / red relationship signal guide */
+.relationship-page .relationship-signal-section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(42px,6vw,78px) 0;background:radial-gradient(circle at 90% 8%,rgba(48,194,143,.17),transparent 32%),radial-gradient(circle at 5% 90%,rgba(61,160,208,.15),transparent 35%),linear-gradient(128deg,#0A1D2A 0%,#10364A 53%,#123D37 100%);color:#F4F4EC}
+.relationship-page .relationship-signal-section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.025) 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.02) 48px);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent)}
+.relationship-page .signal-heading{max-width:850px;margin-bottom:25px}
+.relationship-page .signal-kicker{display:inline-flex;align-items:center;gap:9px;color:#7CE1B1;font-size:.69rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.relationship-page .signal-pulse{width:8px;height:8px;border-radius:50%;background:#4DE1A0;box-shadow:0 0 0 5px rgba(77,225,160,.12),0 0 17px rgba(77,225,160,.65)}
+.relationship-page .signal-heading h2{max-width:15ch;margin:13px 0 12px;color:#F8F5EA;font:500 clamp(2.25rem,4.7vw,3.7rem)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+.relationship-page .signal-heading>p{max-width:66ch;color:#C9D9D9;font-size:.98rem;line-height:1.75}
+.relationship-page .signal-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.relationship-page .signal-meta span{display:inline-flex;align-items:center;min-height:30px;padding:6px 10px;border:1px solid rgba(180,220,211,.22);border-radius:999px;background:rgba(255,255,255,.055);color:#CFE6DD;font-size:.68rem;font-weight:800;letter-spacing:.04em}
+.relationship-page .flag-spectrum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.relationship-page .flag-spectrum-card{display:flex;min-width:0;flex-direction:column;padding:20px;border:1px solid rgba(255,255,255,.38);border-radius:20px;background:#F8F7F0;color:#253A30;box-shadow:0 15px 38px rgba(0,0,0,.16)}
+.relationship-page .flag-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-20px -20px 17px;padding:15px 18px;border-radius:19px 19px 0 0}
+.relationship-page .flag-number{display:grid;width:34px;height:34px;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:11px;background:rgba(255,255,255,.15);color:#fff;font-size:.86rem;font-weight:900}
+.relationship-page .flag-status{font-size:.65rem;font-weight:900;letter-spacing:.12em}
+.relationship-page .flag-green .flag-card-top{background:#207A55;color:#F3FFF7}
+.relationship-page .flag-yellow .flag-card-top{background:#E7B747;color:#172B29}
+.relationship-page .flag-yellow .flag-number{color:#172B29;border-color:rgba(23,43,41,.18);background:rgba(255,255,255,.28)}
+.relationship-page .flag-red .flag-card-top{background:#B7464D;color:#FFF6F3}
+.relationship-page .flag-spectrum-card h3{margin:0 0 8px;color:#173A32;font:500 clamp(1.35rem,2vw,1.7rem)/1.14 Georgia,"Times New Roman",serif}
+.relationship-page .flag-spectrum-card>p{margin:0 0 15px;color:#56675C;font-size:.84rem;line-height:1.65}
+.relationship-page .flag-spectrum-card ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.relationship-page .flag-spectrum-card li{position:relative;padding-left:17px;color:#465A4E;font-size:.82rem;line-height:1.62}
+.relationship-page .flag-spectrum-card li:before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:#719982}
+.relationship-page .flag-yellow li:before{background:#C18A1F}
+.relationship-page .flag-red li:before{background:#B7464D}
+.relationship-page .flag-card-foot{margin-top:auto;padding:13px 14px;border:1px solid #DDE5D9;border-radius:12px;background:#EDF2E9;color:#42584A;font-size:.78rem;line-height:1.58}
+.relationship-page .flag-yellow .flag-card-foot{background:#F7F0DE;border-color:#EADBB6;color:#5D4C2C}
+.relationship-page .flag-red .flag-card-foot{background:#F6E8E4;border-color:#E8D0CA;color:#65413D}
+.relationship-page .flag-spectrum-note{margin:16px 0 0;padding:14px 17px;border:1px solid rgba(182,217,215,.24);border-radius:14px;background:rgba(255,255,255,.065);color:#D6E4DE;font-size:.82rem;line-height:1.7}
+.relationship-page .flag-spectrum-note strong{color:#9AE7BF}
+.relationship-page .boundary-response-band{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:20px;align-items:center;margin-top:26px;padding:clamp(19px,3vw,26px);border:1px solid rgba(140,207,205,.25);border-radius:20px;background:rgba(7,22,32,.6)}
+.relationship-page .boundary-response-intro h3{margin:9px 0;color:#F4F4EC;font:500 clamp(1.55rem,2.4vw,2rem)/1.16 Georgia,"Times New Roman",serif}
+.relationship-page .boundary-response-intro p{margin:0;color:#C5D8D4;font-size:.85rem;line-height:1.65}
+.relationship-page .boundary-response-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.relationship-page .boundary-response{display:grid;gap:6px;align-content:start;min-height:134px;padding:14px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.06)}
+.relationship-page .boundary-response>span{font-size:.63rem;font-weight:900;letter-spacing:.14em}
+.relationship-page .boundary-response strong{color:#F8F5EA;font:500 1.08rem/1.2 Georgia,"Times New Roman",serif}
+.relationship-page .boundary-response p{margin:0;color:#C6D6D1;font-size:.74rem;line-height:1.55}
+.relationship-page .boundary-response-green>span{color:#6CE0A5}
+.relationship-page .boundary-response-yellow>span{color:#F2C665}
+.relationship-page .boundary-response-red>span{color:#F18B85}
+.relationship-page .relationship-do-dont{margin-top:22px;padding:clamp(18px,3vw,26px);border:1px solid rgba(140,207,205,.24);border-radius:20px;background:rgba(255,255,255,.045)}
+.relationship-page .do-dont-heading{max-width:700px;margin-bottom:16px}
+.relationship-page .do-dont-heading h3{margin:8px 0;color:#F4F4EC;font:500 clamp(1.7rem,3vw,2.25rem)/1.12 Georgia,"Times New Roman",serif}
+.relationship-page .do-dont-heading p{margin:0;color:#C6D6D1;font-size:.87rem;line-height:1.65}
+.relationship-page .do-dont-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.relationship-page .do-panel,.relationship-page .dont-panel{padding:18px;border:1px solid #D0E1D4;border-radius:16px;background:#F3F8F1;color:#203D31}
+.relationship-page .dont-panel{border-color:#E8D0CA;background:#F8EFEC;color:#543D39}
+.relationship-page .do-dont-label{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:.7rem;font-weight:950;letter-spacing:.14em}
+.relationship-page .do-panel .do-dont-label{color:#207A55}
+.relationship-page .dont-panel .do-dont-label{color:#B7464D}
+.relationship-page .do-dont-label span{display:grid;width:23px;height:23px;place-items:center;border-radius:50%;background:#DDEDE0;font-size:.9rem}
+.relationship-page .dont-panel .do-dont-label span{background:#F1DAD5}
+.relationship-page .do-panel h4,.relationship-page .dont-panel h4{margin:0 0 11px;font:500 1.35rem Georgia,"Times New Roman",serif}
+.relationship-page .do-panel ul,.relationship-page .dont-panel ul{display:grid;gap:8px;margin:0;padding-left:18px}
+.relationship-page .do-panel li,.relationship-page .dont-panel li{font-size:.81rem;line-height:1.6;color:#43594B}
+.relationship-page .dont-panel li{color:#624944}
+.relationship-page .signal-reading-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:15px;padding:17px 19px;border:1px solid rgba(140,207,205,.24);border-radius:16px;background:rgba(7,22,32,.6)}
+.relationship-page .signal-reading-strip>div{max-width:780px}
+.relationship-page .signal-reading-index{display:block;margin-bottom:7px;color:#7FE0B1;font-size:.64rem;font-weight:900;letter-spacing:.14em}
+.relationship-page .signal-reading-strip strong{color:#F4F4EC;font:500 1.25rem Georgia,"Times New Roman",serif}
+.relationship-page .signal-reading-strip p{margin:6px 0 0;color:#C3D2D0;font-size:.79rem;line-height:1.65}
+.relationship-page .signal-reading-strip>a{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid rgba(137,211,188,.4);border-radius:999px;color:#A7EDC8;font-size:.81rem;font-weight:850;text-decoration:none}
+.relationship-page .signal-reading-strip>a:hover{background:rgba(69,199,141,.12)}
+body.relationship-page[data-theme="tonight"] .relationship-signal-section{background:radial-gradient(circle at 90% 8%,rgba(48,194,143,.13),transparent 32%),linear-gradient(128deg,#071720 0%,#0B2637 53%,#0E302C 100%)}
+body.relationship-page[data-theme="tonight"] .flag-spectrum-card{background:#26372F;border-color:#52675A;color:#F1F0E6}
+body.relationship-page[data-theme="tonight"] .flag-spectrum-card h3{color:#F0EBDD}
+body.relationship-page[data-theme="tonight"] .flag-spectrum-card>p,body.relationship-page[data-theme="tonight"] .flag-spectrum-card li{color:#D2DBD0}
+body.relationship-page[data-theme="tonight"] .flag-green .flag-card-top{background:#236D4E}
+body.relationship-page[data-theme="tonight"] .flag-yellow .flag-card-top{background:#D9A83E}
+body.relationship-page[data-theme="tonight"] .flag-red .flag-card-top{background:#A9464B}
+body.relationship-page[data-theme="tonight"] .flag-card-foot{background:#1D3027;border-color:#50665A;color:#D2E0D3}
+body.relationship-page[data-theme="tonight"] .flag-yellow .flag-card-foot{background:#352F1D;border-color:#685B37;color:#E8D8A9}
+body.relationship-page[data-theme="tonight"] .flag-red .flag-card-foot{background:#382322;border-color:#704844;color:#E8C6C0}
+body.relationship-page[data-theme="tonight"] .do-panel{background:#20372C;border-color:#52675A;color:#E8F0E6}
+body.relationship-page[data-theme="tonight"] .dont-panel{background:#392724;border-color:#704844;color:#F1DEDA}
+body.relationship-page[data-theme="tonight"] .do-panel li{color:#D4E3D4}
+body.relationship-page[data-theme="tonight"] .dont-panel li{color:#E5C9C4}
+body.relationship-page[data-theme="tonight"] .do-panel h4,body.relationship-page[data-theme="tonight"] .dont-panel h4{color:#F1EBDD}
+@media(max-width:1000px){.relationship-page .flag-spectrum-grid{grid-template-columns:1fr}.relationship-page .flag-spectrum-card{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.relationship-page .flag-card-foot{margin-top:16px}.relationship-page .boundary-response-band{grid-template-columns:1fr}.relationship-page .boundary-response-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.relationship-page .relationship-signal-section{padding:42px 0}.relationship-page .flag-spectrum-card{padding:16px}.relationship-page .flag-card-top{margin:-16px -16px 14px;padding:13px 15px}.relationship-page .boundary-response-grid{grid-template-columns:1fr}.relationship-page .boundary-response{min-height:0}.relationship-page .do-dont-grid{grid-template-columns:1fr}.relationship-page .signal-reading-strip{align-items:flex-start;flex-direction:column}.relationship-page .signal-reading-strip>a{width:100%;justify-content:center}}
 </style><meta property="og:type" content="website"><meta property="og:title" content="Relationships | AARAMORA"><meta property="og:description" content="Relationship safety comes first. Explore a private safety check before optional reflections and glossary resources."><meta property="og:url" content="https://aaramora-platform.vercel.app/relationships"><meta property="og:image" content="https://aaramora-platform.vercel.app/assets/reading-library-book-still-life.webp"><meta property="og:image:alt" content="An open antique book and a pressed flower on a quiet reading table"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aaramora-platform.vercel.app/relationships"><style id="relationship-real-photo-layout">
 .relationship-page .hero-art{background:#DFE7DE}
 .relationship-page .hero-art img{min-height:300px;object-fit:cover;object-position:50% 44%}
