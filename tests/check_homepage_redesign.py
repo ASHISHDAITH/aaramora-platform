@@ -550,7 +550,7 @@ class HomepageReleaseTests(unittest.TestCase):
         ):
             self.assertIn(section, india)
         for important in (
-            "Can we discuss caste identity without denial",
+            "Can both partners speak about caste identity without denial",
             "Does either person expect conversion?",
             "Before trying to convince the family",
             "conversion demand",
@@ -570,9 +570,9 @@ class HomepageReleaseTests(unittest.TestCase):
         for legal_link in (
             "special_marriage_act.pdf",
             "nalsa.gov.in/legal-aid/",
-            "Shafin_Jahan",
-            "Laxmibai",
-            "Shakti_Vahini",
+            "19702_2017_Judgement",
+            "25061_2020_39_31_25989_Judgement",
+            "3158_2018_Judgement",
         ):
             self.assertIn(legal_link.lower(), india.lower())
 
