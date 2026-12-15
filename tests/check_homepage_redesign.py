@@ -210,5 +210,54 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('href="about:blank"',page)
         self.assertIn("Quick Exit",page)
 
+
+    def test_relationship_corner_final_pathways_support_faqs_and_privacy(self):
+        page = (ROOT / "relationships.html").read_text(encoding="utf-8")
+        self.assertEqual(1, len(re.findall(r"<h1\b", page)))
+        self.assertIn('class="actions hero-actions"', page)
+        self.assertIn('href="#safety"', page)
+        self.assertIn('href="/relationship-glossary#concept-library"', page)
+        self.assertIn('class="relationship-jump-nav"', page)
+        self.assertIn('aria-label="Relationship Corner pathways"', page)
+
+        for question_id in ("s1", "s2", "s3", "s4"):
+            self.assertIn('id="' + question_id + '"', page)
+        for control in ('id="safety-form"', 'id="safety-output"', 'type="submit"', 'type="reset"'):
+            self.assertIn(control, page)
+        self.assertIn("A “no” cannot certify that a relationship is safe.", page)
+        self.assertIn("Quick Exit does not erase browser history or device/network records.", page)
+
+        self.assertIn('class="support-route support-route-urgent"', page)
+        self.assertIn('class="support-route support-route-care"', page)
+        self.assertIn('href="tel:112"', page)
+        self.assertIn('href="tel:14416"', page)
+        self.assertIn("not a specialist domestic-violence service", page)
+
+        faq = page.split('<section class="editorial-section faq-section"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(10, faq.count('class="faq-item"'))
+        for topic in (
+            "Are my safety-check answers saved or sent?",
+            "Does answering “No” mean my relationship is safe?",
+            "Can a delayed reply tell me what someone feels?",
+            "What does “attachment protest” mean on AARAMORA?",
+            "Is trauma bonding the same as missing someone or having a difficult breakup?",
+            "Does sharing a password or location prove trust?",
+        ):
+            self.assertIn(topic, faq)
+
+        self.assertIn("RELATIONSHIPS_RESEARCH.md", page)
+        self.assertIn("RELATIONSHIP_CONCEPT_CONTENT_MAP.md", page)
+        self.assertIn('href="/relationship-reflections#quizzes"', page)
+        self.assertIn('href="/relationship-glossary#relationship-next-steps"', page)
+        self.assertIn('id="relationship-final-system"', page)
+        self.assertIn('body.relationship-page[data-theme="tonight"]', page)
+        self.assertIn('body.relationship-page[data-theme="tonight"] .support-route-label{color:#D8CFC0}', page)
+        self.assertIn("@media(max-width:620px)", page)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", page)
+
+        script = (ROOT / "js/relationships.js").read_text(encoding="utf-8")
+        for forbidden in ("localStorage", "sessionStorage", "sendBeacon", "XMLHttpRequest", "fetch("):
+            self.assertNotIn(forbidden, script)
+
 if __name__ == "__main__":
     unittest.main()
