@@ -408,6 +408,71 @@ body.relationship-page[data-theme="tonight"] .imagery-disclaimer{color:#BCC7BC!i
  .relationship-page .story-photo-frame img{transition:none}
  .relationship-page .story-card:hover .story-photo-frame img{transform:none}
 }
+
+/* Age-aware relationship guidance: 14–18, 18–24 and 24+ */
+.relationship-page .relationship-age-stages-section{position:relative;overflow:hidden;padding:clamp(42px,6vw,74px) 0;background:linear-gradient(180deg,#F6F3EB 0%,#EEF1E8 100%)}
+.relationship-page .age-stage-heading{max-width:850px;margin-bottom:25px}
+.relationship-page .age-stage-kicker{display:inline-flex;align-items:center;gap:8px;color:#3F8A69;font-size:.68rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.relationship-page .age-stage-heading h2{max-width:17ch;margin:12px 0;color:#173D32;font:500 clamp(2.25rem,4.5vw,3.65rem)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+.relationship-page .age-stage-heading>p{max-width:70ch;color:#596B60;font-size:.94rem;line-height:1.75}
+.relationship-page .age-stage-boundary{padding:12px 15px;border-left:3px solid #39A979;border-radius:0 12px 12px 0;background:#E4EEE4;color:#405D4D!important;font-size:.82rem!important}
+.relationship-page .age-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.relationship-page .age-stage-card{display:flex;min-width:0;flex-direction:column;padding:19px;border:1px solid #D8DED4;border-radius:20px;background:#FFFEFA;box-shadow:0 12px 30px rgba(25,55,40,.045)}
+.relationship-page .age-stage-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-19px -19px 17px;padding:14px 16px;border-radius:19px 19px 0 0;background:#E8EFE7}
+.relationship-page .age-stage-number{display:grid;width:30px;height:30px;place-items:center;border-radius:9px;background:#214D3D;color:#fff;font-size:.78rem;font-weight:900}
+.relationship-page .age-stage-range{color:#244C3B;font-size:.72rem;font-weight:950;letter-spacing:.1em}
+.relationship-page .age-stage-type{margin-left:auto;color:#6D7D70;font-size:.59rem;font-weight:900;letter-spacing:.08em}
+.relationship-page .age-stage-card h3{margin:0 0 9px;color:#173D32;font:500 clamp(1.28rem,1.8vw,1.58rem)/1.14 Georgia,"Times New Roman",serif}
+.relationship-page .age-stage-mindset{margin:0 0 15px;color:#53665A;font-size:.84rem;line-height:1.7}
+.relationship-page .age-stage-content{display:grid;gap:13px}
+.relationship-page .age-stage-content h4{margin:0 0 8px;color:#315A43;font-size:.74rem;font-weight:950;letter-spacing:.09em;text-transform:uppercase}
+.relationship-page .age-stage-content ul{display:grid;gap:8px;margin:0;padding-left:17px}
+.relationship-page .age-stage-content li{color:#4F6256;font-size:.79rem;line-height:1.62}
+.relationship-page .age-stage-script{margin-top:15px;padding:13px 14px;border:1px solid #DAD5E4;border-radius:13px;background:#F3F0F7}
+.relationship-page .age-stage-script>b{color:#69607C;font-size:.64rem;font-weight:950;letter-spacing:.12em;text-transform:uppercase}
+.relationship-page .age-stage-script blockquote{margin:6px 0 0;color:#45425B;font:500 .91rem/1.56 Georgia,"Times New Roman",serif}
+.relationship-page .age-stage-avoid,.relationship-page .age-stage-insight{margin:12px 0 0;padding:12px 13px;border:1px solid #E7DCC0;border-radius:12px;background:#F8F2E4;color:#5D5139;font-size:.76rem;line-height:1.62}
+.relationship-page .age-stage-safety{margin:12px 0 0;padding:12px 13px;border:1px solid #E7CFC9;border-radius:12px;background:#F8ECE8;color:#66423D;font-size:.76rem;line-height:1.62}
+.relationship-page .age-stage-insight{border-color:#CDE1D5;background:#EDF5EF;color:#435F4C}
+.relationship-page .age-stage-tools{margin-top:25px;padding:clamp(20px,3vw,28px);border:1px solid rgba(92,169,160,.25);border-radius:22px;background:radial-gradient(circle at 94% 0%,rgba(57,201,141,.15),transparent 33%),linear-gradient(125deg,#0C202D 0%,#11394A 58%,#154338 100%);color:#F5F3E9}
+.relationship-page .age-stage-tools-heading{max-width:740px;margin-bottom:16px}
+.relationship-page .age-stage-tools-heading h3{margin:9px 0;color:#F8F5EA;font:500 clamp(1.55rem,2.7vw,2.2rem)/1.15 Georgia,"Times New Roman",serif}
+.relationship-page .age-stage-tools-heading p{color:#D1DFD9;font-size:.85rem;line-height:1.65}
+.relationship-page .age-stage-tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.relationship-page .age-stage-tools-grid article{padding:15px;border:1px solid rgba(153,190,183,.28);border-radius:14px;background:rgba(255,255,255,.06)}
+.relationship-page .age-stage-tools-grid article>span{color:#8DE5B7;font-size:.62rem;font-weight:950;letter-spacing:.1em}
+.relationship-page .age-stage-tools-grid h4{margin:8px 0;color:#F8F5EA;font:500 1.1rem Georgia,"Times New Roman",serif}
+.relationship-page .age-stage-tools-grid ol{display:grid;gap:7px;margin:0;padding-left:18px}
+.relationship-page .age-stage-tools-grid li{color:#D4E0DA;font-size:.78rem;line-height:1.55}
+.relationship-page .age-stage-common{display:grid;grid-template-columns:minmax(200px,.72fr) minmax(0,1.28fr);gap:20px;align-items:center;margin-top:17px;padding:18px 20px;border:1px solid #D7E1D5;border-radius:18px;background:#E8EEE6}
+.relationship-page .age-stage-common>div:first-child>span{color:#68816F;font-size:.65rem;font-weight:950;letter-spacing:.12em}
+.relationship-page .age-stage-common h3{margin:8px 0 0;color:#204538;font:500 1.4rem/1.17 Georgia,"Times New Roman",serif}
+.relationship-page .age-stage-common-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.relationship-page .age-stage-common-grid article{padding:11px;border:1px solid #D5DED3;border-radius:12px;background:#FFFEFA}
+.relationship-page .age-stage-common-grid b{color:#2A6D4F;font-size:.64rem;font-weight:950;letter-spacing:.1em}
+.relationship-page .age-stage-common-grid p{margin:5px 0 0;color:#53675A;font-size:.72rem;line-height:1.5}
+.relationship-page .age-stage-disclaimer{margin:16px 0 0;color:#657268;font-size:.79rem;line-height:1.7}
+body.relationship-page[data-theme="tonight"] .relationship-age-stages-section{background:linear-gradient(180deg,#182720 0%,#1B2923 100%)}
+body.relationship-page[data-theme="tonight"] .age-stage-heading h2,body.relationship-page[data-theme="tonight"] .age-stage-card h3{color:#F1EBDD}
+body.relationship-page[data-theme="tonight"] .age-stage-heading>p,body.relationship-page[data-theme="tonight"] .age-stage-mindset,body.relationship-page[data-theme="tonight"] .age-stage-content li,body.relationship-page[data-theme="tonight"] .age-stage-disclaimer{color:#CBD5CB}
+body.relationship-page[data-theme="tonight"] .age-stage-card{background:#27372F;border-color:#4A5F51}
+body.relationship-page[data-theme="tonight"] .age-stage-top{background:#31463A}
+body.relationship-page[data-theme="tonight"] .age-stage-range,body.relationship-page[data-theme="tonight"] .age-stage-content h4{color:#B9DEC6}
+body.relationship-page[data-theme="tonight"] .age-stage-type{color:#C2D0C3}
+body.relationship-page[data-theme="tonight"] .age-stage-boundary{background:#25392D;border-color:#4E8061;color:#D4E5D3!important}
+body.relationship-page[data-theme="tonight"] .age-stage-script{background:#2A2638;border-color:#4B455C}
+body.relationship-page[data-theme="tonight"] .age-stage-script>b,body.relationship-page[data-theme="tonight"] .age-stage-script blockquote{color:#E0DBF0}
+body.relationship-page[data-theme="tonight"] .age-stage-avoid{background:#342D1D;border-color:#655638;color:#E8DDBB}
+body.relationship-page[data-theme="tonight"] .age-stage-safety{background:#382422;border-color:#704844;color:#E9C8C2}
+body.relationship-page[data-theme="tonight"] .age-stage-insight{background:#21372B;border-color:#4C6D55;color:#D0E1D0}
+body.relationship-page[data-theme="tonight"] .age-stage-common{background:#1D3027;border-color:#496052}
+body.relationship-page[data-theme="tonight"] .age-stage-common h3{color:#F0EBDD}
+body.relationship-page[data-theme="tonight"] .age-stage-common-grid article{background:#27372F;border-color:#4A5F51}
+body.relationship-page[data-theme="tonight"] .age-stage-common-grid b{color:#A7DABB}
+body.relationship-page[data-theme="tonight"] .age-stage-common-grid p{color:#CBD5CB}
+@media(max-width:1080px){.relationship-page .age-stage-grid{grid-template-columns:1fr}.relationship-page .age-stage-card{padding:18px}.relationship-page .age-stage-top{margin:-18px -18px 16px}.relationship-page .age-stage-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.relationship-page .age-stage-tools-grid{grid-template-columns:1fr}.relationship-page .age-stage-common{grid-template-columns:1fr}.relationship-page .age-stage-common-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.relationship-page .relationship-age-stages-section{padding:40px 0}.relationship-page .age-stage-heading h2{font-size:clamp(2.1rem,9vw,2.8rem)}.relationship-page .age-stage-content{grid-template-columns:1fr}.relationship-page .age-stage-card{padding:15px}.relationship-page .age-stage-top{margin:-15px -15px 14px;padding:12px}.relationship-page .age-stage-common{padding:15px}.relationship-page .age-stage-common-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:370px){.relationship-page .age-stage-common-grid{grid-template-columns:1fr}}
 </style></head><body class="relationship-page">
 <a class="skip-link" href="#main-content">Skip to main content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5 14.2 8.1 20.8 5.9 17 12l3.8 6.1-6.6-2.2L12 22.5 9.8 15.9 3.2 18.1 7 12 3.2 5.9 9.8 8.1 12 1.5Z" fill="currentColor"/></svg><span>AARAMORA</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="main-nav" id="site-nav" aria-label="Main navigation"><a href="/get-help">Get help now</a><a href="/wellbeing">Understand</a><a href="/tools">Tools</a><a href="/relationships" aria-current="page">Relationship Corner</a><a href="/reading-library">Reading Library</a><a href="/trust">Trust</a></nav><a class="quick-exit" href="about:blank" aria-label="Quick exit to a blank page">Quick exit</a></div></header><div class="support-ribbon" role="region" aria-label="Support contacts"><div class="wrap support-ribbon-inner"><div class="support-line"><strong>Need a real person now?</strong><a href="tel:14416">Tele-MANAS 14416</a><small class="helpline-verified">Source checked 13 December 2026</small></div><div class="support-links"><a href="tel:112">Emergency 112</a><small class="helpline-verified">Source checked 24 November 2026</small></div></div></div>
 <main id="main-content">
@@ -878,6 +943,133 @@ body.relationship-page[data-theme="tonight"] .imagery-disclaimer{color:#BCC7BC!i
    <div><span class="signal-reading-index">READ THE PATTERN, NOT A SCORE</span><strong>Context matters. Power matters. Repair matters.</strong><p>A delayed message, a disagreement or a different social-media habit does not automatically make someone a red flag. Look at what actually happened, whether boundaries are respected, and whether a person can take responsibility. Serious harm should never be minimised as “just a bad day”.</p></div>
    <a href="#human-support">See support options <span aria-hidden="true">↗</span></a>
   </div>
+ </div>
+</section>
+<section class="editorial-section relationship-age-stages-section" id="relationship-age-stages" aria-labelledby="relationship-age-stages-title">
+ <div class="wrap">
+  <div class="age-stage-heading">
+   <div class="age-stage-kicker"><span aria-hidden="true">✳</span> Gen Z and beyond · Life-stage guide</div>
+   <h2 id="relationship-age-stages-title">Different ages. Different pressures. The same right to respect.</h2>
+   <p>Dating, identity, commitment and care can look different as life changes. These are common situations to think about, not predictions about everyone in an age group. Your culture, identity, family, health, finances and personal pace matter too.</p>
+   <p class="age-stage-boundary"><strong>Age-band note:</strong> the ranges are learning guides, not maturity tests. At 18 or 24, you may find both neighbouring sections useful. If you are under 18, use the adolescent guidance and involve a trusted adult when something feels unsafe.</p>
+  </div>
+
+  <div class="age-stage-grid">
+   <article class="age-stage-card age-stage-teen" aria-labelledby="age-teen-title">
+    <div class="age-stage-top"><span class="age-stage-number">01</span><span class="age-stage-range">AGES 14–18</span><span class="age-stage-type">FIRST RELATIONSHIPS</span></div>
+    <h3 id="age-teen-title">Learning what respect feels like.</h3>
+    <p class="age-stage-mindset">A first relationship can feel intense because feelings, identity, friendships and school life are all changing. You are allowed to learn at your own pace. You do not have to prove love, maturity or loyalty.</p>
+    <div class="age-stage-content">
+     <div><h4>Pressures you may recognise</h4>
+      <ul>
+       <li>Feeling that a relationship must be public, exclusive or permanent straight away.</li>
+       <li>Friends teasing, taking sides, spreading rumours or comparing relationships.</li>
+       <li>Pressure to reply immediately, share passwords, location, private images or screenshots.</li>
+       <li>Jealousy about classmates, group chats, follows, likes or who sits with whom.</li>
+       <li>Breakups that affect sleep, concentration, attendance, friendships or self-worth.</li>
+       <li>Someone asking you to keep uncomfortable behaviour secret or making you afraid to say no.</li>
+      </ul>
+     </div>
+     <div><h4>What may help</h4>
+      <ul>
+       <li>Keep room for school, rest, interests, family, friendships and time alone.</li>
+       <li>Use a simple boundary: “I like talking with you, but I cannot message all day.”</li>
+       <li>Remember that consent and permission matter for touch, photos, posts and sharing messages.</li>
+       <li>If anyone pressures or threatens you over private images, stop engaging where possible and speak promptly with a trusted adult, school counsellor or safe professional. Do not forward or repost the images.</li>
+       <li>After a breakup, reduce checking, keep your routine and talk with someone who will listen without shaming you.</li>
+      </ul>
+     </div>
+    </div>
+    <div class="age-stage-script"><b>Try saying</b><blockquote>“I care about you, but I still need my own time and friends. Please respect that without making me feel guilty.”</blockquote></div>
+    <div class="age-stage-avoid"><strong>Avoid:</strong> secret tests, fake accounts, revenge posts, sharing private chats, sending images to prove affection, or meeting someone in a situation where you cannot leave or get help.</div>
+    <p class="age-stage-safety"><strong>For anyone under 18:</strong> you should not have to handle threats, coercion, stalking, image-sharing or violence alone. Find a trusted adult or school safeguarding contact. For immediate danger in India, call 112. Tele-MANAS 14416 is for mental-health support, not a specialist dating-violence service.</p>
+   </article>
+
+   <article class="age-stage-card age-stage-young" aria-labelledby="age-young-title">
+    <div class="age-stage-top"><span class="age-stage-number">02</span><span class="age-stage-range">AGES 18–24</span><span class="age-stage-type">IDENTITY AND TRANSITION</span></div>
+    <h3 id="age-young-title">Building a life while building connection.</h3>
+    <p class="age-stage-mindset">College, first jobs, moving cities, money, new friendships and changing priorities can happen at once. Wanting independence and wanting commitment can both be true. Neither makes you confused or selfish.</p>
+    <div class="age-stage-content">
+     <div><h4>Pressures you may recognise</h4>
+      <ul>
+       <li><strong>Situationship uncertainty:</strong> closeness exists, but intentions, exclusivity or expectations are never discussed.</li>
+       <li><strong>Ghosting or breadcrumbing:</strong> contact appears and disappears, leaving you guessing what the other person wants.</li>
+       <li><strong>Dating-app fatigue:</strong> swiping, comparing, restarting conversations and treating matches as measures of personal worth.</li>
+       <li><strong>Digital pressure:</strong> online status, read receipts, story views, DMs or location become tests of loyalty.</li>
+       <li><strong>Transition strain:</strong> long-distance, internships, exams, first jobs, relocation and financial dependence reduce time or energy.</li>
+       <li><strong>Unequal pace:</strong> one person wants a label, commitment or future plan while the other wants to keep things open.</li>
+      </ul>
+     </div>
+     <div><h4>What may help</h4>
+      <ul>
+       <li>Ask what the connection is, whether it is exclusive, what each person wants and what each can honestly offer.</li>
+       <li>Discuss response expectations. A person can care and still be busy, asleep, studying or offline.</li>
+       <li>Take a deliberate app break when dating feels like a task or a judgement of your value.</li>
+       <li>For long-distance, agree on realistic contact windows and how to handle changed plans. Do not use constant availability as proof of love.</li>
+       <li>Make room for career, learning, friendships and financial independence alongside the relationship.</li>
+       <li>When intentions remain mismatched after an honest conversation, decide whether the arrangement works for you rather than trying to earn clarity.</li>
+      </ul>
+     </div>
+    </div>
+    <div class="age-stage-script"><b>Try saying</b><blockquote>“I enjoy what we have. I need to understand whether we want the same kind of connection, and what we are each comfortable agreeing to.”</blockquote></div>
+    <div class="age-stage-avoid"><strong>Avoid:</strong> reading meaning into every online signal, accepting ambiguity you do not want just to keep access to someone, treating matches as validation, or making promises you cannot keep.</div>
+    <p class="age-stage-insight"><strong>Less obvious:</strong> a situationship is not automatically unhealthy. The difficulty often comes from unequal expectations, hidden assumptions or one person feeling unable to ask for clarity. Your feelings still count even when a relationship has no label.</p>
+   </article>
+
+   <article class="age-stage-card age-stage-adult" aria-labelledby="age-adult-title">
+    <div class="age-stage-top"><span class="age-stage-number">03</span><span class="age-stage-range">AGES 24+</span><span class="age-stage-type">SHARED LIFE AND RESPONSIBILITY</span></div>
+    <h3 id="age-adult-title">Keeping the relationship fair as life gets fuller.</h3>
+    <p class="age-stage-mindset">Work, family expectations, money, health, caregiving, marriage decisions or parenting can change the shape of a relationship. A busy season is not proof of failure, but chronic unfairness should not be dismissed as “adult life”.</p>
+    <div class="age-stage-content">
+     <div><h4>Pressures you may recognise</h4>
+      <ul>
+       <li>Career demands, irregular schedules, relocation or a mismatch in work ambitions.</li>
+       <li>Disagreements about marriage, children, timing, living arrangements, faith, family roles or where to settle.</li>
+       <li>Money stress, unequal income, debt, shared expenses or avoidance of financial conversations.</li>
+       <li>Invisible labour: one person notices, plans, remembers and coordinates while the other mainly completes assigned tasks.</li>
+       <li>In-law expectations, caregiving for parents, parenting demands or limited private time.</li>
+       <li>Changes in affection, desire, health, energy or intimacy that are difficult to discuss.</li>
+       <li>Resentment that grows because small repairs and practical agreements keep being postponed.</li>
+      </ul>
+     </div>
+     <div><h4>What may help</h4>
+      <ul>
+       <li>Hold a short monthly “life admin” conversation about money, schedules, household work and family commitments, separate from conflict repair.</li>
+       <li>Share ownership of tasks from noticing and planning through doing and remembering, not just the visible final job.</li>
+       <li>Discuss money using actual numbers, priorities and constraints, without shaming different incomes or abilities.</li>
+       <li>Review major agreements when work, health, family, location or caregiving changes.</li>
+       <li>Protect some time for connection and some time for separate friendships, rest and individual goals.</li>
+       <li>Talk about sexual or health changes without blame; seek a qualified professional for pain, persistent distress or medical concerns.</li>
+       <li>For recurring conflict, consider qualified relationship support if both people can participate freely and safely.</li>
+      </ul>
+     </div>
+    </div>
+    <div class="age-stage-script"><b>Try saying</b><blockquote>“Our responsibilities have changed. Can we look at what each of us is carrying, what feels fair, and what needs to be renegotiated?”</blockquote></div>
+    <div class="age-stage-avoid"><strong>Avoid:</strong> assuming one person should carry all planning, treating money as a measure of love, using family pressure to force a life decision, or expecting intimacy to stay identical through every life stage.</div>
+    <p class="age-stage-insight"><strong>Less obvious:</strong> fairness is not always a 50/50 split. Capacity changes. What matters is whether the arrangement is visible, freely discussed, respected and revisited instead of silently becoming one person's permanent job.</p>
+   </article>
+  </div>
+
+  <div class="age-stage-tools">
+   <div class="age-stage-tools-heading"><div class="age-stage-kicker">AARAMORA original tools · No score, no stored answers</div><h3>Three small resets for different relationship seasons.</h3><p>Use these as private thinking prompts. They do not diagnose a person or tell you whether to stay or leave.</p></div>
+   <div class="age-stage-tools-grid">
+    <article><span>14–18 · PAUSE / SHARE / CHOOSE</span><h4>Before you reply</h4><ol><li>Pause before answering a pressured message.</li><li>Name the boundary you want respected.</li><li>Choose a safe adult or support person if you feel threatened, trapped or unsure.</li></ol></article>
+    <article><span>18–24 · CLARITY / PACE / CHOICE</span><h4>When the connection is undefined</h4><ol><li>What do I want this connection to be?</li><li>What have we actually agreed, rather than assumed?</li><li>What choice protects my time, dignity and wellbeing if we want different things?</li></ol></article>
+    <article><span>24+ · NOTICE / SHARE / REVIEW</span><h4>When life feels overloaded</h4><ol><li>What work is visible and what work is invisible?</li><li>Who owns each task from noticing to follow-through?</li><li>What can we renegotiate this month, without blame?</li></ol></article>
+   </div>
+  </div>
+
+  <div class="age-stage-common">
+   <div><span>ALL AGES · THE 4C REALITY CHECK</span><h3>Before deciding what to do next, check four things.</h3></div>
+   <div class="age-stage-common-grid">
+    <article><b>CLARITY</b><p>What do we know? What are we assuming? What has actually been agreed?</p></article>
+    <article><b>CONSENT</b><p>Can each person freely say yes, no, pause or change their mind?</p></article>
+    <article><b>CONSISTENCY</b><p>Do actions match words over time, especially when a boundary is inconvenient?</p></article>
+    <article><b>CARE</b><p>Are both people's dignity, time, safety and support networks considered?</p></article>
+   </div>
+  </div>
+
+  <p class="age-stage-disclaimer"><strong>Evidence and limits:</strong> age is not a diagnosis or a reliable shortcut for maturity. Studies in these areas often use specific populations and countries; they do not describe every Indian Gen Z person, every adult relationship, or every family structure. Use the examples as prompts, not labels. When there is fear, violence, coercion, stalking, sexual pressure or deliberate isolation, ordinary communication tips are not the answer. Prioritise private support and safety.</p>
  </div>
 </section>
 <section class="editorial-section relationship-toolkit-section" id="relationship-toolkit" aria-labelledby="relationship-toolkit-title">
