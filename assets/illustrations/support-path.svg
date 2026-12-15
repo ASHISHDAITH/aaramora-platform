@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
+<title id="t">A quiet path toward support</title><desc id="d">An abstract open doorway, two overlapping hills and a warm point of light suggest a choice of routes toward human support.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F0E4"/><stop offset="1" stop-color="#E8EEE6"/></linearGradient><linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#355E4B"/><stop offset="1" stop-color="#1F4035"/></linearGradient></defs>
+<rect width="640" height="400" rx="30" fill="url(#paper)"/><circle cx="500" cy="86" r="35" fill="#D7A12C" opacity=".2"/><circle cx="500" cy="86" r="13" fill="#D7A12C"/>
+<path d="M0 282c82-53 152-58 230-12 77 45 156 35 231-5 74-40 128-38 179-17v152H0Z" fill="#DCE8DA"/><path d="M0 333c94-44 179-39 271-4 100 37 216 18 369-42v113H0Z" fill="#B9CEBB"/>
+<path d="M213 315V139c0-18 14-32 32-32h150c18 0 32 14 32 32v176" fill="url(#door)" opacity=".96"/><path d="M252 315V158c0-12 10-22 22-22h92c12 0 22 10 22 22v157" fill="#F6F3EB"/><path d="M298 315c-10-38-5-74 22-106 26 31 32 67 22 106" fill="#E8EEE6"/><circle cx="358" cy="236" r="5" fill="#D7A12C"/><path d="M0 366c120-26 203-22 301 5 116 32 221 17 339-23" stroke="#78947D" stroke-width="3" fill="none" opacity=".6"/>
+<path d="M145 280c17-27 35-27 53 0-18 17-36 17-53 0Z" fill="#6E9275"/><path d="M485 290c17-27 35-27 53 0-18 17-36 17-53 0Z" fill="#6E9275"/>
+</svg>
