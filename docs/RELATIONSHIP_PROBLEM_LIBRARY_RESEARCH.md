@@ -117,3 +117,39 @@ This is a curated synthesis, not an exhaustive search of every book, article, bl
 - Confirm that Indian support contacts and source-check dates remain current at release.
 - Test keyboard access, screen readers, mobile layouts, search filtering, Tonight Mode, and offline behaviour.
 - Keep clinical and safeguarding review status visible until actual named review is complete.
+
+
+## Relationship foundations: loyalty, boundaries, social life, intimacy and care
+
+The visitor page now adds a second layer beyond the 15-problem guide. Ten expandable topic guides cover relationship agreements and loyalty; personal boundaries and autonomy; social-media and public/private posting expectations; friends, family and wider social circles; trust and privacy; everyday care and emotional support; romance and affection; sexual life, desire and consent; life transitions; and shared rituals.
+
+### Editorial principles
+
+- Loyalty is explained in relation to freely chosen agreements, not possession or ownership. The page does not assume all relationships are monogamous; it distinguishes consensual non-monogamy from conduct that breaches an existing agreement.
+- Boundaries are distinguished from mutual agreements and from control. A personal boundary concerns what someone will choose; an agreement is mutually accepted; control attempts to dictate another person's contacts, movement, clothing, money, work, or access to support.
+- Digital life content covers public relationship status, photographs, tags, DMs, former partners, dating apps, location sharing, read receipts, device access, and private arguments. A partner's private messages or passcode are not automatically proof of disloyalty.
+- Social circles are part of relationship context. The page encourages privacy and respectful family boundaries while rejecting forced isolation from friends, relatives, or community support.
+- Trust is framed as honesty, reliability, accountability and sustained follow-through, not surveillance. Trust repair is not a guarantee of reconciliation.
+- Care includes emotional responsiveness and practical responsibility. The guide avoids treating one partner as the other's only support system or permanent emotional manager.
+- Romance content offers optional rituals and curiosity without reducing affection to gifts, social posts, gender roles, or a fixed "love language" formula.
+- Sexual wellbeing content includes clear and ongoing consent, changing one's mind, differences in desire, safer-sex and health conversations, and referral to qualified health professionals for medical concerns. No one owes sexual activity because of relationship status, marriage, gifts, or previous consent.
+- Life-transition content encourages reviewing agreements when work, relocation, study, parenthood, caregiving, health, grief, money, or family roles change.
+- The relationship agreement refresh is an original educational discussion outline, not a contract, compatibility test, or validated tool. It must never be used to negotiate around coercion, threats, surveillance, stalking, isolation or sexual pressure.
+
+### Additional research and reading references
+
+- Ogolsky, B. G., Monk, J. K., Rice, T. M., Theisen, J. C. and Maniotes, C. R. (2017). Relationship Maintenance: A Review of Research on Romantic Relationships. https://doi.org/10.1111/jftr.12205. Systematic review of 1,149 articles; the source review organises a large and diverse literature rather than prescribing a single formula.
+- Métellus, S. et al. (2025). Attachment Anxiety and Relationship Satisfaction in the Digital Era: The Contribution of Social Media Jealousy and Electronic Partner Surveillance. https://doi.org/10.1111/jmft.70074. Longitudinal sample of 322 young adults aged 18–29; the reported associations should not be treated as causal claims or individual-level predictions.
+- Göçet-Tekin, E., Taş, İ. and Eker, H. (2026). Blurred boundaries in the digital era: a theory-driven development of the digital boundary ambiguity scale. https://doi.org/10.1186/s40359-026-04128-x. Research-scale development involving 673 adults. This instrument is not used as an AARAMORA quiz or relationship diagnosis.
+- Sauter, J. et al. (2022). The impact of friendship structures on marital quality of heterosexual couples. https://doi.org/10.1111/pere.12450. Longitudinal data from 903 Swiss heterosexual couples; reported associations differed by gender and must not be used to prescribe a single friendship structure or isolation.
+- Arican-Dinc, B. and Gable, S. L. (2023). Responsiveness in romantic partners' interactions. https://doi.org/10.1016/j.copsyc.2023.101652. Review of perceived responsiveness as understanding, validation and care in interactions.
+- RAINN. Consent 101: Respect, Boundaries, and Building Trust. https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust/. Education about ongoing, specific, voluntary consent; use as general education and not as a statement of local legal advice.
+- Gabb, J. and Fink, J. (2018). Couple Relationships in the 21st Century: Research, Policy, Practice. https://link.springer.com/book/10.1007/978-3-319-59698-3. Book on everyday couple life, communication, parenthood, intimacy and sexual desire in contemporary Western society.
+- Pauly, T. et al. (2023). In it Together: Relationship Transitions and Couple Concordance in Health and Well-Being. https://doi.org/10.1177/01461672231180450. Longitudinal data from German and Australian couples around parenthood and empty-nest transitions.
+- Balzarini, R. N. (2023). Maintaining Multipartner Relationships: Evolution, Sexual Ethics, and Consensual Nonmonogamy. https://doi.org/10.1093/oxfordhb/9780197524718.013.17. Handbook chapter reviewing research on consensual non-monogamy and its distinction from infidelity.
+- Mogilski, J. K. et al. (2026). How Do People Maintain Consensual Non-Monogamy? https://doi.org/10.1007/s10508-025-03334-9. Open-access research on maintenance practices in consensual non-monogamy; not a recommendation that visitors adopt any particular relationship structure.
+- Maxwell, J. A. et al. (2026). Sexuality in Relationships: Highlights and Oversights from Recent Research. https://doi.org/10.1017/9781009381949.023. Cambridge Handbook chapter that describes advances and limitations in diversity and generalisability across the sexuality-in-relationships literature.
+
+### Interpretation notes
+
+These sources include different samples, populations, study designs and evidence types. For example, the digital surveillance study focused on young adults, the friendship-network study focused on heterosexual Swiss couples, and the relationship-transition study used German and Australian panel data. The page presents these as context-specific evidence, not universal rules. The 2026 digital-boundary scale is cited as a research development only; AARAMORA does not reproduce its questions or claim it can assess a visitor's relationship.
