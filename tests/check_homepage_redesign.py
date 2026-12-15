@@ -259,5 +259,41 @@ class HomepageReleaseTests(unittest.TestCase):
         for forbidden in ("localStorage", "sessionStorage", "sendBeacon", "XMLHttpRequest", "fetch("):
             self.assertNotIn(forbidden, script)
 
+
+    def test_relationship_corner_uses_credited_photography_and_editorial_grid(self):
+        page = (ROOT / "relationships.html").read_text(encoding="utf-8")
+        for photo in (
+            "photo-1770610272273-a864175928ec",
+            "photo-1758525225795-834d6b62a323",
+            "photo-1517971129774-8a2b38fa128e",
+            "photo-1783816296707-ad75d766c935",
+        ):
+            self.assertIn(photo, page)
+        self.assertEqual(4, page.count("images.unsplash.com/photo-"))
+
+        for photographer in ("JD-Photos", "Vitaly Gariev", "Hannah Olinger", "Alexander Mass"):
+            self.assertIn(photographer, page)
+        for profile in ("@jd_photo", "@silverkblack", "@hannaholinger", "@alexandermassph"):
+            self.assertIn(profile, page)
+        self.assertIn("Photographs are illustrative.", page)
+        self.assertIn("people shown are not AARAMORA users, staff, or contributors", page)
+        self.assertIn('rel="preconnect" href="https://images.unsplash.com"', page)
+
+        hero = page.split('<figure class="hero-art hero-art-photo"', 1)[1].split("</figure>", 1)[0]
+        self.assertIn('fetchpriority="high"', hero)
+        self.assertIn('alt="A couple sits facing one another', hero)
+        self.assertIn("Photo by", hero)
+
+        stories = page.split('<section class="editorial-section relationship-photo-editorial"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(3, stories.count('class="story-photo-frame"'))
+        self.assertEqual(3, stories.count('class="photo-credit"'))
+        self.assertIn('class="story-card-feature"', stories)
+        self.assertIn("story-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)", page)
+        self.assertIn("@media(max-width:680px)", page)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", page)
+
+        security = (ROOT / "vercel.json").read_text(encoding="utf-8")
+        self.assertIn("img-src 'self' data: https://images.unsplash.com;", security)
+
 if __name__ == "__main__":
     unittest.main()
