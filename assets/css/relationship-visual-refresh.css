@@ -419,3 +419,8 @@ body.relationship-page[data-theme="tonight"] .reading-shelf-card a{color:#CDE1D0
   .relationship-page .reading-shelf-card:hover,.relationship-page .india-love-card:hover,
   .relationship-page .age-stage-card:hover,.relationship-page .relationship-tool-card:hover{transform:none}
 }
+
+.relationship-page .age-stage-image-note{
+  max-width:72ch;margin:15px 0 0;color:#66766B;font-size:.78rem;line-height:1.6;
+}
+body.relationship-page[data-theme="tonight"] .age-stage-image-note{color:#C4D0C2}
