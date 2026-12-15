@@ -201,3 +201,72 @@ The do section recommends observable descriptions rather than labels, clear volu
 - Do not ask a visitor to confront, secretly monitor, gather proof against, or negotiate with a threatening person.
 - Do not use the flag spectrum as an intake quiz, compatibility score, stay/leave recommendation, relationship ranking or user-data collection mechanism.
 - The page's clinical and safeguarding review remains pending. A qualified relationship clinician and domestic-violence/safeguarding specialist must review this material before the page is promoted as a fully reviewed public guide.
+
+
+## Relationship guidance by age and life stage
+
+**Added:** 16 December 2026  
+**Editorial status:** Age-banded learning guide, not a developmental assessment, relationship-readiness test, clinical intervention, or validated age-stage model.
+
+### How to read the age bands
+
+The 14–18, 18–24 and 24+ groupings are editorial navigation aids requested for the page. They are not scientific cut-offs, generation-wide personality descriptions, or predictions about how an individual behaves. The age of 18 appears at the transition between the first two labels, and age 24 appears at the transition between the second and third labels. The page explicitly tells visitors to use whichever neighbouring guide fits their context. Under-18 visitors are directed to the adolescent-safety material.
+
+The page does not describe "Gen Z" as a single mindset. It describes possible contexts and pressures that may affect some young people, while recognising cultural, economic, family, identity, disability, health and personal differences.
+
+### 14–18: first relationships and adolescent safety
+
+The guide focuses on first dating experiences, changing identity, school and peer pressure, social comparison, pressure to be constantly reachable, jealousy in class/group chats, unwanted account or location access, image pressure, rumours, breakups and effects on school, sleep, friendships and self-worth.
+
+The content is intentionally non-explicit. It does not offer sexual techniques or encourage minors to engage in adult relationships. It covers age-appropriate personal boundaries, the right to say no, consent around touch and sharing information/photos, safe online behaviour and how to seek help from a trusted adult, school counsellor or safe professional. It discourages forwarding or reposting private images and discourages secret confrontations. For immediate danger it points to India's existing 112 route. Tele-MANAS 14416 is described only as a mental-health support service, not a specialist dating-violence response.
+
+Research used:
+- Afrouz, R. and Vassos, S. (2024). "Adolescents' Experiences of Cyber-Dating Abuse and the Pattern of Abuse Through Technology, A Scoping Review." *Trauma, Violence, & Abuse*, 25(4), 2814–2828. https://doi.org/10.1177/15248380241227457. This review synthesises adolescent research on technology-facilitated dating abuse. It supports treating digital intrusiveness, harassment, coercion and image-related harms as safety topics; it does not classify an individual relationship.
+- UNICEF India (2022). "Tips for Parents and Caregivers to Support Adolescents." https://www.unicef.org/india/stories/tips-parents-and-caregivers-support-adolescents. Used for age-appropriate adult support: listening without rushing to judge, maintaining open conversations about friendships and worries, respecting growing independence, avoiding humiliating or fear-based responses and seeking help early where needed.
+
+### 18–24: emerging adulthood, digital dating and changing plans
+
+The guide covers ambiguity about relationship status, situationships, mismatched expectations, ghosting/breadcrumbing, app fatigue, pressure for constant messaging, read receipts/online status as loyalty tests, long-distance contact, moving for study/work, early career demands, financial dependence and changing social circles.
+
+It suggests direct clarity conversations, mutually agreed communication expectations, digital privacy boundaries, an intentional dating-app break when the process feels draining, and protecting education, work, friendships and independent goals. It does not assume that a situationship is inherently harmful or that all young adults want exclusivity or marriage. The central issue is whether expectations are understood and freely shared.
+
+Research used:
+- Munshi, I. et al. (2024). "Emerging adult perceptions of costs and benefits of using information and communication technology in dating relationships." *Personal Relationships*. https://doi.org/10.1111/pere.12566. Qualitative interview research with emerging adults from diverse racial/ethnic and sexual identities. The authors discuss benefits and drawbacks of communication technology, including expectations of constant communication and prevention of cyber-dating abuse.
+- Tindall, B. M., Feiring, C. and Tadros, E. (2025). "Emerging Adult Romantic Relationship Education: A Review of Evidence-Based Programs." *Journal of Couple & Relationship Therapy*, 24(3), 291–322. https://doi.org/10.1080/15332691.2025.2500944. A systematic review of 10 peer-reviewed studies. The small evidence base, only four rigorous randomised trials, limited measures and representativeness gaps mean the page does not claim that its prompts are proven interventions.
+- Degen, J. L. and Kleeberg-Niepage, A. (2025). "Coping with mobile-online-dating fatigue and the negative self-fulfilling prophecy of digital dating." *SN Social Sciences*, 5, 12. https://doi.org/10.1007/s43545-024-01042-0. Open-access discussion of mobile dating fatigue and potentially self-reinforcing negative expectations. The authors note that mechanisms and wider context remain under-researched.
+- Anderson, S. and Phillips, M. J. (2026). "All the Feels, None of the Labels: Young Adults' Experiences of Situationships." *Societies*, 16(2), 42. https://doi.org/10.3390/soc16020042. Qualitative interviews with 14 young adults aged 19–25 in Australia. Findings include definitional ambiguity and mismatched emotional investment, but the small exploratory sample cannot establish prevalence or speak for all young adults.
+- Feiring, C., O'Dell, J. and Cortright, F. (2023). "Emerging adult romantic relationship narratives during COVID-19: Understanding relational challenges and opportunities." *Personal Relationships*, 30(2), 522–543. https://doi.org/10.1111/pere.12480. This study is specific to pandemic-related disruption; it is used only as a contextual reference for how external stress may affect young adult relationships, not as a general description of post-pandemic dating.
+
+### 24+: work, money, shared responsibilities and relationship maintenance
+
+The guide covers work schedules and ambition, relocation, decisions about marriage/children/living arrangements, money conversations, financial strain, household and mental labour, family and caregiving, parenting, changing health or desire, and postponed conflict repair.
+
+Suggestions include monthly practical-life check-ins, discussions that use actual budgets and constraints without blame, sharing task ownership from noticing and planning through doing and remembering, renegotiating arrangements when circumstances change, preserving individual lives, and seeking qualified professional support for persistent conflict where both people can participate safely.
+
+The page avoids implying that everyone 24+ is married, cohabiting, parenting or financially interdependent. It also avoids the claim that every household task must be split exactly 50/50; capacity, fairness and freely discussed responsibility matter.
+
+Research used:
+- Bühler, J. L., Krauss, S. and Orth, U. (2021). "Development of Relationship Satisfaction Across the Life Span: A Systematic Review and Meta-Analysis." *Psychological Bulletin*, 147(10), 1012–1053. https://doi.org/10.1037/bul0000342. This meta-analysis included 165 independent samples and 165,039 participants, with sample mean ages spanning 20–76 years. Group-level patterns varied with age and relationship duration, but do not predict any one couple's future.
+- Mishra, N., Garbinsky, E. N. and Shu, S. B. (2025). "Discussing money with the one you love: How financial stress influences couples' financial communication." *Journal of Consumer Psychology*, 35(2), 288–296. https://doi.org/10.1002/jcpy.1430. Across eight studies (N=8,474), higher financial stress was associated with less willingness to discuss money, partly because of anticipated conflict. The page adapts this as a prompt to lower blame and use specific, practical money conversations.
+- Cui, S. et al. (2025). "A longitudinal dyadic analysis of financial strain and mental distress among different-sex couples: the role of gender division of labor in income and housework." *BMC Public Health*, 25, 871. https://doi.org/10.1186/s12889-025-22059-x. UK longitudinal data on different-sex couples; sample and gendered labour context limit generalisation.
+- "Couples' division of household responsibilities during COVID-19, perceptions of fairness, and relationship functioning." *Couple and Family Psychology: Research and Practice*, 13(4), 247–262 (2024). https://doi.org/10.1037/cfp0000240. A US survey of 479 participants aged 19–72 during pandemic disruption. Its context is explicit; the result is a prompt to discuss fairness and invisible labour, not a universal allocation rule.
+
+### Original age-specific learning tools
+
+The three tools on the page are original, unvalidated educational prompts:
+1. **Pause / Share / Choose (14–18):** pause before replying to pressure, name a boundary, and identify a trusted adult/support route if unsafe.
+2. **Clarity / Pace / Choice (18–24):** identify desired relationship form, distinguish agreement from assumption, and consider a choice if expectations differ.
+3. **Notice / Share / Review (24+):** identify visible and invisible tasks, ownership from noticing to follow-through, and a practical review point.
+
+The shared **4C reality check** asks visitors to consider clarity, consent, consistency and care. It is not scored and does not classify relationships or partners.
+
+### Evidence limitations and safeguards
+
+- Studies use different populations, countries, relationship structures, and methods. Findings are not treated as direct evidence about all Indian Gen Z people or all adults.
+- The situationship study is exploratory and based on 14 interviews; it is not a prevalence study.
+- The dating-app fatigue research identifies an emerging topic and explicitly notes that mechanisms remain under-researched.
+- The life-satisfaction meta-analysis reports population averages, not a timetable that individuals should expect.
+- The household fairness study took place during COVID-19 disruption; its results are not presented as ordinary universal household patterns.
+- No age group receives a diagnosis, relationship-readiness label, compatibility score, or stay/leave instruction.
+- The under-18 section is non-explicit, safety-first and directs visitors toward trusted adults/professionals; no sexual technique content is provided.
+- Threats, coercion, stalking, violence, sexual pressure and deliberate isolation are not framed as communication problems to solve jointly.
