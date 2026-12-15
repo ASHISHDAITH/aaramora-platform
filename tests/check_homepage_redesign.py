@@ -339,7 +339,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("not tested interventions", toolkit)
 
         shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
-        self.assertEqual(22, shelf.count('class="reading-shelf-card"'))
+        self.assertEqual(29, shelf.count('class="reading-shelf-card"'))
         for source in (
             "Fight Right", "Hold Me Tight", "Set Boundaries, Find Peace",
             "10.1177/0192513X21993856", "PMC10632137", "10.1111/1467-6427.12483",
@@ -354,7 +354,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v13', worker)
+        self.assertIn('aaramora-support-v14', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -412,5 +412,67 @@ class HomepageReleaseTests(unittest.TestCase):
             "10.1007/s10508-025-03334-9", "10.1017/9781009381949.023",
         ):
             self.assertIn(source, shelf)
+
+    def test_relationship_corner_flag_spectrum_and_do_dont_guide(self):
+        page = (ROOT / "relationships.html").read_text(encoding="utf-8")
+        flags = page.split('<section class="editorial-section relationship-signal-section"', 1)[1].split('<section class="editorial-section relationship-toolkit-section"', 1)[0]
+        self.assertEqual(3, flags.count('class="flag-spectrum-card flag-'))
+        for title in ("Green flags, yellow flags and red flags.", "Room to be yourself.", "Something needs attention.", "Power, fear or harm."):
+            self.assertIn(title, flags)
+        self.assertIn("a flag is a prompt to notice behaviour, not a diagnosis", flags)
+        self.assertIn("serious harm does not need to happen repeatedly", flags)
+        for topic in (
+            "Your “no” is respected.", "Privacy is respected.", "Independent lives are welcome.",
+            "Jealousy becomes checking.", "Apologies repeat without change.",
+            "Threats or intimidation.", "Physical harm or sexual coercion.",
+            "Surveillance and digital control.", "Isolation.", "Financial or practical control.",
+            "Stalking or image abuse.",
+        ):
+            self.assertIn(topic, flags)
+        self.assertEqual(3, flags.count('class="boundary-response boundary-response-'))
+        self.assertIn("Notice what happens after you set a boundary.", flags)
+        self.assertIn('class="do-panel"', flags)
+        self.assertIn('class="dont-panel"', flags)
+        self.assertIn("Do this. Avoid that.", flags)
+        self.assertIn("Do not rely on a couples exercise or confrontation.", flags)
+        self.assertIn('href="#human-support"', flags)
+        self.assertIn('href="tel:112"', page)
+        self.assertIn('href="tel:14416"', page)
+
+        shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
+        for source in (
+            "thehotline.org/resources/green-flags-in-a-relationship",
+            "canada.ca/en/women-gender-equality",
+            "loveisrespect.org/dating-basics-for-healthy-relationships/warning-signs-of-abuse",
+            "youth.gov/youth-topics/teen-dating-violence/characteristics",
+            "mass.gov/info-details/what-does-a-healthy-relationship-look-like",
+            "gottman.com/blog/the-four-horsemen-in-action-and-what-to-do-instead",
+            "rainn.org/share-the-facts/consent-101",
+        ):
+            self.assertIn(source, shelf)
+
+    def test_sitewide_signal_editorial_layer_is_shared(self):
+        css = (ROOT / "site.css").read_text(encoding="utf-8")
+        for rule in (
+            "AARAMORA Signal Editorial layer",
+            "--signal-navy:#0D2B3E",
+            "--signal-emerald:#39C98D",
+            "body:not(.home-page):not(.relationship-page) .hero",
+            ".signal-panel{",
+            ".signal-card{",
+            ".signal-track{",
+            "prefers-reduced-motion:reduce",
+        ):
+            self.assertIn(rule, css)
+
+        for page_name in (
+            "index.html", "get-help.html", "wellbeing.html", "tools.html",
+            "relationships.html", "relationship-glossary.html",
+            "reading-library.html", "womens-health.html", "yoga-and-breath.html",
+            "trust.html", "privacy.html",
+        ):
+            page_html = (ROOT / page_name).read_text(encoding="utf-8")
+            self.assertIn('href="/site.css"', page_html, page_name)
+
 if __name__ == "__main__":
     unittest.main()
