@@ -70,3 +70,25 @@ The four source images are described by their photographers as free to use under
 The existing Content Security Policy now permits images from `https://images.unsplash.com` and does not broaden other resource directives. The page preconnects to that image host, provides descriptive alt text and responsive crops, and retains the current local-only behaviour of the relationship tools.
 
 The story section now uses an asymmetric editorial feature card beside two supporting cards on wide screens, stacking cleanly on mobile. Photo credits remain visible in both standard and Tonight Mode, and reduced-motion preferences disable hover zoom.
+
+
+## Relationship problem library and practical tools
+
+**Follow-up implementation:** `feat/relationship-problem-library`  
+**Status:** Research-informed draft for review; no clinical or safeguarding sign-off is implied.
+
+The Relationship Corner now includes a searchable guide to 15 situations:
+- escalating arguments, pursue–withdraw loops, recurring disagreements, and feeling unheard;
+- jealousy and reassurance loops, broken trust, and apologies without sustained change;
+- household labour and mental load, money conflict, different desire/affection, and long-distance communication;
+- family boundaries, different future plans, breakup uncertainty, and digital control/coercion.
+
+Each guide includes what the situation may look like, what may help when both people can participate freely and safely, what can make it worse, and an optional example phrase. The guidance is not a diagnosis, guarantee, or instruction to stay or leave.
+
+Six original AARAMORA learning organisers have been added: a four-part argument decoder, repair receipt, mental-load map, distance agreement, closeness menu, and conflict reset. They are explicitly described as unvalidated educational prompts.
+
+A curated reading shelf links to three books, peer-reviewed papers, a professional position statement, practitioner articles, and WHO/safety references. The new evidence/methodology note is `docs/RELATIONSHIP_PROBLEM_LIBRARY_RESEARCH.md`. The note records source limits, sample caveats, safety boundaries, and copyright policy. No article or book text is reproduced.
+
+Problem search and category filtering run locally in the browser. The input is not saved or sent. The script is included in service-worker precache and cache version incremented to v13.
+
+The safety-oriented problem card explicitly avoids joint communication exercises and couples counselling as the default where coercion or abuse is present. It directs visitors to private support and preserves the existing 112 and Tele-MANAS 14416 information.
