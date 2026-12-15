@@ -148,3 +148,37 @@ The branch adds regression coverage for the new flag spectrum, source cards, do/
 - The page explicitly says that age groups and Gen Z are not uniform, and that coercion, threats, stalking, violence, sexual pressure and isolation should not be handled as ordinary communication problems.
 - Service worker cache increased from v14 to v15. Tests now assert 39 reading sources and verify age-specific safeguards and sources.
 - Clinical and safeguarding review remains pending.
+
+
+## Insecurity, possessiveness, love marriage and family opposition · 16 December 2026
+
+### Problem library
+- Reframed the existing reassurance card as **Insecurity, fear of rejection, and repeated reassurance-seeking**. It differentiates an internal fear from the evidence of what happened, suggests proportionate reassurance, broader support and individual help where needed, and does not diagnose attachment style.
+- Added **Possessiveness, jealousy, and controlling behaviour**. It explicitly separates jealousy as an emotion from controlling actions such as password demands, location surveillance, isolation, threats or punishment for boundaries.
+- Added **Family opposition to a love marriage**, with safe family conversation guidance and a link to the India-focused module. The page distinguishes practical concerns from discrimination, coercion or threats.
+
+### India-focused love marriage module
+- Added a dedicated section covering couple readiness, inter-caste family pressure, inter-religious expectations, a staged family conversation, safety, adult autonomy and general legal information.
+- The couple-readiness prompts cover free choice, commitment, faith and identity, rituals, food, children, finances, housing, care responsibilities and outside support.
+- Inter-caste content covers endogamy expectations, caste identity, social status, family networks, discrimination and how to respond to casteist comments without asking one partner to absorb abuse.
+- Inter-religious content covers worship, festivals, fasting, food, conversion expectations, children, names, funerals and the right to maintain belief without coercion.
+- Family conversation is suggested only when safe. The guide does not recommend family mediation or confrontation when threats, confinement or violence are present.
+- The legal panel links the official Special Marriage Act, NALSA legal-aid information and relevant Supreme Court judgments. It explains the Special Marriage Act Sections 4–7 conditions, 30-day residence and notice/publication procedure, and 30-day objection period on Section 4 grounds. It explicitly warns that notice/publication can have privacy implications and says to obtain current local legal advice before taking procedural steps.
+- The page states that Supreme Court directions for Special Cells/helplines and safe houses do not prove that any particular local service is currently operational. Immediate danger is routed to 112. Tele-MANAS is not described as legal or specialist domestic-violence support.
+- The India section is expressly for adults who are legally eligible to marry and freely choose each other; it is not a guide to underage marriage.
+
+### Reading shelf
+The Relationship Corner reading shelf grows from 39 to 48 linked sources:
+- Adult attachment insecurity review (Overall, Pietromonaco and Simpson, 2022).
+- Couple daily-diary study of reassurance-seeking and trust (Evraire, Dozois and Wilde, 2022; 110 heterosexual couples).
+- Inter-caste/community family negotiation research (Rafiq and Sen, 2024).
+- India inter-religious marriage wellbeing qualitative study (Cyriac et al., 2026; 20 purposively sampled married individuals).
+- Supreme Court judgments: Shafin Jahan (2018), Laxmibai Chandaragi (2021), Shakti Vahini (2018).
+- Official India Code text of the Special Marriage Act, 1954.
+- NALSA free legal-aid information.
+
+### Safeguarding and review
+- The page distinguishes family disagreement from coercion, confinement, forced marriage, threats, stalking or violence.
+- It does not tell anyone to marry, separate, convert, leave home or cut off family.
+- It does not use the relationship content as a diagnostic test or legal opinion.
+- Qualified clinician, safeguarding specialist and Indian legal reviewer sign-off remains pending before public release.
