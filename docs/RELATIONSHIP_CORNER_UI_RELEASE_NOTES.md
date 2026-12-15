@@ -92,3 +92,24 @@ A curated reading shelf links to three books, peer-reviewed papers, a profession
 Problem search and category filtering run locally in the browser. The input is not saved or sent. The script is included in service-worker precache and cache version incremented to v13.
 
 The safety-oriented problem card explicitly avoids joint communication exercises and couples counselling as the default where coercion or abuse is present. It directs visitors to private support and preserves the existing 112 and Tele-MANAS 14416 information.
+
+
+## Relationship foundations and life-wide guidance
+
+The Relationship Corner adds ten expandable guides covering loyalty/agreements, boundaries/autonomy, social-media behaviour, friendships and family circles, trust/privacy, care/responsiveness, romance/affection, sexual wellbeing/consent, life transitions, and relationship-maintenance rituals.
+
+The new original worksheet is the Relationship Agreement Refresh. It guides discussion through topic definition, each person's meaning, freely chosen agreement, practical actions, review timing, and the right to revise. It is not a contract or validated tool and must not be used in coercive or unsafe situations.
+
+The visitor-facing distinctions include:
+- Loyalty is not possession; agreements must be voluntary and can be revisited.
+- Privacy is not automatically secrecy; passwords and constant location access are not proof of love.
+- Public relationship performance is not a substitute for private care.
+- Support includes both emotional responsiveness and practical responsibilities.
+- Fairness is not always identical task division; capacity and care responsibilities matter.
+- Consent is ongoing and can be withdrawn; marriage, relationship status or prior consent does not create entitlement.
+- Relationships need agreement updates as circumstances change.
+- Each partner should be able to retain friendships and trusted support.
+
+The curated reading shelf was expanded from 11 to 22 references, including relationship-maintenance reviews, digital boundary and surveillance research, friendship-network research, sexual consent guidance, life-transition research, relationship-structure literature, and a 2026 Cambridge Handbook chapter on sexuality. All summaries are original and source-linked; no book, article, blog, commercial worksheet or proprietary instrument is reproduced.
+
+The ten-topic section and 22-item shelf are covered by new regression tests. The page remains an educational prototype, and clinical/safeguarding review is still pending.
