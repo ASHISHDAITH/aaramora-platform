@@ -213,7 +213,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_relationship_corner_final_pathways_support_faqs_and_privacy(self):
         page = (ROOT / "relationships.html").read_text(encoding="utf-8")
-        self.assertEqual(1, len(re.findall(r"<h1\\b", page)))
+        self.assertEqual(1, len(re.findall(r"<h1\b", page)))
         self.assertIn('class="actions hero-actions"', page)
         self.assertIn('href="#safety"', page)
         self.assertIn('href="/relationship-glossary#concept-library"', page)
