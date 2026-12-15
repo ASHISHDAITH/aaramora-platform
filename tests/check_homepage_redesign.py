@@ -73,7 +73,7 @@ class HomepageReleaseTests(unittest.TestCase):
         for asset in ('"/assets/home/relaxation.webp"', '"/assets/home/encouragement.webp"'):
             self.assertIn(asset, worker)
 
-    def test_homepage_pathway_illustrations_are_inline_and_first_party(self):
+    def test_homepage_pathway_illustrations_are_first_party_images_and_accessible(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('src="https://', home)
         self.assertNotIn('poster="https://', home)
@@ -82,7 +82,14 @@ class HomepageReleaseTests(unittest.TestCase):
 
         journey = home.split('<div class="steps-journey"', 1)[1].split('<nav class="extra-start-links"', 1)[0]
         self.assertEqual(3, journey.count('class="step-art"'))
-        self.assertEqual(3, journey.count("<svg "))
+        self.assertEqual(3, journey.count("<img "))
+        for image in (
+            '<img src="/assets/reading-library-book-still-life.webp" alt="" width="480" height="248" loading="lazy" decoding="async">',
+            '<img src="/assets/home/relaxation.webp" alt="" width="400" height="194" loading="lazy" decoding="async">',
+            '<img src="/assets/home/encouragement.webp" alt="" width="480" height="211" loading="lazy" decoding="async">',
+        ):
+            self.assertIn(image, journey)
+        self.assertEqual(3, journey.count('<span class="step-art" aria-hidden="true">'))
         for destination in ("/wellbeing", "/tools", "/access-map"):
             self.assertIn('href="' + destination + '"', journey)
         for title in ("Understand", "Try something small", "Find a person"):
