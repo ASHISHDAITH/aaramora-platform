@@ -434,7 +434,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('class="do-panel"', flags)
         self.assertIn('class="dont-panel"', flags)
         self.assertIn("Do this. Avoid that.", flags)
-        self.assertIn("Do not rely on a couples exercise or confrontation.", flags)
+        self.assertIn("do not rely on a couples exercise or confrontation", flags)
         self.assertIn('href="#human-support"', flags)
         self.assertIn('href="tel:112"', page)
         self.assertIn('href="tel:14416"', page)
