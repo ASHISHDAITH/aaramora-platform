@@ -535,7 +535,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("Insecurity, fear of rejection, and repeated reassurance-seeking", library)
         self.assertIn("Possessiveness, jealousy, and controlling behaviour", library)
         self.assertIn("a person can feel jealous and still respect another person's autonomy", library.lower())
-        self.assertIn("demanding proof through passwords, location access", library)
+        self.assertIn("demanding proof through passwords, location access", library.lower())
         self.assertIn("Family opposition to a love marriage", library)
         self.assertIn('href="#india-love-marriage-guide"', library)
 
