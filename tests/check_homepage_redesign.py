@@ -295,5 +295,67 @@ class HomepageReleaseTests(unittest.TestCase):
         security = (ROOT / "vercel.json").read_text(encoding="utf-8")
         self.assertIn("img-src 'self' data: https://images.unsplash.com;", security)
 
+
+    def test_relationship_problem_library_and_original_tools(self):
+        page = (ROOT / "relationships.html").read_text(encoding="utf-8")
+        library = page.split('<section class="editorial-section problem-library-section"', 1)[1].split('<section class="editorial-section relationship-toolkit-section"', 1)[0]
+        self.assertEqual(15, library.count('data-problem-card'))
+        self.assertEqual(15, library.count('class="problem-card"'))
+        self.assertIn('id="problem-search"', library)
+        self.assertIn('id="problem-category"', library)
+        self.assertIn('id="problem-clear"', library)
+        self.assertIn('aria-live="polite"', library)
+        self.assertIn('id="problem-no-results"', library)
+        for category in ("communication", "connection", "trust", "practical", "intimacy", "family", "safety"):
+            self.assertIn('data-category="' + category + '"', library)
+        for topic in (
+            "Arguments escalate quickly",
+            "One pursues; the other withdraws",
+            "The same argument keeps returning",
+            "Feeling ignored, unseen, or unappreciated",
+            "Jealousy, insecurity, or repeated reassurance requests",
+            "Trust has been broken by secrecy or betrayal",
+            "Apologies happen, but the behaviour does not change",
+            "Household work feels unequal",
+            "Arguments about spending, saving, or shared expenses",
+            "Different levels of sexual desire or affection",
+            "Long-distance contact and texting expectations do not match",
+            "Family, in-laws, or friends interfere with decisions",
+            "You want different things from the future",
+            "Breakup, mixed signals, or uncertainty about contact",
+            "Phone monitoring, location control, isolation, threats, or pressure",
+        ):
+            self.assertIn(topic, library)
+
+        safety_card = library.split('data-category="safety"', 1)[1]
+        self.assertIn("not ordinary disagreements", safety_card)
+        self.assertIn("Couples communication exercises or joint counselling", safety_card)
+        self.assertIn("You do not have to confront the person", safety_card)
+
+        toolkit = page.split('<section class="editorial-section relationship-toolkit-section"', 1)[1].split('<section class="editorial-section relationship-reading-section"', 1)[0]
+        self.assertEqual(6, toolkit.count('class="relationship-tool-card'))
+        for tool in ("The four-part argument decoder", "The repair receipt", "The mental-load map", "The distance agreement", "The closeness menu", "The conflict reset"):
+            self.assertIn(tool, toolkit)
+        self.assertIn("not tested interventions", toolkit)
+
+        shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
+        self.assertEqual(11, shelf.count('class="reading-shelf-card"'))
+        for source in (
+            "Fight Right", "Hold Me Tight", "Set Boundaries, Find Peace",
+            "10.1177/0192513X21993856", "PMC10632137", "10.1111/1467-6427.12483",
+            "Sexual desire discrepancy", "10.1177/02654075221092107",
+            "WHO handbook", "When couples therapy may be unsafe",
+        ):
+            self.assertIn(source, shelf)
+
+        self.assertIn('/js/relationship-problems.js', page)
+        script = (ROOT / "js/relationship-problems.js").read_text(encoding="utf-8")
+        for forbidden in ("localStorage", "sessionStorage", "sendBeacon", "XMLHttpRequest", "fetch(", "navigator.sendBeacon"):
+            self.assertNotIn(forbidden, script)
+        self.assertIn('aria-live', page)
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8')
+        self.assertIn('aaramora-support-v13', worker)
+        self.assertIn('/js/relationship-problems.js', worker)
+
 if __name__ == "__main__":
     unittest.main()
