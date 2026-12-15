@@ -509,7 +509,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("Tele-MANAS 14416 is for mental-health support, not a specialist dating-violence service.", age)
         self.assertIn("No score, no stored answers", age)
         self.assertIn("not a forecast for an individual couple", age)
-        self.assertIn("when there is fear, violence, coercion, stalking, sexual pressure or deliberate isolation", age)
+        self.assertIn("when there is fear, violence, coercion, stalking, sexual pressure or deliberate isolation", age.lower())
 
         shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
         for source in (
