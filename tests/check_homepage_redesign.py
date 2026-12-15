@@ -353,7 +353,7 @@ class HomepageReleaseTests(unittest.TestCase):
         for forbidden in ("localStorage", "sessionStorage", "sendBeacon", "XMLHttpRequest", "fetch(", "navigator.sendBeacon"):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
-        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8')
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn('aaramora-support-v13', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
