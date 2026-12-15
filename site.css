@@ -1336,3 +1336,93 @@ body.home-page[data-theme="tonight"] .site-footer a{color:#C6DDC8}
 /* Homepage photo crop refinement: preserve the intended subjects in the pathway and pause imagery. */
 .home-page .moment-card:first-child .moment-photo img{object-position:76% center}
 .home-page .moment-card:nth-child(2) .moment-photo img{object-position:28% center}
+
+
+
+/* AARAMORA Signal Editorial layer — shared across all site pages.
+   Keeps the paper/forest brand while borrowing the references' bold cards,
+   deep blue feature surfaces, emerald accents and mobile-first scan patterns. */
+:root{
+ --signal-ink:#0B1B24;
+ --signal-navy:#0D2B3E;
+ --signal-blue:#16445B;
+ --signal-emerald:#39C98D;
+ --signal-mint:#81E5B6;
+ --signal-cyan:#59C8E9;
+ --signal-line:rgba(71,154,155,.24);
+}
+.site-header{box-shadow:0 7px 22px rgba(18,47,48,.075);border-top:3px solid transparent;border-image:linear-gradient(90deg,#D6A340 0%,#38B985 58%,#55C4E5 100%) 1}
+.support-ribbon{border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#D6A340 0%,#38B985 58%,#55C4E5 100%) 1}
+.main-nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 #39B982,0 3px 12px rgba(42,131,94,.07)}
+.page-main>.page-title{position:relative;padding-bottom:16px;letter-spacing:-.035em}
+.page-main>.page-title:after{content:"";display:block;width:76px;height:4px;margin-top:15px;border-radius:999px;background:linear-gradient(90deg,#35B77E,#56C5E4)}
+.page-main>.lead{max-width:68ch;font-size:1.01rem;line-height:1.76}
+.button,.btn,.quiet-button,.smallbtn,.menu-toggle,.quick-exit{min-height:44px;transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease}
+.button:hover,.btn:hover,.quiet-button:hover,.smallbtn:hover{box-shadow:0 7px 19px rgba(20,72,53,.13);transform:translateY(-1px)}
+.quick-card,.pathway,.support-card,.content-panel,.resource-card,.tool-card,.activity-card,.word-card,.service-card,.facility-card,.card,.book,.panel,.evidence-card,.practice-card,.safety-card,.discovery-card,.moment-card{
+ box-shadow:0 10px 28px rgba(23,49,42,.045);
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.quick-card:focus-visible,.pathway:focus-visible,.resource-card:focus-within,.tool-card:focus-within,.activity-card:focus-within,.service-card:focus-within{
+ outline:3px solid var(--focus);outline-offset:3px;
+}
+@media(hover:hover){
+ .quick-card:hover,.pathway:hover,.support-card:hover,.resource-card:hover,.tool-card:hover,.activity-card:hover,.word-card:hover,.service-card:hover,.facility-card:hover,.card:hover,.book:hover,.panel:hover,.evidence-card:hover,.practice-card:hover,.safety-card:hover{
+  transform:translateY(-2px);border-color:#B7CDBF;box-shadow:0 16px 34px rgba(19,63,48,.09);
+ }
+}
+/* Shared immersive hero for non-home, non-Relationship pages. */
+body:not(.home-page):not(.relationship-page) .hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ margin:22px auto 30px;padding:clamp(28px,4.2vw,52px);
+ border:1px solid rgba(92,169,160,.24);border-radius:28px;
+ background:radial-gradient(circle at 88% 14%,rgba(59,205,145,.22),transparent 32%),radial-gradient(circle at 8% 100%,rgba(65,158,208,.16),transparent 36%),linear-gradient(125deg,#0C202D 0%,#11394A 54%,#154338 100%);
+ box-shadow:0 20px 48px rgba(8,34,39,.13);
+ color:#F5F3E9;
+}
+body:not(.home-page):not(.relationship-page) .hero:after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.025) 50%,transparent 100%);
+}
+body:not(.home-page):not(.relationship-page) .hero h1,
+body:not(.home-page):not(.relationship-page) .hero .page-title{color:#F8F5EA}
+body:not(.home-page):not(.relationship-page) .hero .eyebrow,
+body:not(.home-page):not(.relationship-page) .hero .kicker{color:#83DDB1}
+body:not(.home-page):not(.relationship-page) .hero .lead,
+body:not(.home-page):not(.relationship-page) .hero p:not(.eyebrow){color:#D1DFD9}
+body:not(.home-page):not(.relationship-page) .hero a:not(.button):not(.btn){color:#8DDBE9;text-underline-offset:4px}
+body:not(.home-page):not(.relationship-page) .hero .button:not(.secondary),
+body:not(.home-page):not(.relationship-page) .hero .btn:not(.alt){background:#45D397;border-color:#45D397;color:#09251F;box-shadow:0 0 0 4px rgba(69,211,151,.10),0 8px 22px rgba(21,159,105,.20)}
+body:not(.home-page):not(.relationship-page) .hero .button.secondary,
+body:not(.home-page):not(.relationship-page) .hero .btn.alt{background:rgba(255,255,255,.08);border-color:rgba(210,233,226,.38);color:#F4F5ED}
+body:not(.home-page):not(.relationship-page) .hero-art img{border:1px solid rgba(190,230,222,.24);box-shadow:0 14px 40px rgba(0,0,0,.18)}
+/* The reference-inspired primitives are available consistently to every page. */
+.signal-panel{
+ position:relative;isolation:isolate;overflow:hidden;padding:clamp(21px,3vw,34px);
+ border:1px solid rgba(92,169,160,.28);border-radius:24px;
+ background:radial-gradient(circle at 90% 0%,rgba(59,205,145,.20),transparent 34%),linear-gradient(125deg,#0C202D 0%,#11394A 58%,#154338 100%);
+ color:#F5F3E9;box-shadow:0 18px 42px rgba(8,34,39,.12);
+}
+.signal-panel h2,.signal-panel h3{color:#F8F5EA}
+.signal-panel p,.signal-panel li{color:#D1DFD9}
+.signal-kicker{display:inline-flex;align-items:center;gap:8px;color:#83DDB1;font-size:.68rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.signal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.signal-card{position:relative;overflow:hidden;min-width:0;padding:18px;border:1px solid rgba(153,190,183,.28);border-radius:18px;background:rgba(255,255,255,.06);color:#F4F4EC}
+.signal-card h3{color:#F8F5EA;font:500 1.25rem/1.2 Georgia,serif}
+.signal-card p,.signal-card li{color:#D1DFD9;font-size:.88rem;line-height:1.65}
+.signal-rank{display:inline-grid;min-width:32px;height:32px;place-items:center;padding:0 8px;border-radius:10px;background:rgba(57,201,141,.15);color:#8BE6B7;font-weight:900;font-variant-numeric:tabular-nums}
+.signal-chip{display:inline-flex;align-items:center;gap:7px;min-height:29px;padding:5px 10px;border:1px solid rgba(123,210,181,.27);border-radius:999px;background:rgba(255,255,255,.055);color:#CDE9DD;font-size:.7rem;font-weight:800}
+.signal-track{height:4px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.13)}
+.signal-track>span{display:block;width:var(--signal-width,50%);height:100%;border-radius:inherit;background:linear-gradient(90deg,#39C98D,#59C8E9);box-shadow:0 0 13px rgba(57,201,141,.42)}
+.signal-image-frame{position:relative;overflow:hidden;border:1px solid rgba(87,170,160,.24);border-radius:22px;background:#0D2B3E}
+.signal-image-frame img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.signal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.signal-panel{padding:19px;border-radius:19px}.signal-grid{grid-template-columns:1fr}.signal-card{padding:16px}}
+body[data-theme="tonight"] .signal-panel{border-color:#4C7869}
+body[data-theme="tonight"] .signal-card{background:rgba(255,255,255,.045);border-color:#47665A}
+body[data-theme="tonight"] .signal-chip{border-color:#517565;color:#CDE9DD}
+body[data-theme="tonight"] .page-main>.page-title:after{background:linear-gradient(90deg,#48D79C,#6ACDEB)}
+@media(prefers-reduced-motion:reduce){
+ .button,.btn,.quiet-button,.smallbtn,.menu-toggle,.quick-exit,.quick-card,.pathway,.support-card,.content-panel,.resource-card,.tool-card,.activity-card,.word-card,.service-card,.facility-card,.card,.book,.panel,.evidence-card,.practice-card,.safety-card,.discovery-card,.moment-card{transition:none}
+ .button:hover,.btn:hover,.quiet-button:hover,.smallbtn:hover,.quick-card:hover,.pathway:hover,.support-card:hover,.resource-card:hover,.tool-card:hover,.activity-card:hover,.word-card:hover,.service-card:hover,.facility-card:hover,.card:hover,.book:hover,.panel:hover,.evidence-card:hover,.practice-card:hover,.safety-card:hover{transform:none}
+}
