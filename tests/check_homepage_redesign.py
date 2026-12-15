@@ -293,7 +293,59 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", page)
 
         security = (ROOT / "vercel.json").read_text(encoding="utf-8")
-        self.assertIn("img-src 'self' data: https://images.unsplash.com;", security)
+        self.assertIn("img-src 'self' data: https://images.unsplash.com https://images.pexels.com;", security)
+
+
+
+    def test_relationship_corner_visual_refresh_has_credited_images_and_accessible_responsive_design(self):
+        page = (ROOT / "relationships.html").read_text(encoding="utf-8")
+        visual_css = (ROOT / "assets/css/relationship-visual-refresh.css").read_text(encoding="utf-8")
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        security = (ROOT / "vercel.json").read_text(encoding="utf-8")
+
+        self.assertIn('href="/assets/css/relationship-visual-refresh.css"', page)
+        self.assertIn('rel="preconnect" href="https://images.pexels.com"', page)
+        self.assertEqual(4, page.count("images.pexels.com/photos/"))
+        self.assertEqual(3, page.count('class="age-stage-image"'))
+        self.assertEqual(1, page.count('class="india-love-photo"'))
+
+        for photo_id in ("5306450", "4307800", "5591277", "14769681"):
+            self.assertIn(photo_id, page)
+        for credit in ("Antoni Shkraba Studio", "Ketut Subiyanto", "Tima Miroshnichenko", "World Sikh Organization of Canada"):
+            self.assertIn(credit, page)
+        for alt in (
+            "Two students work together on schoolwork at a shared desk.",
+            "An Indian couple share tea while talking at home.",
+            "Family members spend time together in a living room.",
+            "Family members in traditional attire talk together on a sofa.",
+        ):
+            self.assertIn(f'alt="{alt}"', page)
+        self.assertIn("Photographs are illustrative.", page)
+        self.assertIn("age-stage-image-note", page)
+
+        for token in (
+            "--rc-paper:#F6F3EB",
+            "--rc-forest:#24483A",
+            "--rc-sage:#E4ECE2",
+            "--rc-blue:#E5EEF0",
+            "--rc-clay:#F3E5DD",
+            "--rc-plum:#ECE8F1",
+        ):
+            self.assertIn(token, visual_css)
+        for responsive_rule in (
+            "@media(max-width:1100px)",
+            "@media(max-width:760px)",
+            "@media(max-width:680px)",
+            "@media(max-width:420px)",
+            "@media(prefers-reduced-motion:reduce)",
+            'body.relationship-page[data-theme="tonight"]',
+            ":focus-visible",
+        ):
+            self.assertIn(responsive_rule, visual_css)
+        self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
+        self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v18"', worker)
+        self.assertIn("images.pexels.com", security)
 
 
     def test_relationship_problem_library_and_original_tools(self):
@@ -358,7 +410,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v17', worker)
+        self.assertIn('aaramora-support-v18', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
