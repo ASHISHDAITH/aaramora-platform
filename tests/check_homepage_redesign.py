@@ -299,8 +299,8 @@ class HomepageReleaseTests(unittest.TestCase):
     def test_relationship_problem_library_and_original_tools(self):
         page = (ROOT / "relationships.html").read_text(encoding="utf-8")
         library = page.split('<section class="editorial-section problem-library-section"', 1)[1].split('<section class="editorial-section relationship-toolkit-section"', 1)[0]
-        self.assertEqual(15, library.count('data-problem-card'))
-        self.assertEqual(15, library.count('class="problem-card"'))
+        self.assertEqual(17, library.count('data-problem-card'))
+        self.assertEqual(17, library.count('class="problem-card"'))
         self.assertIn('id="problem-search"', library)
         self.assertIn('id="problem-category"', library)
         self.assertIn('id="problem-clear"', library)
@@ -313,7 +313,9 @@ class HomepageReleaseTests(unittest.TestCase):
             "One pursues; the other withdraws",
             "The same argument keeps returning",
             "Feeling ignored, unseen, or unappreciated",
-            "Jealousy, insecurity, or repeated reassurance requests",
+            "Insecurity, fear of rejection, and repeated reassurance-seeking",
+            "Possessiveness, jealousy, and controlling behaviour",
+            "Family opposition to a love marriage",
             "Trust has been broken by secrecy or betrayal",
             "Apologies happen, but the behaviour does not change",
             "Household work feels unequal",
@@ -339,7 +341,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("not tested interventions", toolkit)
 
         shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
-        self.assertEqual(39, shelf.count('class="reading-shelf-card"'))
+        self.assertEqual(48, shelf.count('class="reading-shelf-card"'))
         for source in (
             "Fight Right", "Hold Me Tight", "Set Boundaries, Find Peace",
             "10.1177/0192513X21993856", "PMC10632137", "10.1111/1467-6427.12483",
@@ -354,7 +356,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v15', worker)
+        self.assertIn('aaramora-support-v16', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -523,6 +525,68 @@ class HomepageReleaseTests(unittest.TestCase):
             "10.1002/jcpy.1430",
             "10.1186/s12889-025-22059-x",
             "10.1037/cfp0000240",
+        ):
+            self.assertIn(source, shelf)
+
+
+    def test_relationship_insecurity_possessiveness_and_love_marriage_india_guide(self):
+        page = (ROOT / "relationships.html").read_text(encoding="utf-8")
+        library = page.split('<section class="editorial-section problem-library-section"', 1)[1].split('<section class="editorial-section india-love-marriage-section"', 1)[0]
+        self.assertIn("Insecurity, fear of rejection, and repeated reassurance-seeking", library)
+        self.assertIn("Possessiveness, jealousy, and controlling behaviour", library)
+        self.assertIn("A person can feel jealous and still respect another person's autonomy", library)
+        self.assertIn("demanding proof through passwords, location access", library)
+        self.assertIn("Family opposition to a love marriage", library)
+        self.assertIn('href="#india-love-marriage-guide"', library)
+
+        india = page.split('<section class="editorial-section india-love-marriage-section"', 1)[1].split('<section class="editorial-section relationship-foundations-section"', 1)[0]
+        self.assertEqual(6, india.count('class="india-love-card'))
+        for section in (
+            "INTER-CASTE RELATIONSHIPS",
+            "INTER-RELIGIOUS RELATIONSHIPS",
+            "FAMILY CONVERSATION",
+            "SAFETY FIRST",
+            "LEGAL INFORMATION",
+        ):
+            self.assertIn(section, india)
+        for important in (
+            "Can we discuss caste identity without denial",
+            "Does either person expect conversion?",
+            "Before trying to convince the family",
+            "conversion demand",
+            "confinement",
+            "forced marriage",
+            "Do not arrange a family meeting, mediation or confrontation when someone has threatened harm.",
+            "call 112",
+            "Special Marriage Act, 1954",
+            "30 days",
+            "public notice",
+            "family or community consent is not required",
+            "The judgment's directions do not prove that a particular local cell or helpline is currently operating.",
+            "not a guide to underage marriage",
+            "This page is general information, not legal advice",
+        ):
+            self.assertIn(important.lower(), india.lower())
+        for legal_link in (
+            "special_marriage_act.pdf",
+            "nalsa.gov.in/legal-aid/",
+            "Shafin_Jahan",
+            "Laxmibai",
+            "Shakti_Vahini",
+        ):
+            self.assertIn(legal_link.lower(), india.lower())
+
+        shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
+        for source in (
+            "10.1038/s44159-021-00011-1",
+            "PMC8895702",
+            "10.1177/2455328X241253356",
+            "10.1111/jomf.70091",
+            "Shafin Jahan v. Asokan",
+            "Laxmibai Chandaragi",
+            "Shakti Vahini v. Union of India",
+            "The Special Marriage Act, 1954",
+            "Free legal services through NALSA",
         ):
             self.assertIn(source, shelf)
 
