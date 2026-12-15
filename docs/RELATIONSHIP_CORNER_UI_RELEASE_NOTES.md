@@ -182,3 +182,11 @@ The Relationship Corner reading shelf grows from 39 to 48 linked sources:
 - It does not tell anyone to marry, separate, convert, leave home or cut off family.
 - It does not use the relationship content as a diagnostic test or legal opinion.
 - Qualified clinician, safeguarding specialist and Indian legal reviewer sign-off remains pending before public release.
+
+
+## Production layout correction · 16 December 2026
+
+- Post-merge verification found that only 11 of the 48 Relationship Corner reading references were children of `.reading-shelf-grid`; 37 were siblings outside the grid due to an early closing `</div>`.
+- Moved the closing tag so all 48 reading cards share the same responsive grid. No source text, links, page claims or safety guidance were changed.
+- Strengthened the homepage regression suite to assert both 48 cards in the reading section and 48 cards inside the grid container.
+- Bumped the service-worker cache from v16 to v17 to refresh returning visitors.
