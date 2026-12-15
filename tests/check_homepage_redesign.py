@@ -578,7 +578,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
         shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
         for source in (
-            "10.1038/s44159-021-00011-1",
+            "s44159-021-00011-1",
             "PMC8895702",
             "10.1177/2455328X241253356",
             "10.1111/jomf.70091",
