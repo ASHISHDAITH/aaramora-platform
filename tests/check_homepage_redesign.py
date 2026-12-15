@@ -330,7 +330,7 @@ class HomepageReleaseTests(unittest.TestCase):
         safety_card = library.split('data-category="safety"', 1)[1]
         self.assertIn("not ordinary disagreements", safety_card)
         self.assertIn("Couples communication exercises or joint counselling", safety_card)
-        self.assertIn("You do not have to confront the person", safety_card)
+        self.assertIn("You do not need to confront the person", safety_card)
 
         toolkit = page.split('<section class="editorial-section relationship-toolkit-section"', 1)[1].split('<section class="editorial-section relationship-reading-section"', 1)[0]
         self.assertEqual(6, toolkit.count('class="relationship-tool-card'))
