@@ -280,6 +280,89 @@ body.relationship-page[data-theme="tonight"] .relationship-insight-grid article>
 @media(max-width:620px){.relationship-page .foundation-index{gap:6px}.relationship-page .foundation-index a{font-size:.72rem;padding:7px 10px}.relationship-page .foundation-card summary{padding:14px;grid-template-columns:29px minmax(0,1fr) 24px;gap:9px}.relationship-page .foundation-body{padding:0 14px 15px}.relationship-page .relationship-agreement-studio{padding:18px}.relationship-page .agreement-studio-grid{grid-template-columns:1fr}.relationship-page .relationship-insight-grid{grid-template-columns:1fr 1fr}.relationship-page .relationship-insight-grid article{padding:12px}}
 @media(max-width:390px){.relationship-page .relationship-insight-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.relationship-page .foundation-card,.relationship-page .foundation-index a{transition:none}}
+
+/* Green / yellow / red relationship signal guide */
+.relationship-page .relationship-signal-section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(42px,6vw,78px) 0;background:radial-gradient(circle at 90% 8%,rgba(48,194,143,.17),transparent 32%),radial-gradient(circle at 5% 90%,rgba(61,160,208,.15),transparent 35%),linear-gradient(128deg,#0A1D2A 0%,#10364A 53%,#123D37 100%);color:#F4F4EC}
+.relationship-page .relationship-signal-section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.025) 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.02) 48px);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent)}
+.relationship-page .signal-heading{max-width:850px;margin-bottom:25px}
+.relationship-page .signal-kicker{display:inline-flex;align-items:center;gap:9px;color:#7CE1B1;font-size:.69rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.relationship-page .signal-pulse{width:8px;height:8px;border-radius:50%;background:#4DE1A0;box-shadow:0 0 0 5px rgba(77,225,160,.12),0 0 17px rgba(77,225,160,.65)}
+.relationship-page .signal-heading h2{max-width:15ch;margin:13px 0 12px;color:#F8F5EA;font:500 clamp(2.25rem,4.7vw,3.7rem)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+.relationship-page .signal-heading>p{max-width:66ch;color:#C9D9D9;font-size:.98rem;line-height:1.75}
+.relationship-page .signal-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.relationship-page .signal-meta span{display:inline-flex;align-items:center;min-height:30px;padding:6px 10px;border:1px solid rgba(180,220,211,.22);border-radius:999px;background:rgba(255,255,255,.055);color:#CFE6DD;font-size:.68rem;font-weight:800;letter-spacing:.04em}
+.relationship-page .flag-spectrum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.relationship-page .flag-spectrum-card{display:flex;min-width:0;flex-direction:column;padding:20px;border:1px solid rgba(255,255,255,.38);border-radius:20px;background:#F8F7F0;color:#253A30;box-shadow:0 15px 38px rgba(0,0,0,.16)}
+.relationship-page .flag-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-20px -20px 17px;padding:15px 18px;border-radius:19px 19px 0 0}
+.relationship-page .flag-number{display:grid;width:34px;height:34px;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:11px;background:rgba(255,255,255,.15);color:#fff;font-size:.86rem;font-weight:900}
+.relationship-page .flag-status{font-size:.65rem;font-weight:900;letter-spacing:.12em}
+.relationship-page .flag-green .flag-card-top{background:#207A55;color:#F3FFF7}
+.relationship-page .flag-yellow .flag-card-top{background:#E7B747;color:#172B29}
+.relationship-page .flag-yellow .flag-number{color:#172B29;border-color:rgba(23,43,41,.18);background:rgba(255,255,255,.28)}
+.relationship-page .flag-red .flag-card-top{background:#B7464D;color:#FFF6F3}
+.relationship-page .flag-spectrum-card h3{margin:0 0 8px;color:#173A32;font:500 clamp(1.35rem,2vw,1.7rem)/1.14 Georgia,"Times New Roman",serif}
+.relationship-page .flag-spectrum-card>p{margin:0 0 15px;color:#56675C;font-size:.84rem;line-height:1.65}
+.relationship-page .flag-spectrum-card ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.relationship-page .flag-spectrum-card li{position:relative;padding-left:17px;color:#465A4E;font-size:.82rem;line-height:1.62}
+.relationship-page .flag-spectrum-card li:before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:#719982}
+.relationship-page .flag-yellow li:before{background:#C18A1F}
+.relationship-page .flag-red li:before{background:#B7464D}
+.relationship-page .flag-card-foot{margin-top:auto;padding:13px 14px;border:1px solid #DDE5D9;border-radius:12px;background:#EDF2E9;color:#42584A;font-size:.78rem;line-height:1.58}
+.relationship-page .flag-yellow .flag-card-foot{background:#F7F0DE;border-color:#EADBB6;color:#5D4C2C}
+.relationship-page .flag-red .flag-card-foot{background:#F6E8E4;border-color:#E8D0CA;color:#65413D}
+.relationship-page .flag-spectrum-note{margin:16px 0 0;padding:14px 17px;border:1px solid rgba(182,217,215,.24);border-radius:14px;background:rgba(255,255,255,.065);color:#D6E4DE;font-size:.82rem;line-height:1.7}
+.relationship-page .flag-spectrum-note strong{color:#9AE7BF}
+.relationship-page .boundary-response-band{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:20px;align-items:center;margin-top:26px;padding:clamp(19px,3vw,26px);border:1px solid rgba(140,207,205,.25);border-radius:20px;background:rgba(7,22,32,.6)}
+.relationship-page .boundary-response-intro h3{margin:9px 0;color:#F4F4EC;font:500 clamp(1.55rem,2.4vw,2rem)/1.16 Georgia,"Times New Roman",serif}
+.relationship-page .boundary-response-intro p{margin:0;color:#C5D8D4;font-size:.85rem;line-height:1.65}
+.relationship-page .boundary-response-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.relationship-page .boundary-response{display:grid;gap:6px;align-content:start;min-height:134px;padding:14px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.06)}
+.relationship-page .boundary-response>span{font-size:.63rem;font-weight:900;letter-spacing:.14em}
+.relationship-page .boundary-response strong{color:#F8F5EA;font:500 1.08rem/1.2 Georgia,"Times New Roman",serif}
+.relationship-page .boundary-response p{margin:0;color:#C6D6D1;font-size:.74rem;line-height:1.55}
+.relationship-page .boundary-response-green>span{color:#6CE0A5}
+.relationship-page .boundary-response-yellow>span{color:#F2C665}
+.relationship-page .boundary-response-red>span{color:#F18B85}
+.relationship-page .relationship-do-dont{margin-top:22px;padding:clamp(18px,3vw,26px);border:1px solid rgba(140,207,205,.24);border-radius:20px;background:rgba(255,255,255,.045)}
+.relationship-page .do-dont-heading{max-width:700px;margin-bottom:16px}
+.relationship-page .do-dont-heading h3{margin:8px 0;color:#F4F4EC;font:500 clamp(1.7rem,3vw,2.25rem)/1.12 Georgia,"Times New Roman",serif}
+.relationship-page .do-dont-heading p{margin:0;color:#C6D6D1;font-size:.87rem;line-height:1.65}
+.relationship-page .do-dont-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.relationship-page .do-panel,.relationship-page .dont-panel{padding:18px;border:1px solid #D0E1D4;border-radius:16px;background:#F3F8F1;color:#203D31}
+.relationship-page .dont-panel{border-color:#E8D0CA;background:#F8EFEC;color:#543D39}
+.relationship-page .do-dont-label{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:.7rem;font-weight:950;letter-spacing:.14em}
+.relationship-page .do-panel .do-dont-label{color:#207A55}
+.relationship-page .dont-panel .do-dont-label{color:#B7464D}
+.relationship-page .do-dont-label span{display:grid;width:23px;height:23px;place-items:center;border-radius:50%;background:#DDEDE0;font-size:.9rem}
+.relationship-page .dont-panel .do-dont-label span{background:#F1DAD5}
+.relationship-page .do-panel h4,.relationship-page .dont-panel h4{margin:0 0 11px;font:500 1.35rem Georgia,"Times New Roman",serif}
+.relationship-page .do-panel ul,.relationship-page .dont-panel ul{display:grid;gap:8px;margin:0;padding-left:18px}
+.relationship-page .do-panel li,.relationship-page .dont-panel li{font-size:.81rem;line-height:1.6;color:#43594B}
+.relationship-page .dont-panel li{color:#624944}
+.relationship-page .signal-reading-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:15px;padding:17px 19px;border:1px solid rgba(140,207,205,.24);border-radius:16px;background:rgba(7,22,32,.6)}
+.relationship-page .signal-reading-strip>div{max-width:780px}
+.relationship-page .signal-reading-index{display:block;margin-bottom:7px;color:#7FE0B1;font-size:.64rem;font-weight:900;letter-spacing:.14em}
+.relationship-page .signal-reading-strip strong{color:#F4F4EC;font:500 1.25rem Georgia,"Times New Roman",serif}
+.relationship-page .signal-reading-strip p{margin:6px 0 0;color:#C3D2D0;font-size:.79rem;line-height:1.65}
+.relationship-page .signal-reading-strip>a{display:inline-flex;flex:none;align-items:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid rgba(137,211,188,.4);border-radius:999px;color:#A7EDC8;font-size:.81rem;font-weight:850;text-decoration:none}
+.relationship-page .signal-reading-strip>a:hover{background:rgba(69,199,141,.12)}
+body.relationship-page[data-theme="tonight"] .relationship-signal-section{background:radial-gradient(circle at 90% 8%,rgba(48,194,143,.13),transparent 32%),linear-gradient(128deg,#071720 0%,#0B2637 53%,#0E302C 100%)}
+body.relationship-page[data-theme="tonight"] .flag-spectrum-card{background:#26372F;border-color:#52675A;color:#F1F0E6}
+body.relationship-page[data-theme="tonight"] .flag-spectrum-card h3{color:#F0EBDD}
+body.relationship-page[data-theme="tonight"] .flag-spectrum-card>p,body.relationship-page[data-theme="tonight"] .flag-spectrum-card li{color:#D2DBD0}
+body.relationship-page[data-theme="tonight"] .flag-green .flag-card-top{background:#236D4E}
+body.relationship-page[data-theme="tonight"] .flag-yellow .flag-card-top{background:#D9A83E}
+body.relationship-page[data-theme="tonight"] .flag-red .flag-card-top{background:#A9464B}
+body.relationship-page[data-theme="tonight"] .flag-card-foot{background:#1D3027;border-color:#50665A;color:#D2E0D3}
+body.relationship-page[data-theme="tonight"] .flag-yellow .flag-card-foot{background:#352F1D;border-color:#685B37;color:#E8D8A9}
+body.relationship-page[data-theme="tonight"] .flag-red .flag-card-foot{background:#382322;border-color:#704844;color:#E8C6C0}
+body.relationship-page[data-theme="tonight"] .do-panel{background:#20372C;border-color:#52675A;color:#E8F0E6}
+body.relationship-page[data-theme="tonight"] .dont-panel{background:#392724;border-color:#704844;color:#F1DEDA}
+body.relationship-page[data-theme="tonight"] .do-panel li{color:#D4E3D4}
+body.relationship-page[data-theme="tonight"] .dont-panel li{color:#E5C9C4}
+body.relationship-page[data-theme="tonight"] .do-panel h4,body.relationship-page[data-theme="tonight"] .dont-panel h4{color:#F1EBDD}
+@media(max-width:1000px){.relationship-page .flag-spectrum-grid{grid-template-columns:1fr}.relationship-page .flag-spectrum-card{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.relationship-page .flag-card-foot{margin-top:16px}.relationship-page .boundary-response-band{grid-template-columns:1fr}.relationship-page .boundary-response-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.relationship-page .relationship-signal-section{padding:42px 0}.relationship-page .flag-spectrum-card{padding:16px}.relationship-page .flag-card-top{margin:-16px -16px 14px;padding:13px 15px}.relationship-page .boundary-response-grid{grid-template-columns:1fr}.relationship-page .boundary-response{min-height:0}.relationship-page .do-dont-grid{grid-template-columns:1fr}.relationship-page .signal-reading-strip{align-items:flex-start;flex-direction:column}.relationship-page .signal-reading-strip>a{width:100%;justify-content:center}}
 </style><meta property="og:type" content="website"><meta property="og:title" content="Relationships | AARAMORA"><meta property="og:description" content="Relationship safety comes first. Explore a private safety check before optional reflections and glossary resources."><meta property="og:url" content="https://aaramora-platform.vercel.app/relationships"><meta property="og:image" content="https://aaramora-platform.vercel.app/assets/reading-library-book-still-life.webp"><meta property="og:image:alt" content="An open antique book and a pressed flower on a quiet reading table"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aaramora-platform.vercel.app/relationships"><style id="relationship-real-photo-layout">
 .relationship-page .hero-art{background:#DFE7DE}
 .relationship-page .hero-art img{min-height:300px;object-fit:cover;object-position:50% 44%}
@@ -693,6 +776,110 @@ body.relationship-page[data-theme="tonight"] .imagery-disclaimer{color:#BCC7BC!i
   <p class="foundation-disclaimer">These are educational prompts, not a diagnostic framework or a universal model of love. Relationship structures, cultures, identities, abilities, and needs differ. A suggestion should never be used to pressure someone into a boundary, agreement, or sexual activity.</p>
  </div>
 </section>
+<section class="editorial-section relationship-signal-section" id="relationship-flags" aria-labelledby="relationship-flags-title">
+ <div class="wrap">
+  <div class="signal-heading">
+   <div class="signal-kicker"><span class="signal-pulse" aria-hidden="true"></span> A practical relationship compass</div>
+   <h2 id="relationship-flags-title">Green flags, yellow flags and red flags.</h2>
+   <p>Look at how a person treats your choices, boundaries, privacy and wellbeing. This guide is for noticing behaviours, not diagnosing a person or scoring a relationship.</p>
+   <div class="signal-meta"><span>01 · Healthy signs</span><span>02 · Pause and notice</span><span>03 · Safety concerns</span></div>
+  </div>
+  <div class="flag-spectrum-grid">
+   <article class="flag-spectrum-card flag-green" aria-labelledby="green-flags-title">
+    <div class="flag-card-top"><span class="flag-number">01</span><span class="flag-status">GREEN · HEALTHY SIGNS</span></div>
+    <h3 id="green-flags-title">Room to be yourself.</h3>
+    <p>Healthy behaviour is consistent with respect, choice, trust and mutual care.</p>
+    <ul>
+     <li><strong>Your “no” is respected.</strong> You can disagree, change your mind, or ask for space without punishment.</li>
+     <li><strong>Words and actions line up.</strong> Plans, promises and boundaries are treated seriously.</li>
+     <li><strong>Privacy is respected.</strong> You are not expected to hand over passwords, private messages or constant location access.</li>
+     <li><strong>Both people have a voice.</strong> Decisions, compromises and responsibilities are discussed fairly.</li>
+     <li><strong>Independent lives are welcome.</strong> Friendships, family, work, study, hobbies and time alone can continue.</li>
+     <li><strong>Repair is possible.</strong> A person can hear the impact, take responsibility and make a practical change.</li>
+     <li><strong>Consent stays active.</strong> Physical and sexual boundaries are checked and respected every time.</li>
+    </ul>
+    <div class="flag-card-foot"><b>Look for:</b> respect that continues when the answer is “no”, plans change, or nobody is watching.</div>
+   </article>
+   <article class="flag-spectrum-card flag-yellow" aria-labelledby="yellow-flags-title">
+    <div class="flag-card-top"><span class="flag-number">02</span><span class="flag-status">YELLOW · PAUSE AND NOTICE</span></div>
+    <h3 id="yellow-flags-title">Something needs attention.</h3>
+    <p>These behaviours can point to an unhealthy direction, especially when they repeat or are dismissed.</p>
+    <ul>
+     <li><strong>Repeated dismissiveness.</strong> Your feelings are brushed off as drama, oversensitivity or a joke.</li>
+     <li><strong>Unclear digital expectations.</strong> Disagreements about DMs, posts, former partners or response times keep returning without a mutual agreement.</li>
+     <li><strong>Jealousy becomes checking.</strong> Questions about likes, follows or plans begin to feel like tests or interrogations.</li>
+     <li><strong>Guilt follows independence.</strong> You feel bad for spending time with friends, resting, studying or keeping plans of your own.</li>
+     <li><strong>Apologies repeat without change.</strong> The same behaviour returns, while the conversation keeps ending at “sorry”.</li>
+     <li><strong>Conflict becomes one-sided.</strong> One person always has to apologise, give in, or manage the other person's mood.</li>
+     <li><strong>Care feels conditional.</strong> Warmth or attention is repeatedly withdrawn to make you comply.</li>
+    </ul>
+    <div class="flag-card-foot"><b>What may help, if safe:</b> name the specific behaviour, clarify the agreement, set a boundary and notice whether the response changes.</div>
+   </article>
+   <article class="flag-spectrum-card flag-red" aria-labelledby="red-flags-title">
+    <div class="flag-card-top"><span class="flag-number">03</span><span class="flag-status">RED · SAFETY CONCERN</span></div>
+    <h3 id="red-flags-title">Power, fear or harm.</h3>
+    <p>These are not ordinary disagreements. They can signal abuse, coercion or immediate danger.</p>
+    <ul>
+     <li><strong>Threats or intimidation.</strong> You are frightened of what may happen if you disagree, leave or say no.</li>
+     <li><strong>Physical harm or sexual coercion.</strong> Force, pressure, threats, ignored refusal or unwanted sexual contact occur.</li>
+     <li><strong>Surveillance and digital control.</strong> Devices, accounts, location or private conversations are monitored or accessed without free agreement.</li>
+     <li><strong>Isolation.</strong> Someone controls who you see, where you go, or your contact with friends, family and support.</li>
+     <li><strong>Financial or practical control.</strong> Money, work, education, transport, healthcare or essential resources are restricted to limit your choices.</li>
+     <li><strong>Stalking or image abuse.</strong> Repeated unwanted contact, tracking, threats to expose private information, or sharing intimate images without consent.</li>
+     <li><strong>Retaliation for boundaries.</strong> You are punished, threatened or harmed for trying to set a limit or make an independent decision.</li>
+    </ul>
+    <div class="flag-card-foot"><b>Prioritise safety:</b> do not rely on a couples exercise or confrontation. Consider private support from a trusted person or specialist service.</div>
+   </article>
+  </div>
+  <p class="flag-spectrum-note"><strong>Important:</strong> a flag is a prompt to notice behaviour, not a diagnosis. One uncomfortable moment does not tell the whole story, but serious harm does not need to happen repeatedly before you seek support. If something feels unsafe, you do not need to prove it to this website.</p>
+
+  <div class="boundary-response-band">
+   <div class="boundary-response-intro"><div class="signal-kicker">A rare but useful signal</div><h3>Notice what happens after you set a boundary.</h3><p>The response to a clear, reasonable boundary can tell you more than a promise made during a calm conversation.</p></div>
+   <div class="boundary-response-grid">
+    <article class="boundary-response boundary-response-green"><span>GREEN</span><strong>They respect it.</strong><p>They may ask a question, but accept your choice and adjust their behaviour without punishment.</p></article>
+    <article class="boundary-response boundary-response-yellow"><span>YELLOW</span><strong>They keep pushing.</strong><p>The same limit is repeatedly debated, minimised or treated as unreasonable. Pay attention to the pattern and how it affects you.</p></article>
+    <article class="boundary-response boundary-response-red"><span>RED</span><strong>They retaliate.</strong><p>Threats, intimidation, monitoring, isolation or harm follow your attempt to say no. Prioritise safety and private support.</p></article>
+   </div>
+  </div>
+
+  <div class="relationship-do-dont">
+   <div class="do-dont-heading"><div class="signal-kicker">Everyday practice</div><h3>Do this. Avoid that.</h3><p>Practical habits for relationships where both people can speak freely and safely.</p></div>
+   <div class="do-dont-grid">
+    <article class="do-panel">
+     <div class="do-dont-label"><span aria-hidden="true">✓</span> DO</div>
+     <h4>Build clarity and care.</h4>
+     <ul>
+      <li>Describe an observable action instead of assigning a label or guessing a motive.</li>
+      <li>Ask what loyalty, privacy, social-media boundaries and commitment mean to both people.</li>
+      <li>Speak about difficult topics when you both have time and feel safe enough to talk.</li>
+      <li>Listen, check that you understood, and make one specific request at a time.</li>
+      <li>Keep your own friendships, support network, interests and personal goals.</li>
+      <li>Give specific appreciation and notice follow-through, not just promises.</li>
+      <li>Ask for and respect ongoing consent, including the right to pause or change your mind.</li>
+     </ul>
+    </article>
+    <article class="dont-panel">
+     <div class="do-dont-label"><span aria-hidden="true">×</span> DON'T</div>
+     <h4>Turn care into control.</h4>
+     <ul>
+      <li>Demand passwords, private chats, live location or constant proof of loyalty.</li>
+      <li>Test a partner with fake accounts, jealousy, silent treatment or deliberate delays.</li>
+      <li>Treat a like, follow, read receipt or one delayed reply as proof of cheating or rejection.</li>
+      <li>Use insults, threats, humiliation, guilt or money to force agreement.</li>
+      <li>Pressure someone for sex, affection, intimate images or public relationship posts.</li>
+      <li>Ask someone to cut off trusted friends or family as proof of commitment.</li>
+      <li>Recommend better communication as the solution to threats, coercion, stalking or violence.</li>
+     </ul>
+    </article>
+   </div>
+  </div>
+
+  <div class="signal-reading-strip">
+   <div><span class="signal-reading-index">READ THE PATTERN, NOT A SCORE</span><strong>Context matters. Power matters. Repair matters.</strong><p>A delayed message, a disagreement or a different social-media habit does not automatically make someone a red flag. Look at what actually happened, whether boundaries are respected, and whether a person can take responsibility. Serious harm should never be minimised as “just a bad day”.</p></div>
+   <a href="#human-support">See support options <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</section>
 <section class="editorial-section relationship-toolkit-section" id="relationship-toolkit" aria-labelledby="relationship-toolkit-title">
  <div class="wrap">
   <div class="editorial-heading">
@@ -775,7 +962,14 @@ body.relationship-page[data-theme="tonight"] .imagery-disclaimer{color:#BCC7BC!i
    <article class="reading-shelf-card"><span class="reading-shelf-type">Research · Relationship agreements</span><h3>Monogamy, consensual non-monogamy and agreements</h3><p>Balzarini (2023) reviews consensual non-monogamy research and distinguishes mutually agreed relationship structures from infidelity that breaks existing agreements. The field has research gaps and should not be reduced to stereotypes.</p><a href="https://doi.org/10.1093/oxfordhb/9780197524718.013.17" target="_blank" rel="noopener noreferrer">Read the handbook chapter ↗</a></article>
    <article class="reading-shelf-card"><span class="reading-shelf-type">Research · Multiple relationships</span><h3>How consensual multi-partner relationships are maintained</h3><p>Mogilski and colleagues (2026) developed an international research scale for maintenance practices in consensual non-monogamy. It includes communication about jealousy, disclosure, sexual-health maintenance and resource allocation; it does not prescribe one structure for everyone.</p><a href="https://doi.org/10.1007/s10508-025-03334-9" target="_blank" rel="noopener noreferrer">Read the open-access paper ↗</a></article>
    <article class="reading-shelf-card"><span class="reading-shelf-type">Research · Sexual wellbeing</span><h3>Sexuality in relationships: recent research</h3><p>A 2026 Cambridge Handbook chapter reviews contemporary sexuality research and notes that much of the evidence still underrepresents relationship structures and identities outside Western, monogamous, cisgender samples.</p><a href="https://doi.org/10.1017/9781009381949.023" target="_blank" rel="noopener noreferrer">Read the handbook chapter ↗</a></article>
-  <p class="reading-shelf-caveat">Research samples, methods, and conclusions differ. A finding from one study does not predict what is happening in an individual relationship. The books and public articles inform the educational design; none is reproduced here.</p>
+     <article class="reading-shelf-card"><span class="reading-shelf-type">Safety education · Green flags</span><h3>Green flags in a relationship</h3><p>The National Domestic Violence Hotline describes positive indicators such as respectful communication, autonomy, privacy, trust, equal decision-making and consent. This is a US resource, not an India referral.</p><a href="https://www.thehotline.org/resources/green-flags-in-a-relationship/" target="_blank" rel="noopener noreferrer">Read the guide ↗</a></article>
+   <article class="reading-shelf-card"><span class="reading-shelf-type">Government learning module · Flag spectrum</span><h3>Green, yellow and red flags</h3><p>The Government of Canada resource separates healthy behaviours, warning signs of unhealthy dynamics, and abusive behaviour. It cautions that even one harmful sign can be serious enough to seek support.</p><a href="https://www.canada.ca/en/women-gender-equality/campaigns/gender-based-violence-its-not-just/gender-based-violence-resources/learning-modules-youth/module1.html" target="_blank" rel="noopener noreferrer">Read the learning module ↗</a></article>
+   <article class="reading-shelf-card"><span class="reading-shelf-type">Safety education · Abuse warning signs</span><h3>Warning signs of dating abuse</h3><p>Love Is Respect explains how controlling, intimidating or manipulative behaviours can be used to exert power, including digital monitoring, isolation, humiliation and sexual pressure.</p><a href="https://www.loveisrespect.org/dating-basics-for-healthy-relationships/warning-signs-of-abuse/" target="_blank" rel="noopener noreferrer">Read the guide ↗</a></article>
+   <article class="reading-shelf-card"><span class="reading-shelf-type">Government guide · Healthy relationships</span><h3>Characteristics of healthy and unhealthy relationships</h3><p>Youth.gov highlights respect, trust, honesty, compromise, individuality, communication, anger regulation and fair conflict. It is a youth-focused educational resource; AARAMORA uses the general principles with adult context.</p><a href="https://youth.gov/youth-topics/teen-dating-violence/characteristics" target="_blank" rel="noopener noreferrer">Read the guide ↗</a></article>
+   <article class="reading-shelf-card"><span class="reading-shelf-type">Government guide · Do and don't</span><h3>What does a healthy relationship look like?</h3><p>Massachusetts guidance describes mutual respect, trust, honesty, compromise, good communication, fair conflict and problem-solving. It adapts material from Youth.gov.</p><a href="https://www.mass.gov/info-details/what-does-a-healthy-relationship-look-like" target="_blank" rel="noopener noreferrer">Read the guide ↗</a></article>
+   <article class="reading-shelf-card"><span class="reading-shelf-type">Practitioner article · Conflict patterns</span><h3>The Four Horsemen in Action, and What to Do Instead</h3><p>The Gottman Institute article describes criticism, contempt, defensiveness and stonewalling, alongside alternatives such as a gentle start-up, appreciation, responsibility and a clearly communicated pause. This is practitioner education, not a diagnostic test.</p><a href="https://www.gottman.com/blog/the-four-horsemen-in-action-and-what-to-do-instead/" target="_blank" rel="noopener noreferrer">Read the article ↗</a></article>
+   <article class="reading-shelf-card"><span class="reading-shelf-type">Consent education · Sexual wellbeing</span><h3>Consent 101: Respect, Boundaries and Building Trust</h3><p>RAINN explains that consent is voluntary, specific and ongoing; agreeing once does not mean agreeing to a different activity or to the same activity later.</p><a href="https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust" target="_blank" rel="noopener noreferrer">Read the guide ↗</a></article>
+<p class="reading-shelf-caveat">Research samples, methods, and conclusions differ. A finding from one study does not predict what is happening in an individual relationship. The books and public articles inform the educational design; none is reproduced here.</p>
  </div>
 </section>
 <section class="editorial-section principles-section" id="principles"><div class="wrap"><div class="editorial-heading"><div class="eyebrow">Four things worth remembering</div><h2>Care should leave room for choice.</h2><p>These are plain-language information points, not a clinical assessment or a test of relationship quality.</p></div><div class="principle-grid">

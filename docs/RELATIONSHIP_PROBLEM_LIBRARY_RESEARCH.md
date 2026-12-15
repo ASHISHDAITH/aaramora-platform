@@ -153,3 +153,51 @@ The visitor page now adds a second layer beyond the 15-problem guide. Ten expand
 ### Interpretation notes
 
 These sources include different samples, populations, study designs and evidence types. For example, the digital surveillance study focused on young adults, the friendship-network study focused on heterosexual Swiss couples, and the relationship-transition study used German and Australian panel data. The page presents these as context-specific evidence, not universal rules. The 2026 digital-boundary scale is cited as a research development only; AARAMORA does not reproduce its questions or claim it can assess a visitor's relationship.
+
+
+## Relationship signal guide: green, yellow and red flags
+
+**Added:** 16 December 2026  
+**Editorial status:** Evidence-informed educational guide. Not a diagnostic classification, safety assessment, or clinical/safeguarding sign-off.
+
+### The spectrum
+
+The page uses a three-part spectrum to help visitors notice the difference between healthy behaviour, unhealthy patterns that require attention, and behaviour that may signal abuse, coercion or serious harm. The structure is informed by the Government of Canada's *Green, yellow and red flags* learning module, which defines green flags as healthy signs, yellow flags as signs of movement toward unhealthy territory, and red flags as signs of an abusive relationship. The Canadian material notes that a single harmful sign can be serious enough to seek help. This is adapted as public education, not as a formal classification tool for an individual relationship.
+
+- **Green flags** describe mutual respect, the ability to say no without punishment, privacy, independence, equal voice, honest communication, accountability and ongoing consent.
+- **Yellow flags** describe behaviours that deserve attention, especially when they repeat or are dismissed: persistent invalidation, jealousy-driven checking, guilt about independent friendships, unclear digital agreements, one-sided conflict responsibility, apologies without follow-through, or withdrawal used as punishment.
+- **Red flags** describe fear, intimidation, physical harm, sexual coercion, surveillance, isolation, financial/practical control, stalking, intimate-image abuse, or retaliation for setting boundaries. The page explicitly says these are not ordinary disagreements and does not recommend a joint communication exercise or confrontation as the default response.
+
+The spectrum includes two cautions: (1) a delayed reply, social-media like or disagreement does not by itself establish someone's motives or character; (2) serious harm does not need to happen repeatedly before a person can seek support. The guide is not a points system or diagnosis, and does not require a visitor to collect evidence or disclose incidents to AARAMORA.
+
+### Boundary response as an observable signal
+
+The page adds a three-state explanation of what can happen after a boundary is expressed:
+- Green: the other person may ask questions, but respects the choice and adjusts without punishment.
+- Yellow: the same limit is repeatedly debated, minimised or treated as unreasonable.
+- Red: threats, retaliation, intimidation, monitoring, isolation or harm follow the attempt to set a limit.
+
+This is an educational distinction, not a validated measure. Visitors should not be told to test a boundary when doing so may create risk.
+
+### Practical do / don't guidance
+
+The do section recommends observable descriptions rather than labels, clear voluntary agreements about digital and relationship expectations, respectful listening, independent support networks, specific appreciation, and ongoing consent. The don't section warns against password/location demands, loyalty tests, fake accounts, punitive silence, treating online signals as proof of infidelity, sexual or image pressure, isolation, and using communication tips to address abuse.
+
+### Evidence and editorial sources
+
+- Government of Canada, Women and Gender Equality. *Module 1: Gender-based violence and healthy relationships*, including the green/yellow/red spectrum and the warning that a single harmful sign can be serious enough to seek help. https://www.canada.ca/en/women-gender-equality/campaigns/gender-based-violence-its-not-just/gender-based-violence-resources/learning-modules-youth/module1.html
+- National Domestic Violence Hotline (US). *Green Flags in a Relationship*. Describes mutual communication, respect, trust, honesty with privacy, equal say, boundaries and consent. It is an educational source, not an India support route. https://www.thehotline.org/resources/green-flags-in-a-relationship/
+- Love Is Respect (US). *Warning signs of abuse*. Describes abusive behaviour as coercive, intimidating or manipulative behaviour used to exert power/control, including unauthorised digital access, humiliation, isolation, extreme jealousy, physical harm, possessiveness and sexual pressure. https://www.loveisrespect.org/dating-basics-for-healthy-relationships/warning-signs-of-abuse/
+- Youth.gov (US). *Characteristics of Healthy & Unhealthy Relationships*. Describes respect, trust, honesty, compromise, individuality, communication and fair conflict. https://youth.gov/youth-topics/teen-dating-violence/characteristics
+- Massachusetts government. *What does a healthy relationship look like?* Summarises mutual respect, trust, honesty, compromise, communication, fair conflict and problem-solving. https://www.mass.gov/info-details/what-does-a-healthy-relationship-look-like
+- Gottman Institute. *The Four Horsemen in Action, and What to Do Instead*. Practitioner education on criticism, contempt, defensiveness and stonewalling, paired with communication alternatives. These are not diagnostic categories and should not be used to explain or excuse abuse. https://www.gottman.com/blog/the-four-horsemen-in-action-and-what-to-do-instead/
+- RAINN. *Consent 101: Respect, Boundaries, and Building Trust*. Explains voluntary, specific and ongoing consent. This is general consent education, not local legal advice. https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust
+
+### How the content should be used
+
+- The Canadian, US and Massachusetts sources are used for general educational framing only. Their helplines and jurisdiction-specific referrals are not presented as India services.
+- AARAMORA retains its own India support routing: 112 for immediate danger and Tele-MANAS 14416 for mental-health support. Tele-MANAS is not represented as a specialist domestic-violence service.
+- Do not label a partner with a disorder, attachment category, personality type or diagnosis based on any flag.
+- Do not ask a visitor to confront, secretly monitor, gather proof against, or negotiate with a threatening person.
+- Do not use the flag spectrum as an intake quiz, compatibility score, stay/leave recommendation, relationship ranking or user-data collection mechanism.
+- The page's clinical and safeguarding review remains pending. A qualified relationship clinician and domestic-violence/safeguarding specialist must review this material before the page is promoted as a fully reviewed public guide.
