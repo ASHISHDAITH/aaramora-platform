@@ -214,6 +214,72 @@ body.relationship-page[data-theme="tonight"] .reading-shelf-card a{color:#DCE8DD
 @media(max-width:760px){.relationship-page .problem-grid{grid-template-columns:1fr}.relationship-page .relationship-toolkit-grid{grid-template-columns:1fr}.relationship-page .reading-shelf-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.relationship-page .problem-search-row{grid-template-columns:1fr}.relationship-page .problem-clear{width:100%}.relationship-page .problem-card summary{padding:15px}.relationship-page .problem-card-content{padding:0 14px 15px}.relationship-page .problem-advice-grid{grid-template-columns:1fr}.relationship-page .relationship-tool-card{padding:18px}.relationship-page .mental-load-grid span{min-height:52px;font-size:.69rem}}
 @media(prefers-reduced-motion:reduce){.relationship-page .problem-card,.relationship-page .relationship-tool-card,.relationship-page .reading-shelf-card{transition:none}}
+
+/* Relationship foundations: agreements, circles, intimacy and life changes */
+.relationship-page .relationship-foundations-section{background:#F4F1E9}
+.relationship-page .foundation-index{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 24px}
+.relationship-page .foundation-index a{display:inline-flex;min-height:36px;align-items:center;padding:7px 12px;border:1px solid #D3DDD2;border-radius:999px;background:#FFFEFA;color:#345443;font-size:.77rem;font-weight:750;text-decoration:none}
+.relationship-page .foundation-index a:hover{background:#E7EEE5;border-color:#9EB4A2}
+.relationship-page .foundation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.relationship-page .foundation-card{min-width:0;border:1px solid #D8DED5;border-radius:18px;background:#FFFEFA;overflow:hidden;box-shadow:0 7px 20px rgba(42,62,48,.025);scroll-margin-top:95px}
+.relationship-page .foundation-card[open]{border-color:#B9C9BA;box-shadow:0 12px 28px rgba(42,62,48,.06)}
+.relationship-page .foundation-card summary{display:grid;grid-template-columns:32px minmax(0,1fr) 26px;gap:12px;align-items:center;padding:17px;cursor:pointer;list-style:none}
+.relationship-page .foundation-card summary::-webkit-details-marker{display:none}
+.relationship-page .foundation-no{display:grid;width:31px;height:31px;place-items:center;border-radius:50%;background:#E3ECE2;color:#315744;font-size:.7rem;font-weight:850}
+.relationship-page .foundation-title{display:grid;gap:5px;min-width:0}
+.relationship-page .foundation-title small{color:#758679;font-size:.64rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.relationship-page .foundation-title strong{color:#29483A;font:500 1.2rem/1.2 Georgia,"Times New Roman",serif}
+.relationship-page .foundation-title em{color:#66746B;font-size:.77rem;font-style:normal;line-height:1.45}
+.relationship-page .foundation-plus{display:grid;width:25px;height:25px;place-items:center;border-radius:50%;background:#EEF2EB;color:#496550;font-size:1rem}
+.relationship-page .foundation-card[open] .foundation-plus{background:#24483A;color:#fff;font-size:0}
+.relationship-page .foundation-card[open] .foundation-plus:after{content:"−";font-size:1rem}
+.relationship-page .foundation-body{padding:0 17px 18px;border-top:1px solid #E5EAE2}
+.relationship-page .foundation-body>p{margin:13px 0;color:#56675D;font-size:.88rem;line-height:1.75}
+.relationship-page .foundation-body h4{margin:16px 0 8px;color:#31513E;font-size:.82rem}
+.relationship-page .foundation-body ul{padding-left:19px;margin:0}
+.relationship-page .foundation-body li{margin:7px 0;color:#56675D;font-size:.82rem;line-height:1.65}
+.relationship-page .foundation-callout{margin-top:13px;padding:13px 15px;border:1px solid #D7E0D4;border-radius:13px;background:#F1F5EF}
+.relationship-page .foundation-callout>b,.relationship-page .foundation-phrase>b{color:#65796A;font-size:.66rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.relationship-page .foundation-callout p{margin:6px 0 0;color:#53645A;font-size:.83rem;line-height:1.65}
+.relationship-page .foundation-phrase{margin-top:12px;padding:13px 15px;border:1px solid #DAD2E2;border-radius:13px;background:#F4F0F7}
+.relationship-page .foundation-phrase>b{color:#665F76}
+.relationship-page .foundation-phrase blockquote{margin:6px 0 0;color:#42465A;font:500 .96rem/1.6 Georgia,"Times New Roman",serif}
+.relationship-page .relationship-agreement-studio{margin-top:32px;padding:clamp(21px,3vw,30px);border:1px solid #CDDACE;border-radius:22px;background:#E8EEE6}
+.relationship-page .agreement-studio-heading{max-width:740px;margin-bottom:20px}
+.relationship-page .agreement-studio-heading h3{margin:8px 0;font:500 clamp(1.65rem,3vw,2.2rem)/1.15 Georgia,"Times New Roman",serif;color:#29483A}
+.relationship-page .agreement-studio-heading p{color:#58695F;font-size:.9rem;line-height:1.7}
+.relationship-page .agreement-studio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.relationship-page .agreement-studio-grid article{padding:15px;border:1px solid #D4DED2;border-radius:14px;background:#FFFEFA}
+.relationship-page .agreement-studio-grid article>span{color:#789080;font-size:.68rem;font-weight:850;letter-spacing:.1em}
+.relationship-page .agreement-studio-grid h4{margin:8px 0 6px;color:#31513E;font:500 1.08rem Georgia,"Times New Roman",serif}
+.relationship-page .agreement-studio-grid p{margin:0;color:#5B6B60;font-size:.81rem;line-height:1.65}
+.relationship-page .agreement-studio-note{margin:15px 0 0;color:#65554D;font-size:.82rem;line-height:1.65}
+.relationship-page .relationship-insight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.relationship-page .relationship-insight-grid article{padding:15px;border:1px solid #DAD7E0;border-radius:15px;background:#EFECF3}
+.relationship-page .relationship-insight-grid article>span{color:#777087;font-size:.61rem;font-weight:850;letter-spacing:.1em}
+.relationship-page .relationship-insight-grid h3{margin:9px 0 7px;color:#414358;font:500 1.05rem/1.2 Georgia,"Times New Roman",serif}
+.relationship-page .relationship-insight-grid p{margin:0;color:#5C5D6A;font-size:.78rem;line-height:1.65}
+.relationship-page .foundation-disclaimer{margin:18px 0 0;color:#647168;font-size:.82rem;line-height:1.7}
+body.relationship-page[data-theme="tonight"] .relationship-foundations-section{background:#182420}
+body.relationship-page[data-theme="tonight"] .foundation-index a,body.relationship-page[data-theme="tonight"] .foundation-card{background:#27372F;border-color:#49564D;color:#E9EBDD}
+body.relationship-page[data-theme="tonight"] .foundation-index a:hover{background:#34473B}
+body.relationship-page[data-theme="tonight"] .foundation-title strong,body.relationship-page[data-theme="tonight"] .foundation-body h4,body.relationship-page[data-theme="tonight"] .agreement-studio-heading h3,body.relationship-page[data-theme="tonight"] .agreement-studio-grid h4{color:#F0EADB}
+body.relationship-page[data-theme="tonight"] .foundation-title em,body.relationship-page[data-theme="tonight"] .foundation-body>p,body.relationship-page[data-theme="tonight"] .foundation-body li,body.relationship-page[data-theme="tonight"] .agreement-studio-heading p,body.relationship-page[data-theme="tonight"] .agreement-studio-grid p,body.relationship-page[data-theme="tonight"] .foundation-disclaimer{color:#C6D0C6}
+body.relationship-page[data-theme="tonight"] .foundation-no,body.relationship-page[data-theme="tonight"] .foundation-plus{background:#3A4B3E;color:#E9EBDD}
+body.relationship-page[data-theme="tonight"] .foundation-callout,body.relationship-page[data-theme="tonight"] .agreement-studio-grid article{background:#1E2C25;border-color:#49564D}
+body.relationship-page[data-theme="tonight"] .foundation-callout>b,body.relationship-page[data-theme="tonight"] .foundation-callout p,body.relationship-page[data-theme="tonight"] .agreement-studio-note{color:#D1D8CB}
+body.relationship-page[data-theme="tonight"] .foundation-phrase{background:#2A2638;border-color:#4B455C}
+body.relationship-page[data-theme="tonight"] .foundation-phrase blockquote{color:#E0DBF0}
+body.relationship-page[data-theme="tonight"] .relationship-agreement-studio{background:#1B2923;border-color:#49564D}
+body.relationship-page[data-theme="tonight"] .relationship-insight-grid article{background:#252535;border-color:#49465B}
+body.relationship-page[data-theme="tonight"] .relationship-insight-grid h3{color:#E0DBF0}
+body.relationship-page[data-theme="tonight"] .relationship-insight-grid p{color:#C8C4D6}
+body.relationship-page[data-theme="tonight"] .relationship-insight-grid article>span{color:#B9B2CA}
+@media(max-width:1000px){.relationship-page .relationship-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.relationship-page .agreement-studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.relationship-page .foundation-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.relationship-page .foundation-index{gap:6px}.relationship-page .foundation-index a{font-size:.72rem;padding:7px 10px}.relationship-page .foundation-card summary{padding:14px;grid-template-columns:29px minmax(0,1fr) 24px;gap:9px}.relationship-page .foundation-body{padding:0 14px 15px}.relationship-page .relationship-agreement-studio{padding:18px}.relationship-page .agreement-studio-grid{grid-template-columns:1fr}.relationship-page .relationship-insight-grid{grid-template-columns:1fr 1fr}.relationship-page .relationship-insight-grid article{padding:12px}}
+@media(max-width:390px){.relationship-page .relationship-insight-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.relationship-page .foundation-card,.relationship-page .foundation-index a{transition:none}}
 </style><meta property="og:type" content="website"><meta property="og:title" content="Relationships | AARAMORA"><meta property="og:description" content="Relationship safety comes first. Explore a private safety check before optional reflections and glossary resources."><meta property="og:url" content="https://aaramora-platform.vercel.app/relationships"><meta property="og:image" content="https://aaramora-platform.vercel.app/assets/reading-library-book-still-life.webp"><meta property="og:image:alt" content="An open antique book and a pressed flower on a quiet reading table"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aaramora-platform.vercel.app/relationships"><style id="relationship-real-photo-layout">
 .relationship-page .hero-art{background:#DFE7DE}
 .relationship-page .hero-art img{min-height:300px;object-fit:cover;object-position:50% 44%}
@@ -479,6 +545,152 @@ body.relationship-page[data-theme="tonight"] .imagery-disclaimer{color:#BCC7BC!i
   </div>
   <p class="problem-no-results" id="problem-no-results" hidden>No matching guide. Try a broader word or choose “All topics”.</p>
   <p class="problem-library-note">These are general educational ideas for situations where both people can participate freely. They are not therapy, diagnoses, or a promise that a relationship can be repaired. If a suggestion does not feel safe, skip it.</p>
+ </div>
+</section>
+<section class="editorial-section relationship-foundations-section" id="relationship-foundations" aria-labelledby="relationship-foundations-title">
+ <div class="wrap">
+  <div class="editorial-heading">
+   <div class="eyebrow">The wider relationship guide</div>
+   <h2 id="relationship-foundations-title">A relationship is more than its arguments.</h2>
+   <p>Loyalty, friendship, privacy, care, romance, sex, shared plans, and individual freedom all need room. The details differ from one relationship to another. These guides help people make expectations explicit without assuming one correct relationship structure.</p>
+  </div>
+  <nav class="foundation-index" aria-label="Relationship topics">
+   <a href="#loyalty-agreements">Loyalty &amp; agreements</a>
+   <a href="#boundaries-autonomy">Boundaries</a>
+   <a href="#social-media-life">Social media</a>
+   <a href="#friends-family-circle">Friends &amp; family</a>
+   <a href="#trust-privacy">Trust &amp; privacy</a>
+   <a href="#care-responsiveness">Care &amp; support</a>
+   <a href="#romance-affection">Romance</a>
+   <a href="#sexual-wellbeing">Sexual wellbeing</a>
+   <a href="#life-changes">Life changes</a>
+   <a href="#shared-rhythm">Shared rituals</a>
+  </nav>
+  <div class="foundation-grid">
+   <details class="foundation-card" id="loyalty-agreements">
+    <summary><span class="foundation-no">01</span><span class="foundation-title"><small>LOyalty · Commitment</small><strong>Loyalty and relationship agreements</strong><em>What does being faithful mean to both of us?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>Loyalty is not one universal list of rules. People may agree to sexual exclusivity, romantic exclusivity, specific forms of openness, or another relationship structure. The important questions are whether the people affected understand the agreement, choose it freely, and can revisit it without threats or pressure.</p>
+     <h4>Topics worth making explicit</h4>
+     <ul><li>What each person means by exclusive, dating, flirting, emotional intimacy, and commitment.</li><li>What counts as crossing an agreed line online or offline, including dating apps, private messages, sexual contact, and intimate images.</li><li>What is expected about disclosure, safer sex, sexual-health testing, and contact with former partners.</li><li>Which promises are firm, which are preferences, and what happens when an agreement no longer fits.</li></ul>
+     <div class="foundation-callout"><b>Useful distinction</b><p>Consensual non-monogamy is based on informed, voluntary agreements. A secret outside relationship that breaks an existing agreement is different. Neither monogamy nor non-monogamy should be imposed through fear, pressure, or financial dependence.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“I do not want us to rely on assumptions. What does loyalty mean to each of us in person, online, and with other people?”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="boundaries-autonomy">
+    <summary><span class="foundation-no">02</span><span class="foundation-title"><small>Boundaries · Autonomy</small><strong>Personal boundaries and freedom</strong><em>Where do I end and our shared decisions begin?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>A boundary describes what a person is comfortable with and what they will choose to do to protect that limit. A mutual agreement is a decision both people freely accept. Control tries to dictate another person's movements, contacts, clothing, money, work, or access to support.</p>
+     <h4>Healthy boundaries can include</h4>
+     <ul><li>Time alone, sleep, work, study, friendships, hobbies, and private conversations.</li><li>Permission before borrowing devices, reading messages, sharing photographs, or discussing private matters with others.</li><li>The right to pause a conversation, decline touch or sex, change one's mind, and say no.</li><li>Clear limits around insults, threats, shouting, and how disagreements are handled.</li></ul>
+     <div class="foundation-callout"><b>Boundary, agreement, or control?</b><p>“I will leave a conversation if I am being insulted” is a personal boundary. “We both agree to tell each other when plans change” is a mutual agreement. “You are not allowed to see your friends” is control, not a healthy boundary.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“I want us to understand what feels private or important to each of us, and agree on what we can both genuinely accept.”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="social-media-life">
+    <summary><span class="foundation-no">03</span><span class="foundation-title"><small>Social media · Digital life</small><strong>Online boundaries, public posts and private messages</strong><em>What belongs online, and what stays between us?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>Digital boundaries can be unclear even when partners agree about offline commitment. A like, follow, reply, public post, or delayed response does not carry the same meaning for everyone. Discuss the behaviour itself instead of treating one app rule as universal.</p>
+     <h4>Make expectations clear about</h4>
+     <ul><li>Posting couple photographs, tagging, relationship status, anniversaries, and whether either person prefers privacy.</li><li>Direct messages, dating apps, flirtatious exchanges, former partners, disappearing messages, and what each person considers a breach of the relationship agreement.</li><li>Sharing private arguments, intimate photographs, screenshots, or personal information about a partner.</li><li>Read receipts, online status, location sharing, device access, passwords, and response-time expectations.</li></ul>
+     <div class="foundation-callout"><b>Privacy is not automatically secrecy</b><p>A person can have private messages, friendships, and a device passcode without being disloyal. Do not turn a relationship agreement into forced account access, location tracking, or constant proof of whereabouts.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“Which online interactions would feel like crossing an agreement to you? What privacy should each of us keep, even while being honest with one another?”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="friends-family-circle">
+    <summary><span class="foundation-no">04</span><span class="foundation-title"><small>Life circle · Community</small><strong>Friends, family, former partners and social circles</strong><em>Can our relationship make room for the people who matter to us?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>A romantic relationship exists within a wider circle of friends, relatives, colleagues, neighbours, and communities. Supportive networks can offer perspective and practical care. Their influence can also create tension when private information is shared without consent or others are pulled into every disagreement.</p>
+     <h4>Talk about</h4>
+     <ul><li>How much time to spend with friends, relatives, and each other's families.</li><li>Which topics stay private, and when it is acceptable to seek outside advice.</li><li>Visits, festivals, caregiving, money requests, family expectations, and important cultural or faith practices without assuming everyone shares the same model.</li><li>How to respond when a friend or family member disrespects one partner.</li><li>How each person can keep independent friendships and trusted support.</li></ul>
+     <div class="foundation-callout"><b>Watch the direction of change</b><p>Choosing time together is different from being pressured to cut off friends, relatives, or support. Isolation, intimidation, and monitoring are safety concerns, not proof of devotion.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“I want to respect the people in your life and keep my own support too. What should stay private, and how do we handle family pressure together?”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="trust-privacy">
+    <summary><span class="foundation-no">05</span><span class="foundation-title"><small>Trust · Honesty · Reliability</small><strong>Building trust without surveillance</strong><em>Do our actions make the agreement believable?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>Trust grows from a pattern of honesty, reliability, consideration, and follow-through. It is not the same as knowing every password, reading every conversation, or having continuous access to someone's location.</p>
+     <h4>Small signals that matter</h4>
+     <ul><li>Giving accurate information about plans that affect the other person.</li><li>Following through, or explaining early when a promise cannot be kept.</li><li>Admitting mistakes without rewriting the event or blaming the person who was hurt.</li><li>Respecting privacy and keeping agreed confidences.</li><li>Showing consistency over time, not demanding instant trust after an apology.</li></ul>
+     <div class="foundation-callout"><b>Trust repair after a breach</b><p>Repair may involve truthfulness, accountability, an explanation, practical changes, and time. Monitoring can become coercive; transparency should be voluntary, proportionate, and linked to an agreed purpose. Rebuilding trust is not guaranteed, and nobody owes reconciliation.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“What would help trust become more realistic over time? What can you freely offer, and what would cross a privacy boundary?”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="care-responsiveness">
+    <summary><span class="foundation-no">06</span><span class="foundation-title"><small>Care · Support · Reciprocity</small><strong>Everyday care and emotional support</strong><em>How do we notice, respond and share responsibility?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>Care may be emotional, practical, physical, social, or financial. One partner may value listening, while another notices care through help with a task, remembering an important date, making time, or respecting a need for rest. Ask instead of assuming.</p>
+     <h4>Look beyond grand gestures</h4>
+     <ul><li>When one person shares good news, does the other make room to hear more?</li><li>When one is stressed, do they ask what kind of support would help?</li><li>Are planning, remembering, appointments, family logistics, and emotional check-ins fairly shared?</li><li>Can both people receive care, offer care, and ask for help without shame?</li><li>Is appreciation specific and genuine, rather than used to excuse an unfair workload?</li></ul>
+     <div class="foundation-callout"><b>Rare but important distinction</b><p>Being supportive does not mean being someone's only support system, full-time emotional regulator, or unpaid manager. Sustainable care includes reciprocity, personal capacity, and outside support.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“When life is difficult, what kind of support actually helps you? What feels caring to me may not be the same for you.”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="romance-affection">
+    <summary><span class="foundation-no">07</span><span class="foundation-title"><small>Romance · Affection · Play</small><strong>Keeping romance alive without a performance checklist</strong><em>What makes ordinary time feel meaningful?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>Romance is not measured only by gifts, expensive dates, public posts, or anniversaries. For some people it includes affection and playful attention; for others it includes shared interests, thoughtful planning, words, touch, or quiet companionship. Preferences can change.</p>
+     <h4>Ideas to explore together</h4>
+     <ul><li>Create a small weekly ritual that fits real schedules: tea, a walk, a call, a shared meal, or a short check-in.</li><li>Keep curiosity alive by asking about something the other person is learning, worrying about, or looking forward to.</li><li>Make room for play, humour, music, creativity, and novelty without turning them into obligations.</li><li>Talk about public affection and private affection separately. Neither person has to perform the relationship online.</li><li>Notice small invitations to connect, but respect when the other person is tired or unavailable.</li></ul>
+     <div class="foundation-callout"><b>Try a low-pressure ritual</b><p>Once a week, each person shares one thing they appreciated, one thing that felt difficult, and one thing they would enjoy doing together. Keep it brief and allow either person to pass.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“What is one small thing that helps you feel close to me lately? Is there something you would like us to bring back or try for the first time?”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="sexual-wellbeing">
+    <summary><span class="foundation-no">08</span><span class="foundation-title"><small>Sex · Intimacy · Wellbeing</small><strong>Sexual life, desire and consent</strong><em>Can we speak openly without pressure or entitlement?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>Sexual wellbeing includes comfort, consent, safety, communication, pleasure, privacy, and access to reliable health information. Desire can differ between partners and can change with stress, health, medication, life events, and time. A difference in desire is not proof that someone is broken, unloving, or obligated to change.</p>
+     <h4>Conversations worth having, outside a pressured moment</h4>
+     <ul><li>What kinds of affection or intimacy are welcome, uncertain, or not wanted right now.</li><li>How to check in, slow down, pause, or stop. Consent is specific, voluntary, and can be withdrawn at any point.</li><li>How to discuss contraception, STI testing, safer sex, relevant health concerns, and privacy without blame.</li><li>Whether pain, distress, medication effects, or other health changes need discussion with a qualified healthcare professional.</li><li>How to handle differences in desire without quotas, guilt, bargaining, threats, or punishment.</li></ul>
+     <div class="foundation-callout"><b>Non-negotiable</b><p>Relationship status, marriage, previous consent, gifts, money, or fear of upsetting someone never creates an obligation to have sex. Silence, freezing, intoxication, pressure, and fear are not a freely given yes. Stop when consent is absent, uncertain, or withdrawn.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“I want intimacy to feel safe and good for both of us. What are you comfortable with, what is off-limits, and how can either of us pause without guilt?”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="life-changes">
+    <summary><span class="foundation-no">09</span><span class="foundation-title"><small>Life stages · Shared future</small><strong>When life changes the relationship</strong><em>Are our old expectations still fair and realistic?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>Relationships move through seasons: dating, study, career changes, relocation, parenthood, caregiving, illness, grief, financial pressure, retirement, or changing family roles. Agreements that once worked may no longer fit. Revisiting them is a form of maintenance, not evidence that the relationship has failed.</p>
+     <h4>Review together when circumstances change</h4>
+     <ul><li>Time and availability: what has changed in work, study, sleep, or care responsibilities?</li><li>Money and practical tasks: what is affordable and fair now?</li><li>Friendships and family: who needs support, and how do both people retain a life outside the relationship?</li><li>Intimacy and health: have energy, comfort, desire, or needs changed?</li><li>Future direction: are relocation, marriage, children, faith, or other major choices still shared priorities?</li></ul>
+     <div class="foundation-callout"><b>Do not confuse adaptation with self-erasure</b><p>Compromise should not always require one person to give up their work, identity, safety, friendships, or future. A major decision deserves honest discussion about its costs for everyone affected.</p></div>
+     <div class="foundation-phrase"><b>Conversation starter</b><blockquote>“Our circumstances have changed. Which parts of our agreement still work, which need updating, and what should not be asked of either of us?”</blockquote></div>
+    </div>
+   </details>
+   <details class="foundation-card" id="shared-rhythm">
+    <summary><span class="foundation-no">10</span><span class="foundation-title"><small>Rituals · Attention · Renewal</small><strong>Shared rituals and relationship maintenance</strong><em>What keeps connection alive between the big moments?</em></span><span class="foundation-plus" aria-hidden="true">+</span></summary>
+    <div class="foundation-body">
+     <p>Relationship maintenance is made up of repeated behaviours, not one perfect conversation. Research reviews discuss openness, positivity, assurances, shared tasks, social networks, understanding, and conflict management as recurring themes. No single routine works for every couple.</p>
+     <h4>Choose a small, realistic rhythm</h4>
+     <ul><li>A short weekly logistics check-in that is separate from emotional conversations.</li><li>A shared activity that is not about solving problems.</li><li>A brief appreciation that names a real action, rather than using generic praise.</li><li>A monthly conversation about whether the relationship agreements still feel fair.</li><li>Time for separate friendships, rest, and individual interests as well as time together.</li></ul>
+     <div class="foundation-callout"><b>A useful review question</b><p>“What is one thing we should keep, one thing we should change, and one thing we should stop assuming?”</p></div>
+     <div class="foundation-phrase"><b>Remember</b><blockquote>Consistency is more useful than a grand gesture that cannot be sustained. Connection should feel chosen, not monitored.</blockquote></div>
+    </div>
+   </details>
+  </div>
+  <section class="relationship-agreement-studio" aria-labelledby="agreement-studio-title">
+   <div class="agreement-studio-heading"><div class="eyebrow">AARAMORA original worksheet</div><h3 id="agreement-studio-title">The relationship agreement refresh</h3><p>A guided conversation outline for two people who can discuss decisions freely. It is not a contract, compatibility test, or substitute for specialist support.</p></div>
+   <div class="agreement-studio-grid">
+    <article><span>01</span><h4>Define the topic</h4><p>What exactly are we discussing: exclusivity, social media, time, family, money, privacy, intimacy, or care?</p></article>
+    <article><span>02</span><h4>Describe each meaning</h4><p>What does this topic mean to each person? Which assumptions have we been making?</p></article>
+    <article><span>03</span><h4>Find free agreement</h4><p>What can both people genuinely accept? Can either person say no without fear or punishment?</p></article>
+    <article><span>04</span><h4>Make it practical</h4><p>What will each person do? What remains private? What happens when plans change?</p></article>
+    <article><span>05</span><h4>Set a review point</h4><p>When should we revisit this because of a move, new job, family change, health issue, or changed preference?</p></article>
+    <article><span>06</span><h4>Keep the right to revise</h4><p>An agreement can be renegotiated. No one owes consent to a change, and a change should not be forced.</p></article>
+   </div>
+   <p class="agreement-studio-note"><strong>Safety limit:</strong> do not use a joint agreement exercise to negotiate around threats, stalking, sexual coercion, surveillance, isolation, or control. Use the safety-first guidance and seek private support instead.</p>
+  </section>
+  <section class="relationship-insight-grid" aria-label="Less obvious relationship distinctions">
+   <article><span>LESS OBVIOUS · 01</span><h3>Loyalty is not possession</h3><p>A shared commitment does not transfer ownership of a partner's body, accounts, friendships, time, or choices.</p></article>
+   <article><span>LESS OBVIOUS · 02</span><h3>Privacy is not proof of betrayal</h3><p>Healthy privacy can coexist with honesty. Look at whether an agreement is being broken, not whether every private space is accessible.</p></article>
+   <article><span>LESS OBVIOUS · 03</span><h3>Public romance is not private care</h3><p>Posts and anniversary photos cannot substitute for respect, dependable action, and kind treatment away from an audience.</p></article>
+   <article><span>LESS OBVIOUS · 04</span><h3>Care is more than advice</h3><p>Sometimes care means listening, helping with a task, giving space, or asking what support is wanted before acting.</p></article>
+   <article><span>LESS OBVIOUS · 05</span><h3>Fair is not always fifty-fifty</h3><p>Capacity changes with work, health, disability, study, and caregiving. Fairness is discussed and reviewed, not assumed from identical tasks.</p></article>
+   <article><span>LESS OBVIOUS · 06</span><h3>Intimacy is not a performance</h3><p>Affection, sex, romance, emotional openness, and time together can vary. No one should perform closeness to avoid punishment.</p></article>
+   <article><span>LESS OBVIOUS · 07</span><h3>Agreements can expire</h3><p>A rule made during dating may not suit a new job, a move, caregiving, parenthood, or a change in health. Revisit it instead of relying on old assumptions.</p></article>
+   <article><span>LESS OBVIOUS · 08</span><h3>One partner cannot be every support</h3><p>Friendships, family, community, and professional support can strengthen individual wellbeing. A couple does not need to become an isolated unit.</p></article>
+  </section>
+  <p class="foundation-disclaimer">These are educational prompts, not a diagnostic framework or a universal model of love. Relationship structures, cultures, identities, abilities, and needs differ. A suggestion should never be used to pressure someone into a boundary, agreement, or sexual activity.</p>
  </div>
 </section>
 <section class="editorial-section relationship-toolkit-section" id="relationship-toolkit" aria-labelledby="relationship-toolkit-title">
