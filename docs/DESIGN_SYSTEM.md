@@ -319,3 +319,42 @@ Imagery: only source-matched local covers, title pages and manuscript folios are
 - No palette swatches were replaced. The small metadata token was adjusted from #64746A to the existing muted colour #536157 after contrast calculation found the former fell below 4.5:1 on paper/sage/parchment. This token-level use change keeps the chosen identity intact while meeting the small-text contrast target on the four light surfaces.
 - Typography rows suggest Cormorant Garamond + Libre Baskerville, Newsreader + Roboto and Crimson Pro + Atkinson Hyperlegible as future test candidates only. Current Georgia/Times fallback remains until font licensing and visual tests are done.
 - Design QA must continue to check text reflow, focus visibility under sticky UI, image lazy loading, reduced motion and filter-chip wrapping.
+
+
+## Signal Editorial layer · 16 December 2026
+
+The site-wide interface now adds a second visual register to the existing Sandhya paper / forest / sage / turmeric identity. The reference direction is drawn from the supplied mobile examples: deep blue feature surfaces, emerald and cyan accents, numbered editorial cards, concise hierarchy, compact information panels and vertical mobile layouts. It does not reproduce Instagram controls or imply a social feed.
+
+### Added tokens
+
+| Token | Value | Use |
+|---|---|---|
+| Signal ink | `#0B1B24` | Dark feature panels |
+| Signal navy | `#0D2B3E` | Reusable feature surfaces |
+| Signal blue | `#16445B` | Secondary depth and media surfaces |
+| Signal emerald | `#39C98D` | Positive / interactive accent |
+| Signal mint | `#81E5B6` | High-contrast dark-panel accent |
+| Signal cyan | `#59C8E9` | Secondary highlight and link accent |
+| Signal line | `rgba(71,154,155,.24)` | Dark-panel borders |
+
+These are interface colors only. Green/yellow/red relationship flags are semantic labels in that specific educational guide; they are not a site-wide emotional or clinical status system.
+
+### Shared components and page scope
+
+- The shared `site.css` layer updates card elevation, buttons, active navigation, page-title accent bars and standard heroes across pages that load the stylesheet.
+- Standard non-home, non-Relationship heroes use a deep navy / forest surface with restrained emerald and cyan glows. The homepage hero keeps its page-scoped Sandhya editorial composition. The Relationship Corner keeps its page-specific photographic editorial hero and flag feature section.
+- Reusable classes: `.signal-panel`, `.signal-grid`, `.signal-card`, `.signal-rank`, `.signal-chip`, `.signal-track`, and `.signal-image-frame`.
+- Shared components remain mobile-first. Feature grids collapse at tablet/mobile breakpoints; cards use small hover elevation only on hover-capable devices.
+- Focus indicators remain visible. Reduced-motion preferences disable hover movement and transitions.
+- No automatic playback, flashing, parallax, ambient audio, forced progress state, user streak, points, likes, or social ranking has been added.
+
+### Relationship Corner flags
+
+The Relationship Corner uses the green/yellow/red spectrum for educational recognition:
+- Green: respect, autonomy, privacy, equal voice, reliable actions, repair and ongoing consent.
+- Yellow: behaviour that needs attention, particularly when repeated or dismissed.
+- Red: fear, threats, sexual coercion, physical harm, surveillance, isolation, control or stalking.
+
+The spectrum is not a diagnosis, abuse-risk instrument, compatibility score or instruction to stay/leave. A severe event does not need repetition before a person seeks support. The guide points to private support rather than confrontation when red flags appear.
+
+All core site pages and 404/offline utilities load `site.css`; the shared layer is therefore available throughout AARAMORA without duplicating CSS in each HTML page.
