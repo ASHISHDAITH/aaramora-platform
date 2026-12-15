@@ -339,7 +339,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("not tested interventions", toolkit)
 
         shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
-        self.assertEqual(11, shelf.count('class="reading-shelf-card"'))
+        self.assertEqual(22, shelf.count('class="reading-shelf-card"'))
         for source in (
             "Fight Right", "Hold Me Tight", "Set Boundaries, Find Peace",
             "10.1177/0192513X21993856", "PMC10632137", "10.1111/1467-6427.12483",
@@ -357,5 +357,60 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('aaramora-support-v13', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
+
+    def test_relationship_corner_foundations_loyalty_boundaries_circles_intimacy(self):
+        page = (ROOT / "relationships.html").read_text(encoding="utf-8")
+        foundations = page.split('<section class="editorial-section relationship-foundations-section"', 1)[1].split('<section class="editorial-section relationship-toolkit-section"', 1)[0]
+        self.assertEqual(10, foundations.count('class="foundation-card"'))
+        for topic_id in (
+            "loyalty-agreements", "boundaries-autonomy", "social-media-life",
+            "friends-family-circle", "trust-privacy", "care-responsiveness",
+            "romance-affection", "sexual-wellbeing", "life-changes", "shared-rhythm",
+        ):
+            self.assertIn('id="' + topic_id + '"', foundations)
+        for concept in (
+            "Loyalty and relationship agreements",
+            "Personal boundaries and freedom",
+            "Online boundaries, public posts and private messages",
+            "Friends, family, former partners and social circles",
+            "Building trust without surveillance",
+            "Everyday care and emotional support",
+            "Keeping romance alive without a performance checklist",
+            "Sexual life, desire and consent",
+            "When life changes the relationship",
+            "Shared rituals and relationship maintenance",
+        ):
+            self.assertIn(concept, foundations)
+        for distinction in (
+            "Loyalty is not possession",
+            "Privacy is not proof of betrayal",
+            "Public romance is not private care",
+            "Care is more than advice",
+            "Fair is not always fifty-fifty",
+            "Intimacy is not a performance",
+            "Agreements can expire",
+            "One partner cannot be every support",
+        ):
+            self.assertIn(distinction, foundations)
+        self.assertIn("Consensual non-monogamy is based on informed, voluntary agreements.", foundations)
+        self.assertIn("A person can have private messages, friendships, and a device passcode", foundations)
+        self.assertIn("Consent is specific, voluntary, and can be withdrawn at any point.", foundations)
+        self.assertIn("The relationship agreement refresh", foundations)
+        self.assertIn("do not use a joint agreement exercise to negotiate around threats", foundations)
+        self.assertIn('aria-label="Relationship topics"', foundations)
+        self.assertIn('aria-labelledby="relationship-foundations-title"', foundations)
+        self.assertIn("body.relationship-page[data-theme=\"tonight\"] .foundation-card", page)
+
+        shelf = page.split('<section class="editorial-section relationship-reading-section"', 1)[1].split('<section class="editorial-section principles-section"', 1)[0]
+        for source in (
+            "10.1111/jftr.12205", "10.1111/jmft.70074",
+            "10.1186/s40359-026-04128-x", "10.1111/pere.12450",
+            "10.1016/j.copsyc.2023.101652",
+            "rainn.org/share-the-facts/consent-101",
+            "10.7/978-3-319-59698-3", "10.1177/01461672231180450",
+            "10.1093/oxfordhb/9780197524718.013.17",
+            "10.1007/s10508-025-03334-9", "10.1017/9781009381949.023",
+        ):
+            self.assertIn(source, shelf)
 if __name__ == "__main__":
     unittest.main()
