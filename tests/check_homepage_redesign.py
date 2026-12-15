@@ -287,7 +287,7 @@ class HomepageReleaseTests(unittest.TestCase):
         stories = page.split('<section class="editorial-section relationship-photo-editorial"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(3, stories.count('class="story-photo-frame"'))
         self.assertEqual(3, stories.count('class="photo-credit"'))
-        self.assertIn('class="story-card-feature"', stories)
+        self.assertIn('class="story-card story-card-feature"', stories)
         self.assertIn("story-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)", page)
         self.assertIn("@media(max-width:680px)", page)
         self.assertIn("@media(prefers-reduced-motion:reduce)", page)
