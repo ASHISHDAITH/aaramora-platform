@@ -728,7 +728,7 @@ class HomepageReleaseTests(unittest.TestCase):
         stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
         self.assertIn("--content-gutter:clamp(36px,5vw,72px)", stylesheet)
         self.assertIn("--font-sans:Arial", stylesheet)
-        self.assertIn("--font-serif:var(--font-serif)", stylesheet)
+        self.assertIn("--font-serif:Georgia,serif", stylesheet)
         self.assertIn("main :where(h1,h2,h3,h4)", stylesheet)
         self.assertIn("main :where(.button,.btn,.quiet-button,.smallbtn,button)", stylesheet)
         self.assertIn("min-height:44px", stylesheet)
@@ -765,10 +765,9 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIsNotNone(nav, filename)
             current = re.findall(r"<a\\b([^>]*aria-current=[\"']page[\"'][^>]*)>", nav.group(1), flags=re.I)
             if target is None:
+                self.assertEqual(0, len(current), filename)
                 if filename == "index.html":
-                    self.assertEqual(1, len(current), filename)
-                else:
-                    self.assertEqual(0, len(current), filename)
+                    self.assertRegex(html, r'<a\\b[^>]*class=["\']brand["\'][^>]*aria-current=["\']page["\']')
             else:
                 self.assertEqual(1, len(current), filename)
                 self.assertIn(target, current[0], filename)
