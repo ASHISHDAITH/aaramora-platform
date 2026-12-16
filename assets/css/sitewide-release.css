@@ -188,9 +188,7 @@ body[data-theme="tonight"] :is(.resource-card,.facility-card,.service-card,.tool
   :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card){
     transition:none;
   }
-  @media(hover:hover){
-    :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card):hover{
-      transform:none;
-    }
+  :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card):hover{
+    transform:none;
   }
 }
