@@ -51,13 +51,17 @@ class ReadingLibraryChecks(unittest.TestCase):
         for marker in (
             "catalogue-search", "catalogue-language", "catalogue-tradition",
             "catalogue-access", "catalogue-rights", "catalogue-level",
-            "catalogue-format", "catalogue-results", "catalogue-status",
+            "catalogue-format", "catalogue-results", "catalogue-status", "catalogue-pagination",
         ):
             with self.subTest(marker=marker):
                 self.assertIn(f'id="{marker}"', HTML)
         self.assertIn('fetch(url,{cache:"no-cache"})', LIBRARY_JS)
         self.assertIn('const url = "data/library.json"', LIBRARY_JS)
         self.assertIn("For reflection and cultural reading, not as treatment.", HTML)
+        self.assertIn('href="/assets/css/sitewide-release.css"', HTML)
+        self.assertIn('class="page-index"', HTML)
+        self.assertIn("visibleLimit = 12", LIBRARY_JS)
+        self.assertIn('button.setAttribute("aria-controls","catalogue-results")', LIBRARY_JS)
 
     def test_format_navigation_has_seven_clear_resource_categories(self):
         for kind in ("book", "video", "audiobook", "audio", "article", "blog", "image"):
@@ -227,7 +231,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_cache_version_changes_with_catalogue_controller(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v23"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v24"', worker)
         self.assertIn('"/assets/css/reading-library.css"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
@@ -288,7 +292,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v23"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v24"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):
@@ -425,7 +429,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_all_new_bookshop_artwork_is_precached_and_cache_is_versioned(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v23"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v24"', worker)
         for image in (
             "article-resource-art.svg", "audio-resource-art.svg", "image-resource-art.svg",
             "source-library-art.svg", "video-resource-art.svg", "workbook-resource-art.svg",
