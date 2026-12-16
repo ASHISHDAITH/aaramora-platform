@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-OUTPUT_DIR="${1:-"$ROOT_DIR/dist"}"
+OUTPUT_DIR="${1:-$ROOT_DIR/dist}"
 
 # Refuse destructive output locations.
 if [[ "$OUTPUT_DIR" == "$ROOT_DIR" || "$OUTPUT_DIR" == "$ROOT_DIR/" ]]; then
@@ -14,12 +14,14 @@ rm -rf -- "$OUTPUT_DIR"
 mkdir -p -- "$OUTPUT_DIR"
 
 # Copy only public website files from the repository root.
-find "$ROOT_DIR" -maxdepth 1 -type f \\
-  \\( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' \\
-     -o -name '*.svg' -o -name '*.txt' -o -name '*.xml' -o -name '*.webmanifest' \\
-     -o -name '*.ico' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' \\
-     -o -name '*.webp' -o -name '*.avif' \\
-  \\) -exec cp -p -- {} "$OUTPUT_DIR/" \\;
+shopt -s nullglob
+for file in "$ROOT_DIR"/*.html "$ROOT_DIR"/*.css "$ROOT_DIR"/*.js \
+            "$ROOT_DIR"/*.json "$ROOT_DIR"/*.svg "$ROOT_DIR"/*.txt \
+            "$ROOT_DIR"/*.xml "$ROOT_DIR"/*.webmanifest "$ROOT_DIR"/*.ico \
+            "$ROOT_DIR"/*.png "$ROOT_DIR"/*.jpg "$ROOT_DIR"/*.jpeg \
+            "$ROOT_DIR"/*.webp "$ROOT_DIR"/*.avif; do
+  [[ -f "$file" ]] && cp -p -- "$file" "$OUTPUT_DIR/"
+done
 
 # These directories contain the website's runtime media, data and scripts.
 for directory in assets data js; do
@@ -48,6 +50,6 @@ for directory in assets data js; do
   fi
 done
 
-printf 'AARAMORA static site prepared at %s\\n' "$OUTPUT_DIR"
+printf 'AARAMORA static site prepared at %s\n' "$OUTPUT_DIR"
 printf 'Published files: '
 find "$OUTPUT_DIR" -type f | wc -l
