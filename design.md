@@ -1,0 +1,332 @@
+# AARAMORA Design System
+
+**Version:** 1.0  
+**Status:** Repository design source of truth  
+**Product:** AARAMORA  
+**Product role:** Mental-health information, self-guided reflection and help navigation. It is not therapy, diagnosis, a crisis service, an AI companion or a substitute for a qualified professional.  
+**Implementation:** Static HTML, shared CSS and first-party JavaScript. Keep the existing architecture.
+
+> **Design principle — a little light along the way.** AARAMORA should feel calm, editorial, human and trustworthy without looking clinical, childish, over-decorated or like a generic wellness SaaS dashboard. Every page should help a visitor understand where they are, what is available, what is not available, and how to leave or reach human support.
+
+---
+
+## 1. Visual identity
+
+AARAMORA has two complementary visual registers. They are not competing themes and should not be applied at equal intensity on every screen.
+
+### Sandhya Editorial — the base identity
+
+Use this as the default for reading, health education, relationships, privacy, research, reflection and directory content.
+
+- Warm paper canvas, forest-green headings, quiet sage surfaces and restrained turmeric highlights.
+- Georgia/serif editorial headlines paired with a system-first sans-serif body stack.
+- Measured whitespace, readable line lengths, fine borders, soft corners and low-elevation surfaces.
+- Botanical, bookish, human-scale visuals. Prefer a real, licensed, context-matched photograph when the page is about people, a local place or a real service; use an original illustration for an abstract concept or a page that must not imply a real person or facility.
+- Clear content hierarchy rather than decorative density.
+
+### Signal Editorial — the feature register
+
+Use sparingly for a hero feature, a focused process, a highlighted research/tool panel, a page-specific visual panel or a compact data-oriented explanation.
+
+- Deep blue/forest surfaces, emerald and cyan highlights, concise labels, numbered cards and strong internal contrast.
+- It must sit inside the Sandhya page structure. It must not turn every section into a dark dashboard.
+- Never use Signal emerald to label a person's mental-health state or to imply clinical improvement.
+- No streaks, scores, likes, rankings, social-feed conventions, engagement loops or gamified recovery.
+
+### What AARAMORA is not
+
+Do not copy Headspace's proprietary wordmark, character, font, orange/yellow identity or illustration style. Do not reproduce Pinterest pins, Awwwards sites, bookstore brand assets or another organisation's component library. Learn from layout decisions; retain AARAMORA's visual identity and content boundaries.
+
+---
+
+## 2. Colour tokens
+
+The current repository stylesheet is the implementation authority. Keep these CSS values in sync with this document.
+
+| Token | CSS variable | Value | Use |
+|---|---|---:|---|
+| Paper | `--paper` | `#F6F1E7` | Main page canvas |
+| Surface | `--surface` | `#FFFEFA` | Cards, forms and reading panels |
+| Ink | `--ink` | `#253A30` | Primary text |
+| Muted | `--muted` | `#607067` | Supporting text |
+| Forest | `--forest` | `#25483A` | Primary actions and key anchors |
+| Sage | `--sage` | `#E4EADF` | Gentle secondary surfaces |
+| Line | `--line` | `#D8DFD4` | Borders and dividers |
+| Turmeric | `--turmeric` | `#D7A12C` | Small decorative light / accent |
+| Amber | `--amber` | `#F0D9A6` | Warm highlight surfaces |
+| Rust | `--rust` | `#865047` | Carefully scoped warning / clay accents |
+| Focus | `--focus` | `#17608C` | Visible keyboard focus |
+
+### Signal palette
+
+| Token | Value | Use |
+|---|---:|---|
+| Signal ink | `#0B1B24` | Deep feature surface |
+| Signal navy | `#0D2B3E` | Primary Signal surface |
+| Signal blue | `#16445B` | Secondary depth |
+| Signal emerald | `#39C98D` | Interactive/positive accent |
+| Signal mint | `#81E5B6` | Text and small highlights on dark surfaces |
+| Signal cyan | `#59C8E9` | Secondary highlight |
+| Signal line | `rgba(71,154,155,.24)` | Quiet outline on dark panels |
+
+### Tonight mode
+
+- Keep the existing page-scoped `data-theme="tonight"` behaviour and its local overrides.
+- Use deep forest/green surfaces, light warm text and visible borders.
+- Do not simply invert every image or replace all colours with pure black/white.
+- Check every new visual panel, warning, footnote, form, card and link in both modes.
+
+### Colour rules
+
+- Normal text must meet WCAG 2.2 AA contrast (4.5:1); large text and relevant non-text components require at least 3:1.
+- Do not use colour alone to communicate a status, category, danger or action.
+- Green/yellow/red are reserved for the Relationship Corner's explicitly described flag education, not a site-wide classification system.
+- Gold is a small highlight, never a large block of body text or a warning substitute.
+
+---
+
+## 3. Typography
+
+### Production typography
+
+- **Display / editorial:** `Georgia, serif` with system serif fallbacks.
+- **Body / controls:** `Arial, "Noto Sans", system-ui, sans-serif`.
+- **Indic fallback:** preserve explicit Devanagari and other script fallback where Hindi/Marathi content is rendered.
+- Avoid remote-font dependencies for critical information.
+- Do not load proprietary typefaces from another brand.
+
+### Scale
+
+| Role | Desktop guidance | Mobile guidance | Notes |
+|---|---:|---:|---|
+| Hero H1 | clamp(2.55rem, 5vw, 4.45rem) | clamp to viewport | Short, expressive, 1–3 lines |
+| Page H1 | clamp(2.35rem, 4.4vw, 3.65rem) | 2.1–2.6rem | One H1 per page |
+| Section H2 | 1.9–2.65rem | 1.7–2.2rem | Editorial serif |
+| Card H3 | 1.15–1.5rem | 1.1–1.35rem | Clear, compact |
+| Body | 16–18px | 16–18px | line-height 1.6–1.75 |
+| Metadata | 12–14px | 12–14px | Must still meet contrast |
+| Eyebrow / label | 11–12px | 11–12px | Uppercase sparingly, spaced |
+
+### Text measure
+
+- Body copy: approximately 60–75 characters per line.
+- Lead text: up to roughly 70ch.
+- Legal, crisis, safeguarding and privacy explanations: use shorter paragraphs, descriptive subheadings and visible source links.
+- Do not set important content as image text.
+
+---
+
+## 4. Layout and spacing
+
+- Maximum reading/container width: **1120px**.
+- Page gutter: at least 18px on narrow screens; expand to 28–40px where available.
+- Use a consistent spacing rhythm: **4, 8, 12, 16, 24, 32, 48, 64, 80px**.
+- Main section rhythm: 40–64px vertical spacing; long-form editorial sections can use 64–80px on wide screens.
+- Standard cards: 16–22px internal padding, 16–22px radius, thin border, low shadow.
+- Feature/visual panels: 20–28px padding and 20–26px radius.
+- Avoid repetitive equal-height card grids for every section. Mix a lead visual, a clear content section, a focused card grid and a full-width feature/quote panel where the information warrants it.
+- Keep section widths aligned. Use a full-width background only when it has a clear information purpose.
+- The sticky header and support strip must not obscure headings or keyboard focus.
+
+### Responsive behaviour
+
+- Desktop: use two-column editorial heroes and 3-column cards only where content can sustain them.
+- Tablet: collapse complex feature layouts to 2 columns.
+- Mobile: use one-column reading flow; cards stack; images retain useful focal areas and sensible aspect ratios.
+- Do not make mobile pages feel like shrunk desktop dashboards.
+- Test at 320px, 375px, 768px, 1024px and 1440px, plus 200% text zoom and 400% browser zoom where practical.
+- Keep text, controls and actions in DOM order. No essential hover-only content.
+
+---
+
+## 5. Page anatomy
+
+Every public page and utility page must have:
+
+1. One descriptive page title and exactly one H1.
+2. The shared support ribbon with verified, direct `tel:` links.
+3. The site header, current navigation state, Quick Exit and a working menu on small screens.
+4. A short intro explaining the purpose and any meaningful limitation.
+5. At least one meaningful visual anchor: a relevant image, an original illustration, a real first-party media poster, or a source-matched collection image. A decorative icon alone does not count.
+6. A clear content hierarchy with section headings and generous spacing.
+7. A next-step route and a way to return or seek human support.
+8. The shared footer, review status where relevant, and a real main landmark for the skip link.
+
+No page should be a blank canvas, a wall of unbroken paragraphs, or an unlabelled stack of cards. Do not add a visual just to satisfy the image count: each visual must help explain the page.
+
+### Route-to-visual map
+
+| Page | Primary visual | Visual purpose |
+|---|---|---|
+| Home | Three first-party pathway images + existing brand film | Help visitors recognise the next route |
+| About | AARAMORA brand-film still / book still-life | Show the project's own visual story |
+| Get Help | Open doorway / path illustration | Orient a visitor to support routes |
+| Access Map | Abstract Pune directory illustration | Explain directory purpose; not a map |
+| Check-ins | Journal illustration | Signal optional reflection |
+| Community | Linked-circle concept illustration | Clearly label the future concept; not an active community |
+| Gentle Activities | Garden/pause illustration | Optional low-pressure visual cue |
+| Offline / 404 | Safe-corner illustration | Make the return/help route visible |
+| Privacy | Folded-page / lock illustration | Explain privacy limits, not a security guarantee |
+| Relationship Corner | Existing credited people photography and page-specific visuals | Keep lived experience contextual and respectful |
+| Relationship Glossary | Thought-river illustration | Describe concepts, not people |
+| Relationship Reflections | Journal illustration | Reinforce private, unscored reflection |
+| Research | Evidence shelf illustration | Reinforce sources, samples and limits |
+| Tools | Notebook / pencil illustration | Explain user-controlled worksheets |
+| Trust | Ledger illustration | Show review status and responsibility |
+| Wellbeing | Garden illustration | Explain at the visitor's pace |
+| Women's Health | Botanical illustration | Body awareness, not a medical claim |
+| Yoga and Breath | Garden/plant illustration | Optional practice cue |
+| Reading Library | Authentic source-matched covers / title pages / folios | Book discovery and provenance |
+| Faith and Wisdom | Verified source-matched title pages and folios | Tradition-aware discovery |
+
+---
+
+## 6. Image and illustration system
+
+### Selection rules
+
+1. Use an image only if it helps visitors understand the subject, recognise a real service context, or find the next step.
+2. Use authentic, licensed photography for real people, environments and human connection. Never imply a stock/model photograph depicts AARAMORA staff, users, clinicians or service providers.
+3. Use original vector illustration for abstractions such as privacy, research, support pathways, community concepts and personal reflection.
+4. Use official/source-matched artwork for book covers, title pages and manuscript folios. Never generate a fictional cover for a real title or edition.
+5. For directories, maps and service pages, illustrations must say clearly if they are abstract and not geographic proof.
+6. No image should imply that a service exists, is open, is staffed or is endorsed unless the source verifies it.
+7. No unlicensed images, scraped website imagery, Pinterest pins, brand logos or another company's illustrations may be copied into production.
+
+### Technical standards
+
+- Host core images and illustrations locally in `/assets/`.
+- Prefer SVG for simple original vector illustrations; WebP/AVIF for photo assets when the build supports them.
+- Every informative image has descriptive alt text. Decorative images use empty alt only when the adjacent copy carries the meaning.
+- Supply intrinsic `width` and `height`; set `aspect-ratio`, `object-fit` and a deliberate `object-position`.
+- Use `loading="lazy"` for below-the-fold assets; do not lazy-load the primary LCP image.
+- Use `decoding="async"` and preserve useful placeholders/background colours.
+- Keep source/creator/rights/provenance in `docs/IMAGE_CREDITS.md`.
+- Precache only small, first-party, genuinely important illustrations. The service worker cache version must change whenever its precache list changes.
+- Validate local file existence, alt text, width/height and video poster existence in CI.
+
+### Never
+
+- Use the same generic image on every page.
+- Use a smiling stock face beside crisis or coercion information.
+- Use a real-looking map or building illustration that implies a verified location.
+- Use AI-generated "book covers" for actual copyrighted works.
+- Use a decorative image as the only way to convey emergency information.
+- Add autoplay, background video, parallax, flashing, automatic audio or mandatory animation.
+
+---
+
+## 7. Core components
+
+### Navigation and support
+
+- Keep the support ribbon above the navigation and present on every page and 404/offline utility.
+- Tele-MANAS and Emergency 112 links must remain directly actionable and accurately described.
+- Quick Exit remains visible; explain that it does not clear browser history, logs or network records.
+- Mobile menu must expose an explicit `aria-expanded` state and retain all navigation destinations.
+
+### Buttons and links
+
+- One dominant primary action per section.
+- Primary button: forest fill, light label, high contrast, clear focus ring.
+- Secondary button: warm surface, ink label, line border.
+- Use links for navigation and buttons for actions.
+- Do not style every inline link as a pill.
+
+### Cards
+
+- Use cards for grouped information, not as the default wrapper for every paragraph.
+- Include a clear title, short description and a natural action only when appropriate.
+- Don't force all card descriptions to equal length or all panels to the same height.
+- Metadata must remain readable and not be used as low-contrast decoration.
+
+### Visual feature panel
+
+- Two-column layout on wide viewports: explanatory text + contextual illustration.
+- Stack on mobile, preserving reading order.
+- Warm page sections and Signal panels may alternate, but the whole page should not become a continuous dark panel.
+- Image frames use one consistent radius and crop. Avoid random border radii.
+
+### Forms and tools
+
+- Label every field and explain if optional.
+- Use clear "Clear" and reset affordances only when they work.
+- Keep the privacy statement next to the tool, not hidden in the footer.
+- Never score or rank a visitor, partner, mood or relationship.
+- No journal, crisis input, reflection or private answer is sent to a server or inference service in v1.
+
+---
+
+## 8. Accessibility, privacy and content safety
+
+- WCAG 2.2 AA is the baseline.
+- Semantic HTML first; ARIA only when the native element needs it.
+- One H1; sequential headings; labelled landmarks; valid skip link; keyboard-visible focus.
+- Support keyboard-only, screen reader, zoom, reduced motion, high contrast and 320px width.
+- Minimum practical touch target: 44×44px wherever possible.
+- Respect `prefers-reduced-motion`; no motion is required to understand content.
+- Keep Hindi/Marathi content and scripts readable with appropriate font fallbacks and line-height.
+- Do not imply confidentiality beyond what hosting and browser behaviour support.
+- Never remove or visually demote crisis pathways for aesthetic reasons.
+- The site is informational and navigational, not therapy, diagnosis, emergency response or a replacement for professional care.
+- Relationship flags are educational prompts, not a diagnostic instrument or a stay/leave recommendation.
+- Draft sections remain visibly marked as draft/noindex until appropriate clinical, safeguarding and language review is complete.
+
+---
+
+## 9. Reference research and inspiration
+
+The following references inform principles, not assets or brand copying.
+
+### Design system method
+
+- [VoltAgent / Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) — plain-text design-system documentation that records hierarchy, tokens, patterns and rules for design agents. This repository's MIT-licensed format influenced this file; no third-party brand DESIGN.md was copied wholesale.
+
+### Accessibility and information design
+
+- [NHS Every Mind Matters accessibility statement](https://www.nhs.uk/every-mind-matters/accessibility/) — keyboard access, zoom up to 400%, colour/contrast/font customisation and plain language. Use these as test expectations, not as proof that AARAMORA already meets them.
+- [NHS Service Manual design principles](https://service-manual.nhs.uk/design-system/design-principles) — clear task-focused structure and consistent patterns.
+
+### Wellness illustration and photography
+
+- [Headspace brand identity case study](https://www.feats.co/project/headspace-brand-identity) — example of a coherent system combining illustration, photography, typography and multiple touchpoints. AARAMORA must not copy Headspace's character, typeface, proprietary assets or orange/yellow brand palette.
+- [Headspace website design analysis](https://design-quest.park-labs.com/en/inspiration/headspace) — reference for separating illustration and photography into consistent rounded cards; use only as a layout observation.
+
+### Visual discovery
+
+- Pinterest, Awwwards and Behance can be used as moodboard/discovery sources for editorial layout, art direction, image crops and card rhythm. These are not code sources, licensing sources or evidence of accessibility. Do not import a pin, screenshot, template or image to production without verifying original authorship and reuse rights.
+- [Pinterest: editorial wellness website design search](https://www.pinterest.com/search/pins/?q=editorial%20wellness%20website%20design)
+- [Awwwards](https://www.awwwards.com/) — use for composition and hierarchy inspiration only, not as a substitute for user testing or accessibility validation.
+- [Behance](https://www.behance.net/) — use for moodboard research and art-direction comparison only.
+
+### AARAMORA's own decisions
+
+- Retain the established warm paper / forest / sage / turmeric identity as the default.
+- Use original AARAMORA illustrations for privacy, help routing, research, tools and abstract concepts.
+- Use verified, licensed photographs and source-matched book imagery where those are materially more accurate.
+- Maintain a distinct Signal Editorial treatment for feature panels, not as an all-page theme.
+- Keep the page task and safety message more prominent than decoration.
+
+---
+
+## 10. Design QA and release gate
+
+Before a new page or major redesign is merged, verify:
+
+- [ ] One H1, meaningful title, skip link, main landmark and working navigation.
+- [ ] A meaningful first-party visual or approved source-matched image appears on the page.
+- [ ] Every image has appropriate alt text and intrinsic dimensions.
+- [ ] All referenced local assets exist and load in a clean browser session.
+- [ ] Desktop, tablet, 375px mobile and 320px mobile reviewed.
+- [ ] 200% text and 400% browser zoom reflow checked.
+- [ ] Tonight mode checked for cards, forms, notices and image panels.
+- [ ] Keyboard and visible focus checked around sticky header and all controls.
+- [ ] Reduced-motion setting checked.
+- [ ] 4.5:1 normal text contrast and 3:1 large text/non-text contrast checked.
+- [ ] Crisis routes, privacy boundary, draft notices and noindex status preserved.
+- [ ] No external trackers, remote font dependencies, autoplay or private-data transmission added.
+- [ ] Service worker version and precache list updated when assets change.
+- [ ] Public-site checker and relevant Python/Node tests pass.
+- [ ] Preview manually reviewed; only then submit for merge.
+
+**A page is not complete because it looks attractive. It is complete when the visitor can understand it, use it, leave it, and reach the right human support without confusion.**
