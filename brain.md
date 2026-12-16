@@ -1531,3 +1531,15 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Advanced service worker v32 → v33 and updated corresponding tests; added test coverage for the new page IDs, photographer credits, srcset candidates, preconnect hints, shared grid rules and cache version.
 - Pexels resources remain remote CDN images, not local WebP files. Trust/Privacy disclosure remains accurate. No new tracking, analytics, external scripts or user-data collection added.
 - Release remains pending until PR # checks pass, merge is verified, user deploys from the isolated release checkout and live routes/images/cache v33 are smoke-tested. Browser visual review across desktop/mobile/Day/Tonight, real device, keyboard, zoom and screen-reader review remain separate gates.
+
+
+## Peaceful sage palette update · 17 December 2026
+
+- User requested only a calmer navbar and overall site colour palette; no layout/content/image changes are intended.
+- Created branch `feat/peaceful-sage-color-palette`.
+- Shared palette is appended to `assets/css/sitewide-release.css`: paper mist #F4F7F2, soft white #FCFDF9, deep pine #263C34, sage-grey #5D7166, eucalyptus #426754, sage #E6EEE7, mist border #D9E3DB, brushed gold #B99A58, focus teal #1E6470.
+- Navbar surface becomes pale opaque sage-white, nav links are muted pine-green, active/hover state is soft sage, support ribbon and footer are softened, cards/forms use warmer white surfaces, and primary buttons use eucalyptus.
+- Tonight Mode is refreshed to a low-glare eucalyptus-charcoal palette while preserving readable controls and focus.
+- Relationship Corner tokens and Reading Library tokens are explicitly aligned; the Reading Library keeps its deeper literary hero. Emergency warnings remain warm rose and draft/review notes remain pale amber for semantic distinction.
+- Updated browser theme-color metadata, manifest colours and favicon. Added regression test in tests/check_homepage_redesign.py.
+- Advanced service-worker cache v33 → v34 and updated matching cache-version assertions. Deployment must wait for both GitHub workflows and then use the isolated Cloudflare release checkout.
