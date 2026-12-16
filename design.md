@@ -330,3 +330,18 @@ Before a new page or major redesign is merged, verify:
 - [ ] Preview manually reviewed; only then submit for merge.
 
 **A page is not complete because it looks attractive. It is complete when the visitor can understand it, use it, leave it, and reach the right human support without confusion.**
+
+
+## 11. Editable Figma foundations
+
+**Figma file:** [AARAMORA — Visual Design System](https://www.figma.com/design/3J9MXZSUUZ5cRYAvanGaJE/AARAMORA-Visual-Design-System?node-id=5-75)
+
+The `00 Foundations` page contains:
+- 22 colour variables across Sandhya, Signal and Tonight reference colours.
+- 10 layout variables covering spacing, corner radius and content width.
+- Four editable text styles for display, section heading, body and label.
+- Colour swatches, typography specimens, one reusable feature-panel example and page/accessibility rules.
+
+The Figma serif specimen uses Cormorant Garamond because that family is available in the connected Figma workspace. Production CSS continues to use Georgia/system serif; the Figma specimen is a visual exploration, not a licence or an instruction to change the production font without a separate type review.
+
+The connected Canva account did not contain an AARAMORA Brand Kit or saved AARAMORA designs at the time of review. No third-party Canva template, logo or brand asset was imported. No Pinterest connector was available; Pinterest was used only as a visual-discovery reference, not as a source of production image assets.
