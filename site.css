@@ -748,7 +748,7 @@ body[data-theme="tonight"] .help-first-step{background:#27372F;border-color:#90B
 body[data-theme="tonight"] .concept-review-note{border-top-color:#48564C;color:#C0BAB0}
 
 /* Trust register and compact responsive tables. */
-.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.table-scroll{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .table-scroll table{width:100%;border-collapse:collapse;min-width:760px;font-size:.84rem}
 .table-scroll th,.table-scroll td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 .table-scroll th{background:#E9EEE6;color:#314D40;font-weight:800}
@@ -1647,4 +1647,14 @@ body[data-theme="tonight"] .main-nav a[aria-current="page"]{color:#F6F0E1;text-d
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* Phase 1 · prevent long unbroken About attribution tokens from widening the page. */
+.about-page .content-panel,
+.about-page .content-panel p,
+.about-page .content-panel strong {
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
 }
