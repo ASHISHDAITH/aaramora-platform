@@ -183,7 +183,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(rule, shared)
 
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v33"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v34"', worker)
 
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -425,7 +425,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v33"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v34"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -491,7 +491,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v33', worker)
+        self.assertIn('aaramora-support-v34', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -766,7 +766,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v33";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v34";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",
@@ -878,6 +878,39 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('<title>A Place Within — Visual Concept Report | AARAMORA</title>', report)
         self.assertIn("--paper:#F6F1E7", report)
         self.assertIn("--ink:#253A30", report)
+
+
+    def test_shared_peaceful_sage_palette_covers_day_night_and_navigation(self):
+        shared = (ROOT / "assets/css/sitewide-release.css").read_text(encoding="utf-8")
+        manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+        favicon = (ROOT / "favicon.svg").read_text(encoding="utf-8")
+
+        for token in (
+            "--paper:#F4F7F2",
+            "--surface:#FCFDF9",
+            "--ink:#263C34",
+            "--muted:#5D7166",
+            "--forest:#426754",
+            "--sage:#E6EEE7",
+            "--line:#D9E3DB",
+            "--turmeric:#B99A58",
+            "--focus:#1E6470",
+            'body:not([data-theme="tonight"]) .site-header',
+            'body:not([data-theme="tonight"]) .main-nav a',
+            'body[data-theme="tonight"] .site-header',
+            "body.relationship-page",
+            "body.reading-library-page",
+            'body[data-theme="tonight"]',
+        ):
+            self.assertIn(token, shared)
+
+        self.assertEqual("#F4F7F2", manifest["background_color"])
+        self.assertEqual("#F4F7F2", manifest["theme_color"])
+        self.assertIn('fill="#426754"', favicon)
+        self.assertIn('fill="#B99A58"', favicon)
+
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('name="theme-color" content="#F4F7F2"', home)
 
 if __name__ == "__main__":
     unittest.main()

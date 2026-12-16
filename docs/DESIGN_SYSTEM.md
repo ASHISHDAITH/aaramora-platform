@@ -13,18 +13,18 @@
 
 | Token | Value | Use |
 |---|---|---|
-| Paper | `#F6F1E7` | Main background (`--paper`) |
-| Warm surface | `#FFFEFA` | Cards and reading surfaces |
-| Forest | `#25483A` | Primary actions / dark support surface (`--forest`) |
-| Ink | `#253A30` | Main text (`--ink`) |
-| Muted ink | `#536157` | Supporting text (`--muted`) |
-| Sage | `#E4EADF` | Calm surfaces (`--sage`) |
-| Pale blue | `#E2EBE9` | Secondary surfaces |
-| Lilac | `#E7E1EA` | Occasional accent |
-| Clay | `#EBD8CC` | Warm accent |
-| Gold | `#D7A12C` | Small decorative highlight only (`--turmeric`) |  
-| Border | `#D8DFD4` | Quiet outlines and dividers (`--line`) |  
-| Focus | `#17608C` | Visible keyboard focus (`--focus`) |
+| Paper mist | `#F4F7F2` | Main background (`--paper`) |
+| Soft white | `#FCFDF9` | Cards and reading surfaces |
+| Eucalyptus | `#426754` | Primary actions (`--forest`) |
+| Deep pine | `#263C34` | Main text (`--ink`) |
+| Sage-grey | `#5D7166` | Supporting text (`--muted`) |
+| Soft sage | `#E6EEE7` | Calm surfaces (`--sage`) |
+| Mist green-blue | `#E8F0EE` | Secondary surfaces |
+| Quiet lilac | `#EFEDF3` | Occasional accent |
+| Soft clay | `#F3EAE4` | Warm accent |
+| Brushed gold | `#B99A58` | Small decorative highlight only (`--turmeric`) |  
+| Mist border | `#D9E3DB` | Quiet outlines and dividers (`--line`) |  
+| Teal focus | `#1E6470` | Visible keyboard focus (`--focus`) |
 
 Colours are visual design choices, not treatment or calming claims. Check actual component states for WCAG 2.2 AA contrast. Use 4.5:1 minimum for normal text, 3:1 for large text and relevant non-text UI elements.
 
@@ -445,3 +445,32 @@ Selected content/service grids now share a 3-column desktop, 2-column intermedia
 Pexels photos are delivered remotely with responsive width candidates (640, 960 and 1440 pixels). They are not local WebP assets. The browser requests images from the Pexels CDN; this is disclosed in Trust/Privacy and the service-worker offline core does not attempt to cache third-party photo URLs. The cache namespace is `aaramora-support-v33`.
 
 This is a visual implementation record, not a formal WCAG 2.2 AA audit, clinical sign-off, safeguarding approval or representative user study. Run the automated content/site checks and the documented manual keyboard, screen-reader, zoom, reduced-motion, Day/Tonight, low-bandwidth and real-device reviews before treating those independent gates as satisfied.
+
+
+## Peaceful sage palette · 17 December 2026
+
+The shared interface palette has been shifted to a softer, lower-saturation sage/eucalyptus family:
+
+| Role | Day | Tonight |
+|---|---|---|
+| Page background | `#F4F7F2` | `#1D2A25` |
+| Card surface | `#FCFDF9` | `#293932` |
+| Primary text | `#263C34` | `#EAF1EA` |
+| Supporting text | `#5D7166` | `#C4D2C8` |
+| Primary action | `#426754` | `#567B67` |
+| Navigation | `#355C4B` | `#E5EEE6` |
+| Soft surface | `#E6EEE7` | `#34483D` |
+| Border | `#D9E3DB` | `#495D51` |
+| Focus | `#1E6470` | `#93CED0` |
+| Small accent | `#B99A58` | `#D0B77F` |
+
+Normal text and button pairs were selected to retain strong contrast against their intended backgrounds. Warm rose warning surfaces and pale amber review/draft notices remain distinct so safety information is not lost inside the neutral palette. The Reading Library retains its deep eucalyptus literary hero, while its shelves use the shared sage surfaces. This is a colour-only refinement; typography, spacing, layout, navigation destinations, images, copy and functionality are unchanged.
+
+
+## Peaceful sage colour pass · 17 December 2026
+
+A colour-only update was applied across the shared stylesheet and page themes. The interface now uses a cool, soft sage-white page background (`#F4F7F2`), near-white surfaces (`#FCFDF9`), deep pine text (`#263C34`), eucalyptus primary actions (`#426754`), sage navigation accents (`#355C4B`), mist borders (`#D9E3DB`) and restrained brushed gold (`#B99A58`). The support ribbon and navigation use pale sage surfaces. The browser theme colour and favicon match the revised palette.
+
+Tonight Mode uses a low-glare eucalyptus-charcoal background (`#1D2A25`), layered deep green surfaces, soft sage controls and pale teal focus rings. The Reading Library retains its darker literary hero but its surrounding shelves use the shared sage palette. Relationship Corner role tokens were updated to match. Emergency and urgent warnings retain distinct warm rose tones; draft/review notices retain a pale amber treatment.
+
+Palette implementation lives at the end of `assets/css/sitewide-release.css`, after page styles, so it applies consistently without changing page layout, typography, photography, navigation labels or interactions. Service-worker cache v34 invalidates the previously cached release styles. The white-on-eucalyptus primary action and muted body-text pairs were checked for sufficient text contrast; run the site's standard automated checks before deployment.
