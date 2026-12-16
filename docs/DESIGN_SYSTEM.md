@@ -392,3 +392,13 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - The review-status note remains a light parchment panel with dark ink text in both Day and Tonight modes; it is not left to inherit low-contrast hero or theme text.
 - About attribution content is allowed to wrap at narrow widths. Trust's existing labelled, keyboard-focusable `.table-scroll` remains a contained horizontal scroller rather than forcing page-level overflow.
 - Contrast and overflow rules are page-scoped or component-scoped; no global palette or catalogue content was changed.
+
+
+## Shared navigation and long-page components · 16 December 2026
+
+- The support ribbon, six-link primary navigation, current-route state, Quick Exit, Tonight Mode and footer use the same page shell across all public pages, including offline and 404.
+- The support-source check dates are driven by data/service-links.json; they do not imply clinical review.
+- assets/css/sitewide-release.css contains reusable .theme-toggle, .page-index, .topic-search, .page-disclosure and topic shortcut styling. The foundation site.css is kept focused on shared design tokens and pre-existing components.
+- Page indexes are contextual and non-sticky on narrow viewports. The Relationships page retains its safety-first entry order. Wellbeing guide disclosures stay native HTML; local search only hides non-matching guides while a query is present.
+- The Reading Library catalogue progressively reveals matching cards in groups of 12 while preserving all source records and the combined filter model.
+- Day and Tonight styles, focus indicators, reduced motion and forced-colour styles remain part of the review requirements.
