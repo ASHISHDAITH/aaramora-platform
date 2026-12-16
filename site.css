@@ -1685,3 +1685,11 @@ body[data-theme="tonight"] .main-nav a[aria-current="page"]{color:#F6F0E1;text-d
   max-width:100%;
   overflow-wrap:anywhere;
 }
+
+
+/* Real page-specific photography */
+.hero-art--photo{display:block;min-height:0;overflow:hidden;border-radius:26px;background:#E8E7DC;box-shadow:0 16px 34px rgba(37,58,48,.12)}
+.hero-art--photo img{display:block;width:100%;height:clamp(300px,34vw,470px);aspect-ratio:4/5;object-fit:cover;object-position:center 38%;border-radius:26px}
+.site-visual img[src*="images.pexels.com"]{object-fit:cover;object-position:center 38%;filter:saturate(.88) contrast(.98)}
+.site-visual--trust img[src*="6801649"]{object-position:center 52%}
+@media(max-width:850px){.hero-art--photo img{height:min(115vw,420px);aspect-ratio:4/3}}
