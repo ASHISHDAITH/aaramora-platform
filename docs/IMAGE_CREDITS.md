@@ -1,14 +1,14 @@
 # Homepage image notes
 
-The three homepage pathway images are original AARAMORA vector illustrations, saved as local SVG assets:
+The three homepage pathway cards now use free-to-use Pexels photographs loaded from the Pexels CDN. They are stock photographs, not AARAMORA visitors, clinicians, service providers or verified service locations. They must not be presented as endorsements or evidence of service availability.
 
-- `assets/home/pathway-understand.svg`: an open book, small sun and leafy details; used for Understand.
-- `assets/home/pathway-try.svg`: a seedling, watering cup and short path; used for Try something small.
-- `assets/home/pathway-find.svg`: two abstract people sharing a quiet conversation; used for Find a person.
+- Understand — Ron Lach, [Open Books Lying on Desk](https://www.pexels.com/photo/open-books-lying-on-desk-9871139/) — https://images.pexels.com/photos/9871139/pexels-photo-9871139.jpeg
+- Try something small — Thirdman, [A Person Watering a Plant](https://www.pexels.com/photo/a-person-watering-a-plant-7659467/) — https://images.pexels.com/photos/7659467/pexels-photo-7659467.jpeg
+- Find a person — Vitaly Gariev, [A couple sitting on a couch talking to a therapist](https://www.pexels.com/photo/a-couple-sitting-on-a-couch-talking-to-a-therapist-23496508/) — https://images.pexels.com/photos/23496508/pexels-photo-23496508.jpeg
 
-These visuals are illustrative, not documentary photographs. They do not depict actual AARAMORA visitors, clinicians, service providers, partner organisations or service locations. Do not present them as testimonials, endorsements or evidence of service availability. The previous photo-style pathway WebP files remain unused; the optional pause photos below are unchanged.
+Pexels marks each source photograph as free to use. Review the [Pexels licence](https://www.pexels.com/license/) before reuse. The photos are served remotely, not stored as local repository assets, so viewing the homepage makes requests to Pexels. The service worker cache was advanced to v30; remote Pexels images are not added to the same-origin precache.
 
-The lower Optional Pause images remain the existing local assets `assets/home/relaxation.webp` and `assets/home/encouragement.webp`; only their CSS focal positions changed. No third-party image host, tracker or remote image dependency was added.
+The lower Optional Pause images remain the existing local assets `assets/home/relaxation.webp` and `assets/home/encouragement.webp` unchanged.
 
 ## Sitewide page illustrations · 16 December 2026
 
