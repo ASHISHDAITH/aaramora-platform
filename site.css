@@ -1971,3 +1971,58 @@ body.home-page[data-theme="tonight"] .trust-points span{border-color:#536B59}
 @media(prefers-reduced-motion:reduce){
   .home-page .step-art img{transform:none!important}
 }
+
+
+/* Final homepage photography finish · complete the discovery pair */
+.home-page .discovery-links{align-items:stretch;gap:18px}
+.home-page .discovery-card{
+  min-height:0;
+  overflow:hidden;
+  padding:16px;
+  border-radius:23px;
+  gap:10px;
+  background:#FFFEFA;
+  box-shadow:0 10px 28px rgba(34,58,44,.055);
+}
+.home-page .discovery-photo{
+  width:100%;
+  aspect-ratio:2.05/1;
+  overflow:hidden;
+  border-radius:16px;
+  background:#E7EDE5;
+}
+.home-page .discovery-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:saturate(.9) contrast(.98);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.home-page .discovery-photo--relationships img{object-position:center 44%}
+.home-page .discovery-photo--reading img{object-position:center 48%}
+@media(hover:hover){
+  .home-page .discovery-card:hover .discovery-photo img{transform:scale(1.025)}
+}
+.home-page .discovery-card .discovery-icon{width:34px;height:34px;flex:0 0 34px}
+.home-page .discovery-card .eyebrow{font-size:.69rem;letter-spacing:.12em}
+.home-page .discovery-card h3{max-width:26ch;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.16}
+.home-page .discovery-card p:not(.eyebrow){font-size:.9rem;line-height:1.65}
+.home-page .discovery-card blockquote{width:100%;margin-top:4px}
+.home-page .discovery-card>a{margin-top:auto;padding:12px 0 2px}
+.home-page .done-today{margin-top:clamp(24px,3vw,34px)}
+.home-page .site-footer .footer-links{gap:10px 16px}
+.home-page .site-footer .footer-note{max-width:90ch;line-height:1.65}
+body.home-page[data-theme="tonight"] .discovery-photo{background:#1D2D25}
+body.home-page[data-theme="tonight"] .discovery-photo img{filter:saturate(.82) brightness(.86)}
+@media(max-width:760px){
+  .home-page .discovery-links{grid-template-columns:1fr;gap:14px}
+  .home-page .discovery-card{padding:13px;border-radius:20px}
+  .home-page .discovery-photo{aspect-ratio:16/9;border-radius:15px}
+  .home-page .discovery-card h3{font-size:1.5rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .discovery-photo img{transition:none}
+  .home-page .discovery-card:hover .discovery-photo img{transform:none}
+}

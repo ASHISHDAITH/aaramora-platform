@@ -53,3 +53,15 @@ The following page-specific photographs replace the decorative SVG hero artwork.
 - Trust — [Hanna Pad, Laptop and Financial Documents on Desk](https://www.pexels.com/photo/marketing-person-laptop-technology-6801649/) — https://images.pexels.com/photos/6801649/pexels-photo-6801649.jpeg
 
 Pexels states its photos are free for commercial use under the Pexels licence. Its restrictions include not implying endorsement by depicted people or brands and not redistributing standalone copies. See [Pexels licence](https://www.pexels.com/license/) and [Pexels terms](https://www.pexels.com/terms-of-service/).
+
+
+## Homepage final photographic finish · 17 December 2026
+
+The current homepage uses real Pexels photography in its three main pathway cards and the two secondary discovery cards. These are stock photographs and do not depict AARAMORA users, clinicians, service providers or verified service locations. Never imply endorsement by the people pictured.
+
+- Relationship Corner — Ron Lach, [A couple having a conversation in the living room](https://www.pexels.com/photo/a-couple-having-a-conversation-on-the-living-room-8834622/) — https://images.pexels.com/photos/8834622/pexels-photo-8834622.jpeg
+- Reading Library — Book Hut, [Cozy Open Book with Warm Sunlight](https://www.pexels.com/photo/cozy-open-book-with-warm-sunlight-35540608/) — https://images.pexels.com/photos/35540608/pexels-photo-35540608.jpeg
+
+These two photographs are served from the Pexels CDN as part of the website. The existing CSP already permits `https://images.pexels.com`. Pexels permits photos to be used on websites and modified; do not redistribute source files as standalone stock or imply endorsement. Source and licence: [Pexels photo pages](https://www.pexels.com/) · [Pexels licence](https://www.pexels.com/license/) · [Pexels terms](https://www.pexels.com/terms-of-service/).
+
+The discovery images use intrinsic width/height and lazy loading. They are decorative within cards whose headings and adjacent copy carry the link meaning. Alt text describes the photographic scene without claiming the people are actual service providers.

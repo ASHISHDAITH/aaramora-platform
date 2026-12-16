@@ -114,6 +114,24 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn(".home-page .moment-photo--relaxation img{object-position:78% center}", stylesheet)
         self.assertIn(".home-page .moment-photo--encouragement img{object-position:18% center}", stylesheet)
 
+    def test_homepage_discovery_cards_use_credited_photography_and_clean_footer(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        credits = (ROOT / "docs/IMAGE_CREDITS.md").read_text(encoding="utf-8")
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+
+        self.assertIn("images.pexels.com/photos/8834622/", home)
+        self.assertIn("images.pexels.com/photos/35540608/", home)
+        self.assertIn('class="discovery-photo discovery-photo--relationships"', home)
+        self.assertIn('class="discovery-photo discovery-photo--reading"', home)
+        self.assertIn('alt="Two adults sharing a quiet conversation in a softly lit living room."', home)
+        self.assertIn('alt="An open book resting on a soft knitted blanket in warm natural light."', home)
+        self.assertIn("Ron Lach", credits)
+        self.assertIn("Book Hut", credits)
+        self.assertIn(".home-page .discovery-photo img", stylesheet)
+        self.assertNotIn("Feedback contact is not configured yet", home)
+        self.assertIn('href="/check-ins">Find a starting point</a>', home)
+        self.assertIn("Homepage updated 17 December 2026", home)
+
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         for tag in ('property="og:title"', 'property="og:description"', 'property="og:image"', 'name="twitter:card"'):
@@ -184,7 +202,12 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("source checked 24 november 2026", ribbon.lower())
 
     def test_feedback_contact_is_honestly_marked_unconfigured(self):
-        for filename in ("index.html","get-help.html","access-map.html","tools.html","trust.html","privacy.html"):
+        home=(ROOT/"index.html").read_text(encoding="utf-8")
+        self.assertNotIn("Feedback contact is not configured yet.",home)
+        self.assertIn('href="/check-ins">Find a starting point</a>',home)
+        self.assertNotIn("mailto:?subject",home)
+
+        for filename in ("get-help.html","access-map.html","tools.html","trust.html","privacy.html"):
             page=(ROOT/filename).read_text(encoding="utf-8")
             self.assertIn("Feedback contact is not configured yet.",page,filename)
             self.assertNotIn("mailto:?subject",page,filename)
@@ -348,7 +371,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v30"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v31"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -414,7 +437,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v30', worker)
+        self.assertIn('aaramora-support-v31', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -689,7 +712,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v30";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v31";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",
