@@ -148,6 +148,7 @@ class HomepageReleaseTests(unittest.TestCase):
             "research.html": ("15616259", "Willfried Wende"),
             "community.html": ("2962053", "Athena Sandrini"),
             "privacy.html": ("5710672", "Arina Krasnikova"),
+            "wellbeing.html": ("28806780", "Nele Holemans"),
         }
         for filename, (photo_id, photographer) in photo_pages.items():
             with self.subTest(page=filename):
