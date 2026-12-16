@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v28";
+const CACHE_NAME="aaramora-support-v29";
 const CORE=[
 "/","/index.html","/get-help.html","/get-help","/check-ins.html","/check-ins","/tools.html","/tools","/offline.html","/site.css","/assets/css/sitewide-release.css","/assets/css/relationship-visual-refresh.css","/site.js","/favicon.svg","/manifest.webmanifest",
 "/wellbeing","/relationships","/reading-library","/faith-and-wisdom","/yoga-and-breath","/gentle-activities","/womens-health","/access-map","/research","/trust","/privacy","/about","/community","/404.html",
@@ -43,7 +43,7 @@ const CORE=[
 "/assets/reading-library/covers/kalpa-sutra-jain-page.webp",
 "/assets/reading-library/covers/tanakh-jps-1917-title-page.webp",
 "/assets/home/relaxation.webp","/assets/home/encouragement.webp",
-"/assets/home/pathway-understand.webp","/assets/home/pathway-try.webp","/assets/home/pathway-find.webp",
+"/assets/home/pathway-understand.svg","/assets/home/pathway-try.svg","/assets/home/pathway-find.svg",
 "/assets/illustrations/journal.svg","/assets/illustrations/garden.svg","/assets/illustrations/appointment.svg",
 "/assets/illustrations/support-path.svg",
 "/assets/illustrations/pune-directory.svg",

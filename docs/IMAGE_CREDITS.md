@@ -1,12 +1,12 @@
 # Homepage image notes
 
-The three homepage pathway images are AI-generated photo-style illustrations, saved as optimized local WebP assets:
+The three homepage pathway images are original AARAMORA vector illustrations, saved as local SVG assets:
 
-- `assets/home/pathway-understand.webp`: books and a cup by a softly lit window; used for Understand.
-- `assets/home/pathway-try.webp`: a flowering plant in natural light; used for Try something small.
-- `assets/home/pathway-find.webp`: two people sitting together outdoors, shown from behind; used for Find a person.
+- `assets/home/pathway-understand.svg`: an open book, small sun and leafy details; used for Understand.
+- `assets/home/pathway-try.svg`: a seedling, watering cup and short path; used for Try something small.
+- `assets/home/pathway-find.svg`: two abstract people sharing a quiet conversation; used for Find a person.
 
-These visuals are illustrative, not documentary photographs. They do not depict actual AARAMORA visitors, clinicians, service providers, partner organisations or service locations. Do not present them as testimonials, endorsements or evidence of service availability.
+These visuals are illustrative, not documentary photographs. They do not depict actual AARAMORA visitors, clinicians, service providers, partner organisations or service locations. Do not present them as testimonials, endorsements or evidence of service availability. The previous photo-style pathway WebP files remain unused; the optional pause photos below are unchanged.
 
 The lower Optional Pause images remain the existing local assets `assets/home/relaxation.webp` and `assets/home/encouragement.webp`; only their CSS focal positions changed. No third-party image host, tracker or remote image dependency was added.
 
@@ -35,3 +35,9 @@ All new illustrations are local first-party files, contain no external image req
 - The Get Help, Tools, Trust and Understand illustrations above were refined as original local SVG artwork. The ten guide-specific symbols are also first-party, decorative SVG art.
 - Open Meadows and Selfmora were reviewed as visual references, including their stated CC BY 4.0 terms. No images or artwork from either source were selected or copied, so no third-party image attribution was added.
 - The service worker precaches the new guide sprite under cache `aaramora-support-v28`. No external image host or image dependency was introduced.
+
+## Homepage pathway artwork · 17 December 2026
+
+- Replaced the three photo-style pathway-card assets with newly drawn local SVG illustrations for Understand, Try something small and Find a person.
+- The artwork is first-party, decorative and cached under `aaramora-support-v29`. The existing alt-empty, aria-hidden treatment remains because the adjacent pathway text supplies each link's accessible name.
+- The two optional pause photographs are unchanged; no external image provider or image attribution was added.

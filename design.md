@@ -158,7 +158,7 @@ No page should be a blank canvas, a wall of unbroken paragraphs, or an unlabelle
 
 | Page | Primary visual | Visual purpose |
 |---|---|---|
-| Home | Three first-party pathway images + existing brand film | Help visitors recognise the next route |
+| Home | Three original first-party pathway illustrations + existing brand film | Help visitors recognise the next route |
 | About | AARAMORA brand-film still / book still-life | Show the project's own visual story |
 | Get Help | Open doorway / path illustration | Orient a visitor to support routes |
 | Access Map | Abstract Pune directory illustration | Explain directory purpose; not a map |

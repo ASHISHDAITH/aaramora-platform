@@ -1475,3 +1475,11 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Added the sprite to service-worker cache v28 and regression tests for all guide positions and precache presence. No external artwork was reused.
 - Verified all 22 routes at mobile and desktop widths; the four refined pages also passed 320–1440px responsive checks. All page art loaded, the guide symbols stayed distinct in Tonight mode, and expanded guides did not overlap at mobile widths.
 - Validation: 190 Python tests, 95 invariant checks, 22 main-tag checks and the 21-page public-site check passed. No merge or production deployment was performed; human, real-device and assistive-technology reviews remain open.
+
+
+## Homepage pathway illustrations · 17 December 2026
+
+- Replaced the three existing homepage pathway photos with newly authored local SVG illustrations for Understand, Try something small and Find a person.
+- Kept the images decorative within existing accessible pathway links and preserved the optional pause photography.
+- Bumped service-worker cache to v29 and added regression checks for new assets, precaching and stale path removal.
+- Verified the three new illustrations in Chromium at 320, 375, 768, 1280 and 1440 CSS px with no horizontal overflow; all 190 Python tests and Node/site checks pass. Homepage-specific PR and release are pending.
