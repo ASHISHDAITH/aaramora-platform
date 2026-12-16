@@ -747,6 +747,7 @@ class HomepageReleaseTests(unittest.TestCase):
             "community.html": "/relationships",
             "gentle-activities.html": "/wellbeing",
             "offline.html": None,
+            "404.html": None,
             "privacy.html": "/trust",
             "reading-library.html": "/reading-library",
             "faith-and-wisdom.html": "/reading-library",
