@@ -1,9 +1,10 @@
 # AARAMORA Deployment and Release Status
 
 **Repository:** [ASHISHDAITH/aaramora-platform](https://github.com/ASHISHDAITH/aaramora-platform)  
-**Production URL:** https://aaramora-platform.vercel.app  
-**Vercel project:** `aaramora-platform` · `prj_VzSl28VokjdmWzbCHjKvu7ZGgyGA`  
-**Last updated:** 24 November 2026
+**Production URL:** https://aaramora-platform.noa660219.workers.dev  
+**Primary host:** Cloudflare Workers Static Assets  
+**Vercel project:** `aaramora-platform` · retained fallback  
+**Last updated:** 16 December 2026
 
 ## Current production deployment
 
@@ -15,7 +16,7 @@
 - **Public Worker URL:** enabled; Cloudflare states that anyone with the URL can visit.
 - **Vercel:** retained as a fallback; no paid Vercel upgrade or DNS change is required for the Worker hostname.
 
-The initial Worker deployment is live and the owner confirmed the public URL opens. This metadata migration updates canonical/social metadata and the sitemap/robots host; a follow-up Worker build must be completed after its PR is merged. A successful Worker build does not replace manual route, screen-reader, device, low-bandwidth or clinical review.
+The initial Worker deployment is live and the owner confirmed the public URL opens. The canonical/social metadata migration, sitemap and robots hostname changes are merged to main in commit `e8b7f1cf`. Phase 1 contrast and mobile-overflow corrections plus the Wrangler preview configuration are merged in `7677053d`. Vercel is retained as a fallback and currently may be rate-limited. The exact post-Phase-1 Cloudflare production build still requires confirmation. A successful Worker build does not replace manual route, screen-reader, device, low-bandwidth or clinical review.
 
 ## Previous Vercel deployment records
 
@@ -114,3 +115,14 @@ Vercel's READY state and the matching commit prove deployment/build status, not 
 - **Open manual gates:** no fresh whole-site visual browser audit, screen-reader run by a human, 200%/400% zoom session, slow-network/offline device test or Lighthouse report is claimed for this release. Clinician, safeguarding, Hindi/Marathi native-language, cultural/religious and independent assistive-technology reviews remain pending.
 
 This is an additive quality release. No original page, relationship concept, reading-library shelf, catalogue record, support route or media file was intentionally deleted.
+
+
+## Phases 2–4 release branch · 16 December 2026
+
+- Candidate branch: `feat/complete-phases-2-4-release`.
+- Adds consistent support/header/footer components across the public pages and utility routes, with the existing official-source dates retained.
+- Adds long-page indexes, local Wellbeing guide search/expand controls and progressive Reading Library catalogue rendering.
+- Adds `assets/css/sitewide-release.css`, cached by `aaramora-support-v24`.
+- Removes two exact duplicate brand-film aliases while retaining the two canonical master exports and their provenance.
+- These changes are not production until the feature branch PR is merged and a fresh Cloudflare Workers Build reports success. The Cloudflare preview requirement is an empty top-level `previews: {}` in wrangler.jsonc.
+- Browser viewport, real-device, keyboard-only, 200% zoom, screen-reader, low-bandwidth and clinical/safeguarding/native-language reviews must be separately completed and recorded.
