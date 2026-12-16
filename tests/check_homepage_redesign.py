@@ -344,7 +344,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v20"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v21"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -410,7 +410,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v20', worker)
+        self.assertIn('aaramora-support-v21', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -684,7 +684,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v20";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v21";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",
@@ -771,6 +771,27 @@ class HomepageReleaseTests(unittest.TestCase):
             else:
                 self.assertEqual(1, len(current), filename)
                 self.assertIn(target, current[0], filename)
+
+
+    def test_page_specific_styles_use_canonical_sandhya_tokens(self):
+        library = (ROOT / "assets/css/reading-library.css").read_text(encoding="utf-8")
+        relationship = (ROOT / "assets/css/relationship-visual-refresh.css").read_text(encoding="utf-8")
+        for token in ("--paper:#F6F1E7", "--ink:#253A30", "--forest:#25483A",
+                      "--sage:#E4EADF", "--line:#D8DFD4", "--muted:#607067",
+                      "--focus:#17608C", "--library-container:1120px"):
+            self.assertIn(token, library)
+        for token in ("--rc-paper:#F6F1E7", "--rc-ink:#253A30", "--rc-forest:#25483A",
+                      "--rc-sage:#E4EADF", "--rc-line:#D8DFD4", "--rc-muted:#607067",
+                      "--rc-gold:#D7A12C"):
+            self.assertIn(token, relationship)
+
+    def test_internal_visual_report_uses_shared_tokens_but_is_not_indexed(self):
+        report = (ROOT / "research" / "visual-report.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex,nofollow">', report)
+        self.assertIn('<link rel="stylesheet" href="/site.css">', report)
+        self.assertIn('<title>A Place Within — Visual Concept Report | AARAMORA</title>', report)
+        self.assertIn("--paper:#F6F1E7", report)
+        self.assertIn("--ink:#253A30", report)
 
 if __name__ == "__main__":
     unittest.main()
