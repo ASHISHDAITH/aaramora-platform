@@ -730,11 +730,22 @@ body[data-theme="tonight"] .guide-accordion>summary:after{color:#C8DFCC}
 
 /* Native Understand guide accordions. */
 .condition-accordion{min-width:0;scroll-margin-top:104px}
-.condition-accordion>summary{position:relative;display:grid;gap:4px;list-style:none;cursor:pointer;padding:17px 48px 17px 19px;border:1px solid var(--line);border-radius:18px;background:#FFFEFA}
+.condition-accordion>summary{position:relative;display:grid;gap:4px;list-style:none;cursor:pointer;min-height:82px;padding:17px 48px 17px 78px;border:1px solid var(--line);border-radius:18px;background:#FFFEFA}
 .condition-accordion>summary::-webkit-details-marker{display:none}
+.condition-accordion>summary:before{content:"";position:absolute;left:16px;top:50%;width:48px;height:48px;transform:translateY(-50%);border:1px solid var(--line);border-radius:14px;background-color:#E4EADF;background-image:url("/assets/illustrations/wellbeing-guide-sprite.svg");background-repeat:no-repeat;background-size:500% 200%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
 .condition-accordion>summary:after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.35rem;color:#688071}
 .condition-accordion[open]>summary{border-radius:18px 18px 0 0;border-bottom:0}
 .condition-accordion[open]>summary:after{content:"−"}
+.condition-accordion[id="depression"]>summary:before{background-position:0 0}
+.condition-accordion[id="anxiety"]>summary:before{background-position:25% 0}
+.condition-accordion[id="panic"]>summary:before{background-position:50% 0}
+.condition-accordion[id="stress"]>summary:before{background-position:75% 0}
+.condition-accordion[id="trauma"]>summary:before{background-position:100% 0}
+.condition-accordion[id="rumination"]>summary:before{background-position:0 100%}
+.condition-accordion[id="sleep"]>summary:before{background-position:25% 100%}
+.condition-accordion[id="burnout"]>summary:before{background-position:50% 100%}
+.condition-accordion[id="grief"]>summary:before{background-position:75% 100%}
+.condition-accordion[id="ocd"]>summary:before{background-position:100% 100%}
 .condition-accordion-title{font:500 1.35rem/1.2 var(--font-serif);color:#29483A}
 .condition-accordion-cue{font-size:0}
 .condition-accordion>.condition-card{margin:0;border-radius:0 0 18px 18px}
@@ -742,6 +753,7 @@ body[data-theme="tonight"] .guide-accordion>summary:after{color:#C8DFCC}
 .urgent-support-link,.help-first-step{margin:12px 0 18px;padding:12px 15px;border-left:3px solid var(--forest);border-radius:0 12px 12px 0;background:#EAF0E7;color:#40584A;font-size:.9rem}
 .footer-feedback-note{display:inline-block;color:var(--muted);font-size:.82rem}
 body[data-theme="tonight"] .condition-accordion>summary{background:#27372F;border-color:#49564D;color:#F6F0E1}
+body[data-theme="tonight"] .condition-accordion>summary:before{background-color:#35483D;border-color:#586B5D;box-shadow:none}
 body[data-theme="tonight"] .condition-accordion-title{color:#F3EBD9}
 body[data-theme="tonight"] .condition-accordion>summary:after{color:#C8DFCC}
 
@@ -751,6 +763,11 @@ body[data-theme="tonight"] .help-first-step{background:#27372F;border-color:#90B
 
 .guide-accordion,.condition-accordion{scroll-margin-top:104px}
 .guide-accordion>summary:focus-visible,.condition-accordion>summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+@media(max-width:540px){
+  .condition-accordion>summary{min-height:74px;padding:14px 42px 14px 68px}
+  .condition-accordion>summary:before{left:12px;width:42px;height:42px;border-radius:12px}
+}
 
 .concept-review-note{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:.76rem;line-height:1.45;color:var(--muted)}
 .concept-review-note a{text-underline-offset:3px}

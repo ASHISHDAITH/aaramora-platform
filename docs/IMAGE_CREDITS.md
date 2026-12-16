@@ -14,16 +14,24 @@ The lower Optional Pause images remain the existing local assets `assets/home/re
 
 The following AARAMORA-authored SVG illustrations were created for this sitewide visual system. They are original abstract visual assets, not stock images, documentary photographs, maps, real people, facilities or service-provider representations.
 
-- `assets/illustrations/support-path.svg` — Get Help: an abstract doorway and path. It does not show a real support facility.
+- `assets/illustrations/support-path.svg` — Get Help: an open doorway, winding garden path and two small abstract figures. It does not depict real people or a support facility.
 - `assets/illustrations/pune-directory.svg` — Access Map: a stylised city directory and pin. It is not a geographic map, route or statement of current service capacity.
 - `assets/illustrations/community-circle.svg` — Community: an abstract concept visual. The page remains clearly marked as a future, non-live concept.
 - `assets/illustrations/gentle-pause.svg` — Gentle Activities: an optional garden-pause cue, not a treatment promise.
 - `assets/illustrations/privacy-fold.svg` — Privacy: a paper-and-lock metaphor, not a guarantee of complete confidentiality or security.
 - `assets/illustrations/evidence-shelf.svg` — Research: an open-book/reference visual, not a research outcome.
-- `assets/illustrations/tools-desk.svg` — Tools: notebook and pencil, representing optional worksheets.
-- `assets/illustrations/trust-ledger.svg` — Trust: an open ledger, not an accreditation seal or clinical endorsement.
+- `assets/illustrations/tools-desk.svg` — Tools: a blank notebook, pencil, paper clip and plant, representing optional worksheets without showing user data.
+- `assets/illustrations/trust-ledger.svg` — Trust: a blank open ledger with review rows, not an accreditation seal or clinical endorsement.
 - `assets/illustrations/womens-wellbeing.svg` — Women's Health: abstract botanical body-awareness imagery, not a medical condition illustration.
-- Existing local `assets/safe-corner.svg`, `assets/thought-river.svg`, `assets/healing-garden.svg`, `assets/illustrations/journal.svg` and `assets/illustrations/garden.svg` are reused on relevant pages.
+- Existing local `assets/safe-corner.svg`, `assets/thought-river.svg`, `assets/illustrations/journal.svg` and `assets/illustrations/garden.svg` are reused on relevant pages.
+- `assets/healing-garden.svg` — Understand: an original layered garden with a winding path, stepping stones and varied plants. It represents different ways to explore information, not a promise of healing.
+- `assets/illustrations/wellbeing-guide-sprite.svg` — Understand: ten small, original decorative motifs paired with the existing native guide accordions. Visible guide text remains the accessible label; the icons do not diagnose or encode a clinical status.
 - The About page uses the existing AARAMORA reading-library still-life image, already used as the brand-film poster. It is not presented as a real visitor or clinician.
 
 All new illustrations are local first-party files, contain no external image requests or tracking code, and are precached by the service worker. Keep the page-specific explanatory text alongside each abstract visual.
+
+## Understand and page-art refinement · 17 December 2026
+
+- The Get Help, Tools, Trust and Understand illustrations above were refined as original local SVG artwork. The ten guide-specific symbols are also first-party, decorative SVG art.
+- Open Meadows and Selfmora were reviewed as visual references, including their stated CC BY 4.0 terms. No images or artwork from either source were selected or copied, so no third-party image attribution was added.
+- The service worker precaches the new guide sprite under cache `aaramora-support-v28`. No external image host or image dependency was introduced.

@@ -1,4 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
-<title id="t">An open record of trust and review</title><desc id="d">An open ledger with clear lines and a small leaf mark represents transparent review records and responsibilities.</desc>
-<rect width="640" height="400" rx="30" fill="#E5EEE7"/><circle cx="510" cy="83" r="43" fill="#E7D9BD"/><path d="M118 92h207v224H118Z" fill="#FFFEFA" stroke="#BCCDBF" stroke-width="4"/><path d="M325 92h198v224H325Z" fill="#F7F0E4" stroke="#BCCDBF" stroke-width="4"/><path d="M325 92v224" stroke="#7C9B82" stroke-width="5"/><path d="M154 144h135M154 183h135M154 222h135M154 261h96M360 144h123M360 183h123M360 222h123M360 261h123" stroke="#AFC1B2" stroke-width="7" stroke-linecap="round"/><path d="M422 65c-5 30 8 51 38 58-2-30-17-50-38-58Z" fill="#6F9475"/><path d="M422 65c-13 31-8 58 21 76" fill="none" stroke="#426D50" stroke-width="4" stroke-linecap="round"/><circle cx="469" cy="299" r="18" fill="#D7A12C" opacity=".7"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+<title id="title">An open record of review and responsibility</title>
+<desc id="desc">An original open ledger with blank review rows, margin notes, and a page marker. It is an editorial illustration, not a seal, certification, or endorsement.</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F2F4EC"/><stop offset="1" stop-color="#E2EBE2"/></linearGradient>
+  <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFEFA"/><stop offset="1" stop-color="#F6F0E4"/></linearGradient>
+</defs>
+<rect width="640" height="400" rx="30" fill="url(#paper)"/>
+<circle cx="520" cy="78" r="44" fill="#E8DABB" opacity=".75"/>
+<path d="m114 101 210-28 5 246-208 34Z" fill="#C5D4C7" opacity=".8"/>
+<path d="m115 85 210 16v226l-211-20Z" fill="url(#page)" stroke="#B8CABB" stroke-width="4"/>
+<path d="m325 101 200-20-4 224-197 22Z" fill="#F7F0E4" stroke="#B8CABB" stroke-width="4"/>
+<path d="M325 101v226" stroke="#718F78" stroke-width="5"/>
+<path d="m151 137 138 10m-137 36 137 10m-136 36 137 10m-136 36 95 7m109-159 128-12m-128 48 127-12m-127 48 126-12m-126 48 91-8" fill="none" stroke="#9FB6A3" stroke-width="7" stroke-linecap="round"/>
+<g fill="none" stroke="#78947D" stroke-width="3">
+  <circle cx="138" cy="145" r="7"/><circle cx="140" cy="181" r="7"/><circle cx="142" cy="217" r="7"/><circle cx="144" cy="253" r="7"/>
+  <rect x="474" y="133" width="14" height="14" rx="3"/><rect x="473" y="181" width="14" height="14" rx="3"/><rect x="472" y="229" width="14" height="14" rx="3"/>
+</g>
+<path d="M493 82c-6 28 5 47 29 57-1-28-12-47-29-57Z" fill="#6F9477"/>
+<path d="M493 82c-12 29-8 51 14 69" fill="none" stroke="#426D50" stroke-width="4" stroke-linecap="round"/>
+<path d="M351 328c62-9 122-13 175-12" fill="none" stroke="#D7A12C" stroke-width="5" stroke-linecap="round"/>
+<path d="M88 349c125-24 236-15 323 7 73 18 147 16 229-5" fill="none" stroke="#95AD99" stroke-width="3" opacity=".65"/>
 </svg>

@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v27";
+const CACHE_NAME="aaramora-support-v28";
 const CORE=[
 "/","/index.html","/get-help.html","/get-help","/check-ins.html","/check-ins","/tools.html","/tools","/offline.html","/site.css","/assets/css/sitewide-release.css","/assets/css/relationship-visual-refresh.css","/site.js","/favicon.svg","/manifest.webmanifest",
 "/wellbeing","/relationships","/reading-library","/faith-and-wisdom","/yoga-and-breath","/gentle-activities","/womens-health","/access-map","/research","/trust","/privacy","/about","/community","/404.html",
@@ -54,6 +54,7 @@ const CORE=[
 "/assets/illustrations/tools-desk.svg",
 "/assets/illustrations/trust-ledger.svg",
 "/assets/illustrations/womens-wellbeing.svg",
+"/assets/illustrations/wellbeing-guide-sprite.svg",
 "/access-map.html","/access-map.js","/data/pune-services.json",
 "/assets/healing-garden.svg","/assets/safe-corner.svg","/assets/thought-river.svg"
 ,

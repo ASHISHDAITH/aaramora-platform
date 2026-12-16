@@ -570,3 +570,12 @@ Production was not changed. Do not merge or claim a production release from this
 - Local browser verification: the three previously failing cover illustrations decode at 600 × 900. Reading Library layout checks at 320, 375, 540, 768, 820, 1024, 1280 and 1440 CSS px found no document-level horizontal overflow; desktop and mobile cover screenshots were reviewed. Get Help and Understand first-party illustrations also loaded with descriptive alt text.
 - Validation: complete Python suite, **189 tests passed**; `node --check site.js` and `node --check service-worker.js` passed; `node run-checks.js` **95 passed**; `node check-main-tags.js` **22 passed**; public-site check passed for **21 pages**.
 - No new or third-party image was introduced, so no image credit or provenance claim changed. Production deployment, merge, actual-device checks, zoom/screen-reader review, and independent rights/accessibility/clinical reviews are not claimed here.
+
+
+## Understand and page-art refinement · 17 December 2026
+
+- Refined the first-party Get Help, Tools, Trust and Understand SVG illustrations and added ten distinct decorative symbols for the existing native Understand guide accordions. The new sprite is included in `aaramora-support-v28`.
+- Added regression coverage for all ten guide-specific CSS positions, sprite cells and service-worker precache inclusion. All local SVG assets pass the XML validation in the Python suite.
+- Browser smoke check: all 22 public and utility routes loaded at 375px and 1280px without horizontal overflow or failed image loads. Get Help, Understand, Tools and Trust additionally passed at 320px, 375px, 768px, 1280px and 1440px. Their page illustrations decoded successfully; all ten guide icons had distinct positions. Expanded guide rows had no icon/text collisions at 320px, 375px and 768px, and the icons remained present in Tonight mode. No browser console errors were observed.
+- Validation: complete Python suite, **190 tests passed**; JavaScript syntax checks passed; `node run-checks.js` **95 passed**; `node check-main-tags.js` **22 passed**; public-site check passed for **21 pages**; `git diff --check` passed.
+- All imagery remains local and first-party. Open Meadows and Selfmora were reviewed as visual references, but no licensed artwork was reused. No merge or production deployment was performed. Real-device, zoom, full keyboard/screen-reader, independent rights, clinical and human review remain outstanding.

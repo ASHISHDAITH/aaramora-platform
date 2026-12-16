@@ -7,6 +7,8 @@ RESEARCH=(ROOT/"research.html").read_text(encoding="utf-8")
 HELP=(ROOT/"get-help.html").read_text(encoding="utf-8")
 WELLBEING=(ROOT/"wellbeing.html").read_text(encoding="utf-8")
 CHECKINS=(ROOT/"check-ins.html").read_text(encoding="utf-8")
+SITE_CSS=(ROOT/"site.css").read_text(encoding="utf-8")
+SERVICE_WORKER=(ROOT/"service-worker.js").read_text(encoding="utf-8")
 class HealthTopicPlacementTests(unittest.TestCase):
     def test_homepage_has_no_unreviewed_womens_health_or_research_sections(self):
         self.assertNotIn('id="womens-health"',HOME)
@@ -38,6 +40,17 @@ class HealthTopicPlacementTests(unittest.TestCase):
         self.assertIn("Clinical review: pending", WELLBEING)
         self.assertIn("Next source check: 24 December 2026", WELLBEING)
         self.assertIn("MENTAL_WELLBEING_AND_WOMENS_HEALTH_RESEARCH.md", WELLBEING)
+
+    def test_understand_guides_have_distinct_precached_visual_motifs(self):
+        sprite_path=ROOT/"assets"/"illustrations"/"wellbeing-guide-sprite.svg"
+        sprite=sprite_path.read_text(encoding="utf-8")
+        motifs=("low-mood","worry","panic","stress","trauma","rumination","sleep","burnout","grief","ocd")
+        for guide,motif in zip(("depression","anxiety","panic","stress","trauma","rumination","sleep","burnout","grief","ocd"),motifs):
+            with self.subTest(guide=guide):
+                self.assertIn(f'id="{motif}"',sprite)
+                self.assertIn(f'.condition-accordion[id="{guide}"]>summary:before',SITE_CSS)
+        self.assertIn("/assets/illustrations/wellbeing-guide-sprite.svg",SERVICE_WORKER)
+        self.assertIn('const CACHE_NAME="aaramora-support-v28"',SERVICE_WORKER)
 
     def test_understand_links_to_human_support(self):
         self.assertIn("Need a person now?", WELLBEING)

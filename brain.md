@@ -1467,3 +1467,11 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Added an XML/attribute regression over every SVG under `assets/`; all 37 parse and contain no unresolved `undefined` values. Bumped the offline cache from v26 to v27 for updated precached artwork.
 - Local verification: 189 Python tests passed; Node and public-site checks passed; all three repaired covers decoded in Chromium at 600 × 900; Reading Library layout had no document overflow at eight tested viewport widths; Get Help and Understand illustrations loaded with alt text.
 - No merge or production deployment was performed. Manual device, zoom, assistive-technology, rights and human review gates remain open.
+
+
+## Understand and page-art refinement · 17 December 2026
+
+- Refined original illustrations on Get Help, Tools, Trust and Understand; added a local 10-symbol decorative sprite to distinguish the existing Understand guides.
+- Added the sprite to service-worker cache v28 and regression tests for all guide positions and precache presence. No external artwork was reused.
+- Verified all 22 routes at mobile and desktop widths; the four refined pages also passed 320–1440px responsive checks. All page art loaded, the guide symbols stayed distinct in Tonight mode, and expanded guides did not overlap at mobile widths.
+- Validation: 190 Python tests, 95 invariant checks, 22 main-tag checks and the 21-page public-site check passed. No merge or production deployment was performed; human, real-device and assistive-technology reviews remain open.

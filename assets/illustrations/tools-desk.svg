@@ -1,4 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
-<title id="t">A small set of practical tools</title><desc id="d">An open notebook, pencil, and simple measuring marks represent private worksheets and planning prompts.</desc>
-<rect width="640" height="400" rx="30" fill="#E8EEE6"/><circle cx="502" cy="86" r="42" fill="#EFE3CB"/><path d="M96 302 300 126l199 176-200 52Z" fill="#D3E0D4"/><path d="M155 274 302 145l146 128-146 45Z" fill="#FFFEFA" stroke="#C5D4C6" stroke-width="4"/><path d="M302 145v173" stroke="#B5C7B8" stroke-width="4"/><path d="M188 269 292 177M188 291 292 201M322 180l96 88M322 208l78 70" stroke="#C5D3C5" stroke-width="6" stroke-linecap="round"/><path d="M408 80 450 49l91 124-42 31Z" fill="#D7A12C" stroke="#A77C25" stroke-width="3"/><path d="m450 49 17-13 91 124-17 13Z" fill="#F0D9A6"/><path d="m408 80-12 56 53-31Z" fill="#E2CDB2"/><path d="M97 348h447" stroke="#6D8D74" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+<title id="title">A blank notebook and writing tools</title>
+<desc id="desc">An original overhead still life of an open, unwritten notebook, a pencil, a paper clip, and a small plant. No personal notes or user data are shown.</desc>
+<defs>
+  <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9F0E8"/><stop offset="1" stop-color="#DCE8DE"/></linearGradient>
+  <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C9D8CB"/><stop offset="1" stop-color="#AEC5B3"/></linearGradient>
+</defs>
+<rect width="640" height="400" rx="30" fill="url(#desk)"/>
+<path d="M0 318c115-28 235-14 341 7 110 21 205 14 299-14v89H0Z" fill="#D2E0D4"/>
+<circle cx="514" cy="89" r="47" fill="#E8DABB" opacity=".76"/>
+<rect x="92" y="91" width="360" height="226" rx="15" transform="rotate(-5 92 91)" fill="#C5D3C6" opacity=".7"/>
+<path d="M128 91 303 108l-19 221-176-15Z" fill="#FFFEFA" stroke="#B8CABB" stroke-width="3"/>
+<path d="m303 108 174-31 40 214-194 38Z" fill="#F8F3E9" stroke="#B8CABB" stroke-width="3"/>
+<path d="m303 109-19 220m-140-188 127 12m-130 19 125 12m-128 18 123 12m-126 18 121 11m78-96 130-23m-133 51 135-23m-138 51 141-24m-144 52 146-24" fill="none" stroke="#CAD7CB" stroke-width="4" stroke-linecap="round"/>
+<path d="M300 116v204" stroke="#9CB29F" stroke-width="3"/>
+<g fill="none" stroke="#8EA990" stroke-width="4">
+  <circle cx="137" cy="140" r="4"/><circle cx="133" cy="168" r="4"/><circle cx="130" cy="196" r="4"/><circle cx="128" cy="224" r="4"/><circle cx="125" cy="252" r="4"/>
+</g>
+<g transform="rotate(36 491 221)">
+  <rect x="474" y="133" width="24" height="164" rx="8" fill="#D7A12C" stroke="#A77C25" stroke-width="3"/>
+  <path d="M474 142h24m-24 13h24" stroke="#F0D9A6" stroke-width="4"/>
+  <path d="M474 297h24l-12 29Z" fill="#DCC8AA"/>
+  <path d="M484 319h4l-2 10Z" fill="#42624D"/>
+</g>
+<path d="M90 148c-12-14-10-28 2-40 12 12 13 26-2 40Zm24-36c-3-18 5-30 20-35 5 17-2 30-20 35Zm-36 12c-17 4-29-3-35-18 16-7 29-1 35 18Z" fill="#6F9477"/>
+<path d="M88 156c4-22 10-39 26-57" fill="none" stroke="#42624D" stroke-width="3" stroke-linecap="round"/>
+<path d="M547 303c0-24 18-40 18-58 15 18 16 31 16 58" fill="none" stroke="#597B61" stroke-width="4" stroke-linecap="round"/>
+<path d="M542 303h44" stroke="#597B61" stroke-width="4" stroke-linecap="round"/>
 </svg>

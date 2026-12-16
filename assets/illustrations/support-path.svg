@@ -1,8 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
-<title id="t">A quiet path toward support</title><desc id="d">An abstract open doorway, two overlapping hills and a warm point of light suggest a choice of routes toward human support.</desc>
-<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F0E4"/><stop offset="1" stop-color="#E8EEE6"/></linearGradient><linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#355E4B"/><stop offset="1" stop-color="#1F4035"/></linearGradient></defs>
-<rect width="640" height="400" rx="30" fill="url(#paper)"/><circle cx="500" cy="86" r="35" fill="#D7A12C" opacity=".2"/><circle cx="500" cy="86" r="13" fill="#D7A12C"/>
-<path d="M0 282c82-53 152-58 230-12 77 45 156 35 231-5 74-40 128-38 179-17v152H0Z" fill="#DCE8DA"/><path d="M0 333c94-44 179-39 271-4 100 37 216 18 369-42v113H0Z" fill="#B9CEBB"/>
-<path d="M213 315V139c0-18 14-32 32-32h150c18 0 32 14 32 32v176" fill="url(#door)" opacity=".96"/><path d="M252 315V158c0-12 10-22 22-22h92c12 0 22 10 22 22v157" fill="#F6F3EB"/><path d="M298 315c-10-38-5-74 22-106 26 31 32 67 22 106" fill="#E8EEE6"/><circle cx="358" cy="236" r="5" fill="#D7A12C"/><path d="M0 366c120-26 203-22 301 5 116 32 221 17 339-23" stroke="#78947D" stroke-width="3" fill="none" opacity=".6"/>
-<path d="M145 280c17-27 35-27 53 0-18 17-36 17-53 0Z" fill="#6E9275"/><path d="M485 290c17-27 35-27 53 0-18 17-36 17-53 0Z" fill="#6E9275"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+<title id="title">A doorway and path toward human support</title>
+<desc id="desc">An original garden scene with an open doorway, a winding path, and two small abstract figures. It does not depict a real service or facility.</desc>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F0E4"/><stop offset="1" stop-color="#E5EEE7"/></linearGradient>
+  <linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#426B55"/><stop offset="1" stop-color="#203F34"/></linearGradient>
+</defs>
+<rect width="640" height="400" rx="30" fill="url(#sky)"/>
+<circle cx="510" cy="82" r="44" fill="#D7A12C" opacity=".18"/>
+<circle cx="510" cy="82" r="17" fill="#D7A12C"/>
+<path d="M0 245c76-42 150-47 222-9 85 45 158 44 235-3 65-40 118-42 183-16v183H0Z" fill="#DFEADF"/>
+<path d="M0 302c105-51 191-45 278-9 105 44 207 25 362-42v149H0Z" fill="#B8CFBD"/>
+<path d="M223 313V151c0-37 29-66 66-66h67c37 0 66 29 66 66v162Z" fill="url(#door)"/>
+<path d="M260 313V160c0-17 13-30 30-30h25v183Z" fill="#F6F1E7"/>
+<path d="M315 130h27c17 0 30 13 30 30v153h-57Z" fill="#F0E6D5"/>
+<circle cx="350" cy="228" r="4" fill="#D7A12C"/>
+<path d="M292 306c-8 26-28 43-59 94h182c-28-43-42-68-51-94Z" fill="#F3E9D7"/>
+<path d="M312 320c-15 24-23 45-29 80m47-80c13 24 22 49 26 80" fill="none" stroke="#E3D8C4" stroke-width="3"/>
+<g fill="#315744">
+  <circle cx="155" cy="253" r="12"/><path d="M143 270c-11 13-13 31-10 48h44c2-17-1-35-12-48Z"/>
+  <circle cx="493" cy="263" r="11"/><path d="M481 279c-10 12-12 28-9 44h41c2-16-1-32-11-44Z"/>
+</g>
+<path d="M111 317c15-23 30-23 45 0-15 15-30 15-45 0Zm405 2c14-22 29-22 43 0-14 14-29 14-43 0Z" fill="#6F9477"/>
+<path d="M0 367c117-27 204-16 295 9 111 30 219 9 345-30" fill="none" stroke="#799780" stroke-width="3" opacity=".7"/>
+<path d="M71 337c4-17 12-28 25-35m-39 21c-1-14 2-25 10-35m478 48c4-16 12-27 23-34" fill="none" stroke="#5C8066" stroke-width="4" stroke-linecap="round"/>
 </svg>
