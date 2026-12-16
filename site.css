@@ -2026,3 +2026,177 @@ body.home-page[data-theme="tonight"] .discovery-photo img{filter:saturate(.82) b
   .home-page .discovery-photo img{transition:none}
   .home-page .discovery-card:hover .discovery-photo img{transform:none}
 }
+
+
+/* Homepage visual finish v32 · consistent photography, solid navigation, calm rhythm */
+
+/* Keep the fixed navigation legible over scrolling content. */
+.home-page .site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  isolation:isolate;
+  background:rgba(248,245,237,.985);
+  -webkit-backdrop-filter:blur(16px) saturate(108%);
+  backdrop-filter:blur(16px) saturate(108%);
+  box-shadow:0 1px 0 rgba(39,69,55,.14),0 8px 22px rgba(39,58,45,.035);
+}
+.home-page[data-theme="tonight"] .site-header{
+  background:rgba(29,43,35,.985);
+  box-shadow:0 1px 0 rgba(202,221,205,.12),0 8px 22px rgba(0,0,0,.14);
+}
+
+/* A real, fixed-ratio image window prevents different source ratios from
+   changing the visual height of the three pathway cards. */
+.home-page .steps-journey{align-items:stretch}
+.home-page .step-path,
+.home-page .step-path--understand,
+.home-page .step-path--try,
+.home-page .step-path--find{
+  align-self:stretch;
+  min-width:0;
+}
+.home-page .step-art,
+.home-page .step-path--try .step-art,
+.home-page .step-path--find .step-art{
+  position:relative;
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  border-radius:16px;
+  background:#E7EDE5;
+  isolation:isolate;
+}
+.home-page .step-art img,
+.home-page .steps-journey .step-art img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:auto;
+  object-fit:cover;
+  object-position:center;
+  border-radius:inherit;
+}
+.home-page .step-path--understand .step-art img{object-position:center 52%}
+.home-page .step-path--try .step-art img{object-position:center 55%}
+.home-page .step-path--find .step-art img{object-position:center 50%}
+.home-page .step-body{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.home-page .step-cta{margin-top:auto}
+.home-page .step-path:hover .step-art{transform:none}
+.home-page .step-path:hover .step-art img{transform:scale(1.025)}
+
+/* Keep image windows consistent on the two discovery cards as well. */
+.home-page .discovery-photo{
+  position:relative;
+  width:100%;
+  height:auto;
+  aspect-ratio:2.05/1;
+  overflow:hidden;
+  border-radius:16px;
+  background:#E7EDE5;
+}
+.home-page .discovery-photo img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:cover;
+  object-position:center;
+}
+.home-page .discovery-photo--relationships img{object-position:center 50%}
+.home-page .discovery-photo--reading img{object-position:center 48%}
+.home-page .discovery-card{
+  gap:10px;
+  padding:16px;
+}
+.home-page .discovery-card h3{max-width:27ch;text-wrap:balance}
+.home-page .discovery-card p:not(.eyebrow){max-width:54ch;line-height:1.65}
+.home-page .discovery-card blockquote{max-width:none}
+.home-page .discovery-card>a{margin-top:auto}
+
+/* Compact the hand-off into the trust section without removing breathing room. */
+.home-page .pathways{padding-bottom:clamp(42px,5vw,64px)}
+.home-page .done-today{margin-bottom:0}
+.home-page .trust-summary{padding-block:clamp(30px,4vw,46px)}
+.home-page .trust-strip{
+  display:grid;
+  grid-template-columns:minmax(260px,1fr) auto auto;
+  align-items:center;
+  gap:16px clamp(18px,2.4vw,32px);
+}
+.home-page .trust-strip>div:first-child{min-width:0}
+.home-page .trust-strip h2{max-width:22ch;text-wrap:balance}
+.home-page .trust-points{justify-content:flex-end;gap:8px}
+.home-page .trust-points span{white-space:nowrap}
+.home-page .trust-cta{justify-self:end;white-space:nowrap}
+.home-page .site-footer .footer-top{align-items:flex-start;gap:18px 32px}
+.home-page .site-footer .footer-links{max-width:850px;align-items:center}
+.home-page .site-footer .footer-note{max-width:88ch;line-height:1.7}
+
+.home-page :where(#support,#pathways,.moment-section,.discovery-heading,.trust-summary){scroll-margin-top:108px}
+.home-page a:focus-visible,
+.home-page button:focus-visible,
+.home-page summary:focus-visible{outline:3px solid #17608C;outline-offset:4px}
+
+.home-page[data-theme="tonight"] .step-art,
+.home-page[data-theme="tonight"] .discovery-photo{background:#26372E}
+.home-page[data-theme="tonight"] .step-path,
+.home-page[data-theme="tonight"] .step-path:hover{border-color:#4C6252}
+.home-page[data-theme="tonight"] .discovery-card{border-color:#4C6252}
+.home-page[data-theme="tonight"] .trust-points span{border-color:#536B59;color:#D8E4D6}
+.home-page[data-theme="tonight"] .site-footer{border-top-color:#44594B}
+
+@media(max-width:1120px){
+  .home-page .trust-strip{
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  .home-page .trust-points{grid-column:1/-1;grid-row:2;justify-content:flex-start}
+  .home-page .trust-cta{grid-column:2;grid-row:1}
+}
+@media(max-width:900px){
+  .home-page .steps-journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-page .step-path--find{grid-column:1/-1}
+  .home-page .step-path--find .step-art{aspect-ratio:16/8}
+}
+@media(max-width:700px){
+  .home-page .steps-journey{grid-template-columns:1fr;gap:14px}
+  .home-page .step-path--find{grid-column:auto}
+  .home-page .step-art,
+  .home-page .step-path--try .step-art,
+  .home-page .step-path--find .step-art{aspect-ratio:16/9}
+  .home-page .discovery-photo{aspect-ratio:16/9}
+  .home-page .discovery-links{grid-template-columns:1fr}
+  .home-page .trust-strip{grid-template-columns:1fr;gap:14px}
+  .home-page .trust-points{grid-column:auto;grid-row:auto;justify-content:flex-start}
+  .home-page .trust-cta{grid-column:auto;grid-row:auto;justify-self:start}
+  .home-page .site-footer .footer-top{flex-direction:column}
+}
+@media(max-width:420px){
+  .home-page .step-path,
+  .home-page .step-path--understand,
+  .home-page .step-path--try,
+  .home-page .step-path--find{padding:11px}
+  .home-page .step-label{font-size:1.45rem}
+  .home-page .discovery-card{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .step-path:hover .step-art img,
+  .home-page .discovery-card:hover .discovery-photo img{transform:none}
+}
