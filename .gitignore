@@ -23,3 +23,8 @@ Thumbs.db
 
 # Generated Cloudflare Pages output
 /dist/
+
+# Cloudflare Workers local state and secrets
+.wrangler/
+.dev.vars*
+!.dev.vars.example
