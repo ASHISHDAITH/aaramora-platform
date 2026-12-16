@@ -183,7 +183,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(rule, shared)
 
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v33"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v34"', worker)
 
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -425,7 +425,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v33"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v34"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -491,7 +491,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v33', worker)
+        self.assertIn('aaramora-support-v34', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -766,7 +766,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v33";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v34";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",
