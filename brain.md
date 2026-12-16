@@ -1505,3 +1505,15 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Refined discovery-card framing, the trust strip, section spacing and footer rhythm; maintained responsive breakpoints and reduced-motion behaviour.
 - Service-worker cache advanced v31 → v32. Updated cache assertions in tests/check_homepage_redesign.py, tests/check_health_topics.py, tests/check_phases_2_4.py and tests/check_reading_library.py; added checks for new photo IDs, descriptive alt text, credits, preconnect and fixed image-frame styling.
 - Branch: feat/homepage-visual-finish-v32. Not deployed until PR checks, merge and a fresh Cloudflare Worker version are confirmed.
+
+
+## Sitewide photography and editorial grid release · 17 December 2026
+
+- Created branch `feat/final-sitewide-photo-grid-polish-v33` for a final sitewide visual pass.
+- Replaced nine page-level abstract hero visuals with Pexels photographs: Check-ins (writing), Relationship Reflections (journaling), Relationship Glossary (conversation), Yoga & Breath (meditation), Gentle Activities (plant care), Pune Access Map (Pune street scene), Women's Health draft (portrait), Research draft (books and notes), and Community future concept (group conversation).
+- Retained SVGs for brand marks, functional symbols, conceptual diagrams where a photo could mislead, privacy/offline/404 utility visuals, and the Reading Library's original vector cover art.
+- Added photographer links beside each page visual and updated docs/IMAGE_CREDITS.md with source, licensing, attribution and no-endorsement guardrails.
+- Optimized existing Pexels images on homepage, Get Help, Understand, Tools, Trust and Relationship Corner using responsive srcset width candidates (640/960/1440), sizes and Pexels preconnect hints.
+- Added a shared responsive card-grid rhythm to assets/css/sitewide-release.css while preserving the bespoke reading-cover and Relationship Corner visual systems. Cards use consistent gutters, equal-height rows, 16:9 photo crops, quieter borders/shadows, Tonight Mode values and reduced-motion behavior.
+- Advanced service-worker cache v32 → v33 and updated matching regression checks. Sitemap lastmod values advanced to 17 December 2026.
+- Automated tests, live browser review and Cloudflare deployment must be verified before calling this release shipped. Pexels images remain remote CDN resources, not local WebP files. No clinical, safeguarding or accessibility sign-off is implied by visual implementation.
