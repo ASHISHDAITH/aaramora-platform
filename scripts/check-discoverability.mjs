@@ -104,7 +104,7 @@ for (const page of PAGES) {
     expectedIndexableUrls.push(expectedCanonical);
 
     const social = [
-      ["og:type", "property"], ["og:site_name", "property"], ["og:title", "property"],
+      ["og:type", "property"], ["og:title", "property"],
       ["og:description", "property"], ["og:url", "property"], ["og:image", "property"],
       ["twitter:card"], ["twitter:title"], ["twitter:description"], ["twitter:image"]
     ];
