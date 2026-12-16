@@ -383,3 +383,12 @@ Page `00 Foundations` contains 22 colour variables, 10 layout variables, four ed
 ## Sitewide implementation status
 
 Root `design.md` is the visual source of truth for every public route and utility page. `site.css` implements the shared tokens, type scale, page width/gutters, responsive rhythm, common control sizing, Tonight mode and reduced-motion rules. The Reading Library (`assets/css/reading-library.css`) and Relationship Corner (`assets/css/relationship-visual-refresh.css`) retain their page-specific editorial composition but now inherit the canonical Sandhya base tokens. Signal is an opt-in feature register, not the default surface for every page. The internal `research/visual-report.html` also loads `/site.css` and is explicitly `noindex,nofollow`.
+
+
+## Phase 1 responsive contrast corrections · 16 December 2026
+
+- Reading Library Signal hero now uses explicit on-dark foreground tokens: `#F6F0E1` for primary text and `#D7D0BE` for supporting copy, including the kicker, lead, metadata and photo caption.
+- The emphasized H1 phrase uses a light warm clay `#F0B39A`, preserving the editorial rust accent while maintaining legibility on the navy hero.
+- The review-status note remains a light parchment panel with dark ink text in both Day and Tonight modes; it is not left to inherit low-contrast hero or theme text.
+- About attribution content is allowed to wrap at narrow widths. Trust's existing labelled, keyboard-focusable `.table-scroll` remains a contained horizontal scroller rather than forcing page-level overflow.
+- Contrast and overflow rules are page-scoped or component-scoped; no global palette or catalogue content was changed.

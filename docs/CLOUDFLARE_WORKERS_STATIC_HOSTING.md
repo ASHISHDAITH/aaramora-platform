@@ -77,3 +77,11 @@ Keep Vercel available as a fallback until the Workers deployment and all route/m
 - [ ] Connect this repository in Cloudflare Workers Builds.
 - [ ] Deploy `main` and verify all routes, media, offline support and headers.
 - [x] Confirm the production workers.dev URL in the Cloudflare dashboard.\n- [x] Update canonical/social metadata, robots.txt, sitemap.xml and the canonical-host regression test on the migration branch.\n- [ ] Merge the metadata update and publish the follow-up production Worker build.\n- [ ] Verify the served metadata, sitemap, routes, media and security headers.
+
+
+## Worker Preview configuration
+
+- `wrangler.jsonc` includes an empty top-level `previews: {}` block. Cloudflare's current `npx wrangler preview` command requires the block even when no preview-only variables or bindings are needed.
+- Keep production settings and `assets.directory` at the top level. Add preview-specific bindings only when they point to safe preview resources.
+- Cloudflare Workers Builds runs `npx wrangler preview` for non-production branches when Preview Builds are enabled. Production continues to use `npx wrangler deploy` on the configured production branch.
+- A successful GitHub source check is separate from the Cloudflare preview deployment result. Verify the Worker preview URL and route behavior independently.

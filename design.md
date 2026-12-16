@@ -357,3 +357,8 @@ This specification is implemented through the shared `/site.css` stylesheet on a
 - Sandhya Editorial is the default page language. Signal Editorial is a selective dark feature treatment only; it must not be applied to every hero or every section.
 - Every public route keeps its contextual visual, support ribbon, Quick Exit, skip link, one H1 and privacy/safeguarding boundaries. The catalogue pages retain exact-edition provenance and must never use generated substitute covers.
 - CI tests token parity, route visuals, local image existence, current navigation state, service-worker cache contents, noindex status for the internal report, and reduced-motion/Tonight support.
+
+
+## Phase 1 contrast and responsive implementation note · 16 December 2026
+
+The Reading Library uses a Signal-gradient hero inside the Sandhya editorial page. Its foreground colours must be checked against the full gradient, not a single midpoint. Use warm ivory `#F6F0E1` for primary text, muted parchment `#D7D0BE` for supporting text, and light clay `#F0B39A` for the emphasized headline phrase. The review-status note is a separate light parchment panel with dark ink text, including in Tonight mode. Keep these overrides page-scoped so they do not recolour other Signal panels or the Faith and Wisdom page.

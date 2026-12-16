@@ -1420,3 +1420,23 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Metadata migration branch: `fix/cloudflare-production-canonical-host`. The branch replaces the prior Vercel hostname in 20 live HTML routes (canonical, Open Graph and Twitter URLs), `robots.txt`, the 16-entry `sitemap.xml`, and the canonical-host regression assertion in `scripts/check-site.mjs`.
 - README, deployment notes, Kiro handoff, reviewer outreach draft and Cloudflare hosting guide are updated to identify the Worker as current production.
 - This metadata branch has not yet been merged or deployed. After merge, trigger a follow-up Worker build and verify the served canonical tags, sitemap, robots, all public routes, service worker, media and response headers.
+
+
+## Phase 1 · Reading Library contrast and narrow-screen overflow · 16 December 2026
+
+- Work branch: `fix/phase-1-library-contrast-mobile-overflow`, based on production `main`; no direct main-branch commits and no deployment.
+- Reading Library hero foregrounds were corrected to use on-dark colors against the shared Signal navy hero: warm ivory primary text `#F6F0E1`, muted parchment `#D7D0BE`, and a light clay H1 emphasis `#F0B39A`. Kicker, lead, metadata and hero-photo caption are explicitly covered.
+- The Reading Library review-status panel uses a high-contrast parchment surface and dark ink in both Day and Tonight modes.
+- About page now has a page-specific body class and wrapping rules for the long pending-attribution placeholder, preventing a single unbroken token from widening the viewport.
+- Trust's review register already used a labelled, focusable `.table-scroll`; that structure was retained and the shared wrapper now has explicit block sizing, `min-width:0` and contained horizontal overscroll so its wide table does not widen the page.
+- No routes, anchors, 49 catalogue IDs, catalogue records, source links, crisis wording, privacy behaviour or clinical copy were changed.
+- Validation status at branch creation: source changes committed; automated CI and browser viewport checks must be read from this branch's workflow results before describing them as passed. No browser screenshots, real-device, screen-reader or 200% zoom results are claimed here.
+
+
+## Cloudflare Preview build fix · 16 December 2026
+
+- PR #62 initially had passing GitHub site and content/safety checks, but the Cloudflare Workers Builds check failed on the non-production branch.
+- The repository's assets-only `wrangler.jsonc` did not include a top-level `previews` block. Current Cloudflare Worker Previews require this block for `npx wrangler preview`, even when empty.
+- Added `"previews": {}` on the Phase 1 branch. This adds no preview secrets or bindings and does not change the production static-assets configuration.
+- Updated `docs/CLOUDFLARE_WORKERS_STATIC_HOSTING.md` to document the preview-specific requirement.
+- This is a targeted fix based on Cloudflare's documented configuration requirement. Confirmed resolution depends on the next Workers Builds check; do not mark the Cloudflare build fixed until it succeeds.

@@ -235,3 +235,12 @@
 - [ ] Public support dates use Source checked [date] consistently.
 - [ ] Footer has no empty mailto link. A real contact address is added only when its owner confirms it is monitored.
 - [ ] Privacy and source-rights explanations remain accurate after editorial cleanup.
+
+
+## Phase 1 · contrast and narrow-screen regression
+
+- [ ] Reading Library hero H1, rust emphasis, kicker, lead, metadata and image caption meet WCAG AA contrast on the Signal navy surface in Day and Tonight modes.
+- [ ] Reading Library review-status note remains a light parchment surface with dark, readable text in Day and Tonight modes.
+- [ ] About attribution placeholder wraps at 320px and 360px without page-level horizontal overflow.
+- [ ] Trust review-register table stays inside its labelled, keyboard-focusable horizontal scroll region; the page itself does not gain horizontal overflow.
+- [ ] Browser reflow checked at 320px, 360px, 768px and 1280px; record actual results and do not infer browser results from static assertions.
