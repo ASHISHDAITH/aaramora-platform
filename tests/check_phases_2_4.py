@@ -81,7 +81,7 @@ class PhaseTwoToFourRegressionTests(unittest.TestCase):
         self.assertIn('id="wellbeing-topic-search"', page)
         self.assertIn('id="wellbeing-toggle-all"', page)
         self.assertIn('id="wellbeing-topic-search-status"', page)
-        self.assertIn('id="wellbeing-toggle-all"', SITE_JS)
+        self.assertIn('getElementById("wellbeing-toggle-all")', SITE_JS)
         self.assertIn("filterGuides", SITE_JS)
         self.assertIn('aria-label="Browse by everyday experience"', page)
 
