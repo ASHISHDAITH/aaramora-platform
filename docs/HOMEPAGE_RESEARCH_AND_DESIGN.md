@@ -190,3 +190,16 @@ Rules:
 6. Australian Commission on Safety and Quality in Health Care, Partnering with Consumers, Families and Carers Standard: https://www.safetyandquality.gov.au/national-standards/mental-health-standards-community-managed-organisations/partnering-consumers-families-and-carers-standard
 
 **Research limitation:** These sources provide content, accessibility and service-design standards. They do not replace direct usability testing with AARAMORA's intended users, an independent accessibility audit, legal/privacy review or clinical review of health content.
+
+
+## 11. Final homepage finish · 17 December 2026
+
+The final polish adds photographic headers to the Relationship Corner and Reading Library discovery cards. The imagery gives each secondary destination a clear visual cue and reduces the text-only, open-looking card treatment seen in the earlier desktop recording.
+
+- Relationship Corner: Ron Lach, a peaceful conversation in a living room. Pexels source: https://www.pexels.com/photo/a-couple-having-a-conversation-on-the-living-room-8834622/
+- Reading Library: Book Hut, an open book in warm sunlight. Pexels source: https://www.pexels.com/photo/cozy-open-book-with-warm-sunlight-35540608/
+- The cards retain text-first names and explanations, image alt text describes the scene, and images are lazy-loaded with intrinsic dimensions.
+- The footer no longer shows an unconfigured feedback placeholder. “Find a starting point” is grouped with the footer navigation, and the page update date is explicit.
+- The service-worker cache advances to v31 so returning visitors do not retain the previous CSS/HTML cache. Regression assertions are updated with the cache release.
+
+This is a visual/content implementation record, not a claim of an independent WCAG audit or user study. Production still requires successful checks, a successful Cloudflare Workers build, route/image verification and manual visual review.
