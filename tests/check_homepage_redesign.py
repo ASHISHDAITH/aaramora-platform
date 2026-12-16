@@ -119,15 +119,19 @@ class HomepageReleaseTests(unittest.TestCase):
         credits = (ROOT / "docs/IMAGE_CREDITS.md").read_text(encoding="utf-8")
         stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
 
-        self.assertIn("images.pexels.com/photos/8834622/", home)
-        self.assertIn("images.pexels.com/photos/35540608/", home)
+        self.assertIn("images.pexels.com/photos/4049510/", home)
+        self.assertIn("images.pexels.com/photos/36051516/", home)
         self.assertIn('class="discovery-photo discovery-photo--relationships"', home)
         self.assertIn('class="discovery-photo discovery-photo--reading"', home)
-        self.assertIn('alt="Two adults sharing a quiet conversation in a softly lit living room."', home)
-        self.assertIn('alt="An open book resting on a soft knitted blanket in warm natural light."', home)
-        self.assertIn("Ron Lach", credits)
-        self.assertIn("Book Hut", credits)
+        self.assertIn('alt="Two adults talking comfortably on a sofa in a bright living room."', home)
+        self.assertIn('alt="A quiet reading nook with books, wooden furniture and houseplants in natural window light."', home)
+        self.assertIn("KATRIN BOLOVTSOVA", credits)
+        self.assertIn("Laxman Khadka", credits)
         self.assertIn(".home-page .discovery-photo img", stylesheet)
+        self.assertIn("aspect-ratio:16/10", stylesheet)
+        self.assertIn("position:absolute", stylesheet)
+        self.assertIn(".home-page .site-header{", stylesheet)
+        self.assertIn('rel="preconnect" href="https://images.pexels.com" crossorigin', home)
         self.assertNotIn("Feedback contact is not configured yet", home)
         self.assertIn('href="/check-ins">Find a starting point</a>', home)
         self.assertIn("Homepage updated 17 December 2026", home)
@@ -371,7 +375,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v31"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v32"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -437,7 +441,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v31', worker)
+        self.assertIn('aaramora-support-v32', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -712,7 +716,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v31";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v32";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",
