@@ -7,13 +7,19 @@
 
 ## Current production deployment
 
-- **Deployment:** `dpl_3joScLaijXWdRndiNcBw48itcvJc`
-- **Source commit:** `73c49f4182ef6befc37a8b760090acbccec1ebea` on `main`
-- **State:** READY · target production
-- **Stable alias:** `aaramora-platform.vercel.app`
-- **Alias error:** none reported by Vercel.
+- **Host:** Cloudflare Workers Static Assets (free static hosting).
+- **Production URL:** https://aaramora-platform.noa660219.workers.dev
+- **Worker:** `aaramora-platform`
+- **Cloudflare dashboard build:** `#3371d0b9` · successful.
+- **Production branch at initial Worker deployment:** `main` · `877043953edeed55b39b1459d51179a570770df2`.
+- **Public Worker URL:** enabled; Cloudflare states that anyone with the URL can visit.
+- **Vercel:** retained as a fallback; no paid Vercel upgrade or DNS change is required for the Worker hostname.
 
-The Vercel deployment record confirms build readiness and the stable `aaramora-platform.vercel.app` alias is assigned to this deployment. It is not a substitute for manual browser, screen-reader, device, low-bandwidth or clinician review. The web preview fetch in this run could not retrieve page HTML, so no fresh manual live-browser audit is claimed here.
+The initial Worker deployment is live and the owner confirmed the public URL opens. This metadata migration updates canonical/social metadata and the sitemap/robots host; a follow-up Worker build must be completed after its PR is merged. A successful Worker build does not replace manual route, screen-reader, device, low-bandwidth or clinical review.
+
+## Previous Vercel deployment records
+
+The deployment details and Vercel aliases below are historical records from before the Cloudflare Workers migration. They must not be interpreted as the current canonical production hostname. Keep the Vercel project available as a fallback until the Cloudflare production route, assets, service worker and headers are fully verified.
 
 ## Current site release
 
