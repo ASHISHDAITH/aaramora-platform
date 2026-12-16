@@ -18,6 +18,7 @@ class AgentInstallationChecks(unittest.TestCase):
             "book-catalogue-research",
             "book-cover-provenance",
             "reading-library-qa",
+            "aaramora-seo-aeo-geo",
         )
         for name in skill_roots:
             path = ROOT / ".agents" / "skills" / name / "SKILL.md"
@@ -77,6 +78,7 @@ class AgentInstallationChecks(unittest.TestCase):
             "book-cover-curator.toml": "book_cover_curator",
             "reading-library-design-reviewer.toml": "reading_library_design_reviewer",
             "reading-library-quality-gate.toml": "reading_library_quality_gate",
+            "aaramora-discoverability-auditor.toml": "aaramora_discoverability_auditor",
         }
         for filename, name in expected.items():
             path = ROOT / ".codex" / "agents" / filename
@@ -94,6 +96,7 @@ class AgentInstallationChecks(unittest.TestCase):
             "book-cover-curator.agent.md",
             "reading-library-design-reviewer.agent.md",
             "reading-library-quality-gate.agent.md",
+            "aaramora-discoverability-auditor.agent.md",
         )
         for filename in expected:
             with self.subTest(filename=filename):
@@ -105,6 +108,7 @@ class AgentInstallationChecks(unittest.TestCase):
             "docs/BOOK_CATALOGUE_TAXONOMY.md",
             "docs/COVER_IMAGE_SOURCE_STRATEGY.md",
             "docs/AGENT_SKILLS.md",
+            "docs/SEO_AEO_GEO_STRATEGY.md",
         ):
             with self.subTest(path=path):
                 self.assertTrue((ROOT / path).is_file())
@@ -125,6 +129,15 @@ class AgentInstallationChecks(unittest.TestCase):
         self.assertIn("access", taxonomy["recommendedRecordFields"])
         self.assertIn("rights", taxonomy["recommendedRecordFields"])
 
+
+    def test_discoverability_skill_and_agent_preserve_safety_boundaries(self):
+        skill = (ROOT / ".agents/skills/aaramora-seo-aeo-geo/SKILL.md").read_text(encoding="utf-8").lower()
+        self.assertIn("noindex", skill)
+        self.assertIn("never invent", skill)
+        self.assertIn("14416", skill)
+        self.assertIn("112", skill)
+        agent = tomllib.loads((ROOT / ".codex/agents/aaramora-discoverability-auditor.toml").read_text(encoding="utf-8"))
+        self.assertEqual("read-only", agent.get("sandbox_mode"))
 
     def test_installed_ui_ux_pro_max_scripts_are_valid_python(self):
         base = ROOT / ".agents/skills/ui-ux-pro-max/scripts"
