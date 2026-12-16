@@ -21,7 +21,8 @@ for (const page of pages) {
   const count = lower.split("<h1").length - 1;
   const checks = [
     [lower.includes("<title>") && lower.includes("</title>"), "missing page title"],
-    [lower.includes('rel="canonical"') && lower.includes("https://aaramora-platform.vercel.app"), "missing canonical URL"],
+    [lower.includes('rel="canonical"') && lower.includes("https://aaramora-platform.noa660219.workers.dev"), "missing Cloudflare canonical URL"],
+    [!lower.includes("aaramora-platform.vercel.app"), "contains the retired Vercel canonical host"],
     [lower.includes('class="support-ribbon"') && lower.includes('href="tel:14416"') && lower.includes('href="tel:112"'), "missing crisis strip or tappable contact links"],
     [lower.includes('href="#main-content"') && lower.includes('id="main-content"'), "missing skip link or main landmark"],
     [count === 1, "expected exactly one H1"],
@@ -45,6 +46,30 @@ for (const page of ["404.html", "offline.html"]) {
     [lower.includes('name="robots" content="noindex,follow"'), "utility/error page should be noindex"]
   ];
   for (const [passed, reason] of checks) if (!passed) failures.push(page + ": " + reason);
+}
+
+// The public robots and sitemap files must agree with the verified production origin.
+const productionOrigin = "https://aaramora-platform.noa660219.workers.dev";
+let robots;
+let sitemap;
+try { robots = await readFile(resolve(process.cwd(), "robots.txt"), "utf8"); }
+catch { failures.push("robots.txt: file is missing"); }
+try { sitemap = await readFile(resolve(process.cwd(), "sitemap.xml"), "utf8"); }
+catch { failures.push("sitemap.xml: file is missing"); }
+
+if (robots && !robots.includes("Sitemap: " + productionOrigin + "/sitemap.xml")) {
+  failures.push("robots.txt: sitemap directive must use the Cloudflare production origin");
+}
+if (robots && robots.includes("aaramora-platform.vercel.app")) {
+  failures.push("robots.txt: contains the retired Vercel host");
+}
+if (sitemap) {
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  if (sitemapUrls.length !== 16) failures.push("sitemap.xml: expected 16 public indexable URLs");
+  if (sitemapUrls.some(url => !url.startsWith(productionOrigin + "/"))) {
+    failures.push("sitemap.xml: every URL must use the Cloudflare production origin");
+  }
+  if (sitemap.includes("aaramora-platform.vercel.app")) failures.push("sitemap.xml: contains the retired Vercel host");
 }
 
 if (failures.length) {

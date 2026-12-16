@@ -53,7 +53,7 @@ Dear Accessibility Testing Team,
 
 We would like a quote for an independent manual audit of the AARAMORA Reading Library and its multilingual catalogue.
 
-Production page: https://aaramora-platform.vercel.app/reading-library.html
+Production page: https://aaramora-platform.noa660219.workers.dev/reading-library
 
 The review should include disabled testers using NVDA, VoiceOver and TalkBack where available; keyboard-only navigation; 320 CSS-pixel / 400% reflow; 200% text enlargement; forced colours; reduced motion; focus visibility and sticky-header obstruction; language and RTL announcements; filter result/status announcements; links and details/summary controls.
 

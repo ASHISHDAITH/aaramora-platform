@@ -61,9 +61,11 @@ After Cloudflare reports the Worker deployment as successful, record the actual 
 - Homepage brand film and Reading Library imagery
 - HTTP security headers, including `Content-Security-Policy`, `X-Frame-Options`, `Referrer-Policy` and `X-Content-Type-Options`
 
-## Search metadata follow-up
+## Search metadata migration
 
-The current page canonical links, Open Graph URLs, `robots.txt` and `sitemap.xml` still reference the former Vercel hostname. Do not guess the Worker hostname before Cloudflare creates the project. After the dashboard confirms the exact `workers.dev` URL, update all public canonical/social metadata, sitemap and robots references, and the canonical-host assertion in `scripts/check-site.mjs`; rerun site checks and deploy again.
+The confirmed production Worker hostname is `aaramora-platform.noa660219.workers.dev`. The canonical tags, Open Graph/Twitter URLs, `robots.txt`, `sitemap.xml` and `scripts/check-site.mjs` are updated together in `fix/cloudflare-production-canonical-host`.
+
+After that change is merged to `main`, Cloudflare Workers Builds must publish a fresh production build from the merged commit. Verify the served canonical metadata, sitemap and robots file on the Worker before treating the search migration as complete. The Vercel host remains available as a fallback; do not change custom-domain DNS during this step.
 
 Keep Vercel available as a fallback until the Workers deployment and all route/media/header checks pass. Do not change DNS or remove the Vercel deployment during the migration.
 
@@ -74,4 +76,4 @@ Keep Vercel available as a fallback until the Workers deployment and all route/m
 - [x] Wrangler assets-only Worker configuration committed.
 - [ ] Connect this repository in Cloudflare Workers Builds.
 - [ ] Deploy `main` and verify all routes, media, offline support and headers.
-- [ ] Update canonical URLs and sitemap to the confirmed Worker hostname.
+- [x] Confirm the production workers.dev URL in the Cloudflare dashboard.\n- [x] Update canonical/social metadata, robots.txt, sitemap.xml and the canonical-host regression test on the migration branch.\n- [ ] Merge the metadata update and publish the follow-up production Worker build.\n- [ ] Verify the served metadata, sitemap, routes, media and security headers.

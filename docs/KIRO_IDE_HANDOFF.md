@@ -3,12 +3,12 @@
 **Status:** Development-environment handoff prepared on 24 November 2026.  
 **Primary IDE:** Kiro.  
 **Repository:** https://github.com/ASHISHDAITH/aaramora-platform  
-**Production:** https://aaramora-platform.vercel.app  
+**Production:** https://aaramora-platform.noa660219.workers.dev  
 **Project memory:** `brain.md` (read this first).
 
 ## Purpose
 
-Continue the existing AARAMORA project in Kiro without replacing its architecture, removing content or changing its safety posture. Kiro is the coding environment; GitHub remains the source of truth; Vercel remains the production host.
+Continue the existing AARAMORA project in Kiro without replacing its architecture, removing content or changing its safety posture. Kiro is the coding environment; GitHub remains the source of truth; Cloudflare Workers Static Assets is the production host; Vercel is retained as a fallback.
 
 This is not a framework migration. The current site is a static HTML/CSS/JavaScript project. Do not scaffold a new app, convert frameworks, introduce a backend or rebuild page routes as part of IDE setup.
 

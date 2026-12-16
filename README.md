@@ -97,9 +97,15 @@ The supplied `CLEAN_NO_ADDED_AUDIO` file is byte-identical to the landscape mast
 
 ## Live deployment
 
-**Production URL:** https://aaramora-platform.vercel.app
+**Production URL:** https://aaramora-platform.noa660219.workers.dev
 
-The current public static deployment is marked READY by Vercel and serves six HTML pages (`index.html`, `wellbeing.html`, `relationships.html`, `check-ins.html`, `reading-library.html`, and `yoga-and-breath.html`) plus three SVG assets. The latest production snapshot is commit `67d7b29ed08923a7c5e180d6b2d316802ec9f15a` (Vercel deployment `dpl_8QYy1Fe94fctdBhqX3pT1mTRhiVw`, READY) and includes the multilingual Reading Library catalogue, the Yoga & Breath guide and all existing site pages. The production alias is https://aaramora-platform.vercel.app. GitHub-to-Vercel automatic deployment is not connected, so future pushes still require a manual deployment. See [deployment notes](docs/DEPLOYMENT.md).
+**Hosting:** Cloudflare Workers Builds + Workers Static Assets  
+**Worker:** `aaramora-platform`  
+**Production branch:** `main`
+
+The Cloudflare dashboard confirms a successful production deployment (Build `#3371d0b9`) and an enabled public `workers.dev` URL. The static site is generated into `dist/` by `scripts/build-static-site.sh` and published from the root `wrangler.jsonc` configuration. Vercel is retained as a fallback and is no longer the canonical production host. No custom domain or DNS change is required for the public Worker URL.
+
+The current change updates canonical URLs, Open Graph/Twitter metadata, `robots.txt`, `sitemap.xml` and the canonical-host test to this verified Worker hostname. A follow-up Worker build is required after this metadata change merges. See [Cloudflare deployment notes](docs/CLOUDFLARE_WORKERS_STATIC_HOSTING.md) and [deployment history](docs/DEPLOYMENT.md).
 
 ## Current verification
 
