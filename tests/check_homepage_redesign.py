@@ -895,12 +895,12 @@ class HomepageReleaseTests(unittest.TestCase):
             "--line:#D9E3DB",
             "--turmeric:#B99A58",
             "--focus:#1E6470",
-            "body:not([data-theme=\\"tonight\\"]) .site-header",
-            "body:not([data-theme=\\"tonight\\"]) .main-nav a",
-            "body[data-theme=\\"tonight\\"] .site-header",
+            'body:not([data-theme="tonight"]) .site-header',
+            'body:not([data-theme="tonight"]) .main-nav a',
+            'body[data-theme="tonight"] .site-header',
             "body.relationship-page",
             "body.reading-library-page",
-            "body[data-theme=\\"tonight\\"]",
+            'body[data-theme="tonight"]',
         ):
             self.assertIn(token, shared)
 
