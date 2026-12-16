@@ -2,8 +2,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
 <title id="title">DON QUIJOTE</title><desc id="desc">Original AARAMORA shelf artwork for DON QUIJOTE. This is not a publisher-issued cover.</desc>
 <rect width="600" height="900" fill="#F6F3EB"/>
-<rect x="24" y="24" width="552" height="852" rx="4" fill="none" stroke="undefined" stroke-width="2"/>
-<path d="M64 74 H536 M64 826 H536" stroke="undefined" stroke-width="2"/>
+<rect x="24" y="24" width="552" height="852" rx="4" fill="none" stroke="#C6D3C5" stroke-width="2"/>
+<path d="M64 74 H536 M64 826 H536" stroke="#C6D3C5" stroke-width="2"/>
 <text x="300" y="108" text-anchor="middle" fill="#203C34" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" font-weight="700">AARAMORA · READING ART</text>
 <path d="M0 540 Q120 470 230 535 T600 510 V900 H0Z" fill="#E8EEE6"/>
    <g stroke="#203C34" stroke-width="7" fill="none" stroke-linecap="round">

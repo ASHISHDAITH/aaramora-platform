@@ -1458,3 +1458,12 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - With scripts blocked, Get Help, Check-ins and Offline kept their support links and content, and Check-ins exposed its no-JavaScript helper note. The deployed v25 worker failed installation due to duplicate precache entries; PR #65 corrects the list.
 - Follow-up PR #65 (`fix/trust-mobile-overflow`, commit `a786a084b39c7787617f34017c9ea34887c25e90`) passes local Node/site checks and all 187 Python tests, including the direct-run multilingual catalogue check (19 tests). GitHub site/content checks and the Cloudflare preview build passed. Preview verification at 360px/1280px found no horizontal overflow; v26 activated with 95 cached resources and served `/check-ins` offline with both support numbers. PR #65 remains open and unmerged.
 - Actual zoom, complete keyboard/screen-reader/real-device QA, and clinical, safeguarding, cultural, native-language, privacy/legal and rights reviews remain open. No human approval or formal accessibility certification is implied.
+
+
+## Reading Library artwork repair · 17 December 2026
+
+- Audited the 37 local SVG assets after browser verification found three Reading Library covers failing to decode. Their author credits contained invalid uppercase XML entities; those are now correctly escaped.
+- Repaired 14 first-party cover SVGs: all unresolved `stroke="undefined"` border and rule values now use the existing `#C6D3C5` cover palette. The Seven Principles title and author were repositioned to eliminate overlap.
+- Added an XML/attribute regression over every SVG under `assets/`; all 37 parse and contain no unresolved `undefined` values. Bumped the offline cache from v26 to v27 for updated precached artwork.
+- Local verification: 189 Python tests passed; Node and public-site checks passed; all three repaired covers decoded in Chromium at 600 × 900; Reading Library layout had no document overflow at eight tested viewport widths; Get Help and Understand illustrations loaded with alt text.
+- No merge or production deployment was performed. Manual device, zoom, assistive-technology, rights and human review gates remain open.
