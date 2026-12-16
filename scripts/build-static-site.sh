@@ -13,14 +13,16 @@ fi
 rm -rf -- "$OUTPUT_DIR"
 mkdir -p -- "$OUTPUT_DIR"
 
-# Copy only public website files from the repository root.
+# Copy only public website files. Never publish hosting or repository config.
 shopt -s nullglob
 for file in "$ROOT_DIR"/*.html "$ROOT_DIR"/*.css "$ROOT_DIR"/*.js \
             "$ROOT_DIR"/*.json "$ROOT_DIR"/*.svg "$ROOT_DIR"/*.txt \
             "$ROOT_DIR"/*.xml "$ROOT_DIR"/*.webmanifest "$ROOT_DIR"/*.ico \
             "$ROOT_DIR"/*.png "$ROOT_DIR"/*.jpg "$ROOT_DIR"/*.jpeg \
             "$ROOT_DIR"/*.webp "$ROOT_DIR"/*.avif; do
-  [[ -f "$file" ]] && cp -p -- "$file" "$OUTPUT_DIR/"
+  [[ -f "$file" ]] || continue
+  [[ "$(basename -- "$file")" == "vercel.json" ]] && continue
+  cp -p -- "$file" "$OUTPUT_DIR/"
 done
 
 # These directories contain the website's runtime media, data and scripts.
@@ -30,10 +32,8 @@ for directory in assets data js; do
   fi
 done
 
-# Cloudflare Pages reads this file from the published asset directory.
-if [[ -f "$ROOT_DIR/_headers" ]]; then
-  cp -p -- "$ROOT_DIR/_headers" "$OUTPUT_DIR/_headers"
-fi
+# Cloudflare Workers Static Assets applies this metadata at the edge.
+cp -p -- "$ROOT_DIR/_headers" "$OUTPUT_DIR/_headers"
 
 # Fail the build instead of deploying an incomplete site.
 for required in index.html 404.html offline.html site.css site.js service-worker.js manifest.webmanifest robots.txt sitemap.xml _headers; do
@@ -49,6 +49,11 @@ for directory in assets data js; do
     exit 1
   fi
 done
+
+if [[ -e "$OUTPUT_DIR/vercel.json" || -e "$OUTPUT_DIR/wrangler.jsonc" ]]; then
+  echo "Deployment configuration leaked into the public output." >&2
+  exit 1
+fi
 
 printf 'AARAMORA static site prepared at %s\n' "$OUTPUT_DIR"
 printf 'Published files: '
