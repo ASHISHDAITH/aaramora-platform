@@ -324,9 +324,9 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("age-stage-image-note", page)
 
         for token in (
-            "--rc-paper:#F6F3EB",
-            "--rc-forest:#24483A",
-            "--rc-sage:#E4ECE2",
+            "--rc-paper:#F6F1E7",
+            "--rc-forest:#25483A",
+            "--rc-sage:#E4EADF",
             "--rc-blue:#E5EEF0",
             "--rc-clay:#F3E5DD",
             "--rc-plum:#ECE8F1",
@@ -344,7 +344,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v19"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v22"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -410,7 +410,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v19', worker)
+        self.assertIn('aaramora-support-v22', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -510,13 +510,14 @@ class HomepageReleaseTests(unittest.TestCase):
     def test_sitewide_signal_editorial_layer_is_shared(self):
         css = (ROOT / "site.css").read_text(encoding="utf-8")
         for rule in (
-            "AARAMORA Signal Editorial layer",
+            "/* Signal is an explicit variant, not the default for every page. */",
             "--signal-navy:#0D2B3E",
             "--signal-emerald:#39C98D",
-            "body:not(.home-page):not(.relationship-page) .hero",
+            "body:is(.reading-library-page,.faith-and-wisdom-page) .hero",
             ".signal-panel{",
             ".signal-card{",
             ".signal-track{",
+            "figure.site-visual--signal",
             "prefers-reduced-motion:reduce",
         ):
             self.assertIn(rule, css)
@@ -684,7 +685,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v19";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v22";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",
@@ -706,7 +707,7 @@ class HomepageReleaseTests(unittest.TestCase):
             ("--paper", "#F6F1E7"),
             ("--surface", "#FFFEFA"),
             ("--ink", "#253A30"),
-            ("--muted", "#607067"),
+            ("--muted", "#536157"),
             ("--forest", "#25483A"),
             ("--sage", "#E4EADF"),
             ("--line", "#D8DFD4"),
@@ -722,6 +723,80 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("AARAMORA — Visual Design System", design)
         self.assertIn("Figma", design)
 
+
+
+    def test_design_md_is_applied_across_shared_site_layout(self):
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn("--content-gutter:clamp(36px,5vw,72px)", stylesheet)
+        self.assertIn("--font-sans:Arial", stylesheet)
+        self.assertIn("--font-serif:Georgia,serif", stylesheet)
+        self.assertIn("main :where(h1,h2,h3,h4)", stylesheet)
+        self.assertIn("main :where(.button,.btn,.quiet-button,.smallbtn,button)", stylesheet)
+        self.assertIn("min-height:44px", stylesheet)
+        self.assertIn('body[data-theme="tonight"] main', stylesheet)
+        self.assertIn("@media(max-width:820px)", stylesheet)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
+        self.assertIn("figure.site-visual--signal", stylesheet)
+
+    def test_main_navigation_marks_current_destination(self):
+        route_targets = {
+            "index.html": None,
+            "get-help.html": "/get-help",
+            "access-map.html": "/get-help",
+            "check-ins.html": "/tools",
+            "community.html": "/relationships",
+            "gentle-activities.html": "/wellbeing",
+            "offline.html": None,
+            "privacy.html": "/trust",
+            "reading-library.html": "/reading-library",
+            "faith-and-wisdom.html": "/reading-library",
+            "relationships.html": "/relationships",
+            "relationship-reflections.html": "/relationships",
+            "relationship-glossary.html": "/relationships",
+            "research.html": "/trust",
+            "tools.html": "/tools",
+            "trust.html": "/trust",
+            "wellbeing.html": "/wellbeing",
+            "womens-health.html": "/wellbeing",
+            "yoga-and-breath.html": "/wellbeing",
+        }
+        for filename, target in route_targets.items():
+            html = (ROOT / filename).read_text(encoding="utf-8")
+            nav = re.search(r"<nav\b[^>]*class=[\"'][^\"']*main-nav[^\"']*[\"'][^>]*>(.*?)</nav>", html, flags=re.I | re.S)
+            if filename == "offline.html":
+                self.assertIsNone(nav, filename)
+                self.assertIn('<li aria-current="page">Offline support</li>', html)
+                continue
+            self.assertIsNotNone(nav, filename)
+            current = re.findall(r"<a\b([^>]*aria-current=[\"']page[\"'][^>]*)>", nav.group(1), flags=re.I)
+            if target is None:
+                self.assertEqual(0, len(current), filename)
+                if filename == "index.html":
+                    self.assertRegex(html, r'<a\b[^>]*class=["\']brand["\'][^>]*aria-current=["\']page["\']')
+            else:
+                self.assertEqual(1, len(current), filename)
+                self.assertIn(target, current[0], filename)
+
+
+    def test_page_specific_styles_use_canonical_sandhya_tokens(self):
+        library = (ROOT / "assets/css/reading-library.css").read_text(encoding="utf-8")
+        relationship = (ROOT / "assets/css/relationship-visual-refresh.css").read_text(encoding="utf-8")
+        for token in ("--paper:#F6F1E7", "--ink:#253A30", "--forest:#25483A",
+                      "--sage:#E4EADF", "--line:#D8DFD4", "--muted:#536157",
+                      "--focus:#17608C", "--library-container:1120px"):
+            self.assertIn(token, library)
+        for token in ("--rc-paper:#F6F1E7", "--rc-ink:#253A30", "--rc-forest:#25483A",
+                      "--rc-sage:#E4EADF", "--rc-line:#D8DFD4", "--rc-muted:#536157",
+                      "--rc-gold:#D7A12C"):
+            self.assertIn(token, relationship)
+
+    def test_internal_visual_report_uses_shared_tokens_but_is_not_indexed(self):
+        report = (ROOT / "research" / "visual-report.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex,nofollow">', report)
+        self.assertIn('<link rel="stylesheet" href="/site.css">', report)
+        self.assertIn('<title>A Place Within — Visual Concept Report | AARAMORA</title>', report)
+        self.assertIn("--paper:#F6F1E7", report)
+        self.assertIn("--ink:#253A30", report)
 
 if __name__ == "__main__":
     unittest.main()

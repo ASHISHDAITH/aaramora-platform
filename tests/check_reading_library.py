@@ -122,10 +122,10 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_library_uses_locked_aaramora_editorial_palette(self):
         expected = (
-            "--paper:#F6F3EB", "--ink:#203C34", "--forest:#20483D",
-            "--sage:#E8EEE6", "--parchment:#F7F0E4", "--line:#D9E1D8",
+            "--paper:#F6F1E7", "--ink:#253A30", "--forest:#25483A",
+            "--sage:#E4EADF", "--parchment:#FFFEFA", "--line:#D8DFD4",
             "--surface:#FFFEFA", "--muted:#536157", "--muted-meta:#536157",
-            "--focus:#1E5E91",
+            "--focus:#17608C", "--library-container:1120px",
         )
         for token in expected:
             with self.subTest(token=token):
@@ -150,7 +150,7 @@ class ReadingLibraryChecks(unittest.TestCase):
             return (lighter + 0.05) / (darker + 0.05)
 
         self.assertIn("--muted-meta:#536157", CSS)
-        for surface in ("#F6F3EB", "#E8EEE6", "#F7F0E4", "#FFFEFA"):
+        for surface in ("#F6F1E7", "#E4EADF", "#FFFEFA"):
             with self.subTest(surface=surface):
                 self.assertGreaterEqual(contrast("#536157", surface), 4.5)
 
@@ -227,7 +227,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_cache_version_changes_with_catalogue_controller(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v19"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v22"', worker)
         self.assertIn('"/assets/css/reading-library.css"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
@@ -288,7 +288,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v19"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v22"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):
@@ -425,7 +425,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_all_new_bookshop_artwork_is_precached_and_cache_is_versioned(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v19"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v22"', worker)
         for image in (
             "article-resource-art.svg", "audio-resource-art.svg", "image-resource-art.svg",
             "source-library-art.svg", "video-resource-art.svg", "workbook-resource-art.svg",

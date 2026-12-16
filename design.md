@@ -48,7 +48,7 @@ The current repository stylesheet is the implementation authority. Keep these CS
 | Paper | `--paper` | `#F6F1E7` | Main page canvas |
 | Surface | `--surface` | `#FFFEFA` | Cards, forms and reading panels |
 | Ink | `--ink` | `#253A30` | Primary text |
-| Muted | `--muted` | `#607067` | Supporting text |
+| Muted | `--muted` | `#536157` | Supporting text |
 | Forest | `--forest` | `#25483A` | Primary actions and key anchors |
 | Sage | `--sage` | `#E4EADF` | Gentle secondary surfaces |
 | Line | `--line` | `#D8DFD4` | Borders and dividers |
@@ -345,3 +345,15 @@ The `00 Foundations` page contains:
 The Figma serif specimen uses Cormorant Garamond because that family is available in the connected Figma workspace. Production CSS continues to use Georgia/system serif; the Figma specimen is a visual exploration, not a licence or an instruction to change the production font without a separate type review.
 
 The connected Canva account did not contain an AARAMORA Brand Kit or saved AARAMORA designs at the time of review. No third-party Canva template, logo or brand asset was imported. No Pinterest connector was available; Pinterest was used only as a visual-discovery reference, not as a source of production image assets.
+
+
+## 12. Sitewide implementation contract
+
+This specification is implemented through the shared `/site.css` stylesheet on all 21 public/content/utility routes. The 22nd HTML document at `research/visual-report.html` is an internal concept report: it imports `/site.css` and is marked `noindex,nofollow`.
+
+- Shared root tokens are the source of truth. Page-specific styles may add semantic accents, but their base paper, ink, forest, sage, line, focus and container width must resolve to the values in Section 2.
+- `assets/css/reading-library.css` and `assets/css/relationship-visual-refresh.css` preserve their distinct editorial compositions while mapping local base variables to the sitewide token values.
+- Heading hierarchy, body measure, layout gutters, card radii, control sizing, active navigation state, Tonight mode, reduced motion and section scroll offsets are enforced at the shared layer.
+- Sandhya Editorial is the default page language. Signal Editorial is a selective dark feature treatment only; it must not be applied to every hero or every section.
+- Every public route keeps its contextual visual, support ribbon, Quick Exit, skip link, one H1 and privacy/safeguarding boundaries. The catalogue pages retain exact-edition provenance and must never use generated substitute covers.
+- CI tests token parity, route visuals, local image existence, current navigation state, service-worker cache contents, noindex status for the internal report, and reduced-motion/Tonight support.
