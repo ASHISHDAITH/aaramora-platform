@@ -24,9 +24,9 @@ class PhaseOneVisualRegressionTests(unittest.TestCase):
         self.assertIn("color:var(--on-dark)", css)
         self.assertIn("color:var(--on-dark-muted)", css)
         self.assertIn("color:#F0B39A", css)
-        self.assertGreaterEqual(contrast_ratio("#F6F0E1", "#0D2B3E"), 4.5)
-        self.assertGreaterEqual(contrast_ratio("#D7D0BE", "#0D2B3E"), 4.5)
-        self.assertGreaterEqual(contrast_ratio("#F0B39A", "#0D2B3E"), 4.5)
+        for background in ("#0B1B24", "#0D2B3E", "#25483A"):
+            for foreground in ("#F6F0E1", "#D7D0BE", "#F0B39A"):
+                self.assertGreaterEqual(contrast_ratio(foreground, background), 4.5, f"{foreground} on {background}")
 
     def test_review_note_is_light_with_dark_text_in_both_themes(self):
         css = (ROOT / "assets/css/reading-library.css").read_text(encoding="utf-8")
