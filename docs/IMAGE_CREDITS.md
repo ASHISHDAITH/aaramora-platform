@@ -65,3 +65,10 @@ The current homepage uses real Pexels photography in its three main pathway card
 These two photographs are served from the Pexels CDN as part of the website. The existing CSP already permits `https://images.pexels.com`. Pexels permits photos to be used on websites and modified; do not redistribute source files as standalone stock or imply endorsement. Source and licence: [Pexels photo pages](https://www.pexels.com/) · [Pexels licence](https://www.pexels.com/license/) · [Pexels terms](https://www.pexels.com/terms-of-service/).
 
 The discovery images use intrinsic width/height and lazy loading. They are decorative within cards whose headings and adjacent copy carry the link meaning. Alt text describes the photographic scene without claiming the people are actual service providers.
+
+
+## Homepage visual refinement · 17 December 2026
+
+The Relationship Corner discovery image was replaced with KATRIN BOLOVTSOVA's Pexels photograph of two adults talking comfortably on a sofa: https://www.pexels.com/photo/cheerful-young-diverse-couple-relaxing-on-couch-at-home-4049510/ . The Reading Library discovery image was replaced with Laxman Khadka's Pexels photograph of a naturally lit reading nook with books and plants: https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/ . Both are free-to-use Pexels photographs. They are illustrative stock scenes, not AARAMORA users, providers, testimonials or partners. Do not imply endorsement. See https://www.pexels.com/license/ and https://www.pexels.com/terms-of-service/.
+
+The Pexels source URLs are remote CDN assets, not local image files. The images are lazy-loaded, have intrinsic dimensions and are cropped inside fixed-ratio image windows. The page adds a Pexels preconnect hint to reduce connection setup time when the lower-page images are requested.
