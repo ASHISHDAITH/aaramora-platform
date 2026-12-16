@@ -16,7 +16,7 @@ SEO, answer-engine optimisation (AEO) and generative-engine optimisation (GEO) s
 - The homepage includes truthful `WebSite` and `WebPage` JSON-LD nodes. No unverified company registration, founder, address, author, clinical credentials, reviews or ratings are asserted.
 - `robots.txt` points to the canonical Cloudflare sitemap.
 - `sitemap.xml` includes only the 16 public canonical pages.
-- `llms.txt` gives readers and compatible tooling a concise map of public pages and explicit service boundaries. It is a convenience summary, not a crawler-control file or ranking signal.
+- `llms.txt` gives readers and compatible tooling a concise map of public pages and explicit service boundaries. It is a convenience summary, not a crawler-control file and does not guarantee ranking, indexing or AI citation.
 - The `Discoverability audit` GitHub Actions workflow checks source metadata and the static build on pushes and pull requests, and checks the live Cloudflare site daily.
 
 ## Daily audit scope
