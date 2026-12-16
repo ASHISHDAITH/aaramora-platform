@@ -97,9 +97,9 @@ The supplied `CLEAN_NO_ADDED_AUDIO` file is byte-identical to the landscape mast
 
 ## Live deployment
 
-**Production URL:** https://aaramora-platform.vercel.app
+**Production URL:** https://aaramora-platform.noa660219.workers.dev
 
-The current public static deployment is marked READY by Vercel and serves six HTML pages (`index.html`, `wellbeing.html`, `relationships.html`, `check-ins.html`, `reading-library.html`, and `yoga-and-breath.html`) plus three SVG assets. The latest production snapshot is commit `67d7b29ed08923a7c5e180d6b2d316802ec9f15a` (Vercel deployment `dpl_8QYy1Fe94fctdBhqX3pT1mTRhiVw`, READY) and includes the multilingual Reading Library catalogue, the Yoga & Breath guide and all existing site pages. The production alias is https://aaramora-platform.vercel.app. GitHub-to-Vercel automatic deployment is not connected, so future pushes still require a manual deployment. See [deployment notes](docs/DEPLOYMENT.md).
+AARAMORA is now publicly deployed on Cloudflare Workers Static Assets from the GitHub `main` branch. Cloudflare build `3371d0b9` completed successfully; the account dashboard showed successful initialization, cloning, installation, build and deployment stages. The production URL is enabled and publicly accessible. The Vercel deployment remains available as a fallback while deeper route, media, offline and response-header checks are completed. See [deployment notes](docs/DEPLOYMENT.md) and [Cloudflare Workers hosting setup](docs/CLOUDFLARE_WORKERS_STATIC_HOSTING.md).
 
 ## Current verification
 
@@ -249,3 +249,15 @@ The AARAMORA Guide is a future, disabled feature. There is no chatbot UI, model 
 - **Open manual gates:** no fresh whole-site visual browser audit, screen-reader run by a human, 200%/400% zoom session, slow-network/offline device test or Lighthouse report is claimed for this release. Clinician, safeguarding, Hindi/Marathi native-language, cultural/religious and independent assistive-technology reviews remain pending.
 
 This is an additive quality release. No original page, relationship concept, reading-library shelf, catalogue record, support route or media file was intentionally deleted.
+
+
+## Cloudflare production migration · 16 December 2026
+
+- **Live production URL:** https://aaramora-platform.noa660219.workers.dev
+- **Worker:** `aaramora-platform`
+- **Hosting:** Cloudflare Workers Builds + Workers Static Assets, assets-only; no app backend or server-side health-data storage.
+- **Initial dashboard build:** `3371d0b9`, successfully built and deployed from `main`.
+- **Repository configuration:** `wrangler.jsonc`, `scripts/build-static-site.sh`, and `_headers`.
+- **Public URL:** Enabled by the account owner; homepage access confirmed in the user's browser.
+- **Remaining verification:** test all public routes, film/media, service-worker/offline behaviour and HTTP security headers from a normal browser.
+- **Fallback:** Keep the previous Vercel deployment available until the deeper verification is complete. Vercel billing is not required for the Cloudflare-hosted static site.
