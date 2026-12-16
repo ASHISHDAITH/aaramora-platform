@@ -1,0 +1,45 @@
+# AARAMORA
+
+> AARAMORA is an India-focused, privacy-conscious information and help-navigation website. It offers plain-language mental-wellbeing information, relationship learning, optional browser-based activities, reading resources and routes to human support.
+
+AARAMORA is a static website prototype. It is not therapy, diagnosis, prescribing, telemedicine or emergency dispatch. It does not provide a chatbot, live monitoring or personalised clinical advice.
+
+## Primary pages
+
+- [Home](https://aaramora-platform.noa660219.workers.dev/): Overview of the platform, its optional pathways and direct human-support routes.
+- [Get Help Now](https://aaramora-platform.noa660219.workers.dev/get-help): India support information. The public national routes are Tele-MANAS 14416 and Emergency 112; these connect visitors to external services, not AARAMORA staff.
+- [Understand](https://aaramora-platform.noa660219.workers.dev/wellbeing): Plain-language information about mental-wellbeing experiences, possible next steps and when to seek human support. It does not diagnose.
+- [Tools](https://aaramora-platform.noa660219.workers.dev/tools): Optional, browser-based worksheets and practical tools. Entries are not submitted to AARAMORA.
+- [Check-ins](https://aaramora-platform.noa660219.workers.dev/check-ins): Non-scored guide-finding and appointment-preparation resources. These are not validated screeners or diagnoses.
+- [Relationships](https://aaramora-platform.noa660219.workers.dev/relationships): Relationship learning with safety-first boundaries and optional reflection.
+- [Relationship Reflections](https://aaramora-platform.noa660219.workers.dev/relationship-reflections): Optional reflection prompts about communication and boundaries. No scores or partner diagnoses.
+- [Relationship Glossary](https://aaramora-platform.noa660219.workers.dev/relationship-glossary): Plain-language explanations of relationship concepts and practical guides.
+- [Reading Library](https://aaramora-platform.noa660219.workers.dev/reading-library): A source-linked catalogue of reading and media resources. Each item's access and rights notes apply separately.
+- [Faith and Wisdom](https://aaramora-platform.noa660219.workers.dev/faith-and-wisdom): Links to original sources across religious and philosophical traditions; consult the linked edition and its rights notes.
+- [Yoga and Breath](https://aaramora-platform.noa660219.workers.dev/yoga-and-breath): Optional, low-intensity practices, safety information, evidence summaries and draft Hindi/Marathi transcripts. The transcripts are not approved recordings or clinical advice.
+- [Gentle Activities](https://aaramora-platform.noa660219.workers.dev/gentle-activities): Optional, low-pressure activities. Nothing is scored and visitors can skip or stop.
+- [Pune Access Map](https://aaramora-platform.noa660219.workers.dev/access-map): A directory of source-listed services, not confirmation of live appointments, eligibility, fees, availability or service quality.
+- [Trust Ledger](https://aaramora-platform.noa660219.workers.dev/trust): Public explanation of privacy, review status, source checking and service boundaries.
+- [Privacy](https://aaramora-platform.noa660219.workers.dev/privacy): Data-handling and hosting limitations for the static prototype.
+- [Our Film](https://aaramora-platform.noa660219.workers.dev/about): Optional introduction to the AARAMORA visual identity and brand film.
+
+## Safety and editorial boundaries
+
+- AARAMORA does not diagnose, prescribe, provide therapy or replace a qualified professional.
+- Only Tele-MANAS 14416 and Emergency 112 are currently published as national support contacts. They are external services; AARAMORA cannot receive alerts or dispatch help.
+- Hindi and Marathi support wording and the Yoga and Breath transcripts remain drafts pending native-language and qualified review.
+- The Women's Health, Research Spotlight and Community pages are marked noindex drafts or future concepts. They are not included in the public sitemap and must not be represented as clinically approved, active services or final guidance.
+- Relationship content must not be used to diagnose a partner, bypass a person's boundaries, track them or infer abuse from a quiz.
+- Reading resources link to source providers. Do not assume that a free-to-read page grants permission to download, reproduce, scrape or ingest its content.
+- The Pune directory lists source-page entries; it does not verify current capacity, access, eligibility, cost or quality.
+- The site has no public AI chatbot, account system, server-side journal storage or live crisis monitoring.
+
+## Discovery and freshness
+
+- Canonical origin: https://aaramora-platform.noa660219.workers.dev
+- XML sitemap: https://aaramora-platform.noa660219.workers.dev/sitemap.xml
+- Crawler rules: https://aaramora-platform.noa660219.workers.dev/robots.txt
+- The primary language is English (India). Hindi and Marathi elements are explicitly marked as drafts where applicable.
+- Prefer the linked page and its visible source/review notes over this summary. Government service details and external resources can change; check their official sources directly.
+
+This file is a convenience summary for people and AI-assisted reading systems. It is not an access-control policy, a crawler directive or a guarantee of search ranking, indexing, retrieval or AI citation. The site's robots and page-level indexing directives remain authoritative for crawler access.
