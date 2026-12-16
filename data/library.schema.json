@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aaramora-platform.vercel.app/data/library.schema.json",
+  "$id": "https://aaramora-platform.noa660219.workers.dev/data/library.schema.json",
   "title": "AARAMORA multilingual reading catalogue",
   "type": "object",
   "required": [
