@@ -71,7 +71,8 @@ for (const file of pages) {
   }
  }
  for (const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-  if (!/\bsrc\s*=/.test(script[1]) && script[2].trim()) fail(file + " contains an inline script that conflicts with the first-party CSP");
+  const isJsonLd = /\btype\s*=\s*["']application\/ld\+json["']/i.test(script[1]);
+  if (!/\bsrc\s*=/.test(script[1]) && script[2].trim() && !isJsonLd) fail(file + " contains an inline executable script that conflicts with the first-party CSP");
  }
  const visible = html
   .replace(/<!--[\s\S]*?-->/g, " ")
