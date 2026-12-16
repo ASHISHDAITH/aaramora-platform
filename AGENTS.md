@@ -1,5 +1,14 @@
 # AARAMORA agent instructions
 
+## Root design system
+
+- Read the root `design.md` before changing any public page layout, visual hierarchy, colour, typography, image or responsive behaviour.
+- `design.md` is the visual source of truth for Sandhya Editorial, Signal Editorial, spacing, colour, typography, visual assets, responsive behaviour and accessibility standards.
+- Every public route and 404/offline utility must have a meaningful, context-matched image, illustration or video poster. Do not use a repeated generic hero image to satisfy this rule.
+- Original illustrations must be documented in `docs/IMAGE_CREDITS.md`, use first-party local assets, and state what they do not represent (real people, services, facilities or outcomes).
+- The shared `.site-visual` component lives in `site.css`; avoid per-page duplicate implementations unless a genuinely different editorial composition is required.
+- Preserve privacy, crisis routes, noindex/draft status and the static HTML/CSS/vanilla-JS architecture.
+
 ## Project architecture
 
 - AARAMORA is a static, privacy-first HTML/CSS/vanilla JavaScript platform. Do not introduce React, Next.js, Tailwind, backend accounts or server-side personal data into this site unless explicitly requested.

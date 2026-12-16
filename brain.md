@@ -1380,3 +1380,32 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - A second UI/UX Pro Max dataset audit confirmed Editorial Grid / Magazine and Minimalism & Swiss Style as the most relevant patterns for a publishing/library catalogue; it also surfaced the need for 4.5:1 normal-text contrast, lazy-loaded below-fold images, focus visibility with sticky headers, narrow-screen text reflow and wrapping filter chips.
 - Contrast calculation found the old metadata text #64746A below 4.5:1 on light paper/sage surfaces. Changed only the small metadata token to the existing muted colour #536157 and added an automated contrast regression test. Main chosen colour swatches remain untouched.
 - Clarified scope: benchmark includes 16 distinct organizations and 18 linked reference pages; this is a targeted sample, not full-domain scraping.
+
+
+## Sitewide editorial design system · 16 December 2026
+
+- Work branch: `feat/sitewide-visual-design-and-design-md`, based on current production `main` at `1c1f7f89c586729651d1cca3afa07db493034e10`. Production remains unchanged until the review PR is merged.
+- Added root `design.md` as the design-agent source of truth, separating visual rules from repository implementation/safety instructions in `AGENTS.md`.
+- The visual language retains Sandhya Editorial (warm paper, forest, sage, turmeric, serif headlines, system sans body) as the base and Signal Editorial (navy/emerald/cyan) as a selective feature-panel treatment.
+- Added reusable responsive `.site-visual` text-plus-image panels in `site.css`, with Tonight-mode and reduced-motion support.
+- Added contextual first-party local SVG art: support path, Pune directory, future community concept, gentle pause, privacy, research, tools, trust and women's wellbeing. Image meaning and non-claims are recorded in `docs/IMAGE_CREDITS.md`.
+- Added an explicit AARAMORA still-life image visual to `about.html`; Home, Reading Library, Faith and Wisdom and Relationship Corner preserve their own image systems.
+- Added visual coverage and local-asset integrity checks to `scripts/check-public-site.js`, plus Python regression coverage. Every public route must include a relevant image, illustration or first-party film poster.
+- Service worker bumped to `aaramora-support-v19` and now precaches the added SVGs.
+- Created editable Figma file `AARAMORA — Visual Design System`; foundation tokens and the sitewide visual specimen are being aligned to the repository tokens. The website code remains the production source of truth.
+- References: VoltAgent Awesome DESIGN.md (format/method only), NHS Every Mind Matters accessibility statement, Headspace identity/design analyses (layout/illustration observations only). Pinterest/Awwwards are moodboard discovery references only; their visual assets are not copied.
+- Validation still required on the branch: `scripts/check-public-site.js`, the homepage/regression Python suite, site checks, responsive preview and manual visual review. No production merge or deployment has been made for this design branch.
+
+
+- Editable Figma foundations: [AARAMORA — Visual Design System](https://www.figma.com/design/3J9MXZSUUZ5cRYAvanGaJE/AARAMORA-Visual-Design-System?node-id=5-75), page `00 Foundations`. Created 22 colour variables, 10 layout variables, four text styles, palette/type specimens, a Signal feature-panel example and page rules. Figma Cormorant serif is a visual specimen; the production code retains Georgia/system serif.
+- Canva connection was checked; no AARAMORA Brand Kit or saved AARAMORA designs were found, so no template/brand assets were imported. No Pinterest connector was available; Pinterest is a discovery reference only. No third-party image was copied into the site.
+
+
+## Sitewide visual design release gate completed · 16 December 2026
+
+- All 21 route visuals were audited against the branch tree: every route includes a contextual visual or first-party video poster. No missing local image paths, missing alt attributes or missing intrinsic dimensions were found.
+- GitHub Actions latest verified commit before this log update: `f85317e27ed638bcf9b1c060e074ff462ec8188`.
+- `AARAMORA site checks`: passed; `AARAMORA public-site checks passed for 21 pages`.
+- `Content checks`: passed, including 168 Python tests, public-site structure/copy checks, JavaScript syntax, approved-only corpus build, lexical retrieval checks and Reading Library catalogue metadata.
+- The initial validation surfaced stale service-worker cache-version assertions and a missing Access Map statement that the directory is not a ranking or endorsement. Updated those tests to v19 and added the statement to the page; the subsequent full run passed.
+- Pull request [#57 — Complete AARAMORA sitewide visual design system and imagery](https://github.com/ASHISHDAITH/aaramora-platform/pull/57) is open, review-ready and mergeable. Production `main` remains unchanged; do not merge without review/approval.

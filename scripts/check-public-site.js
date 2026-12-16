@@ -44,10 +44,31 @@ for (const file of pages) {
  if (!/<header\b/i.test(html) || !/<footer\b/i.test(html)) fail(file + " must include header and footer landmarks");
  if (!/<main\b[^>]*id=["']main-content["']/i.test(html)) fail(file + " has no main landmark with the skip-link target");
  if ((html.match(/<h1\b/gi) || []).length !== 1) fail(file + " must have exactly one H1");
- for (const image of html.matchAll(/<img\b([^>]*)>/gi)) {
+ const imageTags = [...html.matchAll(/<img\b([^>]*)>/gi)];
+ const posterTags = [...html.matchAll(/<video\b([^>]*)>/gi)].filter(match => /\bposter=["'][^"']+["']/i.test(match[1]));
+ if (imageTags.length === 0 && posterTags.length === 0) fail(file + " has no meaningful image or video poster visual");
+ for (const image of imageTags) {
   const attrs = image[1];
   if (!/\balt=["'][^"']*["']/i.test(attrs)) fail(file + " has an image without alt text");
   if (!/\bwidth=["']\d+["']/i.test(attrs) || !/\bheight=["']\d+["']/i.test(attrs)) fail(file + " has an image without intrinsic dimensions");
+  const src = (attrs.match(/\bsrc=["']([^"']+)["']/i) || [])[1];
+  if (src && !/^(?:https?:|data:)/i.test(src)) {
+   const localPath = path.resolve(root, src.replace(/^\/+/, ""));
+   const relativePath = path.relative(root, localPath);
+   if (relativePath.startsWith("..") || path.isAbsolute(relativePath) || !fs.existsSync(localPath)) {
+    fail(file + " references a missing or unsafe local image: " + src);
+   }
+  }
+ }
+ for (const video of posterTags) {
+  const poster = (video[1].match(/\bposter=["']([^"']+)["']/i) || [])[1];
+  if (poster && !/^(?:https?:|data:)/i.test(poster)) {
+   const localPath = path.resolve(root, poster.replace(/^\/+/, ""));
+   const relativePath = path.relative(root, localPath);
+   if (relativePath.startsWith("..") || path.isAbsolute(relativePath) || !fs.existsSync(localPath)) {
+    fail(file + " references a missing or unsafe video poster: " + poster);
+   }
+  }
  }
  for (const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
   if (!/\bsrc\s*=/.test(script[1]) && script[2].trim()) fail(file + " contains an inline script that conflicts with the first-party CSP");

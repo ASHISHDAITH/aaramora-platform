@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
+<title id="t">A private page kept in your hands</title><desc id="d">A folded paper form and a simple lock motif represent privacy choices and local control, not an absolute security guarantee.</desc>
+<rect width="640" height="400" rx="30" fill="#E5EEF0"/><circle cx="503" cy="91" r="45" fill="#DCE8DA"/><path d="M167 76h230l78 79v190H167Z" fill="#FFFEFA" stroke="#BFCFC8" stroke-width="4"/><path d="M397 76v80h78" fill="#E8EEE6" stroke="#BFCFC8" stroke-width="4" stroke-linejoin="round"/><path d="M218 190h205M218 229h205M218 268h130" stroke="#AABCB1" stroke-width="8" stroke-linecap="round"/>
+<rect x="348" y="232" width="124" height="104" rx="16" fill="#25483A"/><path d="M376 232v-28c0-19 15-34 34-34s34 15 34 34v28" fill="none" stroke="#25483A" stroke-width="12"/><circle cx="410" cy="278" r="10" fill="#DDBA76"/><path d="M410 288v18" stroke="#DDBA76" stroke-width="7" stroke-linecap="round"/>
+<path d="M92 344c78-28 146-28 211-3" fill="none" stroke="#A7C2B0" stroke-width="8" stroke-linecap="round"/>
+</svg>

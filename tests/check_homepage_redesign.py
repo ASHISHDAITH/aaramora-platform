@@ -344,7 +344,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v18"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v19"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -410,7 +410,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v18', worker)
+        self.assertIn('aaramora-support-v19', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -643,6 +643,85 @@ class HomepageReleaseTests(unittest.TestCase):
             "Free legal services through NALSA",
         ):
             self.assertIn(source, shelf)
+
+
+    def test_every_public_route_has_a_contextual_visual_and_site_visual_component(self):
+        pages = (
+            "index.html","get-help.html","about.html","access-map.html","check-ins.html",
+            "community.html","gentle-activities.html","offline.html","privacy.html",
+            "reading-library.html","faith-and-wisdom.html","relationships.html",
+            "relationship-reflections.html","relationship-glossary.html","research.html",
+            "tools.html","trust.html","wellbeing.html","womens-health.html",
+            "yoga-and-breath.html","404.html",
+        )
+        for filename in pages:
+            page = (ROOT / filename).read_text(encoding="utf-8")
+            images = re.findall(r"<img\b([^>]*)>", page, flags=re.I)
+            posters = re.findall(r"<video\b([^>]*)>", page, flags=re.I)
+            has_poster = any(re.search(r"\bposter=[\"'][^\"']+[\"']", attrs, flags=re.I) for attrs in posters)
+            self.assertTrue(images or has_poster, filename + " needs a meaningful image or film poster")
+
+            for attrs in images:
+                src_match = re.search(r"\bsrc=[\"']([^\"']+)[\"']", attrs, flags=re.I)
+                self.assertIsNotNone(src_match, filename)
+                src = src_match.group(1)
+                if not src.startswith(("https://", "http://", "data:")):
+                    self.assertTrue((ROOT / src.lstrip("/")).is_file(), filename + ": " + src)
+                self.assertRegex(attrs, r"\balt=[\"'][^\"']*[\"']", filename)
+                self.assertRegex(attrs, r"\bwidth=[\"']\d+[\"']", filename)
+                self.assertRegex(attrs, r"\bheight=[\"']\d+[\"']", filename)
+
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn("figure.site-visual", stylesheet)
+        self.assertIn("@media(max-width:820px)", stylesheet)
+        self.assertIn('body[data-theme="tonight"] figure.site-visual', stylesheet)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
+
+        design = (ROOT / "design.md").read_text(encoding="utf-8")
+        for standard in ("Sandhya Editorial", "Signal Editorial", "Image and illustration system",
+                         "Accessibility, privacy and content safety", "Route-to-visual map"):
+            self.assertIn(standard, design)
+
+    def test_sitewide_illustration_assets_are_precached(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('const CACHE_NAME="aaramora-support-v19";', worker)
+        for asset in (
+            "/assets/illustrations/support-path.svg",
+            "/assets/illustrations/pune-directory.svg",
+            "/assets/illustrations/community-circle.svg",
+            "/assets/illustrations/gentle-pause.svg",
+            "/assets/illustrations/privacy-fold.svg",
+            "/assets/illustrations/evidence-shelf.svg",
+            "/assets/illustrations/tools-desk.svg",
+            "/assets/illustrations/trust-ledger.svg",
+            "/assets/illustrations/womens-wellbeing.svg",
+        ):
+            self.assertIn('"' + asset + '"', worker)
+            self.assertTrue((ROOT / asset.lstrip("/")).is_file())
+
+    def test_root_design_system_tokens_match_production_css(self):
+        design = (ROOT / "design.md").read_text(encoding="utf-8")
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        for token, value in (
+            ("--paper", "#F6F1E7"),
+            ("--surface", "#FFFEFA"),
+            ("--ink", "#253A30"),
+            ("--muted", "#607067"),
+            ("--forest", "#25483A"),
+            ("--sage", "#E4EADF"),
+            ("--line", "#D8DFD4"),
+            ("--turmeric", "#D7A12C"),
+            ("--focus", "#17608C"),
+            ("--signal-navy", "#0D2B3E"),
+            ("--signal-emerald", "#39C98D"),
+            ("--signal-cyan", "#59C8E9"),
+        ):
+            self.assertIn(token, stylesheet)
+            self.assertIn(value, stylesheet)
+            self.assertIn(value, design)
+        self.assertIn("AARAMORA — Visual Design System", design)
+        self.assertIn("Figma", design)
+
 
 if __name__ == "__main__":
     unittest.main()
