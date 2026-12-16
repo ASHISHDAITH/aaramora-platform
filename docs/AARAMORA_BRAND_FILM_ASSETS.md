@@ -20,7 +20,7 @@ Vertical export SHA-256: `053d2f79b0990325b408542c4e2c1f13ead8c5e88e39cfa950f0f7
 
 - The repository stores the two MP4s at the paths in the table above.
 - The homepage uses a user-initiated video with native controls, `preload=none`, `playsinline` and a poster image. It does not autoplay.
-- In the deployed static snapshot, video URLs are served from jsDelivr's GitHub CDN path for the same committed files, avoiding a second binary transfer into the Vercel project.
+- The current Cloudflare Worker build serves the two canonical exports from first-party static paths under /assets/brand-film/. The older Vercel snapshot used a jsDelivr GitHub CDN path; that is historical hosting information, not the current Worker asset route.
 - Use the vertical file for social previews and mobile-first campaign placements.
 - Do not autoplay audio. Respect reduced-motion and data-saver preferences. Provide a poster image and accessible description.
 - Avoid loading the video until the visitor explicitly starts it.
@@ -43,3 +43,7 @@ Tagline: **A gentle place to begin again.**
 Both unique MP4 files are present on the `main` branch at the paths listed in the Files table. They were added in commit `12126e3223df930568ed2ffc71a118cc90803782`.
 
 The landscape master is 12,114,271 bytes and the vertical edit is 10,346,721 bytes. The duplicate `CLEAN_NO_ADDED_AUDIO` export is intentionally excluded. No local upload step is pending.
+
+## Duplicate-file audit · 16 December 2026
+
+The two files ending in -v1.mp4 were verified to have exactly the same Git blob IDs and file sizes as the canonical landscape and vertical exports. The duplicate aliases were removed from the repository to avoid publishing a second copy of the same media. The canonical files, original hashes, durations, dimensions and provenance remain unchanged. MANIFEST-v1.json now references only the canonical paths and records each canonical blob and size.
