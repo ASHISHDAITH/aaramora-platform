@@ -20,7 +20,7 @@ No npm install, database, account, remote fonts, analytics, AI API or backend is
 
 ## Visual direction
 
-The homepage follows the Sandhya paper-and-forest palette with Kiran’s restrained turmeric glow, an opaque sticky header and four primary destinations: Get help now, Understand, Tools and Trust. Original local SVG illustrations are used for the entry pathways. The versioned brand film is served from first-party repository assets and is not loaded from a mutable CDN branch.
+The site follows the Sandhya paper-and-forest palette with Kiran’s restrained turmeric glow, an opaque sticky header, clear support navigation and calm editorial page layouts. Real, credited Pexels photography is used for selected page-level visuals and entry pathways; original SVGs remain for functional symbols, diagrams and utility fallback artwork. The versioned brand film is served from first-party repository assets and is not loaded from a mutable CDN branch.
 
 See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for color tokens, typography, responsive rules, image credits and video behavior.
 
