@@ -17,7 +17,7 @@
 | Warm surface | `#FFFEFA` | Cards and reading surfaces |
 | Forest | `#25483A` | Primary actions / dark support surface (`--forest`) |
 | Ink | `#253A30` | Main text (`--ink`) |
-| Muted ink | `#607067` | Supporting text (`--muted`) |
+| Muted ink | `#536157` | Supporting text (`--muted`) |
 | Sage | `#E4EADF` | Calm surfaces (`--sage`) |
 | Pale blue | `#E2EBE9` | Secondary surfaces |
 | Lilac | `#E7E1EA` | Occasional accent |
