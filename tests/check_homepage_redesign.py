@@ -324,9 +324,9 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("age-stage-image-note", page)
 
         for token in (
-            "--rc-paper:#F6F3EB",
-            "--rc-forest:#24483A",
-            "--rc-sage:#E4ECE2",
+            "--rc-paper:#F6F1E7",
+            "--rc-forest:#25483A",
+            "--rc-sage:#E4EADF",
             "--rc-blue:#E5EEF0",
             "--rc-clay:#F3E5DD",
             "--rc-plum:#ECE8F1",
@@ -510,13 +510,14 @@ class HomepageReleaseTests(unittest.TestCase):
     def test_sitewide_signal_editorial_layer_is_shared(self):
         css = (ROOT / "site.css").read_text(encoding="utf-8")
         for rule in (
-            "AARAMORA Signal Editorial layer",
+            "/* Signal is an explicit variant, not the default for every page. */",
             "--signal-navy:#0D2B3E",
             "--signal-emerald:#39C98D",
-            "body:not(.home-page):not(.relationship-page) .hero",
+            "body:is(.reading-library-page,.faith-and-wisdom-page) .hero",
             ".signal-panel{",
             ".signal-card{",
             ".signal-track{",
+            "figure.site-visual--signal",
             "prefers-reduced-motion:reduce",
         ):
             self.assertIn(rule, css)
@@ -706,7 +707,7 @@ class HomepageReleaseTests(unittest.TestCase):
             ("--paper", "#F6F1E7"),
             ("--surface", "#FFFEFA"),
             ("--ink", "#253A30"),
-            ("--muted", "#607067"),
+            ("--muted", "#536157"),
             ("--forest", "#25483A"),
             ("--sage", "#E4EADF"),
             ("--line", "#D8DFD4"),
@@ -777,11 +778,11 @@ class HomepageReleaseTests(unittest.TestCase):
         library = (ROOT / "assets/css/reading-library.css").read_text(encoding="utf-8")
         relationship = (ROOT / "assets/css/relationship-visual-refresh.css").read_text(encoding="utf-8")
         for token in ("--paper:#F6F1E7", "--ink:#253A30", "--forest:#25483A",
-                      "--sage:#E4EADF", "--line:#D8DFD4", "--muted:#607067",
+                      "--sage:#E4EADF", "--line:#D8DFD4", "--muted:#536157",
                       "--focus:#17608C", "--library-container:1120px"):
             self.assertIn(token, library)
         for token in ("--rc-paper:#F6F1E7", "--rc-ink:#253A30", "--rc-forest:#25483A",
-                      "--rc-sage:#E4EADF", "--rc-line:#D8DFD4", "--rc-muted:#607067",
+                      "--rc-sage:#E4EADF", "--rc-line:#D8DFD4", "--rc-muted:#536157",
                       "--rc-gold:#D7A12C"):
             self.assertIn(token, relationship)
 
