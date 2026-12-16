@@ -64,7 +64,7 @@ if (robots && robots.includes("aaramora-platform.vercel.app")) {
   failures.push("robots.txt: contains the retired Vercel host");
 }
 if (sitemap) {
-  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1]);
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   if (sitemapUrls.length !== 16) failures.push("sitemap.xml: expected 16 public indexable URLs");
   if (sitemapUrls.some(url => !url.startsWith(productionOrigin + "/"))) {
     failures.push("sitemap.xml: every URL must use the Cloudflare production origin");
