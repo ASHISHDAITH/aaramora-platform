@@ -402,3 +402,11 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - Page indexes are contextual and non-sticky on narrow viewports. The Relationships page retains its safety-first entry order. Wellbeing guide disclosures stay native HTML; local search only hides non-matching guides while a query is present.
 - The Reading Library catalogue progressively reveals matching cards in groups of 12 while preserving all source records and the combined filter model.
 - Day and Tonight styles, focus indicators, reduced motion and forced-colour styles remain part of the review requirements.
+
+
+## Reading Library SVG artwork integrity · 17 December 2026
+
+- First-party cover SVGs must be well-formed XML and must not contain unresolved paint values such as `stroke="undefined"`.
+- Existing cover borders and rules use the Reading Library palette (`#C6D3C5`); keep them visible on both light and dark cover backgrounds.
+- Long cover titles and contributor credits must occupy separate baselines with adequate spacing. The Seven Principles cover now uses three title lines followed by a distinct author line.
+- The existing AARAMORA-authored artwork remains labelled as original art, not a publisher-issued cover. No new or externally sourced imagery was added.

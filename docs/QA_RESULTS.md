@@ -559,3 +559,14 @@ Production was not changed. Do not merge or claim a production release from this
 - PR #65 GitHub site/content checks and Cloudflare Workers build passed. Its deployed preview is https://6be6549a-aaramora-platform.noa660219.workers.dev.
 - Preview browser verification at 360px and 1280px found no horizontal overflow. The v26 worker activated, controlled the page, and cached 95 resources; with the browser offline, `/check-ins` loaded from the service worker and retained both support numbers. The skip link appeared in the keyboard focus sequence.
 - Actual 200%/400% browser zoom, a full keyboard walkthrough, real devices, screen readers, clinical/safeguarding, cultural/native-language and item-level rights reviews remain unverified. No accessibility certification or human approval is implied.
+
+
+## Reading Library SVG image repair · 17 December 2026
+
+- Parsed all 37 SVG files under `assets/` and found three malformed cover illustrations caused by invalid `&AMP;AMP;` entities. Fourteen AARAMORA-authored Reading Library cover illustrations also had unresolved `stroke="undefined"` values.
+- Repaired the ampersand entities, replaced unresolved border strokes with the existing cover palette color `#C6D3C5`, and reflowed the Seven Principles title/author lines to avoid overlap.
+- Added a regression to `tests/check_reading_library.py` that parses every public SVG as XML and rejects unresolved `undefined` attributes. All 37 SVGs now parse.
+- Bumped the service-worker cache to `aaramora-support-v27` so returning visitors can receive the corrected precached cover assets.
+- Local browser verification: the three previously failing cover illustrations decode at 600 × 900. Reading Library layout checks at 320, 375, 540, 768, 820, 1024, 1280 and 1440 CSS px found no document-level horizontal overflow; desktop and mobile cover screenshots were reviewed. Get Help and Understand first-party illustrations also loaded with descriptive alt text.
+- Validation: complete Python suite, **189 tests passed**; `node --check site.js` and `node --check service-worker.js` passed; `node run-checks.js` **95 passed**; `node check-main-tags.js` **22 passed**; public-site check passed for **21 pages**.
+- No new or third-party image was introduced, so no image credit or provenance claim changed. Production deployment, merge, actual-device checks, zoom/screen-reader review, and independent rights/accessibility/clinical reviews are not claimed here.
