@@ -202,7 +202,12 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("source checked 24 november 2026", ribbon.lower())
 
     def test_feedback_contact_is_honestly_marked_unconfigured(self):
-        for filename in ("index.html","get-help.html","access-map.html","tools.html","trust.html","privacy.html"):
+        home=(ROOT/"index.html").read_text(encoding="utf-8")
+        self.assertNotIn("Feedback contact is not configured yet.",home)
+        self.assertIn('href="/check-ins">Find a starting point</a>',home)
+        self.assertNotIn("mailto:?subject",home)
+
+        for filename in ("get-help.html","access-map.html","tools.html","trust.html","privacy.html"):
             page=(ROOT/filename).read_text(encoding="utf-8")
             self.assertIn("Feedback contact is not configured yet.",page,filename)
             self.assertNotIn("mailto:?subject",page,filename)
