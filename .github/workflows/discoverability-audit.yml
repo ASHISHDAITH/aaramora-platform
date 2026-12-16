@@ -9,6 +9,8 @@ on:
       - "sitemap.xml"
       - "llms.txt"
       - "scripts/check-discoverability.mjs"
+      - "scripts/check-live-discoverability.mjs"
+      - "scripts/build-static-site.sh"
       - ".github/workflows/discoverability-audit.yml"
   pull_request:
     paths:
@@ -38,3 +40,10 @@ jobs:
           node-version: "22"
       - name: Check search and answer-engine discoverability
         run: node scripts/check-discoverability.mjs
+      - name: Verify the static Cloudflare output includes llms.txt
+        run: |
+          bash scripts/build-static-site.sh /tmp/aaramora-discoverability-dist
+          test -s /tmp/aaramora-discoverability-dist/llms.txt
+      - name: Audit the published Cloudflare site
+        if: github.event_name == 'schedule'
+        run: node scripts/check-live-discoverability.mjs
