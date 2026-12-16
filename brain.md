@@ -1493,3 +1493,15 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Service-worker cache advances from v30 to v31. Updated matching cache-version regression assertions in tests/check_health_topics.py, tests/check_phases_2_4.py, tests/check_reading_library.py and tests/check_homepage_redesign.py.
 - CSP already allows images.pexels.com. New cards use descriptive alt text, lazy loading and intrinsic dimensions; Tonight Mode and reduced-motion styles are included.
 - Release is not complete until PR checks pass, Cloudflare Workers Build succeeds and live routes/images are verified. Do not claim deployment until the new Worker version is confirmed.
+
+
+## Homepage visual refinement · 17 December 2026
+
+- Reviewed the user-provided 28.6-second screen recording of the homepage at desktop width. Preserved the established ivory/sage/forest system, clear primary hero actions, direct help strip, three primary pathways, optional-pause section, secondary discovery cards, trust panel and concise footer.
+- Fixed inconsistent pathway photo heights: .step-art is now a fixed-ratio image window and its image is absolutely positioned with object-fit: cover. Desktop ratio is 16:10; narrow-screen ratio is 16:9. This prevents the first pathway's source aspect ratio from collapsing the frame height.
+- Made the sticky homepage navigation background nearly opaque, with a restrained blur and shadow; added a dedicated Tonight Mode surface so page content no longer bleeds through nav labels.
+- Replaced Relationship Corner discovery imagery with Pexels photo 4049510 (KATRIN BOLOVTSOVA, two adults talking on a sofa) and Reading Library imagery with Pexels photo 36051516 (Laxman Khadka, sunlit reading nook). Both remain remote Pexels CDN images. Source attribution, alt descriptions and no-endorsement guidance are in docs/IMAGE_CREDITS.md.
+- Added a preconnect for images.pexels.com. Kept the images lazy-loaded and retained the existing external-host CSP allowance.
+- Refined discovery-card framing, the trust strip, section spacing and footer rhythm; maintained responsive breakpoints and reduced-motion behaviour.
+- Service-worker cache advanced v31 → v32. Updated cache assertions in tests/check_homepage_redesign.py, tests/check_health_topics.py, tests/check_phases_2_4.py and tests/check_reading_library.py; added checks for new photo IDs, descriptive alt text, credits, preconnect and fixed image-frame styling.
+- Branch: feat/homepage-visual-finish-v32. Not deployed until PR checks, merge and a fresh Cloudflare Worker version are confirmed.

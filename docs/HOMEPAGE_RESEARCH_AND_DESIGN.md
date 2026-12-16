@@ -203,3 +203,17 @@ The final polish adds photographic headers to the Relationship Corner and Readin
 - The service-worker cache advances to v31 so returning visitors do not retain the previous CSS/HTML cache. Regression assertions are updated with the cache release.
 
 This is a visual/content implementation record, not a claim of an independent WCAG audit or user study. Production still requires successful checks, a successful Cloudflare Workers build, route/image verification and manual visual review.
+
+
+## 12. Screen-recording review and visual refinement · 17 December 2026
+
+A 28.6-second browser recording of the deployed homepage was reviewed. The overall visual system, hero hierarchy, support band, optional-pause pair, discovery cards, trust strip and footer were retained. Two issues were identified and corrected:
+
+1. The three main pathway images did not share a stable visual height. The original image elements were left in normal document flow, allowing intrinsic image dimensions to influence a ratio-constrained wrapper. The final CSS positions each image absolutely inside a fixed 16:10 desktop image frame (16:9 on narrow screens), using object-fit: cover. This preserves consistent card geometry and prevents a wide source image from appearing shallower than the other two.
+2. The sticky header allowed scrolling content to show through and compete with navigation labels. The final homepage header uses an almost opaque paper surface, restrained blur and a subtle shadow; Tonight Mode has its own opaque dark surface.
+
+The Relationship Corner discovery photograph was changed to a clear, natural conversation scene (KATRIN BOLOVTSOVA, Pexels photo 4049510). The Reading Library discovery photograph was changed to a calm reading nook (Laxman Khadka, Pexels photo 36051516). Source credits and the no-endorsement qualification are recorded in docs/IMAGE_CREDITS.md.
+
+The trust hand-off, footer spacing, photo windows and responsive layout were tightened. Service-worker cache advanced from v31 to v32, and regression checks now assert the selected images, photo credits, preconnect hint, fixed-ratio frame treatment and v32 cache namespace.
+
+Validation still required before publishing: GitHub content and site checks, Cloudflare Workers Build/deploy, live image response checks, and visual review at desktop and mobile sizes. The source review does not constitute a formal accessibility audit.

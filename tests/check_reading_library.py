@@ -232,7 +232,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_cache_version_changes_with_catalogue_controller(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v31"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v32"', worker)
         self.assertIn('"/assets/css/reading-library.css"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
@@ -293,7 +293,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v31"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v32"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):
@@ -442,7 +442,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_all_new_bookshop_artwork_is_precached_and_cache_is_versioned(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v31"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v32"', worker)
         for image in (
             "article-resource-art.svg", "audio-resource-art.svg", "image-resource-art.svg",
             "source-library-art.svg", "video-resource-art.svg", "workbook-resource-art.svg",
