@@ -17,13 +17,14 @@ SEO, answer-engine optimisation (AEO) and generative-engine optimisation (GEO) s
 - `robots.txt` points to the canonical Cloudflare sitemap.
 - `sitemap.xml` includes only the 16 public canonical pages.
 - `llms.txt` gives readers and compatible tooling a concise map of public pages and explicit service boundaries. It is a convenience summary, not a crawler-control file or ranking signal.
-- The `Discoverability audit` GitHub Actions workflow checks source metadata on pushes, pull requests, manual runs and a daily schedule.
+- The `Discoverability audit` GitHub Actions workflow checks source metadata and the static build on pushes and pull requests, and checks the live Cloudflare site daily.
 
 ## Daily audit scope
 
 `scripts/check-discoverability.mjs` validates:
 
 1. Page titles, H1s, descriptions and canonical URLs are present and unique where expected.
+2. The daily production run verifies all 19 served routes, their HTTP 200 responses and deployed metadata.
 2. Public pages expose Open Graph and Twitter metadata that agree with each canonical URL.
 3. Draft pages remain noindex.
 4. Sitemap URLs exactly match the public indexable pages, with no draft URLs.
@@ -31,7 +32,7 @@ SEO, answer-engine optimisation (AEO) and generative-engine optimisation (GEO) s
 6. Homepage JSON-LD parses and describes the visible AARAMORA website and homepage.
 7. `llms.txt` links only to canonical indexable pages and repeats the site's non-clinical boundaries.
 
-The scheduled workflow audits repository source. It does not crawl the deployed site, query Google Search Console or Bing Webmaster Tools, report impressions/positions, run a Lighthouse audit, submit URLs to search engines or claim that pages have been indexed. Those require separate verified webmaster access and production monitoring.
+The scheduled workflow audits repository source and, once per day, requests all 19 public/draft routes plus robots.txt, sitemap.xml and llms.txt from the production Cloudflare Worker. It checks HTTP status, served canonical/social metadata, draft noindex, sitemap membership and homepage JSON-LD. It does not query Google Search Console or Bing Webmaster Tools, report impressions/positions, run a Lighthouse audit, submit URLs to search engines or claim that pages have been indexed. Those require separate verified webmaster access and account-connected monitoring. The live audit can alert if a release has not reached production or if deployed metadata drifts from source.
 
 ## Content guidance for future changes
 
