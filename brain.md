@@ -1395,3 +1395,7 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Created editable Figma file `AARAMORA — Visual Design System`; foundation tokens and the sitewide visual specimen are being aligned to the repository tokens. The website code remains the production source of truth.
 - References: VoltAgent Awesome DESIGN.md (format/method only), NHS Every Mind Matters accessibility statement, Headspace identity/design analyses (layout/illustration observations only). Pinterest/Awwwards are moodboard discovery references only; their visual assets are not copied.
 - Validation still required on the branch: `scripts/check-public-site.js`, the homepage/regression Python suite, site checks, responsive preview and manual visual review. No production merge or deployment has been made for this design branch.
+
+
+- Editable Figma foundations: [AARAMORA — Visual Design System](https://www.figma.com/design/3J9MXZSUUZ5cRYAvanGaJE/AARAMORA-Visual-Design-System?node-id=5-75), page `00 Foundations`. Created 22 colour variables, 10 layout variables, four text styles, palette/type specimens, a Signal feature-panel example and page rules. Figma Cormorant serif is a visual specimen; the production code retains Georgia/system serif.
+- Canva connection was checked; no AARAMORA Brand Kit or saved AARAMORA designs were found, so no template/brand assets were imported. No Pinterest connector was available; Pinterest is a discovery reference only. No third-party image was copied into the site.
