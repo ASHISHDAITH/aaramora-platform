@@ -656,20 +656,20 @@ class HomepageReleaseTests(unittest.TestCase):
         )
         for filename in pages:
             page = (ROOT / filename).read_text(encoding="utf-8")
-            images = re.findall(r"<img\\b([^>]*)>", page, flags=re.I)
-            posters = re.findall(r"<video\\b([^>]*)>", page, flags=re.I)
-            has_poster = any(re.search(r"\\bposter=[\"'][^\"']+[\"']", attrs, flags=re.I) for attrs in posters)
+            images = re.findall(r"<img\b([^>]*)>", page, flags=re.I)
+            posters = re.findall(r"<video\b([^>]*)>", page, flags=re.I)
+            has_poster = any(re.search(r"\bposter=[\"'][^\"']+[\"']", attrs, flags=re.I) for attrs in posters)
             self.assertTrue(images or has_poster, filename + " needs a meaningful image or film poster")
 
             for attrs in images:
-                src_match = re.search(r"\\bsrc=[\"']([^\"']+)[\"']", attrs, flags=re.I)
+                src_match = re.search(r"\bsrc=[\"']([^\"']+)[\"']", attrs, flags=re.I)
                 self.assertIsNotNone(src_match, filename)
                 src = src_match.group(1)
                 if not src.startswith(("https://", "http://", "data:")):
                     self.assertTrue((ROOT / src.lstrip("/")).is_file(), filename + ": " + src)
-                self.assertRegex(attrs, r"\\balt=[\"'][^\"']*[\"']", filename)
-                self.assertRegex(attrs, r"\\bwidth=[\"']\\d+[\"']", filename)
-                self.assertRegex(attrs, r"\\bheight=[\"']\\d+[\"']", filename)
+                self.assertRegex(attrs, r"\balt=[\"'][^\"']*[\"']", filename)
+                self.assertRegex(attrs, r"\bwidth=[\"']\d+[\"']", filename)
+                self.assertRegex(attrs, r"\bheight=[\"']\d+[\"']", filename)
 
         stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
         self.assertIn("figure.site-visual", stylesheet)
@@ -698,6 +698,30 @@ class HomepageReleaseTests(unittest.TestCase):
         ):
             self.assertIn('"' + asset + '"', worker)
             self.assertTrue((ROOT / asset.lstrip("/")).is_file())
+
+    def test_root_design_system_tokens_match_production_css(self):
+        design = (ROOT / "design.md").read_text(encoding="utf-8")
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        for token, value in (
+            ("--paper", "#F6F1E7"),
+            ("--surface", "#FFFEFA"),
+            ("--ink", "#253A30"),
+            ("--muted", "#607067"),
+            ("--forest", "#25483A"),
+            ("--sage", "#E4EADF"),
+            ("--line", "#D8DFD4"),
+            ("--turmeric", "#D7A12C"),
+            ("--focus", "#17608C"),
+            ("--signal-navy", "#0D2B3E"),
+            ("--signal-emerald", "#39C98D"),
+            ("--signal-cyan", "#59C8E9"),
+        ):
+            self.assertIn(token, stylesheet)
+            self.assertIn(value, stylesheet)
+            self.assertIn(value, design)
+        self.assertIn("AARAMORA — Visual Design System", design)
+        self.assertIn("Figma", design)
+
 
 if __name__ == "__main__":
     unittest.main()
