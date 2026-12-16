@@ -1,0 +1,40 @@
+name: Discoverability audit
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+    paths:
+      - "**.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "llms.txt"
+      - "scripts/check-discoverability.mjs"
+      - ".github/workflows/discoverability-audit.yml"
+  pull_request:
+    paths:
+      - "**.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "llms.txt"
+      - "scripts/check-discoverability.mjs"
+      - ".github/workflows/discoverability-audit.yml"
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discoverability:
+    name: Metadata, crawl and structured-data checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check search and answer-engine discoverability
+        run: node scripts/check-discoverability.mjs
