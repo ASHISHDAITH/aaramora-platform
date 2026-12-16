@@ -410,3 +410,11 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - Existing cover borders and rules use the Reading Library palette (`#C6D3C5`); keep them visible on both light and dark cover backgrounds.
 - Long cover titles and contributor credits must occupy separate baselines with adequate spacing. The Seven Principles cover now uses three title lines followed by a distinct author line.
 - The existing AARAMORA-authored artwork remains labelled as original art, not a publisher-issued cover. No new or externally sourced imagery was added.
+
+
+## Understand guide illustrations and page-art refinement · 17 December 2026
+
+- Get Help, Tools, Trust and Understand use refined first-party SVG illustrations. Each keeps its explanatory text and does not imply a real facility, user record, accreditation or treatment outcome.
+- The ten native Understand accordions each use a different decorative cell from `assets/illustrations/wellbeing-guide-sprite.svg`. Keep the visible summary text as the accessible name; the CSS pseudo-element artwork is decorative.
+- The sprite is local and included in service-worker cache `aaramora-support-v28`. Preserve the existing native `<details>` behavior, Tonight-mode treatment, responsive reflow and visible keyboard focus.
+- Open Meadows and Selfmora were checked as visual references; none of their licensed artwork was reused.
