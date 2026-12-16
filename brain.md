@@ -1409,3 +1409,14 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - `Content checks`: passed, including 168 Python tests, public-site structure/copy checks, JavaScript syntax, approved-only corpus build, lexical retrieval checks and Reading Library catalogue metadata.
 - The initial validation surfaced stale service-worker cache-version assertions and a missing Access Map statement that the directory is not a ranking or endorsement. Updated those tests to v19 and added the statement to the page; the subsequent full run passed.
 - Pull request [#57 — Complete AARAMORA sitewide visual design system and imagery](https://github.com/ASHISHDAITH/aaramora-platform/pull/57) is open, review-ready and mergeable. Production `main` remains unchanged; do not merge without review/approval.
+
+
+## Cloudflare production host and canonical migration · 16 December 2026
+
+- The user confirmed the public Cloudflare Worker URL opens successfully: `https://aaramora-platform.noa660219.workers.dev/`.
+- Cloudflare dashboard Domains tab shows Production Worker URL enabled: `aaramora-platform.noa660219.workers.dev`; preview URL enabled as well.
+- Initial Workers Static Assets deployment reports Build `#3371d0b9` successful, with initialize/clone/install/build/deploy stages all green. Worker: `aaramora-platform`; public access is enabled.
+- Cloudflare is now the current public host for the static site. Vercel is retained as a fallback; no paid Vercel plan or DNS migration is required for the workers.dev address.
+- Metadata migration branch: `fix/cloudflare-production-canonical-host`. The branch replaces the prior Vercel hostname in 20 live HTML routes (canonical, Open Graph and Twitter URLs), `robots.txt`, the 16-entry `sitemap.xml`, and the canonical-host regression assertion in `scripts/check-site.mjs`.
+- README, deployment notes, Kiro handoff, reviewer outreach draft and Cloudflare hosting guide are updated to identify the Worker as current production.
+- This metadata branch has not yet been merged or deployed. After merge, trigger a follow-up Worker build and verify the served canonical tags, sitemap, robots, all public routes, service worker, media and response headers.
