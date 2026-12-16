@@ -132,11 +132,11 @@ body.reading-library-page .hero h1 {
   font:500 clamp(3rem,5.4vw,5.15rem)/.99 Georgia,"Times New Roman",serif;
   letter-spacing:-.045em;
 }
-body.reading-library-page .hero h1 em {
+body.reading-library-page .hero .hero-copy h1 em {
   color:#A65C45;
   font-style:normal;
 }
-body.reading-library-page[data-theme="tonight"] .hero h1 em {color:#D48A6D}
+body.reading-library-page[data-theme="tonight"] .hero .hero-copy h1 em {color:#D48A6D}
 body.reading-library-page .hero .hero-copy>.lead {
   max-width:690px;
   color:var(--muted);
@@ -161,7 +161,7 @@ body.reading-library-page[data-theme="tonight"] .review-note {
   color:#D6CCBA;
 }
 body.reading-library-page .review-note p {margin:0 0 5px}
-body.reading-library-page .hero .review-note a {font-weight:800;text-underline-offset:3px}
+body.reading-library-page .hero .review-note a:not(.button):not(.btn) {font-weight:800;text-underline-offset:3px}
 body.reading-library-page .hero-actions {
   display:flex;
   flex-wrap:wrap;
@@ -1525,8 +1525,8 @@ body.reading-library-page .hero-copy,
 body.reading-library-page .hero-photo {
   color:var(--on-dark);
 }
-body.reading-library-page .hero h1,
-body.reading-library-page .hero h1 strong {
+body.reading-library-page .hero .hero-copy h1,
+body.reading-library-page .hero .hero-copy h1 strong {
   color:var(--on-dark);
 }
 body.reading-library-page .hero h1 em {
@@ -1565,7 +1565,7 @@ body.reading-library-page .review-note a {
 body.reading-library-page[data-theme="tonight"] .hero,
 body.reading-library-page[data-theme="tonight"] .hero-copy,
 body.reading-library-page[data-theme="tonight"] .hero-photo,
-body.reading-library-page[data-theme="tonight"] .hero h1,
+body.reading-library-page[data-theme="tonight"] .hero .hero-copy h1,
 body.reading-library-page[data-theme="tonight"] .hero-meta strong {
   color:var(--on-dark);
 }
@@ -1586,6 +1586,6 @@ body.reading-library-page[data-theme="tonight"] .review-note {
 }
 body.reading-library-page[data-theme="tonight"] .hero .review-note p,
 body.reading-library-page[data-theme="tonight"] .hero .review-note strong,
-body.reading-library-page[data-theme="tonight"] .hero .review-note a {
+body.reading-library-page[data-theme="tonight"] .hero .review-note a:not(.button):not(.btn) {
   color:#253A30;
 }
