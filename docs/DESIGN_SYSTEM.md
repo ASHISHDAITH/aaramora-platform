@@ -378,3 +378,8 @@ The root `design.md` is the authoritative design-agent contract. It defines the 
 Figma source: [AARAMORA — Visual Design System](https://www.figma.com/design/3J9MXZSUUZ5cRYAvanGaJE/AARAMORA-Visual-Design-System?node-id=5-75)
 
 Page `00 Foundations` contains 22 colour variables, 10 layout variables, four editable text styles, a complete palette specimen, typography specimens, a responsive Signal feature-panel example and the page QA rules. The connected Figma file uses Cormorant Garamond as an available visual serif specimen; production CSS remains Georgia/system serif. The repo's `design.md` and CSS remain the implementation source of truth.
+
+
+## Sitewide implementation status
+
+Root `design.md` is the visual source of truth for every public route and utility page. `site.css` implements the shared tokens, type scale, page width/gutters, responsive rhythm, common control sizing, Tonight mode and reduced-motion rules. The Reading Library (`assets/css/reading-library.css`) and Relationship Corner (`assets/css/relationship-visual-refresh.css`) retain their page-specific editorial composition but now inherit the canonical Sandhya base tokens. Signal is an opt-in feature register, not the default surface for every page. The internal `research/visual-report.html` also loads `/site.css` and is explicitly `noindex,nofollow`.
