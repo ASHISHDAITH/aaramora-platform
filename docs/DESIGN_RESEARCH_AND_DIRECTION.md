@@ -471,3 +471,32 @@ A 2024 mixed-methods study involving 57 college students and 11 university clini
 - Retain visible boundaries, the Quick exit control and the Trust Ledger.
 - Do not add mood scores, forced self-assessments, chatbots, testimonials, autoplay, streaks or engagement loops.
 - Validate the hierarchy with people arriving on mobile devices and with assistive technology before calling the redesign complete.
+
+
+---
+
+## 15. Sitewide visual design system · 16 December 2026
+
+### Source-of-truth document
+
+The root `design.md` now acts as the design-agent source of truth. It is explicitly separate from `AGENTS.md`, which governs build, repository and safety instructions. The format follows the plain-text design specification concept in VoltAgent's MIT-licensed [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md); no third-party brand design file or assets were copied.
+
+### Visual references and adapted principles
+
+- [NHS Every Mind Matters accessibility statement](https://www.nhs.uk/every-mind-matters/accessibility/) — keyboard access, reflow at 400% zoom, colour/contrast controls and plain-language content. These are test aspirations and not a claim of current AARAMORA conformance.
+- [Headspace identity case study](https://www.feats.co/project/headspace-brand-identity) — coherent use of illustration, photography, typography and multi-channel assets. AARAMORA does not reuse Headspace's proprietary character, wordmark, fonts or palette.
+- [Headspace design-quest analysis](https://design-quest.park-labs.com/en/inspiration/headspace) — consistent card radii and spacing when mixing photographs with illustrations; used as a layout observation only.
+- Pinterest and Awwwards are treated as moodboard/discovery surfaces for editorial composition, not as asset sources, accessibility evidence or production specifications.
+- Existing AARAMORA's Sandhya Editorial identity remains primary, with Signal Editorial used only for selected feature panels. No full-site dark dashboard conversion was made.
+
+### Implementation
+
+- Added the reusable `.site-visual` panel to `site.css`. It uses a two-column text/image layout on desktop and a single-column layout on narrow screens, with page-specific tone variants and Tonight-mode support.
+- Added contextual, original, local SVG illustrations for support routing, Pune directory, future community concept, gentle pause, privacy, research, tools, trust and women's health. Their meanings and non-claims are recorded in `docs/IMAGE_CREDITS.md`.
+- Added an explicit brand-story still-life image to About. Existing Home, Relationship Corner and Reading Library/faith catalogue imagery remains page-specific.
+- All public routes must now include a meaningful image, illustration or poster. The site checker validates local paths and preserves alt text and intrinsic-dimension requirements.
+- Service-worker cache advanced to v19 for the new local assets.
+
+### Release restrictions
+
+The Community page remains a non-live concept; Women's Health and Research remain draft/noindex until their existing content review gates are completed. No design work may imply that AARAMORA delivers a live service or clinical outcome that the product does not provide.
