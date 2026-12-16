@@ -255,3 +255,10 @@ The AARAMORA Guide is a future, disabled feature. There is no chatbot UI, model 
 - **Open manual gates:** no fresh whole-site visual browser audit, screen-reader run by a human, 200%/400% zoom session, slow-network/offline device test or Lighthouse report is claimed for this release. Clinician, safeguarding, Hindi/Marathi native-language, cultural/religious and independent assistive-technology reviews remain pending.
 
 This is an additive quality release. No original page, relationship concept, reading-library shelf, catalogue record, support route or media file was intentionally deleted.
+
+
+## Shared shell and long-page release work · 16 December 2026
+
+The current Phase 2–4 release candidate is developed on branch feat/complete-phases-2-4-release. It standardises the support ribbon, navigation, Quick Exit, Tonight Mode and footer across public pages and utility routes; adds jump indexes and local guide discovery for long pages; and progressively renders the 49-entry Reading Library catalogue without changing source records or filters. Shared release components are in assets/css/sitewide-release.css. The service-worker cache is v24.
+
+The repository stores one canonical 16:9 master and one canonical 9:16 social export. Byte-identical -v1.mp4 aliases were removed after their Git blob IDs and sizes were verified. This phase branch still requires exact-commit CI and browser QA before merge; it has not been deployed to production by this change.
