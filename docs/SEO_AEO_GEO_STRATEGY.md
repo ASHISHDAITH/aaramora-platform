@@ -24,13 +24,13 @@ SEO, answer-engine optimisation (AEO) and generative-engine optimisation (GEO) s
 `scripts/check-discoverability.mjs` validates:
 
 1. Page titles, H1s, descriptions and canonical URLs are present and unique where expected.
-2. The daily production run verifies all 19 served routes, their HTTP 200 responses and deployed metadata.
 2. Public pages expose Open Graph and Twitter metadata that agree with each canonical URL.
 3. Draft pages remain noindex.
 4. Sitemap URLs exactly match the public indexable pages, with no draft URLs.
 5. `robots.txt` points to the Cloudflare sitemap.
 6. Homepage JSON-LD parses and describes the visible AARAMORA website and homepage.
 7. `llms.txt` links only to canonical indexable pages and repeats the site's non-clinical boundaries.
+8. The daily production run verifies all 19 served routes, their HTTP 200 responses and deployed metadata.
 
 The scheduled workflow audits repository source and, once per day, requests all 19 public/draft routes plus robots.txt, sitemap.xml and llms.txt from the production Cloudflare Worker. It checks HTTP status, served canonical/social metadata, draft noindex, sitemap membership and homepage JSON-LD. It does not query Google Search Console or Bing Webmaster Tools, report impressions/positions, run a Lighthouse audit, submit URLs to search engines or claim that pages have been indexed. Those require separate verified webmaster access and account-connected monitoring. The live audit can alert if a release has not reached production or if deployed metadata drifts from source.
 
