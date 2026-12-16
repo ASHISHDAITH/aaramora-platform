@@ -53,6 +53,18 @@ class NavigationAndDiscoveryEnhancementTests(unittest.TestCase):
         self.assertIn('menu.textContent="Close"', script)
         self.assertIn('menu.textContent="Menu"', script)
 
+    def test_mobile_header_preserves_control_order_and_touch_targets(self):
+        stylesheet = self.read("site.css")
+        shared_stylesheet = self.read("assets/css/sitewide-release.css")
+        self.assertIn("min-height:44px;padding:8px clamp(8px,1vw,13px)", stylesheet)
+        self.assertIn("min-height:44px;display:inline-flex", stylesheet)
+        self.assertIn("min-height:44px;padding:8px 12px", shared_stylesheet)
+        self.assertIn(".main-nav{order:2}", shared_stylesheet)
+        self.assertIn(".theme-toggle{order:3;min-height:44px", shared_stylesheet)
+        self.assertIn(".quick-exit{order:4", shared_stylesheet)
+        self.assertIn(".header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto", stylesheet)
+        self.assertIn(".header-inner>*{order:0}", stylesheet)
+
     def test_homepage_exposes_both_existing_learning_destinations(self):
         home = self.read("index.html")
         self.assertIn('href="/relationships">Explore Relationship Corner', home)

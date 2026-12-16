@@ -34,10 +34,10 @@ body.printing-summary>*{visibility:hidden!important}body.printing-summary .print
 .header-inner{gap:clamp(10px,1.4vw,20px)}
 .brand{flex:0 0 auto;letter-spacing:.08em;white-space:nowrap}
 .main-nav{gap:4px;flex:1 1 auto;justify-content:center;min-width:0}
-.main-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px clamp(8px,1vw,13px);border:1px solid transparent;border-radius:999px;line-height:1.25;text-align:center;white-space:normal;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.main-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px clamp(8px,1vw,13px);border:1px solid transparent;border-radius:999px;line-height:1.25;text-align:center;white-space:normal;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 .main-nav a:hover{background:#E9EEE6;border-color:#DCE4DA;text-decoration:none}
 .main-nav a[aria-current="page"]{background:#E3EAE1;border-color:#CFDACC;color:#20483D;font-weight:850}
-.quick-exit{flex:0 0 auto;min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-color:#D6DED5;color:#40564C}
+.quick-exit{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-color:#D6DED5;color:#40564C}
 .quick-exit:hover{background:#F0E9DB;border-color:#D8C79E;text-decoration:none}
 .menu-toggle{align-items:center;justify-content:center;gap:7px;min-width:82px;cursor:pointer}
 .menu-toggle[aria-expanded="true"]{background:#E7EEE6;border-color:#C8D6C8;color:#244B3A}
@@ -64,6 +64,15 @@ body.printing-summary>*{visibility:hidden!important}body.printing-summary .print
  .quick-exit{padding:7px 10px;font-size:.74rem}
  .menu-toggle{min-width:72px;padding:7px 10px}
  .main-nav.open{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+ .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:10px}
+ .header-inner>*{order:0}
+ .brand{grid-column:1;grid-row:1}
+ .menu-toggle{grid-column:2;grid-row:1;justify-self:end}
+ .main-nav{grid-column:1/-1}
+ .theme-toggle{grid-column:1;justify-self:start}
+ .quick-exit{grid-column:2;justify-self:end;margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){
  .main-nav a{transition:none}
