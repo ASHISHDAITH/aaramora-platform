@@ -615,3 +615,28 @@ body[data-theme="tonight"] select:focus-visible,
 body[data-theme="tonight"] textarea:focus-visible{
   outline-color:#93CED0;
 }
+
+
+/* Relationship Corner's semantic colours have a separate night token layer. */
+body.relationship-page[data-theme="tonight"]{
+  --rc-paper:#1D2A25;
+  --rc-cream:#293932;
+  --rc-ink:#EAF1EA;
+  --rc-ink-soft:#D0DDD3;
+  --rc-muted:#C4D2C8;
+  --rc-forest:#A9C7B3;
+  --rc-forest-deep:#D1E1D5;
+  --rc-sage:#34483D;
+  --rc-sage-strong:#91B39B;
+  --rc-blue:#2D4140;
+  --rc-blue-ink:#C5DDDA;
+  --rc-clay:#3A302C;
+  --rc-clay-ink:#E6C9BC;
+  --rc-plum:#373442;
+  --rc-plum-ink:#D9D2E4;
+  --rc-gold:#D0B77F;
+  --rc-line:#495D51;
+  --rc-line-strong:#61796A;
+  --rc-shadow-soft:0 10px 26px rgba(0,0,0,.16);
+  --rc-shadow-lift:0 15px 34px rgba(0,0,0,.22);
+}
