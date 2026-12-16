@@ -86,7 +86,11 @@ window.addEventListener("online",setOfflineNotice);
 window.addEventListener("offline",setOfflineNotice);
 setOfflineNotice();
 
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(error=>{
+ console.error("Offline support could not be enabled.",error);
+ const notice=document.getElementById("offline-status");
+ if(notice){notice.hidden=false;notice.textContent="Offline support could not be enabled. Keep a connection available for help resources.";}
+}));
 
 /* AARAMORA · progressive guide discovery (client-side only; no storage/network). */
 const topicSearch=document.getElementById("wellbeing-topic-search");

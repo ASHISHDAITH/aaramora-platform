@@ -118,7 +118,7 @@ class PhaseTwoToFourRegressionTests(unittest.TestCase):
         self.assertEqual(2, len(manifest["files"]))
 
     def test_offline_worker_uses_new_cache_and_precaches_shared_styles_and_routes(self):
-        self.assertIn('const CACHE_NAME="aaramora-support-v25"', WORKER)
+        self.assertIn('const CACHE_NAME="aaramora-support-v26"', WORKER)
         for route in ("/wellbeing", "/relationships", "/reading-library", "/check-ins", "/offline.html"):
             self.assertIn(f'"{route}"', WORKER)
         self.assertIn('"/assets/css/sitewide-release.css"', WORKER)

@@ -21,4 +21,8 @@
 - Quick Exit navigates to a blank page but does not erase browser history, network logs or shared-device activity.
 
 ## Current state
-The static prototype and documentation are in this repository. GitHub Actions content checks pass (18 tests), but this is not a production Next.js application or a deployed clinical service. The Vercel Git/project connection is blocked by a 403 permission response, so no live URL is verified. Clinical review, language review, accessibility and device testing, lived-experience co-design, privacy/security review, crisis-information revalidation and upload of the two unique MP4 brand-film exports remain release gates.
+The static prototype is deployed on Cloudflare Workers, not Vercel, and remains an information/help-navigation prototype rather than a clinical service. Phase 2–4 PR #64 merged as `280e6f7735821f9987f0affd11451c46f244a330`; its GitHub site/content checks and production Workers build succeeded. Post-merge QA found and isolated a narrow-screen Trust placeholder overflow and a duplicate-URL service-worker install failure.
+
+Follow-up PR #65 (`fix/trust-mobile-overflow`, commit `a786a084b39c7787617f34017c9ea34887c25e90`) fixes both issues and remains open, unmerged. Its site/content checks and Cloudflare Workers preview build passed. The preview at https://6be6549a-aaramora-platform.noa660219.workers.dev was checked at 360px and 1280px with no horizontal overflow; its v26 service worker activated and controlled the page, cached 95 resources, and served `/check-ins` with both support numbers while offline. Do not treat the PR as a production release.
+
+Clinical, safeguarding, native-language, cultural/religious, legal/privacy, item-level rights and human accessibility reviews remain pending. Actual 200%/400% zoom, complete keyboard/screen-reader testing and real-device QA have not been completed.

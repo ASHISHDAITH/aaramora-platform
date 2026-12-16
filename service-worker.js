@@ -1,8 +1,8 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v25";
+const CACHE_NAME="aaramora-support-v26";
 const CORE=[
 "/","/index.html","/get-help.html","/get-help","/check-ins.html","/check-ins","/tools.html","/tools","/offline.html","/site.css","/assets/css/sitewide-release.css","/assets/css/relationship-visual-refresh.css","/site.js","/favicon.svg","/manifest.webmanifest",
-"/wellbeing","/tools","/check-ins","/relationships","/relationship-glossary","/relationship-reflections","/reading-library","/faith-and-wisdom","/yoga-and-breath","/gentle-activities","/womens-health","/access-map","/research","/trust","/privacy","/about","/community","/404.html",
+"/wellbeing","/relationships","/reading-library","/faith-and-wisdom","/yoga-and-breath","/gentle-activities","/womens-health","/access-map","/research","/trust","/privacy","/about","/community","/404.html",
 "/assets/reading-library-book-still-life.webp",
 "/assets/reading-library/covers/article-resource-art.svg",
 "/assets/reading-library/covers/attachment-in-adulthood-art.svg",
@@ -56,10 +56,6 @@ const CORE=[
 "/assets/illustrations/womens-wellbeing.svg",
 "/access-map.html","/access-map.js","/data/pune-services.json",
 "/assets/healing-garden.svg","/assets/safe-corner.svg","/assets/thought-river.svg"
-,
-  "/relationship-reflections"
-,
-  "/relationship-glossary"
 ,
   "/js/check-ins.js",
   "/js/reading-library.js"

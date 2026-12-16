@@ -49,6 +49,16 @@ class PhaseOneVisualRegressionTests(unittest.TestCase):
         self.assertRegex(page, r'<div class="table-scroll"[^>]*role="region"[^>]*tabindex="0"')
         self.assertIn("min-width:0", css[css.index(".table-scroll{"):css.index(".table-scroll{") + 250])
         self.assertIn("overflow-x:auto", css[css.index(".table-scroll{"):css.index(".table-scroll{") + 250])
+        self.assertIn('class="project-lead-placeholder"', page)
+        self.assertIn(".project-lead-placeholder{overflow-wrap:anywhere}", css)
+
+    def test_service_worker_precache_has_no_duplicate_requests(self):
+        source = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        core = re.search(r"const CORE=\[(.*?)\];", source, re.S)
+        self.assertIsNotNone(core)
+        urls = re.findall(r'"([^"]+)"', core.group(1))
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertIn("Offline support could not be enabled.", (ROOT / "site.js").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
