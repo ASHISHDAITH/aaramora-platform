@@ -25,6 +25,7 @@ Use the project-local skills under `.agents/skills/`:
 - `book-catalogue-research` for bookstore/library benchmarking and responsible source research.
 - `book-cover-provenance` for exact book image and source matching.
 - `reading-library-qa` for release gates.
+- `aaramora-seo-aeo-geo` for canonical metadata, crawl rules, structured data, sitemap and answer-engine discoverability.
 
 ## Reading Library invariants
 
@@ -57,5 +58,6 @@ Project-scoped Codex agent definitions live under `.codex/agents/*.toml`. Use th
 - `book_cover_curator`
 - `reading_library_design_reviewer`
 - `reading_library_quality_gate`
+- `aaramora_discoverability_auditor`
 
 Delegate independent read-heavy work in parallel, wait for all agents, then reconcile evidence in the main worker. Do not assign parallel write tasks to the same files. All subagents inherit the parent permission policy; the four checked-in specialists are explicitly read-only. Their native Codex config is separate from the `.github/agents/*.agent.md` GitHub Copilot profiles.
