@@ -1399,3 +1399,13 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 
 - Editable Figma foundations: [AARAMORA — Visual Design System](https://www.figma.com/design/3J9MXZSUUZ5cRYAvanGaJE/AARAMORA-Visual-Design-System?node-id=5-75), page `00 Foundations`. Created 22 colour variables, 10 layout variables, four text styles, palette/type specimens, a Signal feature-panel example and page rules. Figma Cormorant serif is a visual specimen; the production code retains Georgia/system serif.
 - Canva connection was checked; no AARAMORA Brand Kit or saved AARAMORA designs were found, so no template/brand assets were imported. No Pinterest connector was available; Pinterest is a discovery reference only. No third-party image was copied into the site.
+
+
+## Sitewide visual design release gate completed · 16 December 2026
+
+- All 21 route visuals were audited against the branch tree: every route includes a contextual visual or first-party video poster. No missing local image paths, missing alt attributes or missing intrinsic dimensions were found.
+- GitHub Actions latest verified commit before this log update: `f85317e27ed638bcf9b1c060e074ff462ec8188`.
+- `AARAMORA site checks`: passed; `AARAMORA public-site checks passed for 21 pages`.
+- `Content checks`: passed, including 168 Python tests, public-site structure/copy checks, JavaScript syntax, approved-only corpus build, lexical retrieval checks and Reading Library catalogue metadata.
+- The initial validation surfaced stale service-worker cache-version assertions and a missing Access Map statement that the directory is not a ranking or endorsement. Updated those tests to v19 and added the statement to the page; the subsequent full run passed.
+- Pull request [#57 — Complete AARAMORA sitewide visual design system and imagery](https://github.com/ASHISHDAITH/aaramora-platform/pull/57) is open, review-ready and mergeable. Production `main` remains unchanged; do not merge without review/approval.
