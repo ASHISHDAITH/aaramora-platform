@@ -21,7 +21,7 @@ for (const page of pages) {
   const count = lower.split("<h1").length - 1;
   const checks = [
     [lower.includes("<title>") && lower.includes("</title>"), "missing page title"],
-    [lower.includes('rel="canonical"') && lower.includes("https://aaramora-platform.vercel.app"), "missing canonical URL"],
+    [lower.includes('rel="canonical"') && lower.includes("https://aaramora-platform.noa660219.workers.dev"), "missing canonical URL"],
     [lower.includes('class="support-ribbon"') && lower.includes('href="tel:14416"') && lower.includes('href="tel:112"'), "missing crisis strip or tappable contact links"],
     [lower.includes('href="#main-content"') && lower.includes('id="main-content"'), "missing skip link or main landmark"],
     [count === 1, "expected exactly one H1"],
