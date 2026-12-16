@@ -13,18 +13,18 @@
 
 | Token | Value | Use |
 |---|---|---|
-| Paper | `#F6F3EB` | Main background |
+| Paper | `#F6F1E7` | Main background (`--paper`) |
 | Warm surface | `#FFFEFA` | Cards and reading surfaces |
-| Forest | `#20483D` | Primary actions / dark support surface |
-| Ink | `#203C34` | Main text |
-| Muted ink | `#64746A` | Supporting text |
-| Sage | `#DFE9DE` | Calm surfaces |
+| Forest | `#25483A` | Primary actions / dark support surface (`--forest`) |
+| Ink | `#253A30` | Main text (`--ink`) |
+| Muted ink | `#607067` | Supporting text (`--muted`) |
+| Sage | `#E4EADF` | Calm surfaces (`--sage`) |
 | Pale blue | `#E2EBE9` | Secondary surfaces |
 | Lilac | `#E7E1EA` | Occasional accent |
 | Clay | `#EBD8CC` | Warm accent |
-| Gold | `#DDBA76` | Small decorative highlight only |  
-| Border | `#D9E1D8` | Quiet outlines and dividers |  
-| Focus | `#1E5E91` | Visible keyboard focus |
+| Gold | `#D7A12C` | Small decorative highlight only (`--turmeric`) |  
+| Border | `#D8DFD4` | Quiet outlines and dividers (`--line`) |  
+| Focus | `#17608C` | Visible keyboard focus (`--focus`) |
 
 Colours are visual design choices, not treatment or calming claims. Check actual component states for WCAG 2.2 AA contrast. Use 4.5:1 minimum for normal text, 3:1 for large text and relevant non-text UI elements.
 
@@ -358,3 +358,16 @@ The Relationship Corner uses the green/yellow/red spectrum for educational recog
 The spectrum is not a diagnosis, abuse-risk instrument, compatibility score or instruction to stay/leave. A severe event does not need repetition before a person seeks support. The guide points to private support rather than confrontation when red flags appear.
 
 All core site pages and 404/offline utilities load `site.css`; the shared layer is therefore available throughout AARAMORA without duplicating CSS in each HTML page.
+
+
+## Sitewide visual system and image coverage · 16 December 2026
+
+The root `design.md` is the authoritative design-agent contract. It defines the Sandhya Editorial base identity, restrained Signal Editorial feature register, production palette, type hierarchy, spacing, route-to-visual map, first-party illustration rules, responsive breakpoints, accessibility and release gate.
+
+- Shared `.site-visual` panels now provide a responsive text-plus-image anchor on help, directory, check-in, community concept, gentle activity, offline, privacy, relationship glossary/reflections, research, tools, trust, wellbeing, women's health and yoga pages.
+- About now uses the existing brand-film still-life image as an explicit visual introduction. Home, Reading Library, Faith and Wisdom, and Relationship Corner keep their page-specific film, photo and authentic catalogue image systems.
+- Nine new AARAMORA SVG illustrations are first-party local artwork and are documented in `docs/IMAGE_CREDITS.md`. They are not people, facilities, maps, treatment outcomes or endorsements.
+- `scripts/check-public-site.js` now requires a meaningful image or video poster on every public route, checks local image/poster assets, and continues to enforce alt text and intrinsic dimensions.
+- Service-worker cache is `aaramora-support-v19`, precaching the added visual assets.
+- `tests/check_homepage_redesign.py` adds route-wide visual coverage and cache assertions.
+- The Figma file `AARAMORA — Visual Design System` contains editable token foundations and the route visual system specimen; the repository remains the implementation source of truth.
