@@ -36,7 +36,7 @@ done
 cp -p -- "$ROOT_DIR/_headers" "$OUTPUT_DIR/_headers"
 
 # Fail the build instead of deploying an incomplete site.
-for required in index.html 404.html offline.html site.css site.js service-worker.js manifest.webmanifest robots.txt sitemap.xml _headers; do
+for required in index.html 404.html offline.html site.css site.js service-worker.js manifest.webmanifest robots.txt sitemap.xml llms.txt _headers; do
   if [[ ! -s "$OUTPUT_DIR/$required" ]]; then
     echo "Required website file missing from output: $required" >&2
     exit 1
