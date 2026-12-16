@@ -68,18 +68,18 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("Illustrative images", home)
         self.assertIn('loading="lazy" decoding="async"', home)
 
-    def test_homepage_photos_are_cached_for_repeat_and_offline_visits(self):
+    def test_homepage_images_are_cached_for_repeat_and_offline_visits(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         for asset in (
             '"/assets/home/relaxation.webp"',
             '"/assets/home/encouragement.webp"',
-            '"/assets/home/pathway-understand.webp"',
-            '"/assets/home/pathway-try.webp"',
-            '"/assets/home/pathway-find.webp"',
+            '"/assets/home/pathway-understand.svg"',
+            '"/assets/home/pathway-try.svg"',
+            '"/assets/home/pathway-find.svg"',
         ):
             self.assertIn(asset, worker)
 
-    def test_homepage_pathways_use_first_party_photo_assets(self):
+    def test_homepage_pathways_use_first_party_svg_illustrations(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('src="https://', home)
         self.assertNotIn('poster="https://', home)
@@ -88,17 +88,23 @@ class HomepageReleaseTests(unittest.TestCase):
 
         journey = home.split('<div class="steps-journey"', 1)[1].split('<nav class="extra-start-links"', 1)[0]
         self.assertEqual(3, journey.count('class="step-art"'))
-        photo_assets = (
-            "/assets/home/pathway-understand.webp",
-            "/assets/home/pathway-try.webp",
-            "/assets/home/pathway-find.webp",
+        illustration_assets = (
+            "/assets/home/pathway-understand.svg",
+            "/assets/home/pathway-try.svg",
+            "/assets/home/pathway-find.svg",
         )
-        for asset in photo_assets:
+        for asset in illustration_assets:
             with self.subTest(asset=asset):
                 self.assertIn('src="' + asset + '"', journey)
                 self.assertTrue((ROOT / asset.lstrip("/")).is_file())
         self.assertEqual(3, journey.count('alt=""'))
         self.assertEqual(3, journey.count('loading="lazy"'))
+        for stale_asset in (
+            "/assets/home/pathway-understand.webp",
+            "/assets/home/pathway-try.webp",
+            "/assets/home/pathway-find.webp",
+        ):
+            self.assertNotIn('src="' + stale_asset + '"', journey)
         for destination in ("/wellbeing", "/tools", "/access-map"):
             self.assertIn('href="' + destination + '"', journey)
         for title in ("Understand", "Try something small", "Find a person"):
@@ -344,7 +350,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v28"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v29"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -410,7 +416,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v28', worker)
+        self.assertIn('aaramora-support-v29', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -685,7 +691,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v28";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v29";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",

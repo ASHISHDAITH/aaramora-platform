@@ -418,3 +418,10 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - The ten native Understand accordions each use a different decorative cell from `assets/illustrations/wellbeing-guide-sprite.svg`. Keep the visible summary text as the accessible name; the CSS pseudo-element artwork is decorative.
 - The sprite is local and included in service-worker cache `aaramora-support-v28`. Preserve the existing native `<details>` behavior, Tonight-mode treatment, responsive reflow and visible keyboard focus.
 - Open Meadows and Selfmora were checked as visual references; none of their licensed artwork was reused.
+
+
+## Homepage pathway illustration refresh · 17 December 2026
+
+- The three primary homepage pathways now use original local SVG art for Understand, Try something small and Find a person instead of the earlier photo-style pathway images.
+- Keep each image decorative inside its existing labelled link; preserve the current 3-column desktop and stacked mobile reflow, hover/focus states, and Tonight palette.
+- The SVGs are included in service-worker cache `aaramora-support-v29`. Optional pause-card photography remains unchanged.

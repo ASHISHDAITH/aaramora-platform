@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" role="img" aria-labelledby="title desc">
+<title id="title">An open book and a path of discovery</title>
+<desc id="desc">An original editorial illustration of an open book, a small sun, and leafy details on a quiet green landscape.</desc>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7EFE8"/><stop offset="1" stop-color="#F6F0E4"/></linearGradient>
+  <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFEFA"/><stop offset="1" stop-color="#F2EBDD"/></linearGradient>
+</defs>
+<rect width="640" height="280" rx="28" fill="url(#sky)"/>
+<circle cx="500" cy="72" r="48" fill="#E8DABB" opacity=".65"/>
+<circle cx="500" cy="72" r="18" fill="#D7A12C"/>
+<path d="M0 208c110-54 205-45 292-6 92 42 195 31 348-23v101H0Z" fill="#CADCCB"/>
+<path d="M0 244c124-43 203-31 305 3 98 32 213 19 335-15v48H0Z" fill="#A9C3AD"/>
+<path d="M151 89c48-17 91-11 138 13v119c-48-23-90-27-138-11Z" fill="url(#page)" stroke="#9CB49E" stroke-width="4" stroke-linejoin="round"/>
+<path d="M289 102c46-24 93-30 143-13v121c-50-16-96-12-143 11Z" fill="url(#page)" stroke="#9CB49E" stroke-width="4" stroke-linejoin="round"/>
+<path d="M289 102v119" stroke="#718F78" stroke-width="4"/>
+<path d="m177 121 86-3m-86 26 86-2m-86 25 86-2m52-41 83-20m-83 47 83-19m-83 46 83-19" fill="none" stroke="#B6C8B6" stroke-width="4" stroke-linecap="round"/>
+<path d="M416 201c2-29 12-51 32-69m-32 44-21-20m25 7 22-20" fill="none" stroke="#426D50" stroke-width="4" stroke-linecap="round"/>
+<path d="M405 168c-15-17-13-29 4-38 14 17 12 29-4 38Zm27-18c4-19 15-26 34-21 0 20-11 27-34 21Z" fill="#6F9477"/>
+<path d="M93 223c24-13 43-12 63 0" fill="none" stroke="#77967D" stroke-width="4" stroke-linecap="round"/>
+</svg>

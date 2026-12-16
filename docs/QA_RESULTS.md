@@ -579,3 +579,12 @@ Production was not changed. Do not merge or claim a production release from this
 - Browser smoke check: all 22 public and utility routes loaded at 375px and 1280px without horizontal overflow or failed image loads. Get Help, Understand, Tools and Trust additionally passed at 320px, 375px, 768px, 1280px and 1440px. Their page illustrations decoded successfully; all ten guide icons had distinct positions. Expanded guide rows had no icon/text collisions at 320px, 375px and 768px, and the icons remained present in Tonight mode. No browser console errors were observed.
 - Validation: complete Python suite, **190 tests passed**; JavaScript syntax checks passed; `node run-checks.js` **95 passed**; `node check-main-tags.js` **22 passed**; public-site check passed for **21 pages**; `git diff --check` passed.
 - All imagery remains local and first-party. Open Meadows and Selfmora were reviewed as visual references, but no licensed artwork was reused. No merge or production deployment was performed. Real-device, zoom, full keyboard/screen-reader, independent rights, clinical and human review remain outstanding.
+
+
+## Homepage pathway illustration refresh · 17 December 2026
+
+- Created three new first-party SVG illustrations and replaced the homepage's Understand, Try something small and Find a person pathway images. The two optional pause photos are unchanged. Service-worker cache advanced to v29 and precaches all three new assets.
+- Regression coverage now requires the new SVG paths in the homepage and precache list and rejects the previous pathway image references. The full SVG XML check also validates the new assets.
+- Local Chromium checks confirmed all three SVGs decode at 320px, 375px, 768px, 1280px and 1440px with no horizontal overflow. Desktop and mobile pathway layouts were visually reviewed.
+- Validation: complete Python suite, **190 tests passed**; `node run-checks.js` **95 passed**; `node check-main-tags.js` **22 passed**; public-site check passed for **21 pages**; JavaScript syntax and `git diff --check` passed.
+- This homepage follow-up is separate from merged PR #68 and is not yet released. The existing Understand, Get Help, Tools and Trust artwork remains live.
