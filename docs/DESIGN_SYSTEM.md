@@ -465,3 +465,12 @@ The shared interface palette has been shifted to a softer, lower-saturation sage
 | Small accent | `#B99A58` | `#D0B77F` |
 
 Normal text and button pairs were selected to retain strong contrast against their intended backgrounds. Warm rose warning surfaces and pale amber review/draft notices remain distinct so safety information is not lost inside the neutral palette. The Reading Library retains its deep eucalyptus literary hero, while its shelves use the shared sage surfaces. This is a colour-only refinement; typography, spacing, layout, navigation destinations, images, copy and functionality are unchanged.
+
+
+## Peaceful sage colour pass · 17 December 2026
+
+A colour-only update was applied across the shared stylesheet and page themes. The interface now uses a cool, soft sage-white page background (`#F4F7F2`), near-white surfaces (`#FCFDF9`), deep pine text (`#263C34`), eucalyptus primary actions (`#426754`), sage navigation accents (`#355C4B`), mist borders (`#D9E3DB`) and restrained brushed gold (`#B99A58`). The support ribbon and navigation use pale sage surfaces. The browser theme colour and favicon match the revised palette.
+
+Tonight Mode uses a low-glare eucalyptus-charcoal background (`#1D2A25`), layered deep green surfaces, soft sage controls and pale teal focus rings. The Reading Library retains its darker literary hero but its surrounding shelves use the shared sage palette. Relationship Corner role tokens were updated to match. Emergency and urgent warnings retain distinct warm rose tones; draft/review notices retain a pale amber treatment.
+
+Palette implementation lives at the end of `assets/css/sitewide-release.css`, after page styles, so it applies consistently without changing page layout, typography, photography, navigation labels or interactions. Service-worker cache v34 invalidates the previously cached release styles. The white-on-eucalyptus primary action and muted body-text pairs were checked for sufficient text contrast; run the site's standard automated checks before deployment.
