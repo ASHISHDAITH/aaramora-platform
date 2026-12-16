@@ -425,3 +425,10 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - The three primary homepage pathways now use original local SVG art for Understand, Try something small and Find a person instead of the earlier photo-style pathway images.
 - Keep each image decorative inside its existing labelled link; preserve the current 3-column desktop and stacked mobile reflow, hover/focus states, and Tonight palette.
 - The SVGs are included in service-worker cache `aaramora-support-v29`. Optional pause-card photography remains unchanged.
+
+
+## Sitewide photography and card-grid release · 17 December 2026
+
+Selected editorial hero visuals across Check-ins, Relationship Reflections, Relationship Glossary, Yoga & Breath, Gentle Activities, Pune Access Map, Women's Health (draft), Research (draft) and Community (future concept) now use credited Pexels photography. The image is contextual and never substitutes for support details, directions, evidence or clinical review. Captions identify the photographer and make clear when the scene is stock imagery. Existing SVGs remain appropriate for brand marks, small functional motifs, diagrams, privacy/offline/error illustrations and Reading Library's specially prepared resource-cover art.
+
+Selected content-card grids share consistent gutters, equal-height rows, restrained borders and shadows, image crop ratios, and responsive 3/2/1-column breakpoints. Site-specific grids such as the Reading Library cover catalogue and the Relationships visual system keep their dedicated rules. Day and Tonight themes, keyboard focus, hover-only avoidance and reduced-motion support are included in the shared CSS. Pexels images use responsive width candidates and remain remote CDN requests; the Trust/Privacy disclosures and image-credit register document that dependency. This release does not claim a formal WCAG audit or user study.
