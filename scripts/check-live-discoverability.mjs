@@ -138,6 +138,9 @@ if (!/^# AARAMORA/m.test(llms)) failures.push("/llms.txt: missing AARAMORA headi
 if (!/not therapy|not diagnosis|not a clinical service/i.test(llms)) {
   failures.push("/llms.txt: missing non-clinical service boundary");
 }
+if (!/does not guarantee|no guarantee|not guaranteed/i.test(llms)) {
+  failures.push("/llms.txt: missing no-guarantee statement");
+}
 const llmsLinks = [...llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(match => match[1]);
 if (!llmsLinks.length) failures.push("/llms.txt: no canonical page links found");
 for (const url of llmsLinks) {
