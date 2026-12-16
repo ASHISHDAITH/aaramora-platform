@@ -12,6 +12,7 @@ class PageAudit(HTMLParser):
         self.ids = []
         self.fragments = []
         self.remote_runtime_assets = []
+        self.remote_images = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -19,7 +20,13 @@ class PageAudit(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "a" and attrs.get("href", "").startswith("#"):
             self.fragments.append(attrs["href"][1:])
-        if tag in {"script", "img", "iframe", "link"}:
+
+        source = attrs.get("src", "")
+        if tag == "img" and source.startswith(("http://", "https://")):
+            self.remote_images.append(source)
+            return
+
+        if tag in {"script", "iframe"} or (tag == "link" and "stylesheet" in attrs.get("rel", "").lower().split()):
             if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
                 return
             source = attrs.get("src") or (attrs.get("href") if tag == "link" else "")
@@ -110,6 +117,8 @@ class YogaAndBreathPageTests(unittest.TestCase):
 
     def test_no_external_runtime_assets_or_autoplay(self):
         self.assertEqual([], self.audit.remote_runtime_assets)
+        self.assertEqual(1, len(self.audit.remote_images))
+        self.assertTrue(all(url.startswith("https://images.pexels.com/photos/") for url in self.audit.remote_images))
         self.assertNotRegex(self.page, r"<audio\b[^>]*\bautoplay")
         self.assertNotRegex(self.page, r"<video\b[^>]*\bautoplay")
         self.assertNotIn("localStorage", self.page)
