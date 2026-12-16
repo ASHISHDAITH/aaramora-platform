@@ -3,17 +3,17 @@
 html {scroll-behavior:smooth;scroll-padding-top:180px;}
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto;}}
 body.reading-library-page {
-  --paper:#F6F3EB;
-  --ink:#203C34;
-  --forest:#20483D;
-  --sage:#E8EEE6;
-  --parchment:#F7F0E4;
-  --line:#D9E1D8;
+  --paper:#F6F1E7;
+  --ink:#253A30;
+  --forest:#25483A;
+  --sage:#E4EADF;
+  --parchment:#FFFEFA;
+  --line:#D8DFD4;
   --surface:#FFFEFA;
-  --muted:#536157;
-  --muted-meta:#536157;
-  --focus:#1E5E91;
-  --library-container:1200px;
+  --muted:#607067;
+  --muted-meta:#607067;
+  --focus:#17608C;
+  --library-container:1120px;
   --library-gap:20px;
   --library-section-space:76px;
   --library-card-padding:22px;
@@ -45,7 +45,7 @@ body.reading-library-page summary:focus-visible {
   outline-offset:3px;
 }
 body.reading-library-page .wrap {
-  width:min(var(--library-container),calc(100% - 48px));
+  width:min(var(--library-container),calc(100% - 40px));
   margin-inline:auto;
 }
 body.reading-library-page .site-header {
