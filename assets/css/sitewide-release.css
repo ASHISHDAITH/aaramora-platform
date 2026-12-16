@@ -2,7 +2,7 @@
 /* Phase 2 · one shared header control and consistent compact navigation. */
 .theme-toggle{
   display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;
-  min-height:42px;padding:8px 12px;border:1px solid var(--line);
+  min-height:44px;padding:8px 12px;border:1px solid var(--line);
   border-radius:999px;background:var(--surface);color:var(--ink);
   font:750 .78rem/1.2 var(--font-sans);cursor:pointer;white-space:nowrap;
 }
@@ -18,9 +18,9 @@ body[data-theme="tonight"] .support-ribbon .support-link{color:#A8D4BE}
 body[data-theme="tonight"] .support-ribbon .support-line strong{color:#F6F0E1}
 .tonight-floating{display:none!important}
 @media(max-width:820px){
-  .theme-toggle{order:3;min-height:42px;margin-left:0}
-  .main-nav{order:4}
-  .quick-exit{order:2}
+  .main-nav{order:2}
+  .theme-toggle{order:3;min-height:44px;margin-left:0}
+  .quick-exit{order:4;margin-left:0}
   .menu-toggle{order:1}
 }
 @media(max-width:420px){
