@@ -541,3 +541,14 @@ Production was not changed. Do not merge or claim a production release from this
 - Calculated contrast for the small metadata colour against the light page surfaces; moved `--muted-meta` to the existing `#536157` token and added a regression test. Main palette swatches remain unchanged.
 - Added a regression test for all Codex skill folders, pinned licences, UI UX Pro Max dataset paths, four read-only Codex TOML subagents, Copilot agent profiles and taxonomy/49-record preservation.
 - The exact feature-branch CI result is still pending at documentation time. Automated source tests do not replace manual browser, zoom and assistive-technology review.
+
+
+## Phases 2–4 release candidate · 16 December 2026
+
+- Candidate branch: feat/complete-phases-2-4-release.
+- Implemented a common support/header/footer shell across 21 root public HTML routes and utilities. Support dates use the existing official-source register values; no source-check date was advanced.
+- Added page indexes for the four longest content areas, Wellbeing search and disclosure controls, and progressive result reveal for the 49-entry Reading Library.
+- Added assets/css/sitewide-release.css and wired it to all 21 root public pages. Added it to the offline cache and bumped the cache to aaramora-support-v24.
+- Removed exact duplicate MP4 aliases after Git blob identity and size had been checked. Canonical 16:9 and 9:16 versions remain, with the manifest updated.
+- Added regression tests for shared-shell presence, support date parity, page-index fragments, guide search, catalogue count/pagination, manifest and offline-cache contents.
+- Validation is not yet complete at the time of this note. Record the final exact-commit GitHub Actions conclusions and local/static build outputs before merging. Browser overflow, screenshots, keyboard walkthrough, 200% zoom, real-device/offline and screen-reader testing must be recorded separately; no clinical, safeguarding, cultural, native-language or rights approval is implied.
