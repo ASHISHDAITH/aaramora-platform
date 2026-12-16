@@ -42,4 +42,4 @@ AARAMORA is a static website prototype. It is not therapy, diagnosis, prescribin
 - The primary language is English (India). Hindi and Marathi elements are explicitly marked as drafts where applicable.
 - Prefer the linked page and its visible source/review notes over this summary. Government service details and external resources can change; check their official sources directly.
 
-This file is a convenience summary for people and AI-assisted reading systems. It is not an access-control policy, a crawler directive or a guarantee of search ranking, indexing, retrieval or AI citation. The site's robots and page-level indexing directives remain authoritative for crawler access.
+This file is a convenience summary for people and AI-assisted reading systems. It is not an access-control policy or a crawler directive. It does not guarantee search ranking, indexing, retrieval or AI citation. The site's robots and page-level indexing directives remain authoritative for crawler access.
