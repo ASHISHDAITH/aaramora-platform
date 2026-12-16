@@ -543,12 +543,17 @@ Production was not changed. Do not merge or claim a production release from this
 - The exact feature-branch CI result is still pending at documentation time. Automated source tests do not replace manual browser, zoom and assistive-technology review.
 
 
-## Phases 2–4 release candidate · 16 December 2026
+## Phases 2–4 release · 17 December 2026
 
-- Candidate branch: feat/complete-phases-2-4-release.
+- Merged PR #64 (`965a700`) as main commit `280e6f7735821f9987f0affd11451c46f244a330`.
 - Implemented a common support/header/footer shell across 21 root public HTML routes and utilities. Support dates use the existing official-source register values; no source-check date was advanced.
 - Added page indexes for the four longest content areas, Wellbeing search and disclosure controls, and progressive result reveal for the 49-entry Reading Library.
-- Added assets/css/sitewide-release.css and wired it to all 21 root public pages. Added it to the offline cache and bumped the cache to aaramora-support-v24.
+- Added assets/css/sitewide-release.css and wired it to all 21 root public pages. Added it to the offline cache and bumped the cache to aaramora-support-v25.
 - Removed exact duplicate MP4 aliases after Git blob identity and size had been checked. Canonical 16:9 and 9:16 versions remain, with the manifest updated.
 - Added regression tests for shared-shell presence, support date parity, page-index fragments, guide search, catalogue count/pagination, manifest and offline-cache contents.
-- Validation is not yet complete at the time of this note. Record the final exact-commit GitHub Actions conclusions and local/static build outputs before merging. Browser overflow, screenshots, keyboard walkthrough, 200% zoom, real-device/offline and screen-reader testing must be recorded separately; no clinical, safeguarding, cultural, native-language or rights approval is implied.
+- Exact-commit GitHub Actions content/safety and site checks passed; the Cloudflare Workers main build succeeded. Production routes returned HTTP 200.
+- A production browser sweep checked 21 routes at 320, 360, 768 and 1280 CSS px (84 route/viewport combinations). It found Trust Ledger horizontal page overflow at 320/360px from the unbroken pending team-name placeholder. The review table itself is contained in its labelled, keyboard-focusable horizontal scroller.
+- No-JavaScript smoke checks kept Get Help, Check-ins and Offline content and both support links available; Check-ins disclosed that its clear-all helper requires JavaScript. No-JavaScript script-request failures were intentional for that test.
+- Offline install was **not** working in the deployed v25 service worker: `Cache.addAll()` rejected four duplicate route URLs, leaving the worker redundant and unregistered. A follow-up branch removes duplicate entries, surfaces registration failures, and makes the Trust placeholder wrap. Offline behavior must be rechecked on its preview before merge.
+- Follow-up branch `fix/trust-mobile-overflow` passes local Node checks (95 and 76), site checks (19 pages plus utility routes), JavaScript syntax checks, and all 187 Python tests. The multilingual catalogue test also passes when run directly (19 tests). Its CI and preview/offline browser verification are still pending.
+- Actual 200%/400% browser zoom, a full keyboard walkthrough, real devices, screen readers, clinical/safeguarding, cultural/native-language and item-level rights reviews remain unverified. No accessibility certification or human approval is implied.

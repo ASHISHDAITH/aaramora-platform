@@ -754,6 +754,7 @@ body[data-theme="tonight"] .concept-review-note{border-top-color:#48564C;color:#
 .table-scroll th{background:#E9EEE6;color:#314D40;font-weight:800}
 .table-scroll tr:last-child th,.table-scroll tr:last-child td{border-bottom:0}
 .table-scroll a{font-weight:750;text-underline-offset:3px}
+.project-lead-placeholder{overflow-wrap:anywhere}
 body[data-theme="tonight"] .table-scroll{background:#27372F;border-color:#49564D}
 body[data-theme="tonight"] .table-scroll th{background:#35463C;color:#F3EBD9}
 body[data-theme="tonight"] .table-scroll td{color:#E6E0D2;border-bottom-color:#49564D}
