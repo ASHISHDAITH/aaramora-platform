@@ -1505,3 +1505,29 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Refined discovery-card framing, the trust strip, section spacing and footer rhythm; maintained responsive breakpoints and reduced-motion behaviour.
 - Service-worker cache advanced v31 → v32. Updated cache assertions in tests/check_homepage_redesign.py, tests/check_health_topics.py, tests/check_phases_2_4.py and tests/check_reading_library.py; added checks for new photo IDs, descriptive alt text, credits, preconnect and fixed image-frame styling.
 - Branch: feat/homepage-visual-finish-v32. Not deployed until PR checks, merge and a fresh Cloudflare Worker version are confirmed.
+
+
+## Sitewide photography and editorial grid release · 17 December 2026
+
+- Created branch `feat/final-sitewide-photo-grid-polish-v33` for a final sitewide visual pass.
+- Replaced nine page-level abstract hero visuals with Pexels photographs: Check-ins (writing), Relationship Reflections (journaling), Relationship Glossary (conversation), Yoga & Breath (meditation), Gentle Activities (plant care), Pune Access Map (Pune street scene), Women's Health draft (portrait), Research draft (books and notes), and Community future concept (group conversation).
+- Retained SVGs for brand marks, functional symbols, conceptual diagrams where a photo could mislead, privacy/offline/404 utility visuals, and the Reading Library's original vector cover art.
+- Added photographer links beside each page visual and updated docs/IMAGE_CREDITS.md with source, licensing, attribution and no-endorsement guardrails.
+- Optimized existing Pexels images on homepage, Get Help, Understand, Tools, Trust and Relationship Corner using responsive srcset width candidates (640/960/1440), sizes and Pexels preconnect hints.
+- Added a shared responsive card-grid rhythm to assets/css/sitewide-release.css while preserving the bespoke reading-cover and Relationship Corner visual systems. Cards use consistent gutters, equal-height rows, 16:9 photo crops, quieter borders/shadows, Tonight Mode values and reduced-motion behavior.
+- Advanced service-worker cache v32 → v33 and updated matching regression checks. Sitemap lastmod values advanced to 17 December 2026.
+- Automated tests, live browser review and Cloudflare deployment must be verified before calling this release shipped. Pexels images remain remote CDN resources, not local WebP files. No clinical, safeguarding or accessibility sign-off is implied by visual implementation.
+
+
+## Final sitewide visual polish · release v33 · 17 December 2026
+
+- Branch: `feat/final-sitewide-photo-grid-polish-v33`.
+- Extended the real-photo approach from the homepage to Check-ins, Relationship Reflections, Relationship Glossary, Yoga & Breath, Gentle Activities, Pune Access Map, Privacy, Women's Health draft, Research draft and Community future concept.
+- Kept Get Help, Understand, Tools, Trust, Relationship Corner and homepage Pexels imagery, while converting existing Pexels photo tags to responsive srcset widths (640/960/1440) and adding CDN preconnect hints. New page hero photos have descriptive alt text, intrinsic dimensions, eager loading only for the primary visual, and a visible photographer/source credit.
+- Added nine newly sourced photos plus the privacy notebook scene, with Pexels source pages and creator names recorded in docs/IMAGE_CREDITS.md. Stock images do not represent AARAMORA users, staff, clinicians, partner sites, real provider locations, outcomes or endorsement. The Access Map image is only a city scene and is explicitly not a route map or availability claim.
+- Kept SVG marks, useful abstract diagrams, offline/404/safe-corner symbols and actual Reading Library resource-cover art rather than replacing useful first-party artwork with generic stock photos.
+- Added shared responsive card-grid rules to assets/css/sitewide-release.css. Reading Library and Relationship Corner bespoke grid rules remain untouched. Added Day/Tonight colors, reduced-motion rules and page-side photo credit styling.
+- Updated README visual direction, docs/DESIGN_SYSTEM.md, docs/IMAGE_CREDITS.md and this brain.md release record. Updated sitemap lastmod to 17 December 2026.
+- Advanced service worker v32 → v33 and updated corresponding tests; added test coverage for the new page IDs, photographer credits, srcset candidates, preconnect hints, shared grid rules and cache version.
+- Pexels resources remain remote CDN images, not local WebP files. Trust/Privacy disclosure remains accurate. No new tracking, analytics, external scripts or user-data collection added.
+- Release remains pending until PR # checks pass, merge is verified, user deploys from the isolated release checkout and live routes/images/cache v33 are smoke-tested. Browser visual review across desktop/mobile/Day/Tonight, real device, keyboard, zoom and screen-reader review remain separate gates.

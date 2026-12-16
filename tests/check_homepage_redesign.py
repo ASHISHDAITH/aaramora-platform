@@ -136,6 +136,55 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn('href="/check-ins">Find a starting point</a>', home)
         self.assertIn("Homepage updated 17 December 2026", home)
 
+    def test_sitewide_photo_refresh_uses_credited_responsive_imagery_and_grid_system(self):
+        photo_pages = {
+            "check-ins.html": ("8055496", "Annushka Ahuja"),
+            "relationship-reflections.html": ("37129604", "Huỳnh Như Mavi"),
+            "relationship-glossary.html": ("7176174", "SHVETS production"),
+            "yoga-and-breath.html": ("4057333", "Cliff Booth"),
+            "gentle-activities.html": ("7659467", "Thirdman"),
+            "access-map.html": ("32972324", "Mayank Chourasia"),
+            "womens-health.html": ("28806780", "Nele Holemans"),
+            "research.html": ("15616259", "Willfried Wende"),
+            "community.html": ("2962053", "Athena Sandrini"),
+            "privacy.html": ("5710672", "Arina Krasnikova"),
+            "wellbeing.html": ("28806780", "Nele Holemans"),
+        }
+        for filename, (photo_id, photographer) in photo_pages.items():
+            with self.subTest(page=filename):
+                page = (ROOT / filename).read_text(encoding="utf-8")
+                self.assertIn(f"images.pexels.com/photos/{photo_id}/", page)
+                self.assertIn('class="site-visual-credit"', page)
+                self.assertIn(photographer, page)
+                self.assertIn('srcset="', page)
+                self.assertIn("640w", page)
+                self.assertIn("960w", page)
+                self.assertIn("1440w", page)
+                self.assertIn('sizes="(max-width: 820px) 100vw, 42vw"', page)
+                self.assertIn('rel="preconnect" href="https://images.pexels.com" crossorigin', page)
+                self.assertIn('loading="eager" fetchpriority="high"', page)
+
+        wellbeing = (ROOT / "wellbeing.html").read_text(encoding="utf-8")
+        self.assertIn("images.pexels.com/photos/28806780/", wellbeing)
+        self.assertIn("images.pexels.com/photos/17490386/", wellbeing)
+
+        shared = (ROOT / "assets/css/sitewide-release.css").read_text(encoding="utf-8")
+        for rule in (
+            ".site-visual-credit",
+            ".resource-grid",
+            ".map-facilities",
+            ".service-list",
+            ".tool-grid",
+            ".activity-grid",
+            ".community-grid",
+            "@media(max-width:640px)",
+            "@media(prefers-reduced-motion:reduce)",
+        ):
+            self.assertIn(rule, shared)
+
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('const CACHE_NAME="aaramora-support-v33"', worker)
+
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         for tag in ('property="og:title"', 'property="og:description"', 'property="og:image"', 'name="twitter:card"'):
@@ -336,7 +385,8 @@ class HomepageReleaseTests(unittest.TestCase):
 
         self.assertIn('href="/assets/css/relationship-visual-refresh.css"', page)
         self.assertIn('rel="preconnect" href="https://images.pexels.com"', page)
-        self.assertEqual(4, page.count("images.pexels.com/photos/"))
+        self.assertEqual(4, page.count('src="https://images.pexels.com/photos/'))
+        self.assertEqual(4, page.count('srcset="https://images.pexels.com/photos/'))
         self.assertEqual(3, page.count('class="age-stage-image"'))
         self.assertEqual(1, page.count('class="india-love-photo"'))
 
@@ -375,7 +425,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v32"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v33"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -441,7 +491,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v32', worker)
+        self.assertIn('aaramora-support-v33', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -716,7 +766,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v32";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v33";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",

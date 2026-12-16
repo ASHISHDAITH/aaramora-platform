@@ -425,3 +425,23 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - The three primary homepage pathways now use original local SVG art for Understand, Try something small and Find a person instead of the earlier photo-style pathway images.
 - Keep each image decorative inside its existing labelled link; preserve the current 3-column desktop and stacked mobile reflow, hover/focus states, and Tonight palette.
 - The SVGs are included in service-worker cache `aaramora-support-v29`. Optional pause-card photography remains unchanged.
+
+
+## Sitewide photography and card-grid release · 17 December 2026
+
+Selected editorial hero visuals across Check-ins, Relationship Reflections, Relationship Glossary, Yoga & Breath, Gentle Activities, Pune Access Map, Women's Health (draft), Research (draft) and Community (future concept) now use credited Pexels photography. The image is contextual and never substitutes for support details, directions, evidence or clinical review. Captions identify the photographer and make clear when the scene is stock imagery. Existing SVGs remain appropriate for brand marks, small functional motifs, diagrams, privacy/offline/error illustrations and Reading Library's specially prepared resource-cover art.
+
+Selected content-card grids share consistent gutters, equal-height rows, restrained borders and shadows, image crop ratios, and responsive 3/2/1-column breakpoints. Site-specific grids such as the Reading Library cover catalogue and the Relationships visual system keep their dedicated rules. Day and Tonight themes, keyboard focus, hover-only avoidance and reduced-motion support are included in the shared CSS. Pexels images use responsive width candidates and remain remote CDN requests; the Trust/Privacy disclosures and image-credit register document that dependency. This release does not claim a formal WCAG audit or user study.
+
+
+## Final sitewide photography and grid pass · 17 December 2026
+
+The visual system now uses credited photography for selected page-level visual anchors across the public website: Get Help, Understand, Tools, Trust, Check-ins, Relationship Reflections, Relationship Glossary, Yoga & Breath, Gentle Activities, Pune Access Map, Privacy, Women's Health (draft), Research (draft) and Community (future concept), as well as the homepage pathway and discovery cards. Photo sources, creator links and usage notes are recorded in docs/IMAGE_CREDITS.md.
+
+Photographs are illustrative stock scenes. They are not AARAMORA visitors, clinicians, providers, partner organisations, testimonials, actual service locations, clinical outcomes or endorsements. The page-specific caption and alt text must accurately describe the scene and maintain that distinction. Service/route pages do not use the photograph as a substitute for verified contact information or service details. Women's Health, Research and Community remain clearly identified as draft/future concepts.
+
+Selected content/service grids now share a 3-column desktop, 2-column intermediate and 1-column narrow layout, with aligned heights, consistent gutters, 16:9 image windows, quiet borders and controlled shadows. Bespoke systems (especially Reading Library source covers and Relationship Corner content) retain their own layouts. The common visual component remains compatible with Day and Tonight themes, keyboard focus and reduced-motion preferences.
+
+Pexels photos are delivered remotely with responsive width candidates (640, 960 and 1440 pixels). They are not local WebP assets. The browser requests images from the Pexels CDN; this is disclosed in Trust/Privacy and the service-worker offline core does not attempt to cache third-party photo URLs. The cache namespace is `aaramora-support-v33`.
+
+This is a visual implementation record, not a formal WCAG 2.2 AA audit, clinical sign-off, safeguarding approval or representative user study. Run the automated content/site checks and the documented manual keyboard, screen-reader, zoom, reduced-motion, Day/Tonight, low-bandwidth and real-device reviews before treating those independent gates as satisfied.

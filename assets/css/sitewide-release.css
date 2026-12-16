@@ -100,3 +100,95 @@ body[data-theme="tonight"] .checkin-clear-confirmation{background:#3C2A25;border
 .topic-quick-links a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 body[data-theme="tonight"] .topic-quick-links strong{color:#D7D0BE}
 body[data-theme="tonight"] .topic-quick-links a{background:#24362E;border-color:#53665A;color:#F6F0E1}
+
+
+/* Final sitewide visual system · photographic anchors and balanced content grids */
+.site-visual-credit{
+  display:block;
+  margin-top:10px;
+  color:var(--muted,#536157);
+  font-size:.72rem;
+  line-height:1.5;
+}
+.site-visual-credit a{
+  color:var(--forest,#25483A);
+  font-weight:750;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+body[data-theme="tonight"] .site-visual-credit{color:#D7D0BE}
+body[data-theme="tonight"] .site-visual-credit a{color:#B8D8C0}
+
+/* A shared rhythm for content grids. Keep book covers and data tables on their
+   own purpose-built grids, while editorial/service cards share one rhythm. */
+:is(.resource-grid,.map-facilities,.service-list,.tool-grid,.activity-grid,.words-grid,.inclusion-grid,.community-grid){
+  align-items:stretch;
+  gap:clamp(12px,1.5vw,18px);
+  grid-auto-rows:1fr;
+}
+:is(.resource-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(.map-facilities,.service-list,.tool-grid,.activity-grid,.words-grid,.inclusion-grid,.community-grid){
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+:is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card){
+  min-width:0;
+  height:100%;
+  border-radius:19px;
+  border-color:var(--line,#D8DFD4);
+  box-shadow:0 7px 22px rgba(37,58,48,.045);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+:is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card) :is(h2,h3,h4){
+  text-wrap:balance;
+}
+:is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card) p{
+  line-height:1.65;
+}
+:is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card) img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:12px;
+  background:var(--sage,#E4EADF);
+}
+@media(hover:hover){
+  :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card):hover{
+    transform:translateY(-2px);
+    border-color:#B8C9B9;
+    box-shadow:0 13px 28px rgba(37,58,48,.075);
+  }
+}
+body[data-theme="tonight"] :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card){
+  border-color:#49584E;
+  box-shadow:0 7px 22px rgba(0,0,0,.13);
+}
+body[data-theme="tonight"] :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card) p{
+  color:#D6DCCC;
+}
+body[data-theme="tonight"] :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card) img{
+  background:#26372E;
+}
+@media(max-width:1020px){
+  :is(.map-facilities,.service-list,.tool-grid,.activity-grid,.words-grid,.inclusion-grid,.community-grid){
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:640px){
+  :is(.resource-grid,.map-facilities,.service-list,.tool-grid,.activity-grid,.words-grid,.inclusion-grid,.community-grid){
+    grid-template-columns:minmax(0,1fr);
+    grid-auto-rows:auto;
+  }
+  :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card){
+    height:auto;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card){
+    transition:none;
+  }
+  :is(.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card):hover{
+    transform:none;
+  }
+}

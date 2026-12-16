@@ -72,3 +72,28 @@ The discovery images use intrinsic width/height and lazy loading. They are decor
 The Relationship Corner discovery image was replaced with KATRIN BOLOVTSOVA's Pexels photograph of two adults talking comfortably on a sofa: https://www.pexels.com/photo/cheerful-young-diverse-couple-relaxing-on-couch-at-home-4049510/ . The Reading Library discovery image was replaced with Laxman Khadka's Pexels photograph of a naturally lit reading nook with books and plants: https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/ . Both are free-to-use Pexels photographs. They are illustrative stock scenes, not AARAMORA users, providers, testimonials or partners. Do not imply endorsement. See https://www.pexels.com/license/ and https://www.pexels.com/terms-of-service/.
 
 The Pexels source URLs are remote CDN assets, not local image files. The images are lazy-loaded, have intrinsic dimensions and are cropped inside fixed-ratio image windows. The page adds a Pexels preconnect hint to reduce connection setup time when the lower-page images are requested.
+
+
+## Sitewide photographic visual release · 17 December 2026
+
+The following Pexels photographs now replace selected page-level decorative hero illustrations. They provide editorial context only. They are not actual AARAMORA users, clinicians, service providers, partner organisations, testimonials, verified service locations or evidence of clinical outcomes. Captions and nearby text make those limits clear. Pexels permits website and commercial use under its current licence; attribution is optional but is provided here and beside the image. Do not imply endorsement or redistribute the photo as a standalone stock asset. See the [Pexels licence](https://www.pexels.com/license/) and [Pexels terms](https://www.pexels.com/terms-of-service/).
+
+| Page | Photographer | Source |
+|---|---|---|
+| Check-ins | Annushka Ahuja | [Writing in a notebook](https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/) |
+| Relationship Reflections | Huỳnh Như Mavi | [Woman writing in a journal by a window](https://www.pexels.com/photo/woman-writing-in-journal-by-a-window-37129604/) |
+| Relationship Glossary | SHVETS production | [A group of people talking](https://www.pexels.com/photo/a-group-of-people-talking-7176174/) |
+| Yoga & Breath | Cliff Booth | [Woman meditating indoors](https://www.pexels.com/photo/photo-of-woman-meditating-alone-4057333/) |
+| Gentle Activities | Thirdman | [Watering a plant](https://www.pexels.com/photo/a-person-watering-a-plant-7659467/) |
+| Pune Access Map | Mayank Chourasia | [Historic building and street in Pune](https://www.pexels.com/photo/historic-building-and-street-scene-in-pune-india-32972324/) |
+| Women's Health · draft | Nele Holemans | [Portrait by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/) |
+| Research · draft | Willfried Wende | [Books and notes on a desk](https://www.pexels.com/photo/books-and-notes-on-a-desk-15616259/) |
+| Community · future concept | Athena Sandrini | [People inside a room](https://www.pexels.com/photo/people-inside-room-2962053/) |
+
+Additional use on Understand: Nele Holemans, [Portrait by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/). Existing page photography on Get Help (SHVETS production), Tools (Annushka Ahuja), Trust (Hanna Pad) and Relationship Corner (Unsplash sources with on-page credits) remains in place.
+
+Pexels images are still delivered remotely from `images.pexels.com`, not copied into this repository as local WebP files. Each new page visual uses a responsive `srcset` with 640, 960 and 1440 pixel width candidates, an explicit aspect-ratio box, intrinsic dimensions, and eager loading for the first visual. The Pexels origin is preconnected where used. The site's Trust and Privacy pages disclose that the browser requests selected photographs from Pexels. These are editorial stock photographs and should be replaced if a model/property release or page-specific cultural context becomes a concern.
+
+The service-worker cache was advanced to `aaramora-support-v33` to deliver the shared CSS and updated page shell to returning visitors. Remote Pexels files are not put into the first-party offline precache.
+
+- Privacy — Arina Krasnikova, [A person's hands closing a notebook](https://www.pexels.com/photo/a-person-s-hands-closing-a-notebook-5710672/). The closed notebook is a visual metaphor for personal boundaries, not a claim that browser history, hosting logs or external requests disappear.
