@@ -161,7 +161,7 @@ body.reading-library-page[data-theme="tonight"] .review-note {
   color:#D6CCBA;
 }
 body.reading-library-page .review-note p {margin:0 0 5px}
-body.reading-library-page .review-note a {font-weight:800;text-underline-offset:3px}
+body.reading-library-page .hero .review-note a {font-weight:800;text-underline-offset:3px}
 body.reading-library-page .hero-actions {
   display:flex;
   flex-wrap:wrap;
@@ -1555,7 +1555,8 @@ body.reading-library-page .review-note {
   border-left-color:#865047;
   color:#253A30;
 }
-body.reading-library-page .review-note strong {
+body.reading-library-page .hero .review-note p,
+body.reading-library-page .hero .review-note strong {
   color:#253A30;
 }
 body.reading-library-page .review-note a {
@@ -1583,7 +1584,8 @@ body.reading-library-page[data-theme="tonight"] .review-note {
   border-color:#D7C9AD;
   color:#253A30;
 }
-body.reading-library-page[data-theme="tonight"] .review-note strong,
-body.reading-library-page[data-theme="tonight"] .review-note a {
+body.reading-library-page[data-theme="tonight"] .hero .review-note p,
+body.reading-library-page[data-theme="tonight"] .hero .review-note strong,
+body.reading-library-page[data-theme="tonight"] .hero .review-note a {
   color:#253A30;
 }
