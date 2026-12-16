@@ -48,7 +48,7 @@ The current repository stylesheet is the implementation authority. Keep these CS
 | Paper | `--paper` | `#F6F1E7` | Main page canvas |
 | Surface | `--surface` | `#FFFEFA` | Cards, forms and reading panels |
 | Ink | `--ink` | `#253A30` | Primary text |
-| Muted | `--muted` | `#607067` | Supporting text |
+| Muted | `--muted` | `#536157` | Supporting text |
 | Forest | `--forest` | `#25483A` | Primary actions and key anchors |
 | Sage | `--sage` | `#E4EADF` | Gentle secondary surfaces |
 | Line | `--line` | `#D8DFD4` | Borders and dividers |
