@@ -1,10 +1,14 @@
 """Validation checks for AARAMORA's multilingual source catalogue."""
 from pathlib import Path
 import json
+import sys
 import unittest
-from scripts.check_library_links import request_url
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.check_library_links import request_url
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
 CSS = (ROOT / "assets" / "css" / "reading-library.css").read_text(encoding="utf-8")
 SITE_CSS = (ROOT / "site.css").read_text(encoding="utf-8")
