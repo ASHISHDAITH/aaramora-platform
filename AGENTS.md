@@ -28,7 +28,7 @@ Use the project-local skills under `.agents/skills/`:
 
 ## Reading Library invariants
 
-- Retain the established palette: warm paper `#F6F3EB`, deep ink `#203C34`, forest `#20483D`, soft sage `#E8EEE6`, parchment `#F7F0E4`, quiet border `#D9E1D8`.
+- Follow root `design.md` for the shared palette: paper `#F6F1E7`, surface `#FFFEFA`, ink `#253A30`, forest `#25483A`, muted `#607067`, sage `#E4EADF`, line `#D8DFD4`, turmeric `#D7A12C`, focus `#17608C`. Keep page-specific semantic colours only where they communicate a real content category or safety state.
 - Preserve the 49 catalogue IDs and source links unless explicitly authorized to change the catalogue.
 - Keep tradition, subject, language, script, content type, edition and access mode distinct; do not flatten religious texts into generic “spirituality”.
 - Do not imply that online reading permits download, redistribution or reuse.
