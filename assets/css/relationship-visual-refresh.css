@@ -2,14 +2,14 @@
    A page-specific visual system. It preserves the site's warm paper / forest identity,
    uses color by information role, and keeps imagery illustrative and credited. */
 .relationship-page{
-  --rc-paper:#F6F3EB;
+  --rc-paper:#F6F1E7;
   --rc-cream:#FFFEFA;
-  --rc-ink:#263B32;
-  --rc-ink-soft:#506359;
-  --rc-muted:#64746A;
-  --rc-forest:#24483A;
+  --rc-ink:#253A30;
+  --rc-ink-soft:#52645A;
+  --rc-muted:#607067;
+  --rc-forest:#25483A;
   --rc-forest-deep:#18372D;
-  --rc-sage:#E4ECE2;
+  --rc-sage:#E4EADF;
   --rc-sage-strong:#718B75;
   --rc-blue:#E5EEF0;
   --rc-blue-ink:#315B68;
@@ -17,8 +17,8 @@
   --rc-clay-ink:#704B40;
   --rc-plum:#ECE8F1;
   --rc-plum-ink:#5D566D;
-  --rc-gold:#D8B775;
-  --rc-line:#D7DED4;
+  --rc-gold:#D7A12C;
+  --rc-line:#D8DFD4;
   --rc-line-strong:#BFCDBF;
   --rc-shadow-soft:0 10px 26px rgba(31,57,43,.055);
   --rc-shadow-lift:0 15px 34px rgba(31,57,43,.085);
