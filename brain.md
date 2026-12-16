@@ -1440,3 +1440,18 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Added `"previews": {}` on the Phase 1 branch. This adds no preview secrets or bindings and does not change the production static-assets configuration.
 - Updated `docs/CLOUDFLARE_WORKERS_STATIC_HOSTING.md` to document the preview-specific requirement.
 - This is a targeted fix based on Cloudflare's documented configuration requirement. Confirmed resolution depends on the next Workers Builds check; do not mark the Cloudflare build fixed until it succeeds.
+
+
+## Phases 2–4 implementation · 16 December 2026
+
+- Work branch: feat/complete-phases-2-4-release, based on Phase 1 merge 7677053d5b097692062411217dce999321820d4a. No direct commits to main and no production deployment are performed from this branch.
+- Normalised the shared support ribbon and header across all 21 root public HTML routes, including 404 and offline utility pages. The shared shell now keeps Skip link, Tele-MANAS 14416, Emergency 112, six primary navigation destinations, current-page state, header-based Tonight Mode, Quick Exit and footer consistently available.
+- Support dates are rendered from the current values in data/service-links.json: Tele-MANAS 13 December 2026 and ERSS 112 24 November 2026. No date was advanced without opening the official source.
+- Moved newly added reusable page-index, guide-search, theme-control and disclosure styles into assets/css/sitewide-release.css; all public pages load it after shared and page-specific styles. The base site.css no longer owns this release-only component block.
+- Added on-page indexes to Wellbeing, Check-ins, Relationships and Reading Library. The Relationships index follows the safety-first section. Wellbeing's ten existing native guide accordions now have local search, everyday-experience shortcuts and expand/collapse controls. Reading Library's existing 49-record catalogue renders an initial set of 12 matching cards with a keyboard-accessible Show more control; filters, reset, sort, exact IDs and source links remain unchanged.
+- Existing deep sections in Relationships remain native disclosures; no concept, safety question or research record was removed. Check-ins' existing tools remain intact and are reachable from its index.
+- Removed two exact duplicate brand-film files only after confirming matching Git blob hashes and file sizes. Canonical source exports remain assets/brand-film/aaramora-master-16x9.mp4 and assets/brand-film/aaramora-instagram-9x16.mp4; manifest now records canonical paths, hashes and sizes.
+- Bumped service-worker cache to aaramora-support-v24, precached the new shared stylesheet and core long-form routes, and retained support/offline assets.
+- Added regression coverage for shared-shell consistency, source-register dates, page-index anchors, Wellbeing search, 49-entry catalogue preservation, progressive pagination, media manifest and cache paths. Updated the multilingual catalogue test import to work when run directly.
+- No backend, accounts, analytics, AI calls, remote font dependencies, personal-text persistence, crisis copy, health claims or rights status were changed.
+- Required validation: exact-commit GitHub Actions, all Python tests, Node checks, static build, browser overflow at 320/360/768/1280px, keyboard focus, 200% zoom and offline route. Do not claim browser/device, screen-reader, clinical, safeguarding, native-language or rights sign-off without the corresponding human review.
