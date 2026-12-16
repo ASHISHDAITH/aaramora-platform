@@ -385,7 +385,8 @@ class HomepageReleaseTests(unittest.TestCase):
 
         self.assertIn('href="/assets/css/relationship-visual-refresh.css"', page)
         self.assertIn('rel="preconnect" href="https://images.pexels.com"', page)
-        self.assertEqual(4, page.count("images.pexels.com/photos/"))
+        self.assertEqual(4, page.count('src="https://images.pexels.com/photos/'))
+        self.assertEqual(4, page.count('srcset="https://images.pexels.com/photos/'))
         self.assertEqual(3, page.count('class="age-stage-image"'))
         self.assertEqual(1, page.count('class="india-love-photo"'))
 
