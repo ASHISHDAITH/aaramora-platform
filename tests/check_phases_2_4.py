@@ -74,6 +74,19 @@ class PhaseTwoToFourRegressionTests(unittest.TestCase):
                 self.assertTrue(fragments)
                 self.assertEqual([], sorted(set(fragments) - ids))
 
+    def test_checkins_clear_all_requires_confirmation_and_can_be_cancelled(self):
+        page = (ROOT / "check-ins.html").read_text(encoding="utf-8")
+        script = (ROOT / "js" / "check-ins.js").read_text(encoding="utf-8")
+        for control in ("clear-all-checkins", "clear-all-confirmation", "confirm-clear-all-checkins",
+                        "cancel-clear-all-checkins", "clear-all-status"):
+            with self.subTest(control=control):
+                self.assertIn(f'id="{control}"', page)
+        self.assertIn('aria-expanded="false"', page)
+        self.assertIn('role="status" aria-live="polite"', page)
+        self.assertIn('Nothing was cleared.', script)
+        self.assertIn('document.querySelectorAll("form").forEach(form=>form.reset())', script)
+        self.assertIn('All check-in selections and prepared notes have been cleared from this page.', script)
+
     def test_wellbeing_has_search_and_expand_control_for_ten_guides(self):
         page = (ROOT / "wellbeing.html").read_text(encoding="utf-8")
         ids = re.findall(r'<details class="condition-accordion" id="([^"]+)"', page)
