@@ -371,3 +371,10 @@ The root `design.md` is the authoritative design-agent contract. It defines the 
 - Service-worker cache is `aaramora-support-v19`, precaching the added visual assets.
 - `tests/check_homepage_redesign.py` adds route-wide visual coverage and cache assertions.
 - The Figma file `AARAMORA — Visual Design System` contains editable token foundations and the route visual system specimen; the repository remains the implementation source of truth.
+
+
+## Editable Figma foundations
+
+Figma source: [AARAMORA — Visual Design System](https://www.figma.com/design/3J9MXZSUUZ5cRYAvanGaJE/AARAMORA-Visual-Design-System?node-id=5-75)
+
+Page `00 Foundations` contains 22 colour variables, 10 layout variables, four editable text styles, a complete palette specimen, typography specimens, a responsive Signal feature-panel example and the page QA rules. The connected Figma file uses Cormorant Garamond as an available visual serif specimen; production CSS remains Georgia/system serif. The repo's `design.md` and CSS remain the implementation source of truth.
