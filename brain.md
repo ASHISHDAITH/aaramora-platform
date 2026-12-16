@@ -1483,3 +1483,13 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Kept the images decorative within existing accessible pathway links and preserved the optional pause photography.
 - Bumped service-worker cache to v29 and added regression checks for new assets, precaching and stale path removal.
 - Verified the three new illustrations in Chromium at 320, 375, 768, 1280 and 1440 CSS px with no horizontal overflow; all 190 Python tests and Node/site checks pass. Homepage-specific PR and release are pending.
+
+
+## Homepage final photography and release polish · 17 December 2026
+
+- PR #71 merged the three pathway cards to free Pexels photographs; PR #72 merged the first responsive card-grid polish; PR #73 merged the research-led hierarchy/accessibility refinements. These are in current main, not pending.
+- The final polish branch `feat/homepage-final-photography-polish` adds two additional real photographs to the Relationship Corner and Reading Library discovery cards: Ron Lach (Pexels 8834622) and Book Hut (Pexels 35540608). Both images remain remote Pexels CDN assets; they are not local WebP files.
+- Removed the unconfigured feedback-contact placeholder from the homepage footer and brought “Find a starting point” into the footer navigation. Updated the homepage-specific footer date.
+- Service-worker cache advances from v30 to v31. Updated matching cache-version regression assertions in tests/check_health_topics.py, tests/check_phases_2_4.py, tests/check_reading_library.py and tests/check_homepage_redesign.py.
+- CSP already allows images.pexels.com. New cards use descriptive alt text, lazy loading and intrinsic dimensions; Tonight Mode and reduced-motion styles are included.
+- Release is not complete until PR checks pass, Cloudflare Workers Build succeeds and live routes/images are verified. Do not claim deployment until the new Worker version is confirmed.
