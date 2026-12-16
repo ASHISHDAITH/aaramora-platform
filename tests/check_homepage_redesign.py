@@ -344,7 +344,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v19"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v20"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -410,7 +410,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v19', worker)
+        self.assertIn('aaramora-support-v20', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -684,7 +684,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v19";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v20";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",
@@ -722,6 +722,56 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("AARAMORA — Visual Design System", design)
         self.assertIn("Figma", design)
 
+
+
+    def test_design_md_is_applied_across_shared_site_layout(self):
+        stylesheet = (ROOT / "site.css").read_text(encoding="utf-8")
+        self.assertIn("--content-gutter:clamp(36px,5vw,72px)", stylesheet)
+        self.assertIn("--font-sans:Arial", stylesheet)
+        self.assertIn("--font-serif:var(--font-serif)", stylesheet)
+        self.assertIn("main :where(h1,h2,h3,h4)", stylesheet)
+        self.assertIn("main :where(.button,.btn,.quiet-button,.smallbtn,button)", stylesheet)
+        self.assertIn("min-height:44px", stylesheet)
+        self.assertIn('body[data-theme="tonight"] main', stylesheet)
+        self.assertIn("@media(max-width:820px)", stylesheet)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
+        self.assertIn("figure.site-visual--signal", stylesheet)
+
+    def test_main_navigation_marks_current_destination(self):
+        route_targets = {
+            "index.html": None,
+            "get-help.html": "/get-help",
+            "access-map.html": "/get-help",
+            "check-ins.html": "/tools",
+            "community.html": "/relationships",
+            "gentle-activities.html": "/wellbeing",
+            "offline.html": None,
+            "privacy.html": "/trust",
+            "reading-library.html": "/reading-library",
+            "faith-and-wisdom.html": "/reading-library",
+            "relationships.html": "/relationships",
+            "relationship-reflections.html": "/relationships",
+            "relationship-glossary.html": "/relationships",
+            "research.html": "/trust",
+            "tools.html": "/tools",
+            "trust.html": "/trust",
+            "wellbeing.html": "/wellbeing",
+            "womens-health.html": "/wellbeing",
+            "yoga-and-breath.html": "/wellbeing",
+        }
+        for filename, target in route_targets.items():
+            html = (ROOT / filename).read_text(encoding="utf-8")
+            nav = re.search(r"<nav\\b[^>]*class=[\"'][^\"']*main-nav[^\"']*[\"'][^>]*>(.*?)</nav>", html, flags=re.I | re.S)
+            self.assertIsNotNone(nav, filename)
+            current = re.findall(r"<a\\b([^>]*aria-current=[\"']page[\"'][^>]*)>", nav.group(1), flags=re.I)
+            if target is None:
+                if filename == "index.html":
+                    self.assertEqual(1, len(current), filename)
+                else:
+                    self.assertEqual(0, len(current), filename)
+            else:
+                self.assertEqual(1, len(current), filename)
+                self.assertIn(target, current[0], filename)
 
 if __name__ == "__main__":
     unittest.main()
