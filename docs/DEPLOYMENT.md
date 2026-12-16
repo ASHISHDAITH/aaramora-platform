@@ -1,11 +1,23 @@
 # AARAMORA Deployment and Release Status
 
 **Repository:** [ASHISHDAITH/aaramora-platform](https://github.com/ASHISHDAITH/aaramora-platform)  
-**Production URL:** https://aaramora-platform.vercel.app  
+**Production URL:** https://aaramora-platform.noa660219.workers.dev  
 **Vercel project:** `aaramora-platform` · `prj_VzSl28VokjdmWzbCHjKvu7ZGgyGA`  
-**Last updated:** 24 November 2026
+**Last updated:** 16 December 2026
 
-## Current production deployment
+## Current production deployment · Cloudflare Workers
+
+- **Public URL:** https://aaramora-platform.noa660219.workers.dev
+- **Worker:** `aaramora-platform`
+- **Hosting:** Cloudflare Workers Builds + Workers Static Assets.
+- **Build:** `3371d0b9`, deployed successfully from `main` on 16 December 2026.
+- **Repository source:** `ASHISHDAITH/aaramora-platform`.
+- **Build configuration:** `bash scripts/build-static-site.sh`, followed by Cloudflare's default `npx wrangler deploy`; static assets are configured in root `wrangler.jsonc`.
+- **Public URL:** enabled in the Cloudflare dashboard and homepage access confirmed by the project owner in a normal browser.
+- **Remaining checks:** full route, media, offline/service-worker, mobile layout and response-header verification have not yet been independently completed. Do not claim those checks passed until recorded.
+- **Fallback:** the previous Vercel deployment remains available; do not remove it until all Cloudflare checks are complete.
+
+## Previous Vercel production deployment (historical)
 
 - **Deployment:** `dpl_3joScLaijXWdRndiNcBw48itcvJc`
 - **Source commit:** `73c49f4182ef6befc37a8b760090acbccec1ebea` on `main`
@@ -108,3 +120,8 @@ Vercel's READY state and the matching commit prove deployment/build status, not 
 - **Open manual gates:** no fresh whole-site visual browser audit, screen-reader run by a human, 200%/400% zoom session, slow-network/offline device test or Lighthouse report is claimed for this release. Clinician, safeguarding, Hindi/Marathi native-language, cultural/religious and independent assistive-technology reviews remain pending.
 
 This is an additive quality release. No original page, relationship concept, reading-library shelf, catalogue record, support route or media file was intentionally deleted.
+
+
+## Cloudflare migration note · 16 December 2026
+
+The production hostname is now the Cloudflare Worker URL above. The historical Vercel deployment records below are retained as release history and fallback evidence; they do not describe the current production host. Public canonical tags, Open Graph URLs, `robots.txt`, `sitemap.xml` and the schema identifier are being moved to the Cloudflare hostname in the current release branch. User-confirmed homepage access is recorded; other routes and headers remain pending independent verification.
