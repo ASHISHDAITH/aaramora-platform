@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-16",
   "policy": {
     "description": "Only Tele-MANAS 14416 and Emergency 112 are publicly listed by AARAMORA. Additional or alternate numbers are not included until a named human reviewer confirms the official source, coverage and current access.",
     "rule": "Keep crisis and emergency contact details limited to the two entries below. Each public number must have an official source, source-check date, next review date and named human sign-off before any additional contact is added."
@@ -18,10 +18,10 @@
       ],
       "officialSourceUrl": "https://www.dghs.mohfw.gov.in/national-mental-health-programme.php",
       "secondarySourceUrl": "https://telemanas.mohfw.gov.in/services",
-      "lastVerified": "2026-12-13",
+      "lastVerified": "2026-12-16",
       "nextReview": "2026-12-24",
       "owner": "AARAMORA content editor",
-      "reviewStatus": "Official DGHS and Tele-MANAS service pages checked; named human reviewer pending",
+      "reviewStatus": "Official DGHS and Tele-MANAS service pages checked on 16 December 2026; named human reviewer pending",
       "humanSignOff": "pending",
       "caveat": "Official Tele-MANAS service information describes a free 24x7 support service available in 20 Indian languages. Named human review is still pending; check the official service page for current details."
     },
@@ -36,10 +36,10 @@
         }
       ],
       "officialSourceUrl": "https://www.mha.gov.in/emergency-response-support-system-erss",
-      "lastVerified": "2026-11-24",
+      "lastVerified": "2026-12-16",
       "nextReview": "2026-12-24",
       "owner": "AARAMORA content editor",
-      "reviewStatus": "Official government source checked; named human reviewer pending",
+      "reviewStatus": "Official Ministry of Home Affairs ERSS source checked on 16 December 2026; named human reviewer pending",
       "humanSignOff": "pending",
       "caveat": "For immediate danger or urgent police, fire or medical response in India. AARAMORA does not dispatch emergency help."
     }
