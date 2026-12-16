@@ -15,7 +15,10 @@ const savedTheme=readThemePreference();
 if(savedTheme==="day"||savedTheme==="tonight")document.body.dataset.theme=savedTheme;
 const night=document.getElementById("tonight-toggle");
 if(night){
- const syncThemeButton=()=>{const on=document.body.dataset.theme==="tonight";night.setAttribute("aria-pressed",String(on));night.textContent=on?"☀ Day mode":"☾ Tonight mode";};
+ const headerInner=document.querySelector(".site-header .header-inner");
+ const quickExit=headerInner?.querySelector(".quick-exit");
+ if(headerInner&&!headerInner.contains(night))headerInner.insertBefore(night,quickExit||null);
+ const syncThemeButton=()=>{const on=document.body.dataset.theme==="tonight";night.setAttribute("aria-pressed",String(on));night.setAttribute("aria-label",on?"Switch to day mode":"Switch to Tonight mode");night.textContent=on?"☀ Day mode":"☾ Tonight mode";};
  syncThemeButton();
  night.addEventListener("click",()=>{const on=document.body.dataset.theme!=="tonight";document.body.dataset.theme=on?"tonight":"day";saveThemePreference(on?"tonight":"day");syncThemeButton();});
 }
@@ -88,3 +91,23 @@ setOfflineNotice();
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));
 })();
+
+// Keep visible source-check stamps synchronized with the first-party register.
+// The dated HTML text remains a fallback when JavaScript or the network is unavailable.
+const serviceDateNodes=document.querySelectorAll("[data-service-date]");
+if(serviceDateNodes.length){
+ fetch("/data/service-links.json",{cache:"force-cache"})
+  .then(response=>{if(!response.ok)throw new Error("Support register unavailable");return response.json();})
+  .then(register=>{
+   const records=new Map((register.records||[]).map(record=>[record.id,record]));
+   serviceDateNodes.forEach(node=>{
+    const record=records.get(node.dataset.serviceDate);
+    if(!record||!record.lastVerified)return;
+    const date=new Date(record.lastVerified+"T00:00:00Z");
+    if(Number.isNaN(date.getTime()))return;
+    const formatted=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(date);
+    node.dateTime=record.lastVerified;
+    node.textContent="Source checked "+formatted+(record.humanSignOff==="pending"?" · human review pending":"");
+   });
+  }).catch(()=>{/* Keep the dated HTML fallback. */});
+}
