@@ -137,7 +137,7 @@ body.reading-library-page .hero h1 em {
   font-style:normal;
 }
 body.reading-library-page[data-theme="tonight"] .hero h1 em {color:#D48A6D}
-body.reading-library-page .hero-copy>.lead {
+body.reading-library-page .hero .hero-copy>.lead {
   max-width:690px;
   color:var(--muted);
   font-size:1rem;
