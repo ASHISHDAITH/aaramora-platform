@@ -4,7 +4,7 @@ if(menu&&nav){
  const closeMenu=()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="Menu";};
  const openMenu=()=>{nav.classList.add("open");menu.setAttribute("aria-expanded","true");menu.textContent="Close";};
  menu.addEventListener("click",()=>nav.classList.contains("open")?closeMenu():openMenu());
- nav.addEventListener("click",event=>{if(event.target.closest("a"))closeMenu();});
+ nav.addEventListener("click",event=>{if(event.target.closest("a")||event.target.closest(".theme-toggle"))closeMenu();});
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus();}});
  document.addEventListener("click",event=>{if(nav.classList.contains("open")&&!event.target.closest(".header-inner"))closeMenu();});
 }

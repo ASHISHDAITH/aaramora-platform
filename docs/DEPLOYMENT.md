@@ -1,9 +1,9 @@
 # AARAMORA Deployment and Release Status
 
 **Repository:** [ASHISHDAITH/aaramora-platform](https://github.com/ASHISHDAITH/aaramora-platform)  
-**Production URL:** https://aaramora-platform.vercel.app  
+**Production URL:** https://aaramora-platform.noa660219.workers.dev (Cloudflare Workers Static Assets; Vercel retained as fallback)  
 **Vercel project:** `aaramora-platform` · `prj_VzSl28VokjdmWzbCHjKvu7ZGgyGA`  
-**Last updated:** 24 November 2026
+**Last updated:** 16 December 2026
 
 ## Current production deployment
 
@@ -114,3 +114,12 @@ Vercel's READY state and the matching commit prove deployment/build status, not 
 - **Open manual gates:** no fresh whole-site visual browser audit, screen-reader run by a human, 200%/400% zoom session, slow-network/offline device test or Lighthouse report is claimed for this release. Clinician, safeguarding, Hindi/Marathi native-language, cultural/religious and independent assistive-technology reviews remain pending.
 
 This is an additive quality release. No original page, relationship concept, reading-library shelf, catalogue record, support route or media file was intentionally deleted.
+
+
+## Phase 2–4 static release implementation · 16 December 2026
+
+- The shared support ribbon, nav and Tonight Mode control have been standardised across all root routes. The control now sits in the nav/menu; it is no longer a fixed overlay.
+- Source-check dates at build time are synced from `data/service-links.json`. Tele-MANAS last verified 16 December 2026 from official DGHS and Tele-MANAS pages; Emergency 112 remains at its previously recorded 24 November check.
+- The static build copies the new `assets/css/sitewide-enhancements.css` component layer and runs `scripts/sync-service-dates.mjs` before required-file validation.
+- The brand film now uses only the two canonical MP4 exports. Byte-identical `*-v1.mp4` aliases were removed from the tree; About references canonical filenames.
+- Deployment status must be read from the exact commit's Cloudflare Workers Builds result. Passing GitHub site/content checks is not proof of an active Cloudflare production rollout.

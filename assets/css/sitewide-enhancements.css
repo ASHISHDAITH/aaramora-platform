@@ -1,0 +1,124 @@
+/* AARAMORA shared navigation, service ribbon and long-page index components.
+   Loaded after each page's design stylesheet; keeps page-specific compositions intact. */
+.support-ribbon-inner{
+  justify-content:space-between;
+  gap:7px 22px;
+  padding-block:7px;
+}
+.support-line,.support-links{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  min-width:0;
+  gap:5px 11px;
+}
+.support-line strong{font-weight:850}
+.support-ribbon .support-link{font-weight:850;text-underline-offset:3px}
+.support-ribbon .helpline-verified{
+  font-size:.72rem;
+  line-height:1.35;
+  color:#5D6E61;
+}
+.theme-toggle{
+  appearance:none;
+  display:inline-flex;
+  min-width:0;
+  min-height:44px;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:8px 12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--ink);
+  font:750 .82rem/1.25 Arial,"Noto Sans",system-ui,sans-serif;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.theme-toggle:hover{background:var(--sage);border-color:#B9C9B9}
+.theme-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+body[data-theme="tonight"] .theme-toggle{
+  background:#27372F;
+  border-color:#58685D;
+  color:#F6F0E1;
+}
+body[data-theme="tonight"] .theme-toggle:hover{background:#33463A}
+body[data-theme="tonight"] .support-ribbon{
+  background:#24352D;
+  border-color:#46594C;
+  color:#F0EBDD;
+}
+body[data-theme="tonight"] .support-ribbon .helpline-verified{color:#C7D2C5}
+body[data-theme="tonight"] .support-ribbon a{color:#F6F0E1}
+.page-index{
+  position:sticky;
+  top:78px;
+  z-index:80;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:min(var(--content-width,1120px),calc(100% - 36px));
+  margin:12px auto 22px;
+  padding:9px 0 10px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  border-block:1px solid var(--line);
+  background:rgba(246,241,231,.96);
+  color:var(--ink);
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+}
+.page-index-label{
+  flex:0 0 auto;
+  padding:0 7px 0 2px;
+  color:var(--muted);
+  font-size:.66rem;
+  font-weight:850;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.page-index a{
+  flex:0 0 auto;
+  display:inline-flex;
+  min-height:36px;
+  align-items:center;
+  padding:7px 11px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--forest);
+  font-size:.78rem;
+  font-weight:750;
+  line-height:1.25;
+  text-decoration:none;
+}
+.page-index a:hover{background:var(--sage);text-decoration:underline;text-underline-offset:3px}
+.page-index a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+body[data-theme="tonight"] .page-index{
+  background:rgba(27,41,35,.97);
+  border-color:#49584E;
+  color:#F6F0E1;
+}
+body[data-theme="tonight"] .page-index-label{color:#C4D0C3}
+body[data-theme="tonight"] .page-index a{
+  background:#27372F;
+  border-color:#516256;
+  color:#E7EFE4;
+}
+body[data-theme="tonight"] .page-index a:hover{background:#354A3D}
+.relationship-section-index{margin-top:10px;margin-bottom:22px}
+@media(max-width:820px){
+  .support-ribbon-inner{justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:5px}
+  .support-line,.support-links{gap:5px 10px}
+  .theme-toggle{width:100%;justify-content:flex-start;border-radius:12px;white-space:normal}
+  .page-index{top:68px;width:calc(100% - 32px);margin-block:8px 18px}
+}
+@media(max-width:420px){
+  .support-ribbon-inner{font-size:.82rem}
+  .support-ribbon .helpline-verified{font-size:.7rem}
+  .page-index{width:calc(100% - 28px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .theme-toggle,.page-index a{transition:none!important}
+}

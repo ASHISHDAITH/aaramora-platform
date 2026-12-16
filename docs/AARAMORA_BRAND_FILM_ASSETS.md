@@ -16,6 +16,12 @@ The uploaded file named `AARAMORA_CLEAN_NO_ADDED_AUDIO(2).mp4` is byte-identical
 
 Vertical export SHA-256: `053d2f79b0990325b408542c4e2c1f13ead8c5e88e39cfa950f0f7c6090deb0c`.
 
+## Phase 4 duplicate media cleanup · 16 December 2026
+
+- The Git tree showed that `aaramora-master-v1.mp4` was the same Git blob as `aaramora-master-16x9.mp4` (12,114,271 bytes), and `aaramora-instagram-v1.mp4` was the same Git blob as `aaramora-instagram-9x16.mp4` (10,346,721 bytes).
+- The About page now points to the canonical landscape and vertical filenames. The redundant aliases and manifest entries have been removed; no unique export was altered.
+- The two removed duplicate files total 22,460,992 bytes.
+
 ## Website usage
 
 - The repository stores the two MP4s at the paths in the table above.

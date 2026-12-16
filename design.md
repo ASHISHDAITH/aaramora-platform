@@ -362,3 +362,13 @@ This specification is implemented through the shared `/site.css` stylesheet on a
 ## Phase 1 contrast and responsive implementation note · 16 December 2026
 
 The Reading Library uses a Signal-gradient hero inside the Sandhya editorial page. Its foreground colours must be checked against the full gradient, not a single midpoint. Use warm ivory `#F6F0E1` for primary text, muted parchment `#D7D0BE` for supporting text, and light clay `#F0B39A` for the emphasized headline phrase. The review-status note is a separate light parchment panel with dark ink text, including in Tonight mode. Keep these overrides page-scoped so they do not recolour other Signal panels or the Faith and Wisdom page.
+
+
+## Shared shell and progressive long-page navigation · 16 December 2026
+
+- Every root route and utility page uses the same top support ribbon, six-destination navigation (or compact utility destinations), Quick Exit and navigation-resident Tonight Mode control.
+- Keep the support ribbon before the sticky header. The theme control belongs in the menu, not as a fixed viewport overlay that can cover text, form actions or help links.
+- Long pages use a short horizontal `.page-index` with links to real section IDs. It should be keyboard scrollable, remain below the sticky header and become a contained horizontal scroller on small screens rather than widening the document.
+- Understand and Check-ins expose focused entry points. Relationship Corner preserves the safety check as the first route; the extra deep-section index must not move or visually outrank safety information. Reading Library and Relationship Glossary retain their existing search/filter/disclosure systems.
+- Displayed national service-check dates are stored in `data/service-links.json` and synced into static HTML during the Cloudflare build. A date is advanced only after opening the relevant official source; named human review remains a separate status.
+- Shared shell refinements live in `assets/css/sitewide-enhancements.css` so page-specific stylesheets and the original design system can be updated incrementally.

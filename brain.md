@@ -1440,3 +1440,30 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Added `"previews": {}` on the Phase 1 branch. This adds no preview secrets or bindings and does not change the production static-assets configuration.
 - Updated `docs/CLOUDFLARE_WORKERS_STATIC_HOSTING.md` to document the preview-specific requirement.
 - This is a targeted fix based on Cloudflare's documented configuration requirement. Confirmed resolution depends on the next Workers Builds check; do not mark the Cloudflare build fixed until it succeeds.
+
+
+## Complete sitewide delivery · Phases 2–4 · 16 December 2026
+
+### Phase 2 — shared shell and source dates
+- Standardised the top-of-page support ribbon before the sticky header across all 21 root routes, including 404 and offline utility pages. The shared copy now consistently says “Need a real person now?” and retains direct 14416 and 112 phone links.
+- Standardised the six shared navigation destinations, Quick Exit wording and current-page state. Utility pages receive a smaller Home / Get help / Understand menu.
+- Moved Tonight Mode from its fixed floating position into the navigation on every root page. The control keeps its accessible pressed state and the menu closes after the visitor toggles the theme. Theme preference storage remains limited to the day/tonight choice.
+- Opened the official Tele-MANAS website and DGHS programme page on 16 December 2026; the service register's Tele-MANAS `lastVerified` date is now 2026-12-16. Emergency 112 remains at its existing 2026-11-24 check date; no new verification date is claimed for it.
+- Added `scripts/sync-service-dates.mjs` to render the ribbon/support dates from `data/service-links.json` during the Cloudflare static build. No extra public support numbers were added.
+
+### Phase 3 — long-page discovery
+- Understand now has a topic index linked to its existing expandable condition guides, human-support section and in-development topics.
+- Check-ins now has a four-destination index for Guide Finder, Problem Bench, the women's-health appointment planner and the two-cycle paper log.
+- Relationships keeps the safety check first and adds quick links into the longer problem, family/caste/faith, foundations and life-stage sections. Existing glossary search, 40 concepts and expandable details remain intact.
+- Reading Library retains the six visual shelves, source-linked 49-record catalogue, seven filters and expandable provenance/rights disclosures. No catalogue record or ID was rewritten.
+- Relationship Glossary retains its search and expandable concept records. Relationship Reflections keeps its existing unscored, optional tools.
+
+### Phase 4 — shared components, routes and media
+- Added `assets/css/sitewide-enhancements.css` as a gradual shared stylesheet for support-ribbon layout, navigation theme control, reusable page indexes and Tonight-mode states. Existing page-specific stylesheets stay in place.
+- Updated About video references to the canonical campaign filenames and removed two byte-identical alias MP4s: the landscape `*-v1.mp4` copy (12,114,271 bytes) and vertical `*-v1.mp4` copy (10,346,721 bytes). The unique exports and their Git blobs were retained. Expected static-media reduction: 22,460,992 bytes.
+- Updated the brand-film manifest, asset README, service-worker cache to v24, 404 navigation and phase documentation.
+- Root route list, content, privacy boundaries, 49 catalogue IDs, 40 relationship concepts, and clinical/safeguarding draft labels remain preserved.
+
+### Validation boundary
+- The added Phase 2–4 regression suite checks the shared shell/date register, long-page index targets, retained Reading Library and glossary disclosure structures, and the menu/theme control location.
+- GitHub Actions results, static build output and live Cloudflare Worker verification must be recorded against the exact merged commit. Desktop/mobile screenshots, real-device testing, actual browser zoom, screen-reader walkthroughs, independent clinical/safeguarding review, native-language review and image-rights review remain human gates; no WCAG certification is claimed.

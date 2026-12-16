@@ -392,3 +392,12 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - The review-status note remains a light parchment panel with dark ink text in both Day and Tonight modes; it is not left to inherit low-contrast hero or theme text.
 - About attribution content is allowed to wrap at narrow widths. Trust's existing labelled, keyboard-focusable `.table-scroll` remains a contained horizontal scroller rather than forcing page-level overflow.
 - Contrast and overflow rules are page-scoped or component-scoped; no global palette or catalogue content was changed.
+
+
+## Shared shell and long-page navigation · 16 December 2026
+
+- The shared support ribbon sits before the site header on every root route, with Tele-MANAS and Emergency 112 as direct phone actions. The source-check dates are rendered during the static build from `data/service-links.json` by `scripts/sync-service-dates.mjs`.
+- The common six-destination navigation includes the Tonight Mode control. It is part of the header/menu instead of a fixed overlay, so it no longer covers page copy, links or controls. Utility pages retain a compact Home / Get help / Understand menu.
+- Reusable `.page-index` navigation supplies horizontal, keyboard-scrollable section links on long pages. It is sticky only below the sticky header and collapses to a horizontally scrollable strip on small screens.
+- The shared additions live in `assets/css/sitewide-enhancements.css`; the existing root `site.css` and page-specific stylesheets remain the base rather than being mechanically split in one high-risk rewrite.
+- Tonight mode applies explicit support-ribbon, index and theme-control colours. Focus outlines remain visible and the additions have reduced-motion-safe behavior.

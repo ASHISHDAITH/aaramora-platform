@@ -244,3 +244,13 @@
 - [ ] About attribution placeholder wraps at 320px and 360px without page-level horizontal overflow.
 - [ ] Trust review-register table stays inside its labelled, keyboard-focusable horizontal scroll region; the page itself does not gain horizontal overflow.
 - [ ] Browser reflow checked at 320px, 360px, 768px and 1280px; record actual results and do not infer browser results from static assertions.
+
+
+## Phases 2–4 · shared shell, long pages and release checks
+- [ ] All 21 root HTML routes have exactly one support ribbon before the header, one Quick Exit, a skip link, one nav theme control and the shared footer.
+- [ ] The Tele-MANAS and Emergency 112 display dates match `data/service-links.json`; the Cloudflare build runs `scripts/sync-service-dates.mjs` against the public output.
+- [ ] Menu works with keyboard and pointer; Tonight Mode changes theme, updates `aria-pressed`, and never overlays reading content.
+- [ ] Understand and Check-ins section-index links reach real IDs; Relationships retains safety-first ordering and all 40 concepts; Library preserves all 49 catalogue IDs and existing source/rights disclosures.
+- [ ] 404 has Home, Get help and Understand destinations; offline page retains the two direct support numbers.
+- [ ] The two canonical brand film files remain; no duplicate `*-v1.mp4` files are published; service-worker cache version matches v24.
+- [ ] Browser regression at 320, 360, 768 and 1280px, keyboard-only, 200% zoom, forced-colours and NVDA/VoiceOver/TalkBack is completed and evidence recorded by a human reviewer.

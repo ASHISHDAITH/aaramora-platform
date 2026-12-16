@@ -35,6 +35,9 @@ done
 # Cloudflare Workers Static Assets applies this metadata at the edge.
 cp -p -- "$ROOT_DIR/_headers" "$OUTPUT_DIR/_headers"
 
+# Service source-check dates are rendered from the central register at build time.
+node "$ROOT_DIR/scripts/sync-service-dates.mjs" "$OUTPUT_DIR"
+
 # Fail the build instead of deploying an incomplete site.
 for required in index.html 404.html offline.html site.css site.js service-worker.js manifest.webmanifest robots.txt sitemap.xml _headers; do
   if [[ ! -s "$OUTPUT_DIR/$required" ]]; then

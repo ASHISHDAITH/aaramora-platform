@@ -541,3 +541,12 @@ Production was not changed. Do not merge or claim a production release from this
 - Calculated contrast for the small metadata colour against the light page surfaces; moved `--muted-meta` to the existing `#536157` token and added a regression test. Main palette swatches remain unchanged.
 - Added a regression test for all Codex skill folders, pinned licences, UI UX Pro Max dataset paths, four read-only Codex TOML subagents, Copilot agent profiles and taxonomy/49-record preservation.
 - The exact feature-branch CI result is still pending at documentation time. Automated source tests do not replace manual browser, zoom and assistive-technology review.
+
+
+## Phase 2–4 release implementation · 16 December 2026
+
+- Shared support ribbon, nav, Quick Exit wording and Tonight Mode placement standardised across 21 root pages and utility routes. The mode switch now lives within the menu rather than fixed at the viewport edge.
+- Added Understand, Check-ins, Women's Health and deeper Relationships section indexes. Existing 49-record Library data, 40 relationship concept records and safety-first navigation are preserved.
+- Added `sitewide-enhancements.css` and build-time source-date synchronization from the official service register; Tele-MANAS was checked on the official DGHS / Tele-MANAS pages on 16 December 2026. Emergency 112 retains its 24 November check date.
+- Removed 22,460,992 bytes of byte-identical video aliases after moving About to the canonical filenames; unique master and vertical exports unchanged.
+- Automated test and GitHub CI results are pending for the exact feature branch / merge commit at time of this entry. Browser viewport screenshots, true zoom, assistive technology and human content reviews are still required.
