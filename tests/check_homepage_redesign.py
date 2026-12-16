@@ -879,5 +879,38 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("--paper:#F6F1E7", report)
         self.assertIn("--ink:#253A30", report)
 
+
+    def test_shared_peaceful_sage_palette_covers_day_night_and_navigation(self):
+        shared = (ROOT / "assets/css/sitewide-release.css").read_text(encoding="utf-8")
+        manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+        favicon = (ROOT / "favicon.svg").read_text(encoding="utf-8")
+
+        for token in (
+            "--paper:#F4F7F2",
+            "--surface:#FCFDF9",
+            "--ink:#263C34",
+            "--muted:#5D7166",
+            "--forest:#426754",
+            "--sage:#E6EEE7",
+            "--line:#D9E3DB",
+            "--turmeric:#B99A58",
+            "--focus:#1E6470",
+            "body:not([data-theme=\\"tonight\\"]) .site-header",
+            "body:not([data-theme=\\"tonight\\"]) .main-nav a",
+            "body[data-theme=\\"tonight\\"] .site-header",
+            "body.relationship-page",
+            "body.reading-library-page",
+            "body[data-theme=\\"tonight\\"]",
+        ):
+            self.assertIn(token, shared)
+
+        self.assertEqual("#F4F7F2", manifest["background_color"])
+        self.assertEqual("#F4F7F2", manifest["theme_color"])
+        self.assertIn('fill="#426754"', favicon)
+        self.assertIn('fill="#B99A58"', favicon)
+
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('name="theme-color" content="#F4F7F2"', home)
+
 if __name__ == "__main__":
     unittest.main()
