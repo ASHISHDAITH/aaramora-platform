@@ -85,7 +85,7 @@ Never commit real user messages, journals, screening answers, health records, pa
 
 
 ## Automated checks
-GitHub Actions runs `python -m unittest discover -s tests -p 'check_*.py' -v` on pushes and pull requests. A separate daily discoverability audit checks unique titles/descriptions, canonical URLs, social metadata, JSON-LD, the sitemap, draft noindex rules and `llms.txt`. The static Cloudflare build publishes `llms.txt` at the site root. The checks cover core page routes, wellbeing content structure, women's-health consistency, all 40 relationship concepts, optional quiz/privacy requirements, Problem Bench privacy and print boundaries, support links, internal anchors and inline JavaScript syntax on the six site pages. A separate weekly workflow checks official support-source URLs without downloading their page bodies.
+GitHub Actions runs `python -m unittest discover -s tests -p 'check_*.py' -v` on pushes and pull requests. A separate daily discoverability audit checks unique titles/descriptions, canonical URLs, social metadata, JSON-LD, the sitemap, draft noindex rules and `llms.txt`. The static Cloudflare build publishes `llms.txt` at the site root. The scheduled workflow checks all public production routes and deployed metadata once daily; it does not claim rankings, indexing or AI citations. The checks cover core page routes, wellbeing content structure, women's-health consistency, all 40 relationship concepts, optional quiz/privacy requirements, Problem Bench privacy and print boundaries, support links, internal anchors and inline JavaScript syntax on the six site pages. A separate weekly workflow checks official support-source URLs without downloading their page bodies.
 
 
 ## Brand film
