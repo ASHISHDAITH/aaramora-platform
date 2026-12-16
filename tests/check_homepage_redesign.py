@@ -761,13 +761,13 @@ class HomepageReleaseTests(unittest.TestCase):
         }
         for filename, target in route_targets.items():
             html = (ROOT / filename).read_text(encoding="utf-8")
-            nav = re.search(r"<nav\\b[^>]*class=[\"'][^\"']*main-nav[^\"']*[\"'][^>]*>(.*?)</nav>", html, flags=re.I | re.S)
+            nav = re.search(r"<nav\b[^>]*class=[\"'][^\"']*main-nav[^\"']*[\"'][^>]*>(.*?)</nav>", html, flags=re.I | re.S)
             self.assertIsNotNone(nav, filename)
-            current = re.findall(r"<a\\b([^>]*aria-current=[\"']page[\"'][^>]*)>", nav.group(1), flags=re.I)
+            current = re.findall(r"<a\b([^>]*aria-current=[\"']page[\"'][^>]*)>", nav.group(1), flags=re.I)
             if target is None:
                 self.assertEqual(0, len(current), filename)
                 if filename == "index.html":
-                    self.assertRegex(html, r'<a\\b[^>]*class=["\']brand["\'][^>]*aria-current=["\']page["\']')
+                    self.assertRegex(html, r'<a\b[^>]*class=["\']brand["\'][^>]*aria-current=["\']page["\']')
             else:
                 self.assertEqual(1, len(current), filename)
                 self.assertIn(target, current[0], filename)
