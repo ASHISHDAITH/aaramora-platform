@@ -51,13 +51,16 @@
     reset:document.getElementById("catalogue-reset"),
     status:document.getElementById("catalogue-status"),
     results:document.getElementById("catalogue-results"),
-    groups:document.getElementById("catalogue-language-groups")
+    groups:document.getElementById("catalogue-language-groups"),
+    pagination:document.getElementById("catalogue-pagination")
   };
   if (!els.results || !els.status) return;
 
   let languageAliasesMap = {};
   let selectedContentType = "";
   let loadedRecords = [];
+  let visibleLimit = 12;
+  let focusPaginationButton = false;
   const allowedContentTypes = new Set(["","book","video","audiobook","audio","article","blog","image"]);
   const kindLabels = {book:"Book",video:"Video",audiobook:"Audiobook",audio:"Audio",article:"Article",blog:"Blog",image:"Image"};
   // Only show artwork when the image belongs to the exact work/folio in this record.
@@ -131,7 +134,8 @@
     });
   }
 
-  function filterRecords(records) {
+  function filterRecords(records,preserveLimit=false) {
+    if (!preserveLimit) visibleLimit = 12;
     const query = normalise(els.search.value);
     const language = els.language.value;
     const tradition = els.tradition.value;
@@ -198,11 +202,40 @@
       ? (String(b.verification?.checkedAt).localeCompare(String(a.verification?.checkedAt)) || a.title.localeCompare(b.title))
       : a.title.localeCompare(b.title));
 
+    const displayed = visible.slice(0,visibleLimit);
     els.results.innerHTML = visible.length
-      ? visible.map((record,index) => renderCard(record,index)).join("")
+      ? displayed.map((record,index) => renderCard(record,index)).join("")
       : '<div class="catalogue-empty"><h3>No entries match these filters.</h3><p>Try a broader language, format or rights choice, or clear the filters to return to the full catalogue.</p></div>';
     els.results.setAttribute("aria-busy","false");
-    els.status.textContent = visible.length + " of " + records.length + " catalogue entries match. Results can be refined with combined format, language, tradition, access and rights filters.";
+
+    if (els.pagination) {
+      els.pagination.replaceChildren();
+      if (displayed.length < visible.length) {
+        const remaining = visible.length - displayed.length;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button alt";
+        button.setAttribute("aria-controls","catalogue-results");
+        button.textContent = "Show " + Math.min(12,remaining) + " more resources";
+        button.addEventListener("click",() => {
+          visibleLimit += 12;
+          focusPaginationButton = true;
+          filterRecords(records,true);
+        });
+        els.pagination.appendChild(button);
+        if (focusPaginationButton) {
+          button.focus();
+          focusPaginationButton = false;
+        }
+      } else if (visible.length > 12) {
+        const note = document.createElement("p");
+        note.className = "catalogue-pagination-note";
+        note.textContent = "All " + visible.length + " matching resources are shown.";
+        els.pagination.appendChild(note);
+      }
+    }
+
+    els.status.textContent = "Showing " + displayed.length + " of " + visible.length + " matching entries (" + records.length + " total). Use Show more to reveal additional results.";
   }
 
   function renderCard(record,index) {

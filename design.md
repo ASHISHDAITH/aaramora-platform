@@ -362,3 +362,14 @@ This specification is implemented through the shared `/site.css` stylesheet on a
 ## Phase 1 contrast and responsive implementation note · 16 December 2026
 
 The Reading Library uses a Signal-gradient hero inside the Sandhya editorial page. Its foreground colours must be checked against the full gradient, not a single midpoint. Use warm ivory `#F6F0E1` for primary text, muted parchment `#D7D0BE` for supporting text, and light clay `#F0B39A` for the emphasized headline phrase. The review-status note is a separate light parchment panel with dark ink text, including in Tonight mode. Keep these overrides page-scoped so they do not recolour other Signal panels or the Faith and Wisdom page.
+
+
+## Shared page shell and progressive disclosure · 16 December 2026
+
+- Public pages share one support-first header pattern: support ribbon, six-link nav, an in-header Tonight Mode toggle, Quick Exit, skip link and footer. The 404 and offline utility pages keep the same support and navigation access.
+- Keep the support ribbon dates aligned to data/service-links.json; the date describes an official source check, not clinical approval.
+- Long pages use contextual jump indexes rather than sticky overlays that cover text. On the Relationships page, safety remains before the index and all relationship-safety material.
+- Wellbeing guide search is local to the page and filters the ten existing native disclosure guides. Without JavaScript, every native disclosure remains reachable. Search does not persist, transmit or create a diagnostic label.
+- Reading Library catalogue pagination is progressive rendering only. Filters and search still operate over all 49 original metadata records; the initial visible subset does not delete or rewrite catalogue entries.
+- Keep duplicate visual assets out of the public build when their identical canonical source is already present. Preserve the original master and vertical film exports, their hashes and provenance manifest.
+- New shared release components live in assets/css/sitewide-release.css; site.css remains the foundation for shared tokens and existing site-wide layout. Page-specific stylesheets continue to own specialist compositions.

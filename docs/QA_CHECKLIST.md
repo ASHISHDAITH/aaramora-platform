@@ -244,3 +244,18 @@
 - [ ] About attribution placeholder wraps at 320px and 360px without page-level horizontal overflow.
 - [ ] Trust review-register table stays inside its labelled, keyboard-focusable horizontal scroll region; the page itself does not gain horizontal overflow.
 - [ ] Browser reflow checked at 320px, 360px, 768px and 1280px; record actual results and do not infer browser results from static assertions.
+
+
+## Phases 2–4 · shared shell and long-page checks
+
+- [ ] Every public page and utility route has the shared support ribbon, 14416/112 tel: links, six-link navigation, current-route state where applicable, Quick Exit, Tonight Mode, skip link and footer.
+- [ ] Ribbon dates match data/service-links.json; source dates are never changed without a human opening the official source.
+- [ ] No floating Tonight Mode control covers links, text, form fields or page content at 320–1280px.
+- [ ] Page-index anchors resolve on Wellbeing, Check-ins, Relationships and Reading Library. Relationships safety content stays before the index.
+- [ ] Wellbeing local search handles matches, zero results and clearing; all ten native guide disclosures work with and without JavaScript.
+- [ ] Reading Library filter combinations still search all 49 records; pagination reveals additional matches, resets when filters change, and remains keyboard reachable.
+- [ ] Exact catalogue IDs, source URLs, rights labels and provenance are unchanged.
+- [ ] Service worker cache is versioned and includes the new shared CSS plus the routes needed for support/offline use.
+- [ ] Duplicate media are removed only when byte identity is verified; manifest points to remaining canonical files.
+- [ ] Run Python suite using both the documented loop and direct python3 tests/check_multilingual_catalogue.py; run Node site/public checks and static build.
+- [ ] Test 320, 360, 768 and 1280 CSS px, keyboard-only, visible focus, 200% zoom, reduced motion, forced colours and offline fallback. Log browser/device evidence; static tests are not browser evidence.

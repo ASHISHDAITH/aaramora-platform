@@ -120,7 +120,7 @@ class HomepageReleaseTests(unittest.TestCase):
     def test_active_pages_share_six_primary_navigation_destinations_and_mobile_toggle(self):
         pages = ("get-help.html", "access-map.html", "tools.html", "trust.html", "privacy.html", "about.html",
                  "gentle-activities.html", "wellbeing.html", "relationships.html", "check-ins.html",
-                 "yoga-and-breath.html", "reading-library.html", "womens-health.html", "research.html", "community.html")
+                 "yoga-and-breath.html", "reading-library.html", "womens-health.html", "research.html", "community.html", "offline.html", "404.html")
         for filename in pages:
             page = (ROOT / filename).read_text(encoding="utf-8")
             nav = page.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
@@ -344,7 +344,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v23"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v25"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -410,7 +410,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v23', worker)
+        self.assertIn('aaramora-support-v25', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -685,7 +685,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_illustration_assets_are_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v23";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v25";', worker)
         for asset in (
             "/assets/illustrations/support-path.svg",
             "/assets/illustrations/pune-directory.svg",
@@ -747,6 +747,7 @@ class HomepageReleaseTests(unittest.TestCase):
             "community.html": "/relationships",
             "gentle-activities.html": "/wellbeing",
             "offline.html": None,
+            "404.html": None,
             "privacy.html": "/trust",
             "reading-library.html": "/reading-library",
             "faith-and-wisdom.html": "/reading-library",
@@ -763,11 +764,9 @@ class HomepageReleaseTests(unittest.TestCase):
         for filename, target in route_targets.items():
             html = (ROOT / filename).read_text(encoding="utf-8")
             nav = re.search(r"<nav\b[^>]*class=[\"'][^\"']*main-nav[^\"']*[\"'][^>]*>(.*?)</nav>", html, flags=re.I | re.S)
-            if filename == "offline.html":
-                self.assertIsNone(nav, filename)
-                self.assertIn('<li aria-current="page">Offline support</li>', html)
-                continue
             self.assertIsNotNone(nav, filename)
+            if filename == "offline.html":
+                self.assertIn("Offline support", html)
             current = re.findall(r"<a\b([^>]*aria-current=[\"']page[\"'][^>]*)>", nav.group(1), flags=re.I)
             if target is None:
                 self.assertEqual(0, len(current), filename)

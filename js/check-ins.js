@@ -112,4 +112,34 @@ const cycleTables=document.getElementById("cycle-tables");
  table.append(tbody);cycleTables.append(table);
 });
 document.getElementById("print-cycle").addEventListener("click",()=>printTarget("cycle"));
+const clearAllButton=document.getElementById("clear-all-checkins");
+const clearConfirmation=document.getElementById("clear-all-confirmation");
+const clearAllStatus=document.getElementById("clear-all-status");
+const confirmClearAll=document.getElementById("confirm-clear-all-checkins");
+const cancelClearAll=document.getElementById("cancel-clear-all-checkins");
+clearAllButton.addEventListener("click",()=>{
+ clearConfirmation.hidden=false;
+ clearAllButton.setAttribute("aria-expanded","true");
+ confirmClearAll.focus();
+});
+cancelClearAll.addEventListener("click",()=>{
+ clearConfirmation.hidden=true;
+ clearAllButton.setAttribute("aria-expanded","false");
+ clearAllStatus.textContent="Nothing was cleared.";
+ clearAllButton.focus();
+});
+confirmClearAll.addEventListener("click",()=>{
+ document.querySelectorAll("form").forEach(form=>form.reset());
+ [guideResult,problemResult,appointmentResult].forEach(result=>{
+  result.className="result";
+  result.replaceChildren();
+ });
+ [problemPrint,appointmentPrint].forEach(output=>output.replaceChildren());
+ printProblem.disabled=true;
+ printAppointment.disabled=true;
+ clearConfirmation.hidden=true;
+ clearAllButton.setAttribute("aria-expanded","false");
+ clearAllStatus.textContent="All check-in selections and prepared notes have been cleared from this page.";
+ clearAllButton.focus();
+});
 })();

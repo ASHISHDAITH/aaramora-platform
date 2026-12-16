@@ -1589,3 +1589,8 @@ body.reading-library-page[data-theme="tonight"] .hero .review-note strong,
 body.reading-library-page[data-theme="tonight"] .hero .review-note a:not(.button):not(.btn) {
   color:#253A30;
 }
+
+/* Progressive catalogue results. */
+body.reading-library-page .catalogue-pagination{display:flex;justify-content:center;min-height:48px;margin:20px 0 8px}
+body.reading-library-page .catalogue-pagination .button{min-width:190px;min-height:46px}
+body.reading-library-page .catalogue-pagination-note{margin:0;color:var(--muted);font-size:.84rem;text-align:center}

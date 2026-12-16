@@ -85,3 +85,11 @@ Keep Vercel available as a fallback until the Workers deployment and all route/m
 - Keep production settings and `assets.directory` at the top level. Add preview-specific bindings only when they point to safe preview resources.
 - Cloudflare Workers Builds runs `npx wrangler preview` for non-production branches when Preview Builds are enabled. Production continues to use `npx wrangler deploy` on the configured production branch.
 - A successful GitHub source check is separate from the Cloudflare preview deployment result. Verify the Worker preview URL and route behavior independently.
+
+
+## Phase 2–4 static asset build notes
+
+- The static build script already copies the full assets/, data/ and js/ directories, so assets/css/sitewide-release.css is included without adding a separate publish rule.
+- Service-worker cache v24 precaches the shared release stylesheet and core visitor routes; validate every added cache URL against the branch tree before deployment.
+- Duplicate MP4 aliases were removed from the source tree. The remaining canonical film exports are the only brand-film files that should ship in dist/assets/brand-film/.
+- A passing GitHub Actions content/site check is not a Cloudflare deployment result. Confirm the post-merge Workers Builds deployment and public route behavior separately.

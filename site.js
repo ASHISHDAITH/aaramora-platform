@@ -87,4 +87,36 @@ window.addEventListener("offline",setOfflineNotice);
 setOfflineNotice();
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));
+
+/* AARAMORA · progressive guide discovery (client-side only; no storage/network). */
+const topicSearch=document.getElementById("wellbeing-topic-search");
+const topicScope=topicSearch?document.querySelector(topicSearch.dataset.topicFilter||"#conditions"):null;
+const topicGuides=topicScope?[...topicScope.querySelectorAll("details.condition-accordion")]:[];
+const topicStatus=document.getElementById("wellbeing-topic-search-status");
+const expandGuides=document.getElementById("wellbeing-toggle-all");
+if(topicSearch&&topicGuides.length){
+ const filterGuides=()=>{
+  const query=topicSearch.value.trim().toLocaleLowerCase();
+  let visible=0;
+  topicGuides.forEach(guide=>{
+   const matches=!query||guide.textContent.toLocaleLowerCase().includes(query);
+   guide.hidden=!matches;
+   if(matches){visible++;if(query)guide.open=true;}
+   else guide.open=false;
+  });
+  if(topicStatus)topicStatus.textContent=query
+   ? (visible?visible+" of "+topicGuides.length+" guides match. Matching guides are opened below.":"No matching guides. Try a broader word or clear the search.")
+   : topicGuides.length+" guides are available. Search stays in this browser.";
+  if(expandGuides){expandGuides.textContent="Expand all guides";expandGuides.setAttribute("aria-pressed","false");}
+ };
+ topicSearch.addEventListener("input",filterGuides);
+ if(expandGuides)expandGuides.addEventListener("click",()=>{
+  const visible=topicGuides.filter(guide=>!guide.hidden);
+  const expand=visible.some(guide=>!guide.open);
+  visible.forEach(guide=>{guide.open=expand;});
+  expandGuides.textContent=expand?"Collapse all guides":"Expand all guides";
+  expandGuides.setAttribute("aria-pressed",String(expand));
+ });
+}
+
 })();
