@@ -41,3 +41,15 @@ All new illustrations are local first-party files, contain no external image req
 - Replaced the three photo-style pathway-card assets with newly drawn local SVG illustrations for Understand, Try something small and Find a person.
 - The artwork is first-party, decorative and cached under `aaramora-support-v29`. The existing alt-empty, aria-hidden treatment remains because the adjacent pathway text supplies each link's accessible name.
 - The two optional pause photographs are unchanged; no external image provider or image attribution was added.
+
+
+## Real photography update · 17 December 2026
+
+The following page-specific photographs replace the decorative SVG hero artwork. They are illustrative stock photographs, not AARAMORA staff, visitors, clinicians, partner organisations or service locations. Images are loaded directly from Pexels CDN; this creates a request to Pexels when the relevant page is viewed. Check the linked photo page and Pexels licence before any future reuse.
+
+- Get Help — [SHVETS production, Two women in a therapeutic session](https://www.pexels.com/photo/concentrated-female-psychologist-consulting-patient-in-office-7176320/) — https://images.pexels.com/photos/7176320/pexels-photo-7176320.jpeg
+- Understand — [Anastasiia Chaikovska, A Portrait of a Woman in Sunlight](https://www.pexels.com/photo/a-portrait-of-a-woman-in-sunlight-17490386/) — https://images.pexels.com/photos/17490386/pexels-photo-17490386.jpeg
+- Tools — [Annushka Ahuja, A Woman Writing on the Notebook](https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/) — https://images.pexels.com/photos/8055496/pexels-photo-8055496.jpeg
+- Trust — [Hanna Pad, Laptop and Financial Documents on Desk](https://www.pexels.com/photo/marketing-person-laptop-technology-6801649/) — https://images.pexels.com/photos/6801649/pexels-photo-6801649.jpeg
+
+Pexels states its photos are free for commercial use under the Pexels licence. Its restrictions include not implying endorsement by depicted people or brands and not redistributing standalone copies. See [Pexels licence](https://www.pexels.com/license/) and [Pexels terms](https://www.pexels.com/terms-of-service/).
