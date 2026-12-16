@@ -1431,3 +1431,12 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Trust's review register already used a labelled, focusable `.table-scroll`; that structure was retained and the shared wrapper now has explicit block sizing, `min-width:0` and contained horizontal overscroll so its wide table does not widen the page.
 - No routes, anchors, 49 catalogue IDs, catalogue records, source links, crisis wording, privacy behaviour or clinical copy were changed.
 - Validation status at branch creation: source changes committed; automated CI and browser viewport checks must be read from this branch's workflow results before describing them as passed. No browser screenshots, real-device, screen-reader or 200% zoom results are claimed here.
+
+
+## Cloudflare Preview build fix · 16 December 2026
+
+- PR #62 initially had passing GitHub site and content/safety checks, but the Cloudflare Workers Builds check failed on the non-production branch.
+- The repository's assets-only `wrangler.jsonc` did not include a top-level `previews` block. Current Cloudflare Worker Previews require this block for `npx wrangler preview`, even when empty.
+- Added `"previews": {}` on the Phase 1 branch. This adds no preview secrets or bindings and does not change the production static-assets configuration.
+- Updated `docs/CLOUDFLARE_WORKERS_STATIC_HOSTING.md` to document the preview-specific requirement.
+- This is a targeted fix based on Cloudflare's documented configuration requirement. Confirmed resolution depends on the next Workers Builds check; do not mark the Cloudflare build fixed until it succeeds.
