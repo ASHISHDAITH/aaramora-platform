@@ -1511,3 +1511,79 @@ body.reading-library-page[data-theme="tonight"] .tradition-index-image {backgrou
   body.reading-library-page a {color:LinkText}
   body.reading-library-page :focus-visible {outline:3px solid Highlight !important;outline-offset:3px}
 }
+
+
+/* Phase 1 · Signal hero contrast.
+   The shared hero uses a deep Signal surface, so every foreground must use
+   the on-dark palette rather than the Sandhya body-text tokens. */
+body.reading-library-page {
+  --on-dark:#F6F0E1;
+  --on-dark-muted:#D7D0BE;
+}
+body.reading-library-page .hero,
+body.reading-library-page .hero-copy,
+body.reading-library-page .hero-photo {
+  color:var(--on-dark);
+}
+body.reading-library-page .hero h1,
+body.reading-library-page .hero h1 strong {
+  color:var(--on-dark);
+}
+body.reading-library-page .hero h1 em {
+  color:#F0B39A;
+}
+body.reading-library-page .hero-kicker .eyebrow,
+body.reading-library-page .hero-kicker-note {
+  color:var(--on-dark-muted);
+}
+body.reading-library-page .hero-copy>.lead {
+  color:var(--on-dark-muted);
+}
+body.reading-library-page .hero-meta span {
+  color:var(--on-dark-muted);
+  border-top-color:rgba(246,240,225,.28);
+}
+body.reading-library-page .hero-meta strong {
+  color:var(--on-dark);
+}
+body.reading-library-page .hero-photo figcaption {
+  color:var(--on-dark-muted);
+}
+body.reading-library-page .review-note {
+  background:#F6F0E1;
+  border-color:#D7C9AD;
+  border-left-color:#865047;
+  color:#253A30;
+}
+body.reading-library-page .review-note strong {
+  color:#253A30;
+}
+body.reading-library-page .review-note a {
+  color:#25483A;
+}
+body.reading-library-page[data-theme="tonight"] .hero,
+body.reading-library-page[data-theme="tonight"] .hero-copy,
+body.reading-library-page[data-theme="tonight"] .hero-photo,
+body.reading-library-page[data-theme="tonight"] .hero h1,
+body.reading-library-page[data-theme="tonight"] .hero-meta strong {
+  color:var(--on-dark);
+}
+body.reading-library-page[data-theme="tonight"] .hero h1 em {
+  color:#F0B39A;
+}
+body.reading-library-page[data-theme="tonight"] .hero-kicker .eyebrow,
+body.reading-library-page[data-theme="tonight"] .hero-kicker-note,
+body.reading-library-page[data-theme="tonight"] .hero-copy>.lead,
+body.reading-library-page[data-theme="tonight"] .hero-meta span,
+body.reading-library-page[data-theme="tonight"] .hero-photo figcaption {
+  color:var(--on-dark-muted);
+}
+body.reading-library-page[data-theme="tonight"] .review-note {
+  background:#F6F0E1;
+  border-color:#D7C9AD;
+  color:#253A30;
+}
+body.reading-library-page[data-theme="tonight"] .review-note strong,
+body.reading-library-page[data-theme="tonight"] .review-note a {
+  color:#253A30;
+}
