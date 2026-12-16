@@ -60,4 +60,4 @@ Project-scoped Codex agent definitions live under `.codex/agents/*.toml`. Use th
 - `reading_library_quality_gate`
 - `aaramora_discoverability_auditor`
 
-Delegate independent read-heavy work in parallel, wait for all agents, then reconcile evidence in the main worker. Do not assign parallel write tasks to the same files. All subagents inherit the parent permission policy; the four checked-in specialists are explicitly read-only. Their native Codex config is separate from the `.github/agents/*.agent.md` GitHub Copilot profiles.
+Delegate independent read-heavy work in parallel, wait for all agents, then reconcile evidence in the main worker. Do not assign parallel write tasks to the same files. All subagents inherit the parent permission policy; the checked-in specialist agents are explicitly read-only. Their native Codex config is separate from the `.github/agents/*.agent.md` GitHub Copilot profiles.
