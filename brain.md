@@ -1574,3 +1574,9 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Research references reviewed: W3C WCAG 2.2 contrast criteria, W3C WAI contrast guidance, Material 3 colour roles and MDN contrast guidance.
 - No content, routes, SEO metadata, support numbers, photographs, service-worker cache keys or privacy behaviour changed.
 - Build, automated tests and real-browser visual QA in desktop/mobile and Day/Tonight Mode remain required before production deployment.
+
+## Quiet Garden service-worker cache refresh · 17 December 2026
+
+- The shared stylesheet is precached by the service worker. A palette-only CSS release therefore still requires a cache-name increment so existing visitors do not remain on the previous cached stylesheet.
+- Incremented the service-worker cache from `aaramora-support-v34` to `aaramora-support-v35`. Updated source regression expectations in all tests that assert the cache version.
+- This is a cache invalidation change only. The core precache routes and privacy/offline behaviour are unchanged.
