@@ -1653,3 +1653,9 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Replaced two generic portal-art thumbnails with existing real publication title-page images from OpenStax Psychology 2e and the Mental Health Continuum resource.
 - Cover IDs were checked against Open Library edition records before use. Open Library recommends pointing public-facing cover image sources to its Covers API and linking back to the relevant catalogue record.
 - Remaining Library portal/source placeholders still need real contextual photography; do not claim the full shelf image audit is complete.
+
+
+## Website-wide SVG image audit · 17 December 2026
+- Route HTML review found one remaining SVG file used as a photographic/illustrative image outside the Library: the 404 page's safe-corner artwork. Replaced it with a credited real photograph of a supportive counselling conversation, consistent with the Get Help context.
+- Inline SVG footer brand marks and the check-in/yoga interaction diagrams were classified as interface/functional graphics, not photographic image assets. They remain pending a separate design decision because replacing an interaction diagram with a photo would remove its meaning.
+- The Library still has SVG artwork on a number of portal/resource cards. The six top-level category cards and several named relationship-book covers have been upgraded, but the complete Library image audit remains open.
