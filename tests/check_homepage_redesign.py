@@ -815,7 +815,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
 
         design = (ROOT / "design.md").read_text(encoding="utf-8")
-        for standard in ("Sandhya Editorial", "Signal Editorial", "Image and illustration system",
+        for standard in ("Sandhya Editorial", "Signal Editorial", "Photography-only image system",
                          "Accessibility, privacy and content safety", "Route-to-visual map"):
             self.assertIn(standard, design)
 
