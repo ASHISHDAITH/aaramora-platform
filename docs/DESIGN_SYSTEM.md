@@ -514,3 +514,10 @@ Respect `prefers-reduced-motion`. Motion is never required to understand hierarc
 ### Cache release note · 17 December 2026
 
 The Quiet Garden CSS is included in the service-worker core precache. Its release increments the cache name to `aaramora-support-v35` so existing installations replace their cached shared stylesheet on activation.
+
+
+## Production trust-panel contrast guard · 17 December 2026
+
+The homepage trust panel now has a final high-specificity contrast guard after all shared and page-level rules. Day Mode uses warm paper `#F7F5EF`, sage `#E9F0E8`, deep pine text `#26372F`, and a deep-green CTA with an explicit white label. Tonight Mode retains warm forest surfaces with pale text and a distinct eucalyptus action. Trust-point chips have explicit foreground and surface colours in both themes. On narrow screens the panel becomes a single-column layout with wrapping chips and a visible, content-sized CTA.
+
+The service-worker cache advances to `aaramora-support-v36` so visitors replace cached CSS. Automated checks must pass, then verify the production page in Day and Tonight Mode at desktop and mobile widths before release is considered complete.
