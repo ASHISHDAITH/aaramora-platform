@@ -584,7 +584,7 @@ The 404 route now uses a real credited support-context photograph instead of the
 
 Use real photographs for visual storytelling throughout the production site. Use verified publisher covers or source scans only when they match the exact named publication or edition. If no exact cover is available, use contextual editorial photography with an explicit note that it is not the publication cover. Never create a fabricated jacket or substitute vector artwork.
 
-Functional interface icons and the browser favicon are separate from content imagery. Keep interface affordances accessible and restrained; do not use decorative vector artwork as a substitute for photography. The Library's dynamic catalogue fallback, Understand accordion cues and concept-report visuals use committed first-party WebP photographs. The service-worker cache is versioned with the asset change.
+Functional interface icons and the browser favicon are separate from content imagery. Keep interface affordances accessible and restrained; do not use decorative vector artwork as a substitute for photography. The Library's dynamic catalogue fallback and Understand accordion cues use credited Pexels photographs; concept-report visuals use source-linked real photography. The service-worker cache is versioned with the asset change.
 
 
 ## Site-wide SVG retirement · 17 December 2026
