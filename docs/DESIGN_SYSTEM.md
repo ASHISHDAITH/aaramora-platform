@@ -474,3 +474,39 @@ A colour-only update was applied across the shared stylesheet and page themes. T
 Tonight Mode uses a low-glare eucalyptus-charcoal background (`#1D2A25`), layered deep green surfaces, soft sage controls and pale teal focus rings. The Reading Library retains its darker literary hero but its surrounding shelves use the shared sage palette. Relationship Corner role tokens were updated to match. Emergency and urgent warnings retain distinct warm rose tones; draft/review notices retain a pale amber treatment.
 
 Palette implementation lives at the end of `assets/css/sitewide-release.css`, after page styles, so it applies consistently without changing page layout, typography, photography, navigation labels or interactions. Service-worker cache v34 invalidates the previously cached release styles. The white-on-eucalyptus primary action and muted body-text pairs were checked for sufficient text contrast; run the site's standard automated checks before deployment.
+
+## Quiet Garden visual system v1 · 17 December 2026
+
+The shared visual language is refined as **Quiet Garden**: warm, low-glare paper surfaces; soft eucalyptus and moss greens; deep pine text; a restrained brushed-gold detail; and a small clay accent reserved for non-urgent editorial moments. This is a visual identity choice, not a clinical or therapeutic claim.
+
+### Shared colour tokens
+
+| Role | Day | Tonight | Use |
+|---|---|---|---|
+| Page background | `#F7F5EF` | `#1D2A24` | Main canvas |
+| Card / reading surface | `#FFFEFA` | `#293A31` | Cards and reading surfaces |
+| Main text | `#26372F` | `#F2F0E6` | Headings and body |
+| Supporting text | `#52665A` | `#D0D9CE` | Supporting copy |
+| Primary action | `#365C49` | `#6E9879` | Primary buttons |
+| Primary action text | `#FFFFFF` | `#14241B` | Text on primary action |
+| Sage surface | `#E9F0E8` | `#24352B` | Calm section bands |
+| Border | `#DCE4DA` | `#4B6052` | Dividers and card edges |
+| Focus | `#1E6470` | `#A8D9D5` | Keyboard focus |
+| Warm accent | `#B58A55` | `#D8BD83` | Small decorative details |
+
+### Application rules
+
+- The support ribbon remains visible and distinct, but uses a gentle sage surface rather than a high-contrast promotional strip.
+- The sticky navbar uses a warm near-white surface, deep-green links, a quiet active-page marker and a restrained warm top rule. Remove the old multi-colour gradient stripe.
+- The homepage hero moves from warm paper to a subtle pale-sage tint. The headline remains the strongest visual element; actions use one clear primary green and one quiet outlined secondary.
+- Cards use near-white reading surfaces, thin sage-grey borders and very low shadows. Use background changes to group sections rather than adding more borders or gradients.
+- The trust section is a pale sage panel in Day Mode, with an unmistakably readable CTA. Tonight Mode uses a forest surface with the same hierarchy.
+- Keep emergency and warning states semantically distinct. Do not recolour urgent warnings as decorative clay cards.
+- Preserve the serif editorial headings, system-first body typography, existing content, image choices, routes, support links and information hierarchy.
+- Apply the same token roles across every page while retaining intentional page-specific semantic accents, including Relationship Corner and Women's Health.
+
+### Accessibility and verification
+
+The following chosen text/background pairs are tested in the homepage regression suite and meet WCAG AA's 4.5:1 normal-text minimum: pine on paper, muted green on paper, white on primary green, pine on sage, warm-white on night forest, night supporting text on night forest, and dark text on the night primary action. Continue to check every page-specific component state, focus indicator, form control and urgent message; palette tokens alone do not establish whole-site conformance.
+
+Respect `prefers-reduced-motion`. Motion is never required to understand hierarchy or action. Do not add autoplay, pulsing, parallax or ambient audio.
