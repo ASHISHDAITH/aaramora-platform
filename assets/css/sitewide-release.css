@@ -1529,3 +1529,115 @@ body[data-theme="day"] :focus-visible{outline-color:#155B82}
 @media(forced-colors:active){
  body[data-theme="day"] :is(.site-header,.main-nav a,.theme-toggle,.button,.btn,.content-panel,.support-card){border:1px solid ButtonText}
 }
+
+
+/* AARAMORA · Stillwater Night final polish · 17 December 2026
+   Quiet, legible and reassuring. Keep colour accents low-chroma and purposeful. */
+body[data-theme="tonight"]{
+ --night-canvas:#19221E;
+ --night-panel:#222E27;
+ --night-panel-raised:#29372F;
+ --night-panel-soft:#25332B;
+ --night-ink:#F2F0E8;
+ --night-copy:#D0D8CE;
+ --night-muted:#BCC8BD;
+ --night-line:#526457;
+ --night-green:#AFCBB2;
+ --night-brass:#D5BE91;
+ background-color:#19221E!important;
+ background-image:radial-gradient(ellipse at 12% 0%,rgba(136,169,139,.055),transparent 34%),radial-gradient(ellipse at 92% 30%,rgba(192,166,117,.035),transparent 28%)!important;
+ color:#F2F0E8!important;
+}
+body[data-theme="tonight"] :is(.site-header,.support-ribbon){
+ background-color:rgba(25,34,30,.96)!important;
+ border-color:#435448!important;
+}
+body[data-theme="tonight"] .site-header{
+ box-shadow:0 1px 0 rgba(220,233,218,.055),0 10px 28px rgba(0,0,0,.12)!important;
+}
+body[data-theme="tonight"] .main-nav a{
+ padding: .62rem .82rem;
+ font-weight:550;
+ letter-spacing:.005em;
+}
+body[data-theme="tonight"] .main-nav a[aria-current="page"]{
+ background:#304137!important;
+ border-color:#657A69!important;
+ box-shadow:inset 0 -2px 0 #AFCBB2!important;
+}
+body[data-theme="tonight"] .brand-mark{
+ background:#334237!important;
+ color:#D5BE91!important;
+}
+body[data-theme="tonight"] :is(.hero,.home-hero,.page-hero){
+ background-color:#202D25!important;
+ background-image:radial-gradient(ellipse at 86% 12%,rgba(168,198,173,.10),transparent 38%),linear-gradient(140deg,#202D25 0%,#26362C 62%,#2C382D 100%)!important;
+ border-color:#526457!important;
+}
+body.home-page[data-theme="tonight"] .hero{
+ background-image:radial-gradient(ellipse at 82% 15%,rgba(168,198,173,.11),transparent 36%),radial-gradient(ellipse at 12% 88%,rgba(213,190,145,.055),transparent 34%),linear-gradient(140deg,#202D25 0%,#26362C 60%,#2B382E 100%)!important;
+}
+body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.content-panel,.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card,.discovery-card,.page-index,.page-disclosure,.review-note,.moment-card,.step-path,.done-today,.trust-strip){
+ background:#222E27!important;
+ border-color:#4E6255!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.13)!important;
+}
+body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.content-panel,.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card,.discovery-card,.page-disclosure,.review-note,.moment-card,.step-path,.done-today,.trust-strip) :is(h2,h3,h4,strong){color:#F2F0E8!important}
+body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.content-panel,.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card,.discovery-card,.page-disclosure,.review-note,.moment-card,.step-path,.done-today,.trust-strip) :is(p,li,small,.muted,.verify){color:#D0D8CE!important}
+body[data-theme="tonight"] :is(.support-section,.section.alt,.alt:not(.urgent-panel),.bottom-support,.pathways,.moment-section){
+ background:#1D2922!important;
+ border-color:#435448!important;
+}
+body[data-theme="tonight"] :is(.eyebrow,.kicker,.step-num,.moment-card .eyebrow){color:#D5BE91!important}
+body[data-theme="tonight"] :is(.hero-primary,.button:not(.secondary),.btn:not(.alt),.smallbtn:not(.ghost),.quiet-button:not(.secondary)){
+ background:#AFCBB2!important;
+ border-color:#AFCBB2!important;
+ color:#19271E!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.15)!important;
+}
+body[data-theme="tonight"] :is(.hero-secondary,.button.secondary,.btn.alt,.smallbtn.ghost,.quiet-button.secondary){
+ background:#29372F!important;border-color:#718675!important;color:#EDF1E8!important;
+}
+body[data-theme="tonight"] :is(input,select,textarea,.field input,.field select,.field textarea){
+ background:#222E27!important;color:#F2F0E8!important;border-color:#708276!important;
+}
+body[data-theme="tonight"] :is(input,select,textarea)::placeholder{color:#BCC8BD!important}
+body[data-theme="tonight"] .site-footer{
+ background:#151D19!important;border-color:#435448!important;color:#D0D8CE!important;
+}
+body[data-theme="tonight"] .site-footer :is(h2,h3,strong){color:#F2F0E8!important}
+body[data-theme="tonight"] .site-footer a{color:#C1D8C3!important}
+body[data-theme="tonight"] :is(.urgent-warning,.urgent-panel,.urgent){
+ background:#382B28!important;border-color:#815F53!important;color:#F1DED5!important;
+}
+body[data-theme="tonight"] :is(.draft-banner,.language-note,.medical-boundary){
+ background:#383326!important;border-color:#756849!important;color:#EFE4C9!important;
+}
+body[data-theme="tonight"] :is(.theme-toggle,.menu-toggle,.quick-exit){
+ background:#29372F!important;border-color:#718675!important;color:#F0F1E9!important;
+}
+body[data-theme="tonight"] :is(.theme-toggle,.menu-toggle,.quick-exit):hover{
+ background:#35483A!important;border-color:#AFCBB2!important;
+}
+body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.discovery-card,.step-path,.moment-card,.button,.btn,.theme-toggle,.main-nav a){
+ transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease,transform .2s ease;
+}
+@media(hover:hover){
+ body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.discovery-card,.step-path,.moment-card):hover{
+  border-color:#819985!important;
+  box-shadow:0 14px 32px rgba(0,0,0,.19)!important;
+  transform:translateY(-2px);
+ }
+}
+@media(max-width:820px){
+ body[data-theme="tonight"] .main-nav.open{
+  background:#222E27!important;border-color:#526457!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.25)!important;
+ }
+ body[data-theme="tonight"] .main-nav.open a{
+  min-height:44px;padding:.72rem .9rem;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.discovery-card,.step-path,.moment-card):hover{transform:none}
+}
