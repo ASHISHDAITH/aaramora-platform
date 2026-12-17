@@ -2017,3 +2017,55 @@ body[data-theme="tonight"] :is(.urgent-warning,.urgent-panel,.urgent) :is(p,li,s
   }
 }
 
+/* Distinct destination colours · category identity for navigation and cards.
+   Keep hues soft in Day Mode and low-luminance in Tonight Mode. */
+body:not([data-theme="tonight"]) .main-nav a{
+  border:1px solid transparent;
+  border-radius:999px;
+  padding-inline:12px;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+body:not([data-theme="tonight"]) .main-nav a:nth-child(1){background:#F0E2D8;border-color:#E4D0C2;color:#68483D!important}
+body:not([data-theme="tonight"]) .main-nav a:nth-child(2){background:#E2EBDD;border-color:#D0DDCC;color:#315542!important}
+body:not([data-theme="tonight"]) .main-nav a:nth-child(3){background:#E1EAF0;border-color:#CFDCE5;color:#36576C!important}
+body:not([data-theme="tonight"]) .main-nav a:nth-child(4){background:#EAE3ED;border-color:#DCD1E3;color:#594A65!important}
+body:not([data-theme="tonight"]) .main-nav a:nth-child(5){background:#F1EBD8;border-color:#E5DAB9;color:#66552F!important}
+body:not([data-theme="tonight"]) .main-nav a:nth-child(6){background:#E2E9E5;border-color:#D0DBD4;color:#40594D!important}
+body:not([data-theme="tonight"]) .main-nav a[aria-current="page"]{
+  box-shadow:inset 0 -2px 0 currentColor,0 2px 8px rgba(32,60,52,.06);
+  font-weight:700;
+}
+body:not([data-theme="tonight"]) .main-nav a:hover{transform:translateY(-1px);filter:saturate(1.08)}
+body[data-theme="tonight"] .main-nav a{
+  border:1px solid transparent;border-radius:999px;padding-inline:12px;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+body[data-theme="tonight"] .main-nav a:nth-child(1){background:#3C302B;border-color:#59463D;color:#F0D8C8!important}
+body[data-theme="tonight"] .main-nav a:nth-child(2){background:#2B3B30;border-color:#435947;color:#C9DCC5!important}
+body[data-theme="tonight"] .main-nav a:nth-child(3){background:#293943;border-color:#405966;color:#C5D9E6!important}
+body[data-theme="tonight"] .main-nav a:nth-child(4){background:#37313E;border-color:#51475B;color:#D8C9E2!important}
+body[data-theme="tonight"] .main-nav a:nth-child(5){background:#3B372B;border-color:#5B5139;color:#E8D9AD!important}
+body[data-theme="tonight"] .main-nav a:nth-child(6){background:#2D3B36;border-color:#45594F;color:#C8D8CE!important}
+body[data-theme="tonight"] .main-nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 currentColor;font-weight:700}
+body[data-theme="tonight"] .main-nav a:hover{filter:brightness(1.12)}
+/* Homepage discovery grid: each card gets its own quiet editorial surface. */
+body:not([data-theme="tonight"]) .discovery-card:nth-child(1){background:#E6EEE3!important;border-color:#D2E0D0!important}
+body:not([data-theme="tonight"]) .discovery-card:nth-child(2){background:#E7EDF0!important;border-color:#D4E0E5!important}
+body:not([data-theme="tonight"]) .discovery-card.discovery-reading{background:#ECE6F0!important;border-color:#DCD2E4!important}
+body[data-theme="tonight"] .discovery-card:nth-child(1){background:#293A30!important;border-color:#405849!important}
+body[data-theme="tonight"] .discovery-card:nth-child(2){background:#293740!important;border-color:#40525D!important}
+body[data-theme="tonight"] .discovery-card.discovery-reading{background:#352F3C!important;border-color:#50465B!important}
+/* Distinguish the two support choices without weakening emergency signalling. */
+body:not([data-theme="tonight"]) .support-card:first-child{background:#E4ECE2!important;border-color:#CEDDCD!important}
+body:not([data-theme="tonight"]) .support-card:nth-child(2){background:#F0E4DC!important;border-color:#E2CFC3!important}
+body[data-theme="tonight"] .support-card:first-child{background:#293A30!important;border-color:#405849!important}
+body[data-theme="tonight"] .support-card:nth-child(2){background:#3B302C!important;border-color:#5A443C!important}
+@media(max-width:760px){
+  body:not([data-theme="tonight"]) .main-nav a,
+  body[data-theme="tonight"] .main-nav a{width:100%;justify-content:flex-start;border-radius:12px;padding:11px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .main-nav a{transition:none!important}
+  body:not([data-theme="tonight"]) .main-nav a:hover{transform:none}
+}
+
