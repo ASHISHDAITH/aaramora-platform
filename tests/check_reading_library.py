@@ -461,5 +461,19 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertIn("library-search-input", HTML)
         self.assertIn("applyLibrarySearch", LIBRARY_JS)
 
+    def test_quick_browse_uses_real_publication_covers_and_library_photography(self):
+        html = (ROOT / "reading-library.html").read_text(encoding="utf-8")
+        self.assertIn("who-doing-what-matters-cover.webp", html)
+        self.assertIn("OL25540563M-L.jpg", html)
+        self.assertIn("jnaneshwari-title-page.webp", html)
+        self.assertIn("capacity-to-connect-cover.webp", html)
+        self.assertIn("OL7361001M-L.jpg", html)
+        self.assertIn("Reading_Room_(241477141).jpeg", html)
+        self.assertNotIn('src="/assets/reading-library/covers/workbook-resource-art.svg" alt=""', html)
+        self.assertNotIn('src="/assets/reading-library/covers/relationship-resource-art.svg" alt=""', html)
+        self.assertNotIn('src="/assets/reading-library/covers/don-quijote-original-art.svg" alt=""', html)
+        self.assertNotIn('src="/assets/reading-library/covers/source-library-art.svg" alt=""', html)
+
+
 if __name__ == "__main__":
     unittest.main()
