@@ -1613,3 +1613,10 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Updated service worker cache v37 → v38 and four regression test assertions.
 - Docs updated: docs/DESIGN_SYSTEM.md and docs/DESIGN_RESEARCH_AND_DIRECTION.md.
 - Source commit requires CI, local build, live deployment and browser review on desktop/mobile in Day and Tonight modes before production acceptance.
+
+
+## Stillwater Night final polish · 17 December 2026
+
+A final refinement pass reduces visual noise and improves hierarchy: warm charcoal-green canvas with very subtle botanical ambient light, more consistent raised card surfaces, clearer ivory headings and eucalyptus copy, restrained brass eyebrow accents, calmer navigation spacing, and consistent mobile tap targets. Primary actions use a desaturated botanical green with dark text. Cards have subtle lift only on hover; reduced-motion users do not receive the lift. This is a visual refinement, not a therapeutic intervention or sleep aid. Preserve the WCAG contrast checks above and review all real rendered components.
+- Final polish commit adds low-chroma ambient background, quieter surfaces, clearer navigation spacing, mobile tap targets and reduced-motion-safe card hover.
+- Cache advanced v38 → v39; four cache regression assertions updated.
