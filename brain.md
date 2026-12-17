@@ -1620,3 +1620,11 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 A final refinement pass reduces visual noise and improves hierarchy: warm charcoal-green canvas with very subtle botanical ambient light, more consistent raised card surfaces, clearer ivory headings and eucalyptus copy, restrained brass eyebrow accents, calmer navigation spacing, and consistent mobile tap targets. Primary actions use a desaturated botanical green with dark text. Cards have subtle lift only on hover; reduced-motion users do not receive the lift. This is a visual refinement, not a therapeutic intervention or sleep aid. Preserve the WCAG contrast checks above and review all real rendered components.
 - Final polish commit adds low-chroma ambient background, quieter surfaces, clearer navigation spacing, mobile tap targets and reduced-motion-safe card hover.
 - Cache advanced v38 → v39; four cache regression assertions updated.
+
+
+## Whole-site finish pass · 17 December 2026
+
+Final shared CSS pass improves reading measure and line-height, heading rhythm, card shape consistency, media overflow safety, table and blockquote surfaces, anchor/keyboard scroll offsets, 44px primary control minimums, explicit focus indicators in both themes and reduced-motion behavior. Applied separately to Daybreak Garden and Stillwater Night without changing theme selection logic. This is a shared presentation layer, not a content or clinical review. Verify on representative short/long pages, mobile widths, forms, tables, accordions, high zoom, keyboard and screen reader.
+
+Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large text 3:1, minimum target size 24x24 CSS px subject to exceptions, and visible keyboard focus. See https://www.w3.org/TR/WCAG22/ and https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html. Microsoft mental-health cognition guidance advises restrained, balanced colour, lower visual intensity and user choice: https://inclusive.microsoft.design/tools-and-activities/MentalHealthCards.pdf.
+- Whole-site finish release advanced service-worker cache v39 → v40. Added a regression assertion for shared reading hierarchy, focus states, mobile controls and cache consistency.
