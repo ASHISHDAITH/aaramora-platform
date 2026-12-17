@@ -617,3 +617,7 @@ Design intent: quiet, warm, grounded, reassuring and gently encouraging. Use one
 
 Accessibility checks are pair- and state-specific. Target at least 4.5:1 for normal text, 3:1 for meaningful component boundaries and graphical controls, visible keyboard focus in both modes, and never use colour alone to indicate meaning. These tokens do not constitute a complete WCAG conformance claim; run automated and manual checks across every route, interactive state and theme.
 
+## Navigation and category colour identity · 17 December 2026
+
+The six primary navigation destinations have distinct but related colour identities, carried into Tonight Mode with lower-luminance equivalents: Get help uses warm clay, Understand uses sage, Tools uses pale blue, Relationships uses muted lilac, Library uses soft parchment/gold, and Trust uses eucalyptus-grey. The homepage discovery cards and support choices echo their destination category. These are orientation cues, not status indicators; text labels, current-page semantics and focus states remain essential. Keep saturation restrained, preserve readable contrast, and do not colour every nested card independently. On small screens the same category colours remain visible in a stacked navigation list.
+
