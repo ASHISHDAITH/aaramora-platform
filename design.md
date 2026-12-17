@@ -287,10 +287,10 @@ The following references inform principles, not assets or brand copying.
 - [NHS Every Mind Matters accessibility statement](https://www.nhs.uk/every-mind-matters/accessibility/) — keyboard access, zoom up to 400%, colour/contrast/font customisation and plain language. Use these as test expectations, not as proof that AARAMORA already meets them.
 - [NHS Service Manual design principles](https://service-manual.nhs.uk/design-system/design-principles) — clear task-focused structure and consistent patterns.
 
-### Wellness illustration and photography
+### Wellness photography and visual research
 
-- [Headspace brand identity case study](https://www.feats.co/project/headspace-brand-identity) — example of a coherent system combining illustration, photography, typography and multiple touchpoints. AARAMORA must not copy Headspace's character, typeface, proprietary assets or orange/yellow brand palette.
-- [Headspace website design analysis](https://design-quest.park-labs.com/en/inspiration/headspace) — reference for separating illustration and photography into consistent rounded cards; use only as a layout observation.
+- [Headspace brand identity case study](https://www.feats.co/project/headspace-brand-identity) — example of a coherent system combining photography, typography and multiple touchpoints. AARAMORA uses real photography only and must not copy Headspace's character, typeface, proprietary assets or orange/yellow brand palette.
+- [Headspace website design analysis](https://design-quest.park-labs.com/en/inspiration/headspace) — reference for consistent rounded media cards; use only as a layout observation.
 
 ### Visual discovery
 
