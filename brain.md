@@ -1693,3 +1693,10 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Follow-up build guard check found two About-page film URLs still used deleted `*-v1.mp4` aliases. Updated both to the canonical `*-16x9.mp4` and `*-9x16.mp4` Git-tracked video files. The manifest already named the canonical files; the checker now treats its bare `assets/...` paths as root-relative manifest paths (while keeping `../assets` page-relative).
 
 - The first asset-checker run uncovered a syntax error in a regex used to strip a leading slash. Replaced it with explicit string handling (`slice(1)`), avoiding regex escaping across the GitHub content API.
+
+
+## Automated accessibility baseline · 17 December 2026
+
+- Ran axe-core on the Cloudflare PR preview across 21 routes at 1365 × 900 CSS px, with WCAG 2.0/2.1/2.2 A/AA and best-practice rules. Four categories were reported: 245 contrast node instances (48 distinct color pairs, 20 routes), 9 label-content-name-mismatch nodes (Reading Library filters), 3 invalid `listitem` roles on homepage pathway anchors, and 2 heading-order nodes (Research and Offline pages).
+- Highest-priority repeated contrast issue: shared support verification text #5d7166 on #e8efe7 at 4.46:1. Other findings include service metadata, Reading Library captions/count pill, relationship editorial labels, women's health labels and tool cards. See `docs/ACCESSIBILITY_AUDIT.md` for examples and remediation priorities.
+- Automated results are not WCAG certification. Manual keyboard, zoom/reflow, screen-reader, mobile assistive technology and lived-experience review remain open. Re-run in both Day and Tonight themes after fixes.
