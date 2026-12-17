@@ -1695,6 +1695,12 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - The first asset-checker run uncovered a syntax error in a regex used to strip a leading slash. Replaced it with explicit string handling (`slice(1)`), avoiding regex escaping across the GitHub content API.
 
 
+## Automated accessibility baseline · 17 December 2026
+
+- Ran axe-core on the Cloudflare PR preview across 21 routes at 1365 × 900 CSS px, with WCAG 2.0/2.1/2.2 A/AA and best-practice rules. Four categories were reported: 245 contrast node instances (48 distinct color pairs, 20 routes), 9 label-content-name-mismatch nodes (Reading Library filters), 3 invalid `listitem` roles on homepage pathway anchors, and 2 heading-order nodes (Research and Offline pages).
+- Highest-priority repeated contrast issue: shared support verification text #5d7166 on #e8efe7 at 4.46:1. Other findings include service metadata, Reading Library captions/count pill, relationship editorial labels, women's health labels and tool cards. See `docs/ACCESSIBILITY_AUDIT.md` for examples and remediation priorities.
+- Automated results are not WCAG certification. Manual keyboard, zoom/reflow, screen-reader, mobile assistive technology and lived-experience review remain open. Re-run in both Day and Tonight themes after fixes.
+
 ## Live production QA follow-up · 17 December 2026
 
 - Verified `main` at `cf674fe864f3f4567cfd198951966df99140ab6b`. Both GitHub workflows passed: Content checks and AARAMORA site checks. The content workflow ran 198 Python tests, built the Cloudflare static output, and verified 45 source files / 21 unique local asset references.
@@ -1702,7 +1708,7 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Ran Chromium against 21 routes at 320, 375, 768, 1280 and 1440 CSS px (105 route/viewport navigations). No route-level title/H1, duplicate-ID, fragment-target or horizontal-overflow failures were observed; 22 Day/Tonight control checks passed. The initial repository browser harness timed out waiting for `networkidle` on Reading Library; the harness is being changed to wait for DOM readiness and to distinguish incomplete lazy images from completed broken images.
 - The live Worker still serves retired `/assets/home/relaxation.webp` and `/assets/home/pathway-try.webp` paths (both HTTP 404). Current main no longer references those assets. Current first-party Reading Library WebP files checked directly return HTTP 200, confirming the Worker is serving a stale asset set until the current static build is deployed.
 - Browser preview follow-up: current `covers.openlibrary.org` endpoints can legitimately redirect through `archive.org` to `*.us.archive.org` for cover images. Chromium exposed these as CSP violations in the PR preview. This is a current Open Library redirect chain, not a stale-bundle reference. Add only `https://archive.org` and `https://*.us.archive.org` to `img-src`; verify cover images in the preview before release.
-- Current Reading Library source uses Wikimedia `Special:FilePath`, which redirects to `thumb.wikimedia.org`. The served CSP did not allow that redirect host, so Chromium reported a blocked image. Added the exact redirect host to `img-src` on a feature branch. Old `archive.org` image requests were observed only in the stale live bundle and are absent from current source; they are not being added to CSP.
+- Current Reading Library source uses Wikimedia `Special:FilePath`, which redirects to `thumb.wikimedia.org`. The served CSP did not allow that redirect host, so Chromium reported a blocked image. The PR branch adds the verified `thumb.wikimedia.org` redirect host. It also adds `archive.org` and `*.us.archive.org` after confirming that current Open Library cover URLs can redirect through those hosts. The latest branch policy still requires a fresh preview image check before release.
 - No Cloudflare production deployment was performed. The current main build is CI-validated; production deployment still requires the authenticated Wrangler environment and explicit authorization. Human keyboard, zoom, screen-reader, device, clinical, safeguarding, native-language, cultural and rights reviews remain open.
 ## Automated accessibility baseline · 17 December 2026
 
