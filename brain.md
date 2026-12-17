@@ -1666,3 +1666,10 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Removed SVG image use across all production routes. Existing first-party WebP photography now fills the check-in and breathing hero visual roles; the brand mark is a text glyph; the PWA icon uses a first-party WebP image.
 - Updated service-worker cache v46 → v47 and revised the homepage, health-topic and reading-library regression tests.
 - All 42 SVG asset files have been deleted from the repository. A final post-commit source scan and CI run are required before declaring the migration complete.
+
+## Production browser QA automation · 17 December 2026
+
+- Added `scripts/check-production-browser.mjs` and `.github/workflows/production-browser-qa.yml`.
+- Chromium checks 21 production routes at 320, 375, 768, 1280 and 1440 CSS px; checks document title/H1 count, horizontal overflow, decoded images, first-party request failures, in-page anchor targets, and Daybreak/Stillwater toggle state and ARIA state.
+- Enabled the live discoverability audit on pushes and manual workflow runs, in addition to its daily schedule.
+- These are automated Chromium smoke tests, not full WCAG certification, real-device testing, human keyboard walkthrough, screen-reader sign-off, or clinician/cultural/legal review.

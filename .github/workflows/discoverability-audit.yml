@@ -51,5 +51,5 @@ jobs:
           bash scripts/build-static-site.sh /tmp/aaramora-discoverability-dist
           test -s /tmp/aaramora-discoverability-dist/llms.txt
       - name: Audit the published Cloudflare site
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: node scripts/check-live-discoverability.mjs

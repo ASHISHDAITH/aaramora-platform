@@ -588,3 +588,20 @@ Production was not changed. Do not merge or claim a production release from this
 - Local Chromium checks confirmed all three SVGs decode at 320px, 375px, 768px, 1280px and 1440px with no horizontal overflow. Desktop and mobile pathway layouts were visually reviewed.
 - Validation: complete Python suite, **190 tests passed**; `node run-checks.js` **95 passed**; `node check-main-tags.js` **22 passed**; public-site check passed for **21 pages**; JavaScript syntax and `git diff --check` passed.
 - This homepage follow-up is separate from merged PR #68 and is not yet released. The existing Understand, Get Help, Tools and Trust artwork remains live.
+
+## Cloudflare production browser audit automation · 17 December 2026
+
+A production Chromium smoke test is now part of GitHub Actions.
+
+### Coverage
+- 21 public and utility routes.
+- 320, 375, 768, 1280 and 1440 CSS-pixel viewports.
+- First-party failed requests and HTTP errors.
+- Image completion and natural image dimensions.
+- In-page fragment target existence.
+- Horizontal document overflow.
+- Exactly one H1 and a non-empty document title per route.
+- Daybreak/Stillwater theme toggle state and `aria-pressed` state where the shared toggle exists.
+
+### Limits
+The browser test is automated Chromium only. It does not certify WCAG 2.2 AA, validate colour contrast for every state, replace real-device testing, verify 200%/400% zoom, or perform NVDA, VoiceOver, TalkBack, clinical, safeguarding, native-language, cultural or image-rights review. Those gates remain open until independently evidenced.

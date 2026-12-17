@@ -1,0 +1,31 @@
+name: AARAMORA production browser QA
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/check-production-browser.mjs"
+      - ".github/workflows/production-browser-qa.yml"
+      - "**.html"
+      - "**.css"
+      - "**.js"
+      - "assets/**"
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3 * * *"
+permissions:
+  contents: read
+jobs:
+  production-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned Playwright
+        run: npm install --no-save --no-package-lock playwright@1.57.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Audit production routes, images, anchors, themes and responsive widths
+        run: node scripts/check-production-browser.mjs
