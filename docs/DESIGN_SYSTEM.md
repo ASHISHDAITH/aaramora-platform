@@ -584,3 +584,19 @@ The 404 route now uses a real credited support-context photograph instead of the
 Use real photographs for visual storytelling throughout the production site. Use verified publisher covers or source scans only when they match the exact named publication or edition. If no exact cover is available, use contextual editorial photography with an explicit note that it is not the publication cover. Never create a fabricated jacket or substitute a generic SVG illustration.
 
 Functional interface icons and the browser favicon are separate from content imagery. Keep interface affordances accessible and restrained; do not use decorative vector artwork as a substitute for photography. The Library's dynamic catalogue fallback, Understand accordion cues and concept-report visuals use committed first-party WebP photographs. The service-worker cache is versioned with the asset change.
+
+
+## Sitewide photo-only visual policy · 17 December 2026
+
+This section supersedes all earlier illustration and vector-art guidance in this document. The production site uses real photographs for visual storytelling, contextual stock photography for generic content, and authentic source-matched publication covers or scans for named works. When an exact edition cover cannot be verified, use a real contextual photograph and label it clearly as a photograph, never as the book cover.
+
+- No SVG files, inline SVG markup, SVG sprites, SVG favicons, SVG data URIs or SVG image references are permitted in the public website.
+- Do not replace removed artwork with CSS-drawn scenes, generated vector graphics, emoji-as-content or text-based diagrams. Use relevant photographs.
+- Brand marks may use the existing typographic brand glyph; interface controls should use native text labels and CSS styling rather than image icons.
+- Every photograph must have a meaningful, accurate alt description. Stock imagery must not imply that a pictured person is an AARAMORA user, employee, clinician, partner or service provider.
+- Preserve photographer credits and source/licence links. Do not scrape or copy images from competitor sites, Pinterest, or unlicensed sources.
+- Keep real service maps, routes, evidence and safety information in semantic text or interactive data, not in photographs.
+- The browser favicon and PWA manifest use the first-party reading-room WebP photograph.
+- The site build, service worker and automated regression tests enforce the no-SVG rule. The current service-worker cache is `aaramora-support-v47`.
+
+Historical notes in this file describe earlier design iterations. They do not override this production policy.
