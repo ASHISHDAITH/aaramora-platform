@@ -1555,3 +1555,10 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Updated Cloudflare static build requirements so deployment fails if `llms.txt` is missing from `dist/`.
 - Added project-local read-only Codex skill `aaramora-seo-aeo-geo`, Codex subagent `aaramora_discoverability_auditor` and GitHub Copilot profile. Updated AGENTS.md, the agent inventory and setup regression tests.
 - Branch checks and PR review are pending; no merge or production deployment has been performed. Google Search Console and Bing Webmaster Tools remain unconnected, so no ranking/indexing/AI-citation improvement is claimed.
+
+## Homepage trust-strip contrast repair · 17 December 2026
+
+- Screenshot review identified a cascade conflict in the homepage trust strip: shared sitewide trust-summary rules replaced the intended pale sage surface with deep green, while older homepage heading and chip colours remained dark. The Trust Ledger CTA inherited a light foreground on a light surface, making its label appear blank.
+- Added final, page-scoped day and Tonight Mode rules in `assets/css/sitewide-release.css` for the section surface, heading, supporting copy, trust-point chips and CTA. Day mode uses the peaceful sage surface with deep-pine text; Tonight Mode retains a low-glare dark surface with light text. The CTA has explicit foreground and background colours in both modes.
+- Added a homepage regression test for explicit trust-strip foreground/background rules in both themes.
+- No homepage copy, route, metadata, or service-worker cache content changed. Build and visual verification remain required before production deployment.
