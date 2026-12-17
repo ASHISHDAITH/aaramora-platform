@@ -1646,3 +1646,10 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Enlarged the image stage, retained a consistent editorial card grid, and added a local fallback if a remote catalogue/photo image fails.
 - Advanced the service-worker cache from v41 to v42.
 - This is the first Library category-card pass, not the full image audit. The remaining SVG-based resource/shelf artwork and SVG illustrations on other routes still require classification and replacement. Do not claim the site-wide no-SVG-image acceptance criterion is complete yet.
+
+
+## Authentic Library shelf covers · 17 December 2026
+- Replaced eight SVG book-art placeholders in the relationship shelf with Open Library edition-cover URLs for *Attachment*, *Separation*, *Loss*, *Attachment in Adulthood*, *Handbook of Attachment*, *Attachment Theory in Practice*, *The Seven Principles for Making Marriage Work* and *Attached*.
+- Replaced two generic portal-art thumbnails with existing real publication title-page images from OpenStax Psychology 2e and the Mental Health Continuum resource.
+- Cover IDs were checked against Open Library edition records before use. Open Library recommends pointing public-facing cover image sources to its Covers API and linking back to the relevant catalogue record.
+- Remaining Library portal/source placeholders still need real contextual photography; do not claim the full shelf image audit is complete.
