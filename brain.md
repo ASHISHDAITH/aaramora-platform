@@ -1562,3 +1562,15 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Added final, page-scoped day and Tonight Mode rules in `assets/css/sitewide-release.css` for the section surface, heading, supporting copy, trust-point chips and CTA. Day mode uses the peaceful sage surface with deep-pine text; Tonight Mode retains a low-glare dark surface with light text. The CTA has explicit foreground and background colours in both modes.
 - Added a homepage regression test for explicit trust-strip foreground/background rules in both themes.
 - No homepage copy, route, metadata, or service-worker cache content changed. Build and visual verification remain required before production deployment.
+
+## Sitewide Quiet Garden visual polish · 17 December 2026
+
+- Reviewed the 20.1-second desktop recording covering the homepage, sticky navigation, support section, pathways, secondary discovery cards, trust strip and footer.
+- Reviewed the existing design system, homepage research brief, shared CSS and current day/night overrides before changing the palette.
+- Established a role-based Quiet Garden palette: warm paper `#F7F5EF`, soft white `#FFFEFA`, deep pine `#26372F`, muted eucalyptus `#52665A`, primary green `#365C49`, sage `#E9F0E8`, and border `#DCE4DA`. Tonight Mode uses warm forest surfaces rather than pure black.
+- Applied final shared CSS overrides in `assets/css/sitewide-release.css` for all public pages: support ribbon, sticky navbar, active navigation, buttons, card surfaces, section bands, form controls, footer and Tonight Mode. Retained page-specific semantic accents and urgent warning colours.
+- Refined the homepage hero, support band, pathway cards, discovery panels and trust strip. Removed the older multi-colour navbar stripe from the final visual cascade.
+- Added regression tests for shared day/night states and selected WCAG AA contrast pairs. Added the visual direction and reference sources to `docs/DESIGN_SYSTEM.md` and `docs/DESIGN_RESEARCH_AND_DIRECTION.md`.
+- Research references reviewed: W3C WCAG 2.2 contrast criteria, W3C WAI contrast guidance, Material 3 colour roles and MDN contrast guidance.
+- No content, routes, SEO metadata, support numbers, photographs, service-worker cache keys or privacy behaviour changed.
+- Build, automated tests and real-browser visual QA in desktop/mobile and Day/Tonight Mode remain required before production deployment.
