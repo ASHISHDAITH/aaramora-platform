@@ -240,7 +240,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(rule, shared)
 
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v48"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v49"', worker)
 
 
     def test_entire_production_source_has_no_svg_assets_or_markup(self):
@@ -495,7 +495,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v48"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v49"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -561,7 +561,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v48', worker)
+        self.assertIn('aaramora-support-v49', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -836,7 +836,7 @@ class HomepageReleaseTests(unittest.TestCase):
 
     def test_sitewide_visual_assets_are_photographic_and_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v48";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v49";', worker)
         for asset in (
             "/assets/reading-library-book-still-life.webp",
             "/assets/reading-library/covers/ramcharitmanas-illustrated-page.webp",
@@ -973,14 +973,14 @@ class HomepageReleaseTests(unittest.TestCase):
         ):
             self.assertIn(token, shared)
 
-        self.assertEqual("#F4F7F2", manifest["background_color"])
-        self.assertEqual("#F4F7F2", manifest["theme_color"])
+        self.assertEqual("#F6F3EB", manifest["background_color"])
+        self.assertEqual("#F6F3EB", manifest["theme_color"])
         self.assertGreater(len(favicon), 10000)
         self.assertEqual("/assets/reading-library-book-still-life.webp", manifest["icons"][0]["src"])
         self.assertEqual("image/webp", manifest["icons"][0]["type"])
 
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('name="theme-color" content="#F4F7F2"', home)
+        self.assertIn('name="theme-color" content="#F6F3EB"', home)
 
 if __name__ == "__main__":
     unittest.main()
@@ -1002,5 +1002,5 @@ if __name__ == "__main__":
 
     def test_service_worker_cache_matches_final_visual_release(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v48"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v49"', worker)
 

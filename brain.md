@@ -1715,3 +1715,26 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Ran axe-core on the Cloudflare PR preview across 21 routes at 1365 × 900 CSS px, with WCAG 2.0/2.1/2.2 A/AA and best-practice rules. Four categories were reported: 245 contrast node instances (48 distinct color pairs, 20 routes), 9 label-content-name-mismatch nodes (Reading Library filters), 3 invalid `listitem` roles on homepage pathway anchors, and 2 heading-order nodes (Research and Offline pages).
 - Highest-priority repeated contrast issue: shared support verification text #5d7166 on #e8efe7 at 4.46:1. Other findings include service metadata, Reading Library captions/count pill, relationship editorial labels, women's health labels and tool cards. See `docs/ACCESSIBILITY_AUDIT.md` for examples and remediation priorities.
 - Automated results are not WCAG certification. Manual keyboard, zoom/reflow, screen-reader, mobile assistive technology and lived-experience review remain open. Re-run in both Day and Tonight themes after fixes.
+
+## Original AARAMORA colour palette restored · 17 December 2026
+
+- Restored the earlier warm ivory / forest-green Day Mode palette across shared styles: ivory `#F6F3EB`, soft white `#FFFEFA`, forest `#20483D`, deep ink `#203C34`, muted green `#53675D`, sage `#DFE9DE`, pale blue `#E2EBE9`, muted lilac `#E7E1EA`, warm clay `#EBD8CC`, and soft gold `#DDBA76`.
+- Preserved page layouts, content, routes, imagery, controls, and semantic urgent/safety colours. Tonight Mode remains dark with light readable text.
+- Updated the shared stylesheet and theme-colour metadata. Incremented the service-worker cache to `aaramora-support-v49` so existing visitors receive the new palette.
+- This change is on `design/restore-original-aaramora-palette`; production is unchanged until reviewed, merged and deployed. Contrast and visual checks are still required in both Day and Tonight modes.
+
+## Day / Tonight palette refinement · 17 December 2026
+
+- Refined both modes as distinct tonal systems while retaining the warm ivory / forest brand identity.
+- Day Mode: ivory `#F6F3EB`, soft white `#FFFEFA`, deep ink `#203C34`, forest actions `#20483D`, soft sage/blue/lilac/clay supporting surfaces.
+- Tonight Mode: deep green-charcoal canvas `#172820`, layered surfaces `#20372D` / `#294337`, warm off-white text `#F1F0E8`, muted text `#C3D0C4`, soft sage primary actions `#B8D0B5` with dark text, restrained gold focus accent `#E3C18A`.
+- Reserved gold for small accents/focus; kept urgent/crisis semantic colours distinct. Avoided pure black/white extremes, neon green, overuse of pastel panels and colour-only state indicators.
+- Updated shared stylesheet and design system in PR #89. Build and automated test suite must be rerun after this refinement; manual Day/Tonight review remains required before merge/deploy.
+
+## Distinct navigation and grid colour identity · 17 December 2026
+
+- Clarified that navigation links and destination cards must not all share one green surface. Added restrained category identities: Get help = warm clay, Understand = sage, Tools = pale blue, Relationships = muted lilac, Library = parchment/gold, Trust = eucalyptus-grey.
+- Added lower-luminance matching category colours for Tonight Mode. Homepage discovery cards and the two support choices echo their respective content category.
+- Kept active-page indication, labels, focus outlines, urgent states and semantic status cues separate from decorative category colour.
+- Verified the twelve nav text/background pairs in the authored palette at 6.06:1 to 9.31:1 contrast. This is a token-level calculation, not a full interface or WCAG audit.
+- Mobile navigation stacks the same colour-coded destinations. CSS and design-system documentation updated on PR #89; no production deployment performed.

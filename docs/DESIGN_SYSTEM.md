@@ -13,18 +13,18 @@
 
 | Token | Value | Use |
 |---|---|---|
-| Paper mist | `#F4F7F2` | Main background (`--paper`) |
-| Soft white | `#FCFDF9` | Cards and reading surfaces |
-| Eucalyptus | `#426754` | Primary actions (`--forest`) |
-| Deep pine | `#263C34` | Main text (`--ink`) |
-| Sage-grey | `#5D7166` | Supporting text (`--muted`) |
-| Soft sage | `#E6EEE7` | Calm surfaces (`--sage`) |
-| Mist green-blue | `#E8F0EE` | Secondary surfaces |
-| Quiet lilac | `#EFEDF3` | Occasional accent |
-| Soft clay | `#F3EAE4` | Warm accent |
-| Brushed gold | `#B99A58` | Small decorative highlight only (`--turmeric`) |  
-| Mist border | `#D9E3DB` | Quiet outlines and dividers (`--line`) |  
-| Teal focus | `#1E6470` | Visible keyboard focus (`--focus`) |
+| Warm ivory | `#F6F3EB` | Main background (`--paper`) |
+| Soft white | `#FFFEFA` | Cards and reading surfaces |
+| Forest green | `#20483D` | Primary actions (`--forest`) |
+| Deep ink | `#203C34` | Main text (`--ink`) |
+| Muted green | `#53675D` | Supporting text (`--muted`) |
+| Soft sage | `#DFE9DE` | Calm surfaces (`--sage`) |
+| Pale blue | `#E2EBE9` | Secondary surfaces |
+| Muted lilac | `#E7E1EA` | Occasional accent |
+| Warm clay | `#EBD8CC` | Warm accent |
+| Soft gold | `#DDBA76` | Small decorative highlight only (`--turmeric`) |
+| Quiet border | `#D9E1D8` | Outlines and dividers (`--line`) |
+| Focus blue | `#1E5E91` | Visible keyboard focus (`--focus`) |
 
 Colours are visual design choices, not treatment or calming claims. Check actual component states for WCAG 2.2 AA contrast. Use 4.5:1 minimum for normal text, 3:1 for large text and relevant non-text UI elements.
 
@@ -603,3 +603,21 @@ The homepage optional-pause cards now use two credited Pexels photographs:
 - Nele Holemans, [woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), used for Encouragement.
 
 The former AI-generated local homepage photographs and unused home WebP assets were removed. The PWA icon now uses `assets/reading-library-book-still-life.webp`, a real first-party reading-room photograph. Keep Pexels photographer links visible and retain their source URLs in `docs/IMAGE_CREDITS.md`. Stock images are illustrative only and must never imply that the pictured people are AARAMORA users, staff, clinicians or partners.
+
+
+## Original AARAMORA palette restored · 17 December 2026
+
+The original warm ivory and forest-green palette is the production Day Mode source of truth again: warm ivory `#F6F3EB`, soft white `#FFFEFA`, forest green `#20483D`, deep ink `#203C34`, muted green `#53675D`, soft sage `#DFE9DE`, pale blue `#E2EBE9`, muted lilac `#E7E1EA`, warm clay `#EBD8CC`, and soft gold `#DDBA76`. Layout, copy, photography, routes and product behaviour are unchanged. Semantic urgent/safety states retain their distinct warning colours. Tonight Mode remains dark with readable light text and uses the restored green/gold accent family. The service-worker cache is advanced to v49 so existing visitors receive the updated shared stylesheet. Recheck contrast for all component states and both themes; palette token checks do not establish whole-site WCAG conformance.
+
+## Day and Tonight colour refinement · 17 December 2026
+
+The palette uses shared semantic roles rather than assigning unrelated colours to components. Day Mode uses warm ivory `#F6F3EB`, soft white `#FFFEFA`, deep forest ink `#203C34`, forest actions `#20483D`, and quiet sage/blue/lilac/clay surfaces. Tonight Mode uses a deep green-charcoal canvas `#172820`, layered surfaces `#20372D` and `#294337`, warm off-white text `#F1F0E8`, muted text `#C3D0C4`, and soft sage actions `#B8D0B5` with dark text. Gold `#E3C18A` is reserved for small accents and focus, never long body copy. Warning, crisis and urgent states retain distinct semantic treatment in both modes.
+
+Design intent: quiet, warm, grounded, reassuring and gently encouraging. Use one primary action per section; keep large reading surfaces low-noise; reserve lilac and clay for occasional supportive callouts; use borders and tonal separation rather than heavy shadows. Avoid bright white on pure black, neon greens, saturated large surfaces and low-contrast muted text. Day and Tonight are separate tonal systems, not simple colour inversions.
+
+Accessibility checks are pair- and state-specific. Target at least 4.5:1 for normal text, 3:1 for meaningful component boundaries and graphical controls, visible keyboard focus in both modes, and never use colour alone to indicate meaning. These tokens do not constitute a complete WCAG conformance claim; run automated and manual checks across every route, interactive state and theme.
+
+## Navigation and category colour identity · 17 December 2026
+
+The six primary navigation destinations have distinct but related colour identities, carried into Tonight Mode with lower-luminance equivalents: Get help uses warm clay, Understand uses sage, Tools uses pale blue, Relationships uses muted lilac, Library uses soft parchment/gold, and Trust uses eucalyptus-grey. The homepage discovery cards and support choices echo their destination category. These are orientation cues, not status indicators; text labels, current-page semantics and focus states remain essential. Keep saturation restrained, preserve readable contrast, and do not colour every nested card independently. On small screens the same category colours remain visible in a stacked navigation list.
+
