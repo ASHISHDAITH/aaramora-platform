@@ -1594,3 +1594,44 @@ body.reading-library-page[data-theme="tonight"] .hero .review-note a:not(.button
 body.reading-library-page .catalogue-pagination{display:flex;justify-content:center;min-height:48px;margin:20px 0 8px}
 body.reading-library-page .catalogue-pagination .button{min-width:190px;min-height:46px}
 body.reading-library-page .catalogue-pagination-note{margin:0;color:var(--muted);font-size:.84rem;text-align:center}
+
+
+/* Real publication photography and cover-led shelf cards · 17 Dec 2026 */
+body.reading-library-page .quick-browse-card img{
+  width:calc(100% + 36px);
+  height:clamp(190px,18vw,238px);
+  margin:0 -18px 17px;
+  padding:14px 22px;
+  object-fit:contain;
+  object-position:center;
+  background:#E7ECE4;
+  border-bottom:1px solid var(--line);
+  transition:transform .35s ease,filter .35s ease;
+}
+body.reading-library-page .quick-browse-card:hover img{
+  transform:scale(1.025);
+  filter:saturate(1.04);
+}
+body.reading-library-page .quick-browse-card img.is-photo{
+  padding:0;
+  object-fit:cover;
+  object-position:center 48%;
+}
+body.reading-library-page .quick-browse-card .image-credit{
+  display:block;
+  margin:-11px 0 12px;
+  color:var(--muted-meta);
+  font-size:.62rem;
+  line-height:1.35;
+}
+body.reading-library-page .quick-browse-card img.image-fallback{
+  object-fit:cover;
+  padding:0;
+}
+body.reading-library-page[data-theme="tonight"] .quick-browse-card img{background:#29382F}
+@media(max-width:720px){
+  body.reading-library-page .quick-browse-card img{height:210px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.reading-library-page .quick-browse-card img{transition:none}
+}
