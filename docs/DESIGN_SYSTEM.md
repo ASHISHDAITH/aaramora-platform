@@ -154,13 +154,14 @@ The homepage has been brought into line with the simple-first direction above:
 
 ## Homepage relaxation and encouragement photography · 10 December 2026
 
-- Added two original AI-generated illustrative photographs to the homepage: a quiet reading nook for optional rest activities, and a sunrise hillside walk for the Reading Library encouragement route.
-- Both cards are optional, image-led pathways below the three main destinations. They do not replace existing navigation, support information, or tools.
-- The images are labelled as illustrative and do not depict real AARAMORA users, clinicians, reviewers or service providers.
-- The images are optimized WebP files at approximately 1440 × 810 and are lazy-loaded. They are added to the service-worker core cache; the cache version is bumped so returning visitors receive the new assets.
+- The original AI-generated WebP visuals in this section were retired on 17 December 2026 and replaced with real, credited Pexels photographs.
+- Rest & relaxation uses Annushka Ahuja's notebook-writing photograph (Pexels photo ID 8055496).
+- Encouragement uses Nele Holemans' woman-by-window photograph (Pexels photo ID 28806780).
+- Both cards remain optional pathways below the three main destinations. They do not replace existing navigation, support information or tools.
+- Visible photographer/source credits identify both images as stock photography, not actual AARAMORA users, clinicians, reviewers or service providers.
+- The previous local generated WebP files were deleted and removed from the service-worker cache. The current PWA icon uses the first-party reading-room photograph.
 - The relaxation card links to Gentle Activities. The encouragement card links to the existing source-linked Reading Library. Copy avoids promising emotional or clinical outcomes.
 - Both cards support desktop, tablet, mobile and Tonight mode. Existing page styles remain unaffected.
-
 
 ## Homepage photo visibility adjustment · 10 December 2026
 
