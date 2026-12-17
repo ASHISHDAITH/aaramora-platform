@@ -640,3 +640,69 @@ body.relationship-page[data-theme="tonight"]{
   --rc-shadow-soft:0 10px 26px rgba(0,0,0,.16);
   --rc-shadow-lift:0 15px 34px rgba(0,0,0,.22);
 }
+
+/* Homepage trust strip contrast repair · 17 December 2026
+   Keep the peaceful sage surface and explicitly set foreground colours.
+   This block follows legacy shared trust-summary rules so page-specific
+   contrast cannot be lost to selector specificity. */
+.home-page .trust-summary{
+  background:#EEF2E9;
+  color:#263C34;
+}
+.home-page .trust-strip{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+.home-page .trust-strip h2{
+  color:#193D32;
+}
+.home-page .trust-strip p{
+  color:#53675B;
+}
+.home-page .trust-points{
+  color:#405C4A;
+}
+.home-page .trust-points span{
+  color:#365746;
+  background:rgba(252,253,249,.78);
+  border-color:#CBD9CD;
+}
+.home-page .trust-cta{
+  color:#244B3A;
+  background:#FCFDF9;
+  border-color:#BFCDBE;
+}
+.home-page .trust-cta:hover{
+  color:#193D32;
+  background:#E6EEE7;
+  border-color:#9FB7A5;
+}
+body.home-page[data-theme="tonight"] .trust-summary{
+  background:#1E3028;
+  color:#EAF1EA;
+}
+body.home-page[data-theme="tonight"] .trust-strip{
+  background:transparent;
+}
+body.home-page[data-theme="tonight"] .trust-strip h2{
+  color:#F3EBDD;
+}
+body.home-page[data-theme="tonight"] .trust-strip p,
+body.home-page[data-theme="tonight"] .trust-points{
+  color:#D1DDD1;
+}
+body.home-page[data-theme="tonight"] .trust-points span{
+  color:#E3EBDD;
+  background:#273A30;
+  border-color:#536B59;
+}
+body.home-page[data-theme="tonight"] .trust-cta{
+  color:#193D32;
+  background:#F3F1E8;
+  border-color:#D5DFD4;
+}
+body.home-page[data-theme="tonight"] .trust-cta:hover{
+  color:#193D32;
+  background:#E1EADF;
+}
