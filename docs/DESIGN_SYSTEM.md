@@ -13,18 +13,18 @@
 
 | Token | Value | Use |
 |---|---|---|
-| Paper mist | `#F4F7F2` | Main background (`--paper`) |
-| Soft white | `#FCFDF9` | Cards and reading surfaces |
-| Eucalyptus | `#426754` | Primary actions (`--forest`) |
-| Deep pine | `#263C34` | Main text (`--ink`) |
-| Sage-grey | `#5D7166` | Supporting text (`--muted`) |
-| Soft sage | `#E6EEE7` | Calm surfaces (`--sage`) |
-| Mist green-blue | `#E8F0EE` | Secondary surfaces |
-| Quiet lilac | `#EFEDF3` | Occasional accent |
-| Soft clay | `#F3EAE4` | Warm accent |
-| Brushed gold | `#B99A58` | Small decorative highlight only (`--turmeric`) |  
-| Mist border | `#D9E3DB` | Quiet outlines and dividers (`--line`) |  
-| Teal focus | `#1E6470` | Visible keyboard focus (`--focus`) |
+| Warm ivory | `#F6F3EB` | Main background (`--paper`) |
+| Soft white | `#FFFEFA` | Cards and reading surfaces |
+| Forest green | `#20483D` | Primary actions (`--forest`) |
+| Deep ink | `#203C34` | Main text (`--ink`) |
+| Muted green | `#53675D` | Supporting text (`--muted`) |
+| Soft sage | `#DFE9DE` | Calm surfaces (`--sage`) |
+| Pale blue | `#E2EBE9` | Secondary surfaces |
+| Muted lilac | `#E7E1EA` | Occasional accent |
+| Warm clay | `#EBD8CC` | Warm accent |
+| Soft gold | `#DDBA76` | Small decorative highlight only (`--turmeric`) |
+| Quiet border | `#D9E1D8` | Outlines and dividers (`--line`) |
+| Focus blue | `#1E5E91` | Visible keyboard focus (`--focus`) |
 
 Colours are visual design choices, not treatment or calming claims. Check actual component states for WCAG 2.2 AA contrast. Use 4.5:1 minimum for normal text, 3:1 for large text and relevant non-text UI elements.
 
@@ -603,3 +603,8 @@ The homepage optional-pause cards now use two credited Pexels photographs:
 - Nele Holemans, [woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), used for Encouragement.
 
 The former AI-generated local homepage photographs and unused home WebP assets were removed. The PWA icon now uses `assets/reading-library-book-still-life.webp`, a real first-party reading-room photograph. Keep Pexels photographer links visible and retain their source URLs in `docs/IMAGE_CREDITS.md`. Stock images are illustrative only and must never imply that the pictured people are AARAMORA users, staff, clinicians or partners.
+
+
+## Original AARAMORA palette restored · 17 December 2026
+
+The original warm ivory and forest-green palette is the production Day Mode source of truth again: warm ivory `#F6F3EB`, soft white `#FFFEFA`, forest green `#20483D`, deep ink `#203C34`, muted green `#53675D`, soft sage `#DFE9DE`, pale blue `#E2EBE9`, muted lilac `#E7E1EA`, warm clay `#EBD8CC`, and soft gold `#DDBA76`. Layout, copy, photography, routes and product behaviour are unchanged. Semantic urgent/safety states retain their distinct warning colours. Tonight Mode remains dark with readable light text and uses the restored green/gold accent family. The service-worker cache is advanced to v49 so existing visitors receive the updated shared stylesheet. Recheck contrast for all component states and both themes; palette token checks do not establish whole-site WCAG conformance.
