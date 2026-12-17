@@ -547,3 +547,8 @@ Research references:
 - GOV.UK WCAG 2.2 practical guidance: https://www.gov.uk/service-manual/helping-people-to-use-your-service/understanding-wcag
 
 Contrast spot checks are limited to principal palette pairs. A full browser review remains necessary for page-specific modules, keyboard focus, forms, urgent content, photography, mobile layouts and both theme states.
+
+
+## Stillwater Night final polish · 17 December 2026
+
+A final refinement pass reduces visual noise and improves hierarchy: warm charcoal-green canvas with very subtle botanical ambient light, more consistent raised card surfaces, clearer ivory headings and eucalyptus copy, restrained brass eyebrow accents, calmer navigation spacing, and consistent mobile tap targets. Primary actions use a desaturated botanical green with dark text. Cards have subtle lift only on hover; reduced-motion users do not receive the lift. This is a visual refinement, not a therapeutic intervention or sleep aid. Preserve the WCAG contrast checks above and review all real rendered components.
