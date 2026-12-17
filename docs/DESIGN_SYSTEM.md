@@ -366,7 +366,7 @@ The root `design.md` is the authoritative design-agent contract. It defines the 
 
 - Shared `.site-visual` panels now provide a responsive text-plus-image anchor on help, directory, check-in, community concept, gentle activity, offline, privacy, relationship glossary/reflections, research, tools, trust, wellbeing, women's health and yoga pages.
 - About now uses the existing brand-film still-life image as an explicit visual introduction. Home, Reading Library, Faith and Wisdom, and Relationship Corner keep their page-specific film, photo and authentic catalogue image systems.
-- Nine new AARAMORA SVG illustrations are first-party local artwork and are documented in `docs/IMAGE_CREDITS.md`. They are not people, facilities, maps, treatment outcomes or endorsements.
+- The nine earlier AARAMORA SVG illustrations have been retired. Their replacement visuals are real, credited photographs; none is presented as a person, facility, map, treatment outcome or endorsement.
 - `scripts/check-public-site.js` now requires a meaningful image or video poster on every public route, checks local image/poster assets, and continues to enforce alt text and intrinsic dimensions.
 - Service-worker cache is `aaramora-support-v19`, precaching the added visual assets.
 - `tests/check_homepage_redesign.py` adds route-wide visual coverage and cache assertions.
@@ -404,9 +404,9 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - Day and Tonight styles, focus indicators, reduced motion and forced-colour styles remain part of the review requirements.
 
 
-## Reading Library SVG artwork integrity · 17 December 2026
+## Reading Library photographic artwork integrity · 17 December 2026
 
-- First-party cover SVGs must be well-formed XML and must not contain unresolved paint values such as `stroke="undefined"`.
+- The former first-party cover SVGs have been removed. Named publications use source-matched covers or historical scans; generic entries use real contextual photography and never pretend a generic photo is a publisher cover.
 - Existing cover borders and rules use the Reading Library palette (`#C6D3C5`); keep them visible on both light and dark cover backgrounds.
 - Long cover titles and contributor credits must occupy separate baselines with adequate spacing. The Seven Principles cover now uses three title lines followed by a distinct author line.
 - The existing AARAMORA-authored artwork remains labelled as original art, not a publisher-issued cover. No new or externally sourced imagery was added.
@@ -414,22 +414,22 @@ Root `design.md` is the visual source of truth for every public route and utilit
 
 ## Understand guide illustrations and page-art refinement · 17 December 2026
 
-- Get Help, Tools, Trust and Understand use refined first-party SVG illustrations. Each keeps its explanatory text and does not imply a real facility, user record, accreditation or treatment outcome.
-- The ten native Understand accordions each use a different decorative cell from `assets/illustrations/wellbeing-guide-sprite.svg`. Keep the visible summary text as the accessible name; the CSS pseudo-element artwork is decorative.
+- Get Help, Tools, Trust and Understand use real contextual photography. Captions and nearby text make clear that stock photographs do not depict AARAMORA facilities, user records, accreditation or treatment outcomes.
+- The ten native Understand accordions use real photographic context rather than a vector sprite. Keep the visible summary text as the accessible name; the photographs are decorative and must not imply diagnosis or clinical status.
 - The sprite is local and included in service-worker cache `aaramora-support-v28`. Preserve the existing native `<details>` behavior, Tonight-mode treatment, responsive reflow and visible keyboard focus.
 - Open Meadows and Selfmora were checked as visual references; none of their licensed artwork was reused.
 
 
 ## Homepage pathway illustration refresh · 17 December 2026
 
-- The three primary homepage pathways now use original local SVG art for Understand, Try something small and Find a person instead of the earlier photo-style pathway images.
+- The three primary homepage pathways use credited Pexels photographs for Understand, Try something small and Find a person.
 - Keep each image decorative inside its existing labelled link; preserve the current 3-column desktop and stacked mobile reflow, hover/focus states, and Tonight palette.
-- The SVGs are included in service-worker cache `aaramora-support-v29`. Optional pause-card photography remains unchanged.
+- The former vector artwork has been removed from the service worker. Optional pause cards now use credited, real Pexels photographs.
 
 
 ## Sitewide photography and card-grid release · 17 December 2026
 
-Selected editorial hero visuals across Check-ins, Relationship Reflections, Relationship Glossary, Yoga & Breath, Gentle Activities, Pune Access Map, Women's Health (draft), Research (draft) and Community (future concept) now use credited Pexels photography. The image is contextual and never substitutes for support details, directions, evidence or clinical review. Captions identify the photographer and make clear when the scene is stock imagery. Existing SVGs remain appropriate for brand marks, small functional motifs, diagrams, privacy/offline/error illustrations and Reading Library's specially prepared resource-cover art.
+Selected editorial hero visuals across Check-ins, Relationship Reflections, Relationship Glossary, Yoga & Breath, Gentle Activities, Pune Access Map, Women's Health (draft), Research (draft) and Community (future concept) now use credited Pexels photography. The image is contextual and never substitutes for support details, directions, evidence or clinical review. Captions identify the photographer and make clear when the scene is stock imagery. All decorative SVG assets have been retired. Use real photographs for editorial context and exact source-matched scans for named publications; use native text and CSS for controls.
 
 Selected content-card grids share consistent gutters, equal-height rows, restrained borders and shadows, image crop ratios, and responsive 3/2/1-column breakpoints. Site-specific grids such as the Reading Library cover catalogue and the Relationships visual system keep their dedicated rules. Day and Tonight themes, keyboard focus, hover-only avoidance and reduced-motion support are included in the shared CSS. Pexels images use responsive width candidates and remain remote CDN requests; the Trust/Privacy disclosures and image-credit register document that dependency. This release does not claim a formal WCAG audit or user study.
 
@@ -588,6 +588,17 @@ Functional interface icons and the browser favicon are separate from content ima
 
 ## Site-wide SVG retirement · 17 December 2026
 
-The production asset policy is now photographic: real WebP photos for editorial imagery, exact edition covers or source scans for named publications, and no custom SVG image assets or inline SVG illustrations. The brand mark uses a text glyph. The check-in and breathing hero art use real first-party WebP photographs. The PWA icon uses the existing relaxation photograph. Native controls and CSS affordances remain functional and accessible; they are not replaced with decorative photos.
+The production asset policy is now photographic: real WebP photos for editorial imagery, exact edition covers or source scans for named publications, and no custom SVG image assets or inline SVG illustrations. The brand mark uses a text glyph. The Check-ins and Yoga & Breath hero visuals use credited Pexels photographs. The PWA icon uses the real first-party reading-room photograph. Native controls and CSS affordances remain functional and accessible; they are not replaced with decorative photos.
 
-The source tree is being cleared of all 42 SVG files. Production HTML, CSS, JavaScript, the web manifest and service-worker precache must contain no SVG image references. The regression suite enforces that no SVG files are present. The PWA cache was advanced to v47. Remote stock photographs remain subject to their source licence and visible attribution; they are not presented as actual AARAMORA users, staff, clinicians or partner facilities.
+The source tree contains zero SVG files. Production HTML, CSS, JavaScript, the web manifest, static build and service-worker precache must contain no SVG image references. The regression suite and build script enforce this rule. The PWA cache was advanced to v48. Remote stock photographs remain subject to their source licence and visible attribution; they are not presented as actual AARAMORA users, staff, clinicians or partner facilities.
+
+
+## Real-photo-only production standard · 17 December 2026
+
+This standard supersedes all earlier vector and illustration guidance in this document. All production imagery must be a real, licensed photograph or an authentic source-matched publication cover, title page or historical scan. AI-generated/synthetic images, custom vector illustrations, SVGs, sprites, inline SVG, SVG data URIs and vector favicons are not permitted.
+
+The homepage optional-pause cards now use two credited Pexels photographs:
+- Annushka Ahuja, [woman writing in a notebook](https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/), used for Rest & relaxation.
+- Nele Holemans, [woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), used for Encouragement.
+
+The former AI-generated local homepage photographs and unused home WebP assets were removed. The PWA icon now uses `assets/reading-library-book-still-life.webp`, a real first-party reading-room photograph. Keep Pexels photographer links visible and retain their source URLs in `docs/IMAGE_CREDITS.md`. Stock images are illustrative only and must never imply that the pictured people are AARAMORA users, staff, clinicians or partners.
