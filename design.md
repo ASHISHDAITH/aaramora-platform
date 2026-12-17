@@ -21,7 +21,7 @@ Use this as the default for reading, health education, relationships, privacy, r
 - Warm paper canvas, forest-green headings, quiet sage surfaces and restrained turmeric highlights.
 - Georgia/serif editorial headlines paired with a system-first sans-serif body stack.
 - Measured whitespace, readable line lengths, fine borders, soft corners and low-elevation surfaces.
-- Botanical, bookish, human-scale visuals. Prefer a real, licensed, context-matched photograph when the page is about people, a local place or a real service; use an original illustration for an abstract concept or a page that must not imply a real person or facility.
+- Botanical, bookish, human-scale photography. Use real, licensed, context-matched photographs for people, places, abstract concepts and service context. Never use illustrations or vector art as substitutes for photography.
 - Clear content hierarchy rather than decorative density.
 
 ### Signal Editorial — the feature register
@@ -147,7 +147,7 @@ Every public page and utility page must have:
 2. The shared support ribbon with verified, direct `tel:` links.
 3. The site header, current navigation state, Quick Exit and a working menu on small screens.
 4. A short intro explaining the purpose and any meaningful limitation.
-5. At least one meaningful visual anchor: a relevant image, an original illustration, a real first-party media poster, or a source-matched collection image. A decorative icon alone does not count.
+5. At least one meaningful visual anchor: a relevant real photograph, a real first-party media poster, or a source-matched collection image. A decorative icon alone does not count.
 6. A clear content hierarchy with section headings and generous spacing.
 7. A next-step route and a way to return or seek human support.
 8. The shared footer, review status where relevant, and a real main landmark for the skip link.
@@ -181,11 +181,11 @@ No page should be a blank canvas, a wall of unbroken paragraphs, or an unlabelle
 
 ---
 
-## 6. Image and illustration system
+## 6. Photography-only image system
 
 ### Selection rules
 
-1. Use an image only if it helps visitors understand the subject, recognise a real service context, or find the next step.
+1. Use a real photograph only if it helps visitors understand the subject, recognise a real service context, or find the next step.
 2. Use authentic, licensed photography for real people, environments and human connection. Never imply a stock/model photograph depicts AARAMORA staff, users, clinicians or service providers.
 3. Use original vector illustration for abstractions such as privacy, research, support pathways, community concepts and personal reflection.
 4. Use official/source-matched artwork for book covers, title pages and manuscript folios. Never generate a fictional cover for a real title or edition.
@@ -195,8 +195,8 @@ No page should be a blank canvas, a wall of unbroken paragraphs, or an unlabelle
 
 ### Technical standards
 
-- Host core images and illustrations locally in `/assets/`.
-- Prefer SVG for simple original vector illustrations; WebP/AVIF for photo assets when the build supports them.
+- Host licensed core photographs locally in `/assets/` whenever feasible; external Pexels images must retain source and photographer links.
+- Use real, licensed photographs in JPEG/WebP/AVIF formats. Do not use SVG, vector illustrations or generated icon artwork anywhere in the public website.
 - Every informative image has descriptive alt text. Decorative images use empty alt only when the adjacent copy carries the meaning.
 - Supply intrinsic `width` and `height`; set `aspect-ratio`, `object-fit` and a deliberate `object-position`.
 - Use `loading="lazy"` for below-the-fold assets; do not lazy-load the primary LCP image.
@@ -373,3 +373,8 @@ The Reading Library uses a Signal-gradient hero inside the Sandhya editorial pag
 - Reading Library catalogue pagination is progressive rendering only. Filters and search still operate over all 49 original metadata records; the initial visible subset does not delete or rewrite catalogue entries.
 - Keep duplicate visual assets out of the public build when their identical canonical source is already present. Preserve the original master and vertical film exports, their hashes and provenance manifest.
 - New shared release components live in assets/css/sitewide-release.css; site.css remains the foundation for shared tokens and existing site-wide layout. Page-specific stylesheets continue to own specialist compositions.
+
+
+## Production image rule · 17 December 2026
+
+No SVG files or SVG markup may appear anywhere in the production website, including page illustrations, sprites, inline brand marks, favicons, CSS backgrounds, manifest icons or service-worker assets. Use authentic licensed photography, source-matched book covers and historical scans only. Use typographic brand marks and native CSS for interface details. This rule supersedes any earlier vector/illustration guidance in this file.
