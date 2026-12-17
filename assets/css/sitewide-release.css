@@ -1174,3 +1174,91 @@ body.home-page[data-theme="tonight"] .site-footer{
     transform:none!important;
   }
 }
+
+
+/* Production contrast guard · Quiet Garden · 17 December 2026
+   Keep the homepage trust panel readable even if older page-level rules remain. */
+body.home-page:not([data-theme="tonight"]) .trust-summary{
+  background:#F7F5EF!important;
+}
+body.home-page:not([data-theme="tonight"]) .trust-summary .trust-strip{
+  background:#E9F0E8!important;
+  border:1px solid #DCE4DA!important;
+  color:#26372F!important;
+}
+body.home-page:not([data-theme="tonight"]) .trust-summary .trust-strip h2{
+  color:#26372F!important;
+}
+body.home-page:not([data-theme="tonight"]) .trust-summary .trust-strip p{
+  color:#405B4B!important;
+}
+body.home-page:not([data-theme="tonight"]) .trust-summary .trust-points span{
+  color:#29483B!important;
+  background:#FFFEFA!important;
+  border:1px solid #C9D8CA!important;
+}
+body.home-page:not([data-theme="tonight"]) .trust-summary .trust-cta{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:48px!important;
+  padding:12px 22px!important;
+  background:#365C49!important;
+  border:1px solid #365C49!important;
+  color:#FFFFFF!important;
+  text-decoration:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+body.home-page:not([data-theme="tonight"]) .trust-summary .trust-cta:hover{
+  background:#294B3A!important;
+  color:#FFFFFF!important;
+}
+body.home-page[data-theme="tonight"] .trust-summary{
+  background:#1D2A24!important;
+}
+body.home-page[data-theme="tonight"] .trust-summary .trust-strip{
+  background:#293A31!important;
+  border:1px solid #4B6052!important;
+  color:#F2F0E6!important;
+}
+body.home-page[data-theme="tonight"] .trust-summary .trust-strip h2{
+  color:#F2F0E6!important;
+}
+body.home-page[data-theme="tonight"] .trust-summary .trust-strip p{
+  color:#D0D9CE!important;
+}
+body.home-page[data-theme="tonight"] .trust-summary .trust-points span{
+  color:#E5EEE3!important;
+  background:#34483B!important;
+  border:1px solid #5A705F!important;
+}
+body.home-page[data-theme="tonight"] .trust-summary .trust-cta{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:48px!important;
+  padding:12px 22px!important;
+  background:#6E9879!important;
+  border:1px solid #6E9879!important;
+  color:#14241B!important;
+  text-decoration:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@media(max-width:700px){
+  body.home-page .trust-summary .trust-strip{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+  }
+  body.home-page .trust-summary .trust-points{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+  }
+  body.home-page .trust-summary .trust-cta{
+    justify-self:start!important;
+    width:auto!important;
+    max-width:100%!important;
+  }
+}
