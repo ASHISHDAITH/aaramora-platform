@@ -1628,3 +1628,12 @@ Final shared CSS pass improves reading measure and line-height, heading rhythm, 
 
 Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large text 3:1, minimum target size 24x24 CSS px subject to exceptions, and visible keyboard focus. See https://www.w3.org/TR/WCAG22/ and https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html. Microsoft mental-health cognition guidance advises restrained, balanced colour, lower visual intensity and user choice: https://inclusive.microsoft.design/tools-and-activities/MentalHealthCards.pdf.
 - Whole-site finish release advanced service-worker cache v39 → v40. Added a regression assertion for shared reading hierarchy, focus states, mobile controls and cache consistency.
+
+
+## Stillwater Night contrast correction · 17 December 2026
+- Reviewed the supplied production recording across the homepage, support hand-off, pathways, discovery cards, trust strip and footer in both themes.
+- Fixed a visible contrast issue where section headings could retain dark foreground colours on dark forest section surfaces, especially the “Support from real people” heading.
+- Added a final Tonight Mode cascade guard for ivory headings, eucalyptus body copy, differentiated section/card surfaces, links, form placeholders, focus rings and semantic warning/review panels.
+- Refined the night palette to a warm forest-charcoal ladder. Daybreak Garden and theme-selection logic are unchanged.
+- Advanced service-worker cache v40 → v41 and updated the four cache-version regression suites.
+- CI and production visual review remain required. Palette checks do not establish whole-site WCAG conformance.
