@@ -521,3 +521,16 @@ The recording showed a coherent botanical/editorial base, but the same green was
 - Shared day/night palette and navigation states have source-level regression coverage.
 - Selected foreground/background pairs are checked programmatically against the 4.5:1 WCAG AA normal-text threshold.
 - Browser review is still required at desktop, tablet and mobile widths, in both themes, at 200% zoom and with keyboard focus.
+
+
+## Stillwater Night refinement · 17 December 2026
+
+The previous night palette read as a uniform dark green. The refinement introduces a clearer luminance ladder, warm ivory reading text, softer eucalyptus supporting text, restrained desaturated green actions and a small brass accent. The header and mobile navigation are persistent high-priority surfaces. The homepage has a distinct but related hero treatment, then consistent support, pathway, discovery, trust and footer surfaces. Urgent states remain semantically distinct.
+
+Reference research:
+- W3C CSS Color Adjustment: dark mode is a user-selected colour scheme, not a prescribed black/white palette: https://www.w3.org/TR/css-color-adjust-1/
+- Material dark-theme design lab: use tonal variants, desaturate accents and distinguish surface elevations: https://codelabs.developers.google.com/codelabs/design-material-darktheme/
+- Chrome colour guidance: 4.5:1 normal text, 3:1 large text and non-text UI contrast; don't rely on colour alone: https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/color
+- MDN WCAG contrast reference: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
+
+The palette's principal pair calculations are recorded in docs/DESIGN_SYSTEM.md. They are palette checks only. Production acceptance still requires browser review across routes, mobile navigation, keyboard focus, high contrast, forms, urgent notices, photos, Tonight Mode and Day Mode.
