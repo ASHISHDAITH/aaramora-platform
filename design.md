@@ -181,7 +181,11 @@ No page should be a blank canvas, a wall of unbroken paragraphs, or an unlabelle
 
 ---
 
-## 6. Photography-only image system
+## 6. Image and illustration system
+
+Production policy: photographs and source-matched publication scans only. SVG files, inline SVG markup, vector illustrations and generated icon artwork are prohibited throughout the public website. Use licensed, context-matched photographs for editorial visuals and native CSS or typographic marks for interface details.
+
+### Photography-only image system
 
 ### Selection rules
 
