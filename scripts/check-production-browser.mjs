@@ -20,8 +20,10 @@ for (const route of ROUTES) {
     await page.goto(ORIGIN+route,{waitUntil:"networkidle",timeout:45000});
     const result = await page.evaluate(() => {
       const images=[...document.images].map(i=>({src:i.currentSrc||i.src,complete:i.complete,width:i.naturalWidth,alt:i.getAttribute("alt")}));
+      const ids=[...document.querySelectorAll("[id]")].map(el=>el.id);
+      const duplicateIds=[...new Set(ids.filter((id,index)=>ids.indexOf(id)!==index))];
       const missing=[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute("href")).filter(h=>h&&h!=="#"&&!document.getElementById(decodeURIComponent(h.slice(1))));
-      return {title:document.title,h1:document.querySelectorAll("h1").length,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,images,broken:images.filter(i=>!i.complete||i.width===0),emptyAlt:images.filter(i=>i.alt===null),missing};
+      return {title:document.title,h1:document.querySelectorAll("h1").length,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,images,broken:images.filter(i=>!i.complete||i.width===0),emptyAlt:images.filter(i=>i.alt===null),missing,duplicateIds};
     });
     viewportCount++;
     imageCount+=result.images.length;
@@ -30,7 +32,7 @@ for (const route of ROUTES) {
     if(result.scrollWidth>result.clientWidth+1) failures.push(route+" horizontal overflow at "+width+"px");
     for(const i of result.broken) failures.push(route+" broken image: "+i.src);
     for(const i of result.emptyAlt) warnings.push(route+" image missing alt attribute: "+i.src);
-    for(const h of result.missing) failures.push(route+" missing fragment target: "+h);
+    for(const h of result.missing) failures.push(route+" missing fragment target: "+h);\n    for(const id of result.duplicateIds) failures.push(route+" duplicate id: "+id);
   }
   await page.setViewportSize({width:1280,height:900});
   await page.goto(ORIGIN+route,{waitUntil:"networkidle",timeout:45000});

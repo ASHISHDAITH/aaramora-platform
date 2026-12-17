@@ -1675,3 +1675,5 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - These are automated Chromium smoke tests, not full WCAG certification, real-device testing, human keyboard walkthrough, screen-reader sign-off, or clinician/cultural/legal review.
 
 - Initial browser-workflow attempt on the GitHub ubuntu-26.04 image failed before test execution because Playwright 1.57.0 does not support that runner image. Pinned the job to ubuntu-24.04; the browser test itself had not run at the time of this note.
+
+- First full Playwright run reached the live Tools route and exposed duplicate `id="tonight-toggle"` controls: the shared header toggle and the Tools-page in-content toggle. Updated the in-content ID and made both controls synchronise their theme and `aria-pressed` state. Added duplicate-ID detection and multi-control theme tests to the browser audit.

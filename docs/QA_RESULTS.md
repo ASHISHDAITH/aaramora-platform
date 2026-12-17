@@ -605,3 +605,6 @@ A production Chromium smoke test is now part of GitHub Actions.
 
 ### Limits
 The browser test is automated Chromium only. It does not certify WCAG 2.2 AA, validate colour contrast for every state, replace real-device testing, verify 200%/400% zoom, or perform NVDA, VoiceOver, TalkBack, clinical, safeguarding, native-language, cultural or image-rights review. Those gates remain open until independently evidenced.
+
+### First browser-run defect found and corrected
+The first Chromium run stopped on the Tools route because the header theme button and the in-content Tonight mode demo button shared `id="tonight-toggle"`. This is invalid HTML and caused Playwright's strict locator to fail. The in-content button now has its own ID, and the shared script synchronises both controls. The browser test now checks duplicate IDs and verifies every theme control stays in sync. A fresh CI run is required to confirm the correction.

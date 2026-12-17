@@ -13,11 +13,11 @@ const readThemePreference=()=>{try{return localStorage.getItem(THEME_PREFERENCE_
 const saveThemePreference=value=>{try{localStorage.setItem(THEME_PREFERENCE_KEY,value);}catch{/* Theme still works for this page if storage is unavailable. */}};
 const savedTheme=readThemePreference();
 if(savedTheme==="day"||savedTheme==="tonight")document.body.dataset.theme=savedTheme;
-const night=document.getElementById("tonight-toggle");
-if(night){
- const syncThemeButton=()=>{const on=document.body.dataset.theme==="tonight";night.setAttribute("aria-pressed",String(on));night.textContent=on?"☀ Day mode":"☾ Tonight mode";};
- syncThemeButton();
- night.addEventListener("click",()=>{const on=document.body.dataset.theme!=="tonight";document.body.dataset.theme=on?"tonight":"day";saveThemePreference(on?"tonight":"day");syncThemeButton();});
+const themeButtons=[...document.querySelectorAll("#tonight-toggle, #tonight-mode-demo-toggle")];
+if(themeButtons.length){
+ const syncThemeButtons=()=>{const on=document.body.dataset.theme==="tonight";themeButtons.forEach(button=>{button.setAttribute("aria-pressed",String(on));button.textContent=on?"☀ Day mode":"☾ Tonight mode";});};
+ syncThemeButtons();
+ themeButtons.forEach(button=>button.addEventListener("click",()=>{const on=document.body.dataset.theme!=="tonight";document.body.dataset.theme=on?"tonight":"day";saveThemePreference(on?"tonight":"day");syncThemeButtons();}));
 }
 const lang=document.getElementById("support-language");
 if(lang){const note=document.getElementById("language-note"),translations={
