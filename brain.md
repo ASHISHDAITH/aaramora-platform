@@ -1665,4 +1665,4 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Audited the repository tree and found 42 SVG assets, plus inline SVGs in check-ins, yoga/breath and three relationship-page footer brand marks, and a favicon/manifest dependency.
 - Removed SVG image use across all production routes. Existing first-party WebP photography now fills the check-in and breathing hero visual roles; the brand mark is a text glyph; the PWA icon uses a first-party WebP image.
 - Updated service-worker cache v46 → v47 and revised the homepage, health-topic and reading-library regression tests.
-- The SVG asset files are scheduled for deletion from the repository. A final post-commit source scan and CI run are required before declaring the migration complete.
+- All 42 SVG asset files have been deleted from the repository. A final post-commit source scan and CI run are required before declaring the migration complete.
