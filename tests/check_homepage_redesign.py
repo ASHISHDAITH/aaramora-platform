@@ -238,7 +238,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(rule, shared)
 
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v44"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v45"', worker)
 
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -480,7 +480,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v44"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v45"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -546,7 +546,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v44', worker)
+        self.assertIn('aaramora-support-v45', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -819,23 +819,22 @@ class HomepageReleaseTests(unittest.TestCase):
                          "Accessibility, privacy and content safety", "Route-to-visual map"):
             self.assertIn(standard, design)
 
-    def test_sitewide_illustration_assets_are_precached(self):
+    def test_sitewide_visual_assets_are_photographic_and_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v44";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v45";', worker)
         for asset in (
-            "/assets/illustrations/support-path.svg",
-            "/assets/illustrations/pune-directory.svg",
-            "/assets/illustrations/community-circle.svg",
-            "/assets/illustrations/gentle-pause.svg",
-            "/assets/illustrations/privacy-fold.svg",
-            "/assets/illustrations/evidence-shelf.svg",
-            "/assets/illustrations/tools-desk.svg",
-            "/assets/illustrations/trust-ledger.svg",
-            "/assets/illustrations/womens-wellbeing.svg",
-            "/assets/illustrations/wellbeing-guide-sprite.svg",
+            "/assets/home/relaxation.webp",
+            "/assets/home/encouragement.webp",
+            "/assets/home/pathway-find.webp",
+            "/assets/home/pathway-try.webp",
+            "/assets/home/pathway-understand.webp",
         ):
             self.assertIn('"' + asset + '"', worker)
             self.assertTrue((ROOT / asset.lstrip("/")).is_file())
+        for page in ("index.html", "get-help.html", "wellbeing.html", "tools.html",
+                     "relationships.html", "reading-library.html", "trust.html"):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            self.assertNotRegex(source, r'<img[^>]+src="[^"]+\.svg')
 
     def test_root_design_system_tokens_match_production_css(self):
         design = (ROOT / "design.md").read_text(encoding="utf-8")
@@ -987,5 +986,5 @@ if __name__ == "__main__":
 
     def test_service_worker_cache_matches_final_visual_release(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v44"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v45"', worker)
 
