@@ -46,7 +46,7 @@ class HealthTopicPlacementTests(unittest.TestCase):
             self.assertIn(f'url("/assets/home/{asset}.webp")', SITE_CSS)
         self.assertNotIn("wellbeing-guide-sprite.svg", SITE_CSS)
         self.assertNotIn("wellbeing-guide-sprite.svg", SERVICE_WORKER)
-        self.assertIn('const CACHE_NAME="aaramora-support-v45"', SERVICE_WORKER)
+        self.assertIn('const CACHE_NAME="aaramora-support-v46"', SERVICE_WORKER)
 
     def test_understand_links_to_human_support(self):
         self.assertIn("Need a person now?", WELLBEING)
