@@ -536,3 +536,16 @@ Research:
 - Google Material dark theme design lab: https://codelabs.developers.google.com/codelabs/design-material-darktheme/
 - Chrome accessible colour guidance: https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/color
 - MDN contrast guidance: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
+
+
+## Daybreak Garden theme refinement · 17 December 2026
+
+Day Mode now uses a warm parchment canvas (`#F7F5EE`), soft white cards (`#FFFEFA`), pale eucalyptus section surfaces (`#EEF2EA`), deep readable pine ink (`#263B31`), muted pine-grey supporting text (`#56675C`), forest actions (`#315B46`), and restrained brass/clay semantic accents. Navigation has a warm translucent surface, clear active-page state and calm hover treatment. The homepage hero uses low-contrast botanical warmth rather than a saturated gradient; the trust hand-off becomes a pale sage/clay wash rather than a dark banner. Shared cards, controls, footer, notices and page indexes follow the same roles. Urgent notices remain distinct.
+
+Principal colour-pair checks: #263B31 on #F7F5EE = 10.8:1; #56675C on #F7F5EE = 5.7:1; #FFFFFF on #315B46 = 7.1:1; #294A37 on #E8EEE5 = 7.5:1; #80632F on #FFFEFA = 5.7:1. These calculations are palette checks, not a whole-site WCAG audit. Test individual page modules, link states, controls, image overlays and text on tinted surfaces in a browser.
+
+Research:
+- W3C WCAG 2.2 contrast minimum: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- W3C Design System contrast notes: https://design-system.w3.org/settings/
+- MDN WCAG colour contrast guidance: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
+- GOV.UK WCAG 2.2 practical guidance: https://www.gov.uk/service-manual/helping-people-to-use-your-service/understanding-wcag
