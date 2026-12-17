@@ -17,7 +17,7 @@ Stock photographs are illustrative. They do not depict AARAMORA users, clinician
 
 All SVG image assets, inline SVG artwork and SVG favicon references are being retired from the production site. Real WebP photography replaces content imagery. The brand mark is a text glyph, and interaction affordances remain native HTML/CSS. Do not reintroduce SVG images, sprites, data-URI SVGs or fabricated publication artwork. Functional diagrams should be represented through accessible HTML/CSS and explanatory text, not decorative image files.
 
-The PWA icon now uses the existing first-party WebP image at `/assets/home/relaxation.webp`. Service-worker cache version: `aaramora-support-v47`.
+The PWA icon now uses the first-party reading-room photograph at `/assets/reading-library-book-still-life.webp`. Service-worker cache version: `aaramora-support-v48`.
 
 
 ## Homepage discovery image credits retained · 17 December 2026
@@ -26,3 +26,15 @@ The PWA icon now uses the existing first-party WebP image at `/assets/home/relax
 - Reading Library — Laxman Khadka, [cozy reading nook with natural light and plants](https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/). Pexels photo page: https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/
 
 These are stock photographs for visual context only, not AARAMORA users, clinicians, providers or partners. They do not imply endorsement. Check the current [Pexels licence](https://www.pexels.com/license/) before reuse.
+
+
+## Homepage optional-pause photographs · 17 December 2026
+
+The two former generated local homepage photographs have been replaced with real Pexels photography. The unused generated/local home WebP assets have been removed from the repository and service-worker precache.
+
+- Rest & relaxation — Annushka Ahuja, [woman writing in a notebook](https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/), Pexels photo ID 8055496. Used as contextual imagery for an optional journaling/quiet-moment route.
+- Encouragement — Nele Holemans, [woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), Pexels photo ID 28806780. Used as contextual imagery for optional reading and reflection.
+
+Both photographs are stock imagery. They do not depict AARAMORA visitors, clinicians, employees, partners or verified service locations. Photographer names and source links are visible on the homepage. Pexels licence: https://www.pexels.com/license/.
+
+The website's photo-only requirement now excludes synthetic/AI-generated imagery as well as SVG/vector artwork. Use authentic photographs with clear provenance, or exact publisher/source images for named publications. Never invent or fabricate a cover for a real book.
