@@ -16,7 +16,7 @@ mkdir -p -- "$OUTPUT_DIR"
 # Copy only public website files. Never publish hosting or repository config.
 shopt -s nullglob
 for file in "$ROOT_DIR"/*.html "$ROOT_DIR"/*.css "$ROOT_DIR"/*.js \
-            "$ROOT_DIR"/*.json "$ROOT_DIR"/*.svg "$ROOT_DIR"/*.txt \
+            "$ROOT_DIR"/*.json "$ROOT_DIR"/*.txt \
             "$ROOT_DIR"/*.xml "$ROOT_DIR"/*.webmanifest "$ROOT_DIR"/*.ico \
             "$ROOT_DIR"/*.png "$ROOT_DIR"/*.jpg "$ROOT_DIR"/*.jpeg \
             "$ROOT_DIR"/*.webp "$ROOT_DIR"/*.avif; do
