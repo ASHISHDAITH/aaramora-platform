@@ -1722,3 +1722,12 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Preserved page layouts, content, routes, imagery, controls, and semantic urgent/safety colours. Tonight Mode remains dark with light readable text.
 - Updated the shared stylesheet and theme-colour metadata. Incremented the service-worker cache to `aaramora-support-v49` so existing visitors receive the new palette.
 - This change is on `design/restore-original-aaramora-palette`; production is unchanged until reviewed, merged and deployed. Contrast and visual checks are still required in both Day and Tonight modes.
+
+## Day / Tonight palette refinement · 17 December 2026
+
+- Refined both modes as distinct tonal systems while retaining the warm ivory / forest brand identity.
+- Day Mode: ivory `#F6F3EB`, soft white `#FFFEFA`, deep ink `#203C34`, forest actions `#20483D`, soft sage/blue/lilac/clay supporting surfaces.
+- Tonight Mode: deep green-charcoal canvas `#172820`, layered surfaces `#20372D` / `#294337`, warm off-white text `#F1F0E8`, muted text `#C3D0C4`, soft sage primary actions `#B8D0B5` with dark text, restrained gold focus accent `#E3C18A`.
+- Reserved gold for small accents/focus; kept urgent/crisis semantic colours distinct. Avoided pure black/white extremes, neon green, overuse of pastel panels and colour-only state indicators.
+- Updated shared stylesheet and design system in PR #89. Build and automated test suite must be rerun after this refinement; manual Day/Tonight review remains required before merge/deploy.
+
