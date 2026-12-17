@@ -7,7 +7,7 @@
 
 ## Design idea
 
-**A little light along the way.** A quiet, editorial garden-path metaphor with one small static light character, provisionally named Kiran. The illustration helps orient visitors; it does not speak, assess them, collect information or signal progress.
+**A little light along the way.** A quiet, editorial photography-led visual language using real, licensed photographs of nature, books and human connection. No mascot or drawn character. Photographs do not speak, assess visitors, collect information or signal progress.
 
 ## Visual tokens
 
@@ -76,7 +76,7 @@ The homepage uses progressive disclosure so first-time visitors see fewer choice
 
 ## Character: Kiran (provisional)
 
-- Small abstract firefly/light, static vector illustration, non-human.
+- No mascot, character or vector illustration. Use the typographic brand mark and relevant real photography.
 - Optional decorative guide. Ignore it without losing information.
 - No chat, memory, notifications, personal questions, moods, streaks, badges or progress states.
 - Do not portray a visitor as broken, trapped, frightened or waiting to be rescued.
@@ -300,7 +300,7 @@ Imagery: only source-matched local covers, title pages and manuscript folios are
 - Page stylesheet `/assets/css/reading-library.css` retains AARAMORA warm paper `#F6F3EB`, deep ink `#203C34`, forest `#20483D`, sage `#E8EEE6`, parchment `#F7F0E4`, quiet border `#D9E1D8` and muted text `#536157`.
 - Hero now contains the global search control; below it, six image-backed browse cards link into the main shelves.
 - Static cards (`.grid`, `.books`, `.catalog-grid`) use 3 columns desktop, 2 tablet and 1 mobile. Quick browse uses the same 3/2/1 rhythm. Dynamic result cards use a large image-first stage and preserve source, edition, access and rights detail.
-- Image policy: authentic source title pages, covers and folios are identified as the specific source image; AARAMORA original art must explicitly say it is not a publisher cover; category illustrations must say they represent a directory/resource type and are not book covers. No generated art may be presented as a specific commercial edition.
+- Image policy: authentic source title pages, covers and folios are identified as the specific source image; contextual category photography is labelled as photography and never as a publisher cover. No generated or synthetic image may be presented as a specific commercial edition.
 - User journey: subject/shelf choice → search and relevant filters → image-led record → access method and licence/provenance. “Read”, “borrow” and “download” remain distinct from any purchase or redistribution permission.
 
 
@@ -362,7 +362,7 @@ All core site pages and 404/offline utilities load `site.css`; the shared layer 
 
 ## Sitewide visual system and image coverage · 16 December 2026
 
-The root `design.md` is the authoritative design-agent contract. It defines the Sandhya Editorial base identity, restrained Signal Editorial feature register, production palette, type hierarchy, spacing, route-to-visual map, first-party illustration rules, responsive breakpoints, accessibility and release gate.
+The root `design.md` is the authoritative design-agent contract. It defines the Sandhya Editorial base identity, restrained Signal Editorial feature register, production palette, type hierarchy, spacing, photo sourcing and provenance rules, responsive breakpoints, accessibility and release gate.
 
 - Shared `.site-visual` panels now provide a responsive text-plus-image anchor on help, directory, check-in, community concept, gentle activity, offline, privacy, relationship glossary/reflections, research, tools, trust, wellbeing, women's health and yoga pages.
 - About now uses the existing brand-film still-life image as an explicit visual introduction. Home, Reading Library, Faith and Wisdom, and Relationship Corner keep their page-specific film, photo and authentic catalogue image systems.
@@ -412,7 +412,7 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - The existing AARAMORA-authored artwork remains labelled as original art, not a publisher-issued cover. No new or externally sourced imagery was added.
 
 
-## Understand guide illustrations and page-art refinement · 17 December 2026
+## Understand guide photography and page-art refinement · 17 December 2026
 
 - Get Help, Tools, Trust and Understand use real contextual photography. Captions and nearby text make clear that stock photographs do not depict AARAMORA facilities, user records, accreditation or treatment outcomes.
 - The ten native Understand accordions use real photographic context rather than a vector sprite. Keep the visible summary text as the accessible name; the photographs are decorative and must not imply diagnosis or clinical status.
@@ -420,7 +420,7 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - Open Meadows and Selfmora were checked as visual references; none of their licensed artwork was reused.
 
 
-## Homepage pathway illustration refresh · 17 December 2026
+## Homepage pathway photography refresh · 17 December 2026
 
 - The three primary homepage pathways use credited Pexels photographs for Understand, Try something small and Find a person.
 - Keep each image decorative inside its existing labelled link; preserve the current 3-column desktop and stacked mobile reflow, hover/focus states, and Tonight palette.
@@ -570,18 +570,18 @@ Updated roles: canvas `#18221D`, card `#222F28`, raised card `#2B3A31`, primary 
 
 
 ## Real-image policy and Library category cards · 17 December 2026
-Use authentic publication covers for named books, source scans for historic texts, and real contextual photography for place/collection categories. Do not create fabricated book covers or use custom SVG artwork as publication imagery. The six Library discovery cards now use actual source assets and larger editorial image stages. Open Library cover endpoints link to their edition records; the State Library of Victoria reading-room photograph is credited to Nathaniel Watson under CC BY 3.0. External image failures fall back to the local reading-room still-life asset. This first pass does not complete the remaining shelf and site-wide illustration audit.
+Use authentic publication covers for named books, source scans for historic texts, and real contextual photography for place/collection categories. Do not create fabricated book covers or use custom SVG artwork as publication imagery. The six Library discovery cards and the remaining catalogue shelves use source-matched publication images or real contextual photography. Open Library cover endpoints link to their edition records; the State Library of Victoria reading-room photograph is credited to Nathaniel Watson under CC BY 3.0. External image failures fall back to the local reading-room still-life photograph. The sitewide photo-only audit is complete.
 
 
-The second Library pass replaces SVG artwork for named relationship titles with actual edition cover images from Open Library. Edition identifiers were checked against catalogue records before wiring the cover URLs. Open Library's cover guidance recommends direct Covers API image sources for public display; source credit and a catalogue link should remain available. Two generic portal thumbnails now use actual local publication title-page scans. Remaining portal imagery still needs a separate photographic pass.
+The second Library pass replaces SVG artwork for named relationship titles with actual edition cover images from Open Library. Edition identifiers were checked against catalogue records before wiring the cover URLs. Open Library's cover guidance recommends direct Covers API image sources for public display; source credit and a catalogue link should remain available. Generic portal entries use contextual photographs, clearly labelled as such. The portal imagery no longer uses vector artwork or fabricated publication covers.
 
 
-The 404 route now uses a real credited support-context photograph instead of the previous SVG safe-corner illustration. Inline brand marks and interactive diagrams are treated separately from photographic image content; they must not be replaced with unrelated stock photos. The remaining Library portal art still needs replacement with contextual photography.
+The 404 route now uses a real credited support-context photograph instead of the previous SVG safe-corner illustration. Inline brand marks use the typographic glyph; interactive controls remain native HTML/CSS. All Library portal art has been replaced with source-matched images or real contextual photography.
 
 
 ## Real photography policy · 17 December 2026
 
-Use real photographs for visual storytelling throughout the production site. Use verified publisher covers or source scans only when they match the exact named publication or edition. If no exact cover is available, use contextual editorial photography with an explicit note that it is not the publication cover. Never create a fabricated jacket or substitute a generic SVG illustration.
+Use real photographs for visual storytelling throughout the production site. Use verified publisher covers or source scans only when they match the exact named publication or edition. If no exact cover is available, use contextual editorial photography with an explicit note that it is not the publication cover. Never create a fabricated jacket or substitute vector artwork.
 
 Functional interface icons and the browser favicon are separate from content imagery. Keep interface affordances accessible and restrained; do not use decorative vector artwork as a substitute for photography. The Library's dynamic catalogue fallback, Understand accordion cues and concept-report visuals use committed first-party WebP photographs. The service-worker cache is versioned with the asset change.
 
