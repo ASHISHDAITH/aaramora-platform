@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
-<title id="t">A directory of local places</title><desc id="d">A stylised city skyline with a dotted path and map pin, representing a directory rather than a precise geographic map.</desc>
-<rect width="640" height="400" rx="30" fill="#E5EEF0"/><circle cx="500" cy="91" r="46" fill="#F7F0E4"/><circle cx="500" cy="91" r="18" fill="#D7A12C"/>
-<path d="M0 300c90-44 181-52 280-16 119 43 240 35 360-28v144H0Z" fill="#D6E3D8"/>
-<g fill="#FBFAF4" stroke="#B8CBBE" stroke-width="3"><rect x="68" y="178" width="88" height="132" rx="8"/><rect x="175" y="134" width="94" height="176" rx="8"/><rect x="292" y="190" width="76" height="120" rx="8"/><rect x="389" y="157" width="95" height="153" rx="8"/><rect x="504" y="202" width="72" height="108" rx="8"/></g>
-<g stroke="#8AA490" stroke-width="3" stroke-linecap="round"><path d="M90 205h18M90 239h18M197 164h18M232 164h18M197 201h18M232 201h18M408 188h18M446 188h18M408 225h18M446 225h18"/></g>
-<path d="M73 344c67-39 128-43 193-10 53 27 90 19 136-13 54-37 102-30 160-4" fill="none" stroke="#476E56" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 17"/>
-<path d="M331 52c-37 0-66 29-66 66 0 51 66 115 66 115s66-64 66-115c0-37-29-66-66-66Z" fill="#25483A"/><circle cx="331" cy="118" r="24" fill="#F6F3EB"/><circle cx="331" cy="118" r="9" fill="#D7A12C"/>
-</svg>
