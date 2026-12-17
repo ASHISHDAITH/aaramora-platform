@@ -97,3 +97,15 @@ Pexels images are still delivered remotely from `images.pexels.com`, not copied 
 The service-worker cache was advanced to `aaramora-support-v33` to deliver the shared CSS and updated page shell to returning visitors. Remote Pexels files are not put into the first-party offline precache.
 
 - Privacy — Arina Krasnikova, [A person's hands closing a notebook](https://www.pexels.com/photo/a-person-s-hands-closing-a-notebook-5710672/). The closed notebook is a visual metaphor for personal boundaries, not a claim that browser history, hosting logs or external requests disappear.
+
+
+## Real photography replacement pass · 17 December 2026
+
+The Library catalogue no longer uses AARAMORA-authored SVG illustrations as publication thumbnails. When an exact, source-matched cover or historical folio exists, the catalogue keeps that image and its source metadata. When an exact cover is unavailable, the card uses a real contextual photograph and explicitly labels it as photography, not as the publication's cover or source-media thumbnail.
+
+- The Library contextual still-life image is the committed first-party asset `assets/reading-library-book-still-life.webp`.
+- Dynamic catalogue fallbacks use committed photography from `assets/home/relaxation.webp`, `assets/home/encouragement.webp`, `assets/home/pathway-find.webp`, `assets/home/pathway-try.webp` and `assets/home/pathway-understand.webp`.
+- Understand accordion visual cues now use small photographic crops from those first-party image assets instead of the SVG sprite. The photographs are decorative and do not encode diagnosis, risk or clinical status.
+- The research visual concept page now uses real photographs and labels them as illustrative editorial references.
+
+The service-worker cache advances to `aaramora-support-v45` and precaches the local photographs required by the Library and Understand styles. Functional brand/favicon assets remain separate from content imagery. Existing named-book cover and manuscript mappings remain source-specific; generic portal cards never claim a contextual photo is an authentic cover.

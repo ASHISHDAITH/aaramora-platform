@@ -73,12 +73,12 @@
     "or-odia-bhagabata-skandha-1": {src:"/assets/reading-library/covers/odia-bhagabata-title-page.webp",alt:"Odia title page of the digitized Bhagabata edition by Jagannatha Dasa.",label:"Odia Bhagabata title page · first Skandha",credit:"Odia Wikisource source edition",creditUrl:"https://or.wikisource.org/wiki/ଓଡ଼ିଆ_ଭାଗବତ/୧",kind:"book"},
     "ta-thirukkural-project-madurai": {src:"/assets/reading-library/covers/tirukkural-project-madurai-title-page.webp",alt:"Title page artwork for the Project Madurai Tamil Unicode edition of the Tirukkural.",label:"Project Madurai title page",credit:"Project Madurai source edition",creditUrl:"https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html",kind:"book"},
     "openstax-psychology-cc-by": {src:"/assets/reading-library/covers/openstax-psychology-2e-title-page.webp",alt:"Title page of the official OpenStax Psychology 2e textbook.",label:"Official OpenStax Psychology 2e title page",credit:"OpenStax · official textbook edition",creditUrl:"https://openstax.org/details/books/psychology-2e",kind:"book"},
-    "ur-diwan-e-ghalib-wikisource": {src:"/assets/reading-library/covers/diwan-e-ghalib-original-art.svg",alt:"Original AARAMORA Urdu poetry shelf artwork for Diwan-e-Ghalib, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Urdu Wikisource text edition",creditUrl:"https://ur.wikisource.org/wiki/دیوان_غالب",kind:"book"},
-    "fr-comte-monte-cristo-pg": {src:"/assets/reading-library/covers/le-comte-monte-cristo-original-art.svg",alt:"Original AARAMORA shelf artwork for the French Project Gutenberg edition of Le comte de Monte-Cristo, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Project Gutenberg · French eBook 17989",creditUrl:"https://www.gutenberg.org/ebooks/17989",kind:"book"},
-    "de-faust-pg": {src:"/assets/reading-library/covers/faust-original-art.svg",alt:"Original AARAMORA shelf artwork for Goethe's Faust, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Project Gutenberg · German eBook 2229",creditUrl:"https://www.gutenberg.org/ebooks/2229",kind:"book"},
-    "es-don-quijote-pg": {src:"/assets/reading-library/covers/don-quijote-original-art.svg",alt:"Original AARAMORA shelf artwork for Don Quijote, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Project Gutenberg · Spanish eBook 2000",creditUrl:"https://www.gutenberg.org/ebooks/2000",kind:"book"},
-    "pt-os-lusiadas-pg": {src:"/assets/reading-library/covers/os-lusiadas-original-art.svg",alt:"Original AARAMORA shelf artwork for Os Lusíadas, not a publisher cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Project Gutenberg · Portuguese eBook 3333",creditUrl:"https://www.gutenberg.org/ebooks/3333",kind:"book"},
-    "standardebooks-captain-blood": {src:"/assets/reading-library/covers/captain-blood-original-art.svg",alt:"Original AARAMORA shelf artwork for Standard Ebooks' Captain Blood, not a Standard Ebooks cover.",label:"AARAMORA original shelf artwork · not publisher cover",credit:"Standard Ebooks source edition",creditUrl:"https://standardebooks.org/ebooks/rafael-sabatini/captain-blood",kind:"book"},
+    "ur-diwan-e-ghalib-wikisource": {src:"/assets/reading-library-book-still-life.webp",alt:"Editorial photograph of an open book used as contextual imagery; not the named publication cover.",label:"Editorial photograph · contextual image, not a publication cover",credit:"Urdu Wikisource text edition",creditUrl:"https://ur.wikisource.org/wiki/دیوان_غالب",kind:"book"},
+    "fr-comte-monte-cristo-pg": {src:"/assets/reading-library-book-still-life.webp",alt:"Editorial photograph of an open book used as contextual imagery; not the named publication cover.",label:"Editorial photograph · contextual image, not a publication cover",credit:"Project Gutenberg · French eBook 17989",creditUrl:"https://www.gutenberg.org/ebooks/17989",kind:"book"},
+    "de-faust-pg": {src:"/assets/reading-library-book-still-life.webp",alt:"Editorial photograph of an open book used as contextual imagery; not the named publication cover.",label:"Editorial photograph · contextual image, not a publication cover",credit:"Project Gutenberg · German eBook 2229",creditUrl:"https://www.gutenberg.org/ebooks/2229",kind:"book"},
+    "es-don-quijote-pg": {src:"/assets/reading-library-book-still-life.webp",alt:"Editorial photograph of an open book used as contextual imagery; not the named publication cover.",label:"Editorial photograph · contextual image, not a publication cover",credit:"Project Gutenberg · Spanish eBook 2000",creditUrl:"https://www.gutenberg.org/ebooks/2000",kind:"book"},
+    "pt-os-lusiadas-pg": {src:"/assets/reading-library-book-still-life.webp",alt:"Editorial photograph of an open book used as contextual imagery; not the named publication cover.",label:"Editorial photograph · contextual image, not a publication cover",credit:"Project Gutenberg · Portuguese eBook 3333",creditUrl:"https://www.gutenberg.org/ebooks/3333",kind:"book"},
+    "standardebooks-captain-blood": {src:"/assets/reading-library-book-still-life.webp",alt:"Editorial photograph of an open book used as contextual imagery; not the named publication cover.",label:"Editorial photograph · contextual image, not a publication cover",credit:"Standard Ebooks source edition",creditUrl:"https://standardebooks.org/ebooks/rafael-sabatini/captain-blood",kind:"book"},
     "quran-com-recitation-reader": {src:"/assets/reading-library/covers/quran-manuscript-folio.webp",alt:"Historical Qur’an manuscript folio used as contextual artwork for this reader directory; not the Quran.com edition cover.",label:"Contextual manuscript folio · not a Quran.com edition cover",credit:"Quran.com text and recitations",creditUrl:"https://quran.com/",kind:"source"},
     "tanzil-quran-text": {src:"/assets/reading-library/covers/quran-manuscript-folio.webp",alt:"Historical Qur’an manuscript folio used as contextual artwork for the Tanzil text source; not a Tanzil cover.",label:"Contextual manuscript folio · not a Tanzil edition cover",credit:"Tanzil source text",creditUrl:"https://tanzil.net/",kind:"source"},
     "quranenc-translation-library": {src:"/assets/reading-library/covers/quran-manuscript-folio.webp",alt:"Historical Qur’an manuscript folio used as contextual artwork for the QuranEnc translation catalogue; not an edition cover.",label:"Contextual manuscript folio · not an edition cover",credit:"QuranEnc source translations",creditUrl:"https://quranenc.com/en/home",kind:"source"},
@@ -91,26 +91,25 @@
     const exact=coverArtByRecord[record.id];
     if(exact)return exact;
     const types=record.contentTypes||[];
-    let asset="source-library-art.svg",label="Digital library illustration · not a specific book cover";
-    let alt="Original AARAMORA illustration representing the digital resource "+record.title+"; not a publisher-issued cover.";
+    let src="/assets/reading-library-book-still-life.webp";
+    let label="Editorial reading photograph · contextual image, not a publication cover";
     if(types.includes("audiobook")||types.includes("audio")){
-      asset="audio-resource-art.svg";label="Audio resource illustration · not an audiobook cover";
-      alt="Original AARAMORA audio-resource illustration for "+record.title+"; not an audiobook cover.";
+      src="/assets/home/relaxation.webp";
+      label="Quiet listening-space photograph · not an audiobook cover";
     }else if(types.includes("video")){
-      asset="video-resource-art.svg";label="Video resource illustration · not a publication cover";
-      alt="Original AARAMORA video-resource illustration for "+record.title+"; not a source video thumbnail.";
+      src="/assets/home/pathway-try.webp";
+      label="Editorial photograph · not a source video thumbnail";
     }else if(types.includes("article")||types.includes("blog")){
-      asset="article-resource-art.svg";label="Research and article illustration · not a publication cover";
-      alt="Original AARAMORA illustration for the article resource "+record.title+"; not a journal cover.";
+      src="/assets/home/encouragement.webp";
+      label="Reading and reflection photograph · not a journal cover";
     }else if(types.includes("image")){
-      asset="image-resource-art.svg";label="Image collection illustration · not a book cover";
-      alt="Original AARAMORA illustration for the image collection "+record.title+"; not an image from the source collection.";
-    }else if(types.includes("book")){
-      asset="source-library-art.svg";
+      src="/assets/home/pathway-understand.webp";
+      label="Editorial photograph · not an image from the source collection";
     }
     return {
-      src:"/assets/reading-library/covers/"+asset,alt,label,
-      credit:"AARAMORA original resource artwork",
+      src,alt:"Editorial photograph used as contextual imagery for "+record.title+"; it is not a publisher cover or source-media thumbnail.",
+      label,
+      credit:"AARAMORA contextual editorial photography",
       creditUrl:safeUrl(record.provenance?.sourceUrl)||safeUrl(record.access?.url)||"",
       kind:"source"
     };
@@ -366,4 +365,17 @@
       els.status.textContent = "The source catalogue could not load. The original reading shelves and source links below remain available.";
       els.results.innerHTML = '<div class="catalogue-empty"><h3>The catalogue is temporarily unavailable.</h3><p>Use the original reading shelves below while the source list is checked.</p></div>';
     });
+})();
+
+
+// Keep Library category photography resilient without inline page scripts.
+(() => {
+  document.querySelectorAll(".quick-browse-card img").forEach(image => {
+    image.addEventListener("error", () => {
+      if (image.dataset.fallbackApplied) return;
+      image.dataset.fallbackApplied = "true";
+      image.src = "/assets/reading-library-book-still-life.webp";
+      image.classList.add("image-fallback");
+    }, { once: true });
+  });
 })();

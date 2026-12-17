@@ -577,3 +577,10 @@ The second Library pass replaces SVG artwork for named relationship titles with 
 
 
 The 404 route now uses a real credited support-context photograph instead of the previous SVG safe-corner illustration. Inline brand marks and interactive diagrams are treated separately from photographic image content; they must not be replaced with unrelated stock photos. The remaining Library portal art still needs replacement with contextual photography.
+
+
+## Real photography policy · 17 December 2026
+
+Use real photographs for visual storytelling throughout the production site. Use verified publisher covers or source scans only when they match the exact named publication or edition. If no exact cover is available, use contextual editorial photography with an explicit note that it is not the publication cover. Never create a fabricated jacket or substitute a generic SVG illustration.
+
+Functional interface icons and the browser favicon are separate from content imagery. Keep interface affordances accessible and restrained; do not use decorative vector artwork as a substitute for photography. The Library's dynamic catalogue fallback, Understand accordion cues and concept-report visuals use committed first-party WebP photographs. The service-worker cache is versioned with the asset change.

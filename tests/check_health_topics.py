@@ -41,16 +41,12 @@ class HealthTopicPlacementTests(unittest.TestCase):
         self.assertIn("Next source check: 24 December 2026", WELLBEING)
         self.assertIn("MENTAL_WELLBEING_AND_WOMENS_HEALTH_RESEARCH.md", WELLBEING)
 
-    def test_understand_guides_have_distinct_precached_visual_motifs(self):
-        sprite_path=ROOT/"assets"/"illustrations"/"wellbeing-guide-sprite.svg"
-        sprite=sprite_path.read_text(encoding="utf-8")
-        motifs=("low-mood","worry","panic","stress","trauma","rumination","sleep","burnout","grief","ocd")
-        for guide,motif in zip(("depression","anxiety","panic","stress","trauma","rumination","sleep","burnout","grief","ocd"),motifs):
-            with self.subTest(guide=guide):
-                self.assertIn(f'id="{motif}"',sprite)
-                self.assertIn(f'.condition-accordion[id="{guide}"]>summary:before',SITE_CSS)
-        self.assertIn("/assets/illustrations/wellbeing-guide-sprite.svg",SERVICE_WORKER)
-        self.assertIn('const CACHE_NAME="aaramora-support-v44"',SERVICE_WORKER)
+    def test_understand_guides_use_real_photographic_motifs(self):
+        for asset in ("relaxation", "encouragement", "pathway-find", "pathway-try", "pathway-understand"):
+            self.assertIn(f'url("/assets/home/{asset}.webp")', SITE_CSS)
+        self.assertNotIn("wellbeing-guide-sprite.svg", SITE_CSS)
+        self.assertNotIn("wellbeing-guide-sprite.svg", SERVICE_WORKER)
+        self.assertIn('const CACHE_NAME="aaramora-support-v46"', SERVICE_WORKER)
 
     def test_understand_links_to_human_support(self):
         self.assertIn("Need a person now?", WELLBEING)
