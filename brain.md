@@ -1637,3 +1637,12 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Refined the night palette to a warm forest-charcoal ladder. Daybreak Garden and theme-selection logic are unchanged.
 - Advanced service-worker cache v40 → v41 and updated the four cache-version regression suites.
 - CI and production visual review remain required. Palette checks do not establish whole-site WCAG conformance.
+
+
+## Library real-image implementation · 17 December 2026
+- Reviewed the supplied Library screenshot and the current `reading-library.html` image inventory. The six quick-browse cards were using four custom SVG illustrations, which read as placeholder artwork rather than a real reading collection.
+- Replaced the six category-card visuals with actual publication assets: WHO's *Doing What Matters in Times of Stress*, *Attached* (Open Library edition OL25540563M), *Jnaneshwari* title page, *Capacity to Connect*, *Don Quixote* (Open Library edition OL7361001M), and a photograph of the La Trobe Reading Room.
+- Open Library cover images link to the exact catalogue editions; the library photo carries Nathaniel Watson attribution and CC BY 3.0 credit.
+- Enlarged the image stage, retained a consistent editorial card grid, and added a local fallback if a remote catalogue/photo image fails.
+- Advanced the service-worker cache from v41 to v42.
+- This is the first Library category-card pass, not the full image audit. The remaining SVG-based resource/shelf artwork and SVG illustrations on other routes still require classification and replacement. Do not claim the site-wide no-SVG-image acceptance criterion is complete yet.
