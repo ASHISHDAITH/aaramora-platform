@@ -1718,3 +1718,28 @@ body[data-theme="tonight"] :is(a,button,input,select,textarea,summary):focus-vis
 @media(prefers-reduced-motion:reduce){
  body[data-theme="day"] *,body[data-theme="tonight"] *{scroll-behavior:auto!important}
 }
+
+/* Stillwater Night contrast correction · production recording review · 17 December 2026 */
+body[data-theme="tonight"]{
+ --night-canvas:#18221D;--night-panel:#222F28;--night-panel-raised:#2B3A31;
+ --night-panel-soft:#26352D;--night-ink:#F4F1E8;--night-copy:#D8E0D5;
+ --night-muted:#C1CEC2;--night-line:#596D5E;--night-green:#B7D0B9;--night-brass:#D9C394;
+ background-color:var(--night-canvas)!important;color:var(--night-ink)!important;
+}
+body[data-theme="tonight"] :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title,.section-heading,.editorial-heading,.pathways-intro,.moment-heading){color:var(--night-ink)!important;text-shadow:none!important}
+body[data-theme="tonight"] :is(p,li,dd,dt,label,figcaption,.lead,.intro,.description,.section-description,.support-copy,.card-copy,.muted,.verify,.service-meta){color:var(--night-copy)}
+body[data-theme="tonight"] :is(.support-section,.section.alt,.alt:not(.urgent-panel),.bottom-support,.pathways,.moment-section){background:#1E2B24!important;color:var(--night-ink)!important}
+body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.content-panel,.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card,.discovery-card,.page-index,.page-disclosure,.review-note,.moment-card,.step-path,.done-today,.trust-strip){background:var(--night-panel)!important;border-color:var(--night-line)!important;color:var(--night-ink)!important;box-shadow:0 7px 22px rgba(0,0,0,.12)!important}
+body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.content-panel,.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card,.discovery-card,.page-disclosure,.review-note,.moment-card,.step-path,.done-today,.trust-strip) :is(h1,h2,h3,h4,h5,h6,strong,.card-title,.section-title){color:var(--night-ink)!important}
+body[data-theme="tonight"] :is(.quick-card,.pathway,.support-card,.content-panel,.resource-card,.facility-card,.service-card,.tool-card,.activity-card,.word-card,.inclusion-card,.community-card,.discovery-card,.page-disclosure,.review-note,.moment-card,.step-path,.done-today,.trust-strip) :is(p,li,small,.muted,.verify,.card-copy){color:var(--night-copy)!important}
+body[data-theme="tonight"] :is(a:not(.button):not(.btn):not(.smallbtn),.site-footer a){color:#C5DCC9;text-decoration-color:rgba(197,220,201,.55)}
+body[data-theme="tonight"] :is(.eyebrow,.kicker,.step-num,.moment-card .eyebrow){color:var(--night-brass)!important}
+body[data-theme="tonight"] :is(.hero-primary,.button:not(.secondary),.btn:not(.alt),.smallbtn:not(.ghost),.quiet-button:not(.secondary)){background:var(--night-green)!important;border-color:var(--night-green)!important;color:#19271F!important}
+body[data-theme="tonight"] :is(input,select,textarea,.field input,.field select,.field textarea){background:#202D26!important;color:var(--night-ink)!important;border-color:#718575!important}
+body[data-theme="tonight"] :is(input,select,textarea)::placeholder{color:#C1CEC2!important;opacity:1}
+body[data-theme="tonight"] :is(.theme-toggle,.menu-toggle,.quick-exit){background:#2B3A31!important;border-color:#718575!important;color:#F4F1E8!important}
+body[data-theme="tonight"] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #E0C995!important;outline-offset:3px!important}
+body[data-theme="tonight"] .site-footer{background:#151E19!important;border-color:#4D6253!important;color:#D8E0D5!important}
+body[data-theme="tonight"] .site-footer :is(h2,h3,strong){color:#F4F1E8!important}
+body[data-theme="tonight"] :is(.urgent-warning,.urgent-panel,.urgent){background:#3A2B28!important;border-color:#956D60!important;color:#F5E3DA!important}
+body[data-theme="tonight"] :is(.draft-banner,.language-note,.medical-boundary){background:#393528!important;border-color:#857655!important;color:#F2E8D0!important}
