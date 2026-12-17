@@ -109,3 +109,18 @@ The Library catalogue no longer uses AARAMORA-authored SVG illustrations as publ
 - The research visual concept page now uses real photographs and labels them as illustrative editorial references.
 
 The service-worker cache advances to `aaramora-support-v45` and precaches the local photographs required by the Library and Understand styles. Functional brand/favicon assets remain separate from content imagery. Existing named-book cover and manuscript mappings remain source-specific; generic portal cards never claim a contextual photo is an authentic cover.
+
+
+## Sitewide photo-only image audit · 17 December 2026
+
+This release supersedes the earlier illustration-based visual direction. The production website now uses photographs and source-matched publication scans for visual content. All 42 SVG image files, including the former favicon, site illustrations, wellbeing sprite and custom Library cover art, have been removed from the repository.
+
+- Check-ins hero: Thirdman, [watering a plant](https://www.pexels.com/photo/a-person-watering-a-plant-7659467/), Pexels. This is a contextual stock photograph, not a user or treatment scene.
+- Offline support visual: SHVETS production, [psychologist listening to a patient](https://www.pexels.com/photo/concentrated-female-psychologist-consulting-patient-in-office-7176320/), Pexels. This is not an AARAMORA clinician or service.
+- Yoga & Breath hero: Cliff Booth, [woman meditating](https://www.pexels.com/photo/photo-of-woman-meditating-alone-4057333/), Pexels. The same credited source image is used in the page's editorial visual.
+- Relationship page footers use the existing typographic brand glyph, not an image asset.
+- Browser favicon and install manifest use the real first-party reading-room WebP photograph. No vector favicon remains.
+
+Pexels usage follows its [current licence](https://www.pexels.com/license/): photos may be used on websites and modified, attribution is optional but provided here and beside relevant page visuals, and no endorsement is implied. The existing Pexels source links and photographer credits remain part of the page markup.
+
+The production build no longer copies root-level SVG files. The service worker precaches the photographic favicon and uses cache `aaramora-support-v47`. The regression suite now asserts that no SVG asset files or SVG references exist in public HTML, CSS, JavaScript, web manifest, XML or build scripts. Historical entries above describing retired illustrations are retained as project history only and do not describe current production assets.
