@@ -534,3 +534,16 @@ Reference research:
 - MDN WCAG contrast reference: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
 
 The palette's principal pair calculations are recorded in docs/DESIGN_SYSTEM.md. They are palette checks only. Production acceptance still requires browser review across routes, mobile navigation, keyboard focus, high contrast, forms, urgent notices, photos, Tonight Mode and Day Mode.
+
+
+## Daybreak Garden refinement · 17 December 2026
+
+The Day Mode pass creates a warm, daylight reading environment with parchment rather than clinical white, pale eucalyptus section surfaces, deep pine text, forest-green actions and small brass/clay accents. The navbar has a translucent warm surface, clear active state and quiet hover feedback. The homepage hero uses soft botanical warmth and the trust hand-off is light rather than a second dark banner. Shared content surfaces, controls, footer and mobile navigation use the same semantic palette. Night mode remains independently scoped.
+
+Research references:
+- W3C WCAG 2.2 contrast minimum: 4.5:1 normal text, 3:1 large text: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- W3C Design System contrast guidance: https://design-system.w3.org/settings/
+- MDN contrast guidance: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
+- GOV.UK WCAG 2.2 practical guidance: https://www.gov.uk/service-manual/helping-people-to-use-your-service/understanding-wcag
+
+Contrast spot checks are limited to principal palette pairs. A full browser review remains necessary for page-specific modules, keyboard focus, forms, urgent content, photography, mobile layouts and both theme states.
