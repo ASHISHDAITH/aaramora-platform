@@ -388,17 +388,16 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertNotRegex(HTML, r'<img[^>]+src="[^"]+\.svg')
         self.assertNotIn("AARAMORA source illustration", HTML)
 
-    def test_public_svg_assets_are_valid_xml_without_unresolved_paint_values(self):
-        for svg_path in (ROOT / "assets").rglob("*.svg"):
-            with self.subTest(asset=svg_path.relative_to(ROOT)):
-                root = ET.parse(svg_path).getroot()
-                for element in root.iter():
-                    for attribute, value in element.attrib.items():
-                        self.assertNotEqual(
-                            "undefined",
-                            value.strip().lower(),
-                            f"{svg_path.relative_to(ROOT)} has unresolved {attribute}",
-                        )
+    def test_entire_public_site_uses_photography_and_contains_no_svg_assets(self):
+        svg_files = list(ROOT.rglob("*.svg"))
+        self.assertEqual([], [path.relative_to(ROOT).as_posix() for path in svg_files])
+        public_suffixes = {".html", ".css", ".js", ".webmanifest", ".xml", ".sh"}
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in public_suffixes:
+                continue
+            source = path.read_text(encoding="utf-8")
+            with self.subTest(path=path.relative_to(ROOT)):
+                self.assertNotRegex(source, r"(?i)\\.svg\\b|<svg\\b|image/svg\\+xml|data:image/svg")
 
     def test_dynamic_catalogue_has_source_aware_photography_for_all_49_records(self):
         self.assertEqual(49, len(CATALOGUE["records"]))
