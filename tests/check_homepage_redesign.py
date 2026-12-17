@@ -6,6 +6,46 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 class HomepageReleaseTests(unittest.TestCase):
+    def test_quiet_garden_palette_has_global_day_night_tokens_and_nav_states(self):
+        shared = (ROOT / "assets/css/sitewide-release.css").read_text(encoding="utf-8")
+        for token in (
+            "--paper:#F7F5EF", "--surface:#FFFEFA", "--ink:#26372F",
+            "--muted:#52665A", "--forest:#365C49", "--sage:#E9F0E8",
+            "--line:#DCE4DA", "--focus:#1E6470",
+            "body:not([data-theme=\"tonight\"]) .site-header",
+            "body:not([data-theme=\"tonight\"]) .main-nav a[aria-current=\"page\"]",
+            "body.home-page:not([data-theme=\"tonight\"]) .hero",
+            "body.home-page:not([data-theme=\"tonight\"]) .trust-strip",
+            "body[data-theme=\"tonight\"] .site-header",
+            "body[data-theme=\"tonight\"] .main-nav a[aria-current=\"page\"]",
+            "body.home-page[data-theme=\"tonight\"] .trust-strip",
+            "@media(prefers-reduced-motion:reduce)",
+        ):
+            self.assertIn(token, shared)
+
+    def test_quiet_garden_normal_text_pairs_meet_wcag_aa_contrast(self):
+        def luminance(hex_colour):
+            channels = [int(hex_colour[i:i+2], 16) / 255 for i in (1, 3, 5)]
+            linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+            return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2]
+
+        def ratio(foreground, background):
+            values = sorted((luminance(foreground), luminance(background)), reverse=True)
+            return (values[0] + .05) / (values[1] + .05)
+
+        pairs = (
+            ("#26372F", "#F7F5EF"),
+            ("#52665A", "#F7F5EF"),
+            ("#FFFFFF", "#365C49"),
+            ("#29483B", "#E9F0E8"),
+            ("#F2F0E6", "#1D2A24"),
+            ("#D0D9CE", "#1D2A24"),
+            ("#14241B", "#6E9879"),
+        )
+        for foreground, background in pairs:
+            with self.subTest(foreground=foreground, background=background):
+                self.assertGreaterEqual(ratio(foreground, background), 4.5)
+
     def test_homepage_has_four_sections_and_six_primary_destinations(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(4, home.count("<section"))
