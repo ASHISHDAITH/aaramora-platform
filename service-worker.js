@@ -24,10 +24,8 @@ const CORE=[
 "/assets/home/pathway-find.webp","/assets/home/pathway-try.webp","/assets/home/pathway-understand.webp",
 
 "/access-map.html","/access-map.js","/data/pune-services.json",
-,
   "/js/check-ins.js",
   "/js/reading-library.js"
-,
   "/js/relationships.js",
   "/js/relationship-problems.js"
 ];
