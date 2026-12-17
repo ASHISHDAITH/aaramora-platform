@@ -1673,3 +1673,5 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Chromium checks 21 production routes at 320, 375, 768, 1280 and 1440 CSS px; checks document title/H1 count, horizontal overflow, decoded images, first-party request failures, in-page anchor targets, and Daybreak/Stillwater toggle state and ARIA state.
 - Enabled the live discoverability audit on pushes and manual workflow runs, in addition to its daily schedule.
 - These are automated Chromium smoke tests, not full WCAG certification, real-device testing, human keyboard walkthrough, screen-reader sign-off, or clinician/cultural/legal review.
+
+- Initial browser-workflow attempt on the GitHub ubuntu-26.04 image failed before test execution because Playwright 1.57.0 does not support that runner image. Pinned the job to ubuntu-24.04; the browser test itself had not run at the time of this note.
