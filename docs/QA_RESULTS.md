@@ -608,3 +608,6 @@ The browser test is automated Chromium only. It does not certify WCAG 2.2 AA, va
 
 ### First browser-run defect found and corrected
 The first Chromium run stopped on the Tools route because the header theme button and the in-content Tonight mode demo button shared `id="tonight-toggle"`. This is invalid HTML and caused Playwright's strict locator to fail. The in-content button now has its own ID, and the shared script synchronises both controls. The browser test now checks duplicate IDs and verifies every theme control stays in sync. A fresh CI run is required to confirm the correction.
+
+### Browser-test harness correction
+A follow-up CI attempt caught a literal escaped newline in the browser-test source before the browser launched. Corrected the syntax and expanded the theme test to exercise both controls on the Tools page. No production page was changed by this harness-only correction. The next CI run is the first valid full browser sweep after the theme-control fix.

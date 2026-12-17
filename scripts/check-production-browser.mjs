@@ -32,17 +32,21 @@ for (const route of ROUTES) {
     if(result.scrollWidth>result.clientWidth+1) failures.push(route+" horizontal overflow at "+width+"px");
     for(const i of result.broken) failures.push(route+" broken image: "+i.src);
     for(const i of result.emptyAlt) warnings.push(route+" image missing alt attribute: "+i.src);
-    for(const h of result.missing) failures.push(route+" missing fragment target: "+h);\n    for(const id of result.duplicateIds) failures.push(route+" duplicate id: "+id);
+    for(const h of result.missing) failures.push(route+" missing fragment target: "+h);
+    for(const id of result.duplicateIds) failures.push(route+" duplicate id: "+id);
   }
   await page.setViewportSize({width:1280,height:900});
   await page.goto(ORIGIN+route,{waitUntil:"networkidle",timeout:45000});
-  const toggle=page.locator("#tonight-toggle");
-  if(await toggle.count()){
+  const toggles=page.locator("#tonight-toggle, #tonight-mode-demo-toggle");
+  for(let i=0;i<await toggles.count();i++){
+    const toggle=toggles.nth(i);
     await toggle.click();
-    if(await page.locator("body").getAttribute("data-theme")!=="tonight" || await toggle.getAttribute("aria-pressed")!=="true") failures.push(route+" Tonight mode state/ARIA failed");
+    const states=await toggles.evaluateAll(nodes=>nodes.map(node=>node.getAttribute("aria-pressed")));
+    if(await page.locator("body").getAttribute("data-theme")!=="tonight" || states.some(state=>state!=="true")) failures.push(route+" Tonight mode state/ARIA sync failed");
     else themeCount++;
     await toggle.click();
-    if(await page.locator("body").getAttribute("data-theme")!=="day") failures.push(route+" Day mode restore failed");
+    const restored=await toggles.evaluateAll(nodes=>nodes.map(node=>node.getAttribute("aria-pressed")));
+    if(await page.locator("body").getAttribute("data-theme")!=="day" || restored.some(state=>state!=="false")) failures.push(route+" Day mode restore/sync failed");
   }
 }
 await browser.close();
