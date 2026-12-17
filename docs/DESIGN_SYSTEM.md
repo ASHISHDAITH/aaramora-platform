@@ -521,3 +521,18 @@ The Quiet Garden CSS is included in the service-worker core precache. Its releas
 The homepage trust panel now has a final high-specificity contrast guard after all shared and page-level rules. Day Mode uses warm paper `#F7F5EF`, sage `#E9F0E8`, deep pine text `#26372F`, and a deep-green CTA with an explicit white label. Tonight Mode retains warm forest surfaces with pale text and a distinct eucalyptus action. Trust-point chips have explicit foreground and surface colours in both themes. On narrow screens the panel becomes a single-column layout with wrapping chips and a visible, content-sized CTA.
 
 The service-worker cache advances to `aaramora-support-v36` so visitors replace cached CSS. Automated checks must pass, then verify the production page in Day and Tonight Mode at desktop and mobile widths before release is considered complete.
+
+
+## Stillwater Night theme refinement · 17 December 2026
+
+The night theme is a warm, low-glare forest-charcoal interpretation of Quiet Garden, not a pure-black inversion. It uses layered pine-charcoal surfaces (`#171F1C`, `#202B25`, `#29372F`), warm ivory primary text (`#F1EEE4`), muted eucalyptus secondary text (`#C5D0C4`), desaturated botanical action green (`#A8C6AD`), and restrained warm brass (`#D7BE8A`). The navbar is near-opaque and calm; active navigation has both a surface change and an underline cue. The homepage hero, pathways, support cards, discovery cards, controls, trust hand-off and footer use the same role-based palette. Urgent states retain a distinct muted clay-red treatment.
+
+Contrast spot-checks: primary text on base 14.48:1; secondary text on base 10.56:1; secondary text on raised surface 9.20:1; primary action text on botanical action surface 8.61:1; warm brass on raised surface 8.11:1. These are palette checks, not whole-site WCAG conformance. Continue testing individual components, focus states, form controls and page-specific modules.
+
+Research rationale follows W3C guidance that dark themes are not limited to black-and-white and that author-defined foreground/background pairs are needed for predictable contrast; Material dark-theme guidance on restrained, desaturated accent colours and differentiated surfaces; and WCAG AA contrast thresholds. Night Mode is a visual preference, not a treatment for sleep or eye conditions.
+
+Research:
+- W3C CSS Color Adjustment Module: https://www.w3.org/TR/css-color-adjust-1/
+- Google Material dark theme design lab: https://codelabs.developers.google.com/codelabs/design-material-darktheme/
+- Chrome accessible colour guidance: https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/color
+- MDN contrast guidance: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
