@@ -25,7 +25,7 @@ const CORE=[
 
 "/access-map.html","/access-map.js","/data/pune-services.json",
   "/js/check-ins.js",
-  "/js/reading-library.js"
+  "/js/reading-library.js",
   "/js/relationships.js",
   "/js/relationship-problems.js"
 ];
