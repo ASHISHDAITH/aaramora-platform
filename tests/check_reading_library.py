@@ -3,7 +3,6 @@ from pathlib import Path
 import re
 import json
 import unittest
-import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "reading-library.html").read_text(encoding="utf-8")
@@ -232,7 +231,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_cache_version_changes_with_catalogue_controller(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v46"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v47"', worker)
         self.assertIn('"/assets/css/reading-library.css"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
@@ -293,7 +292,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v46"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v47"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):
@@ -388,17 +387,9 @@ class ReadingLibraryChecks(unittest.TestCase):
         self.assertNotRegex(HTML, r'<img[^>]+src="[^"]+\.svg')
         self.assertNotIn("AARAMORA source illustration", HTML)
 
-    def test_public_svg_assets_are_valid_xml_without_unresolved_paint_values(self):
-        for svg_path in (ROOT / "assets").rglob("*.svg"):
-            with self.subTest(asset=svg_path.relative_to(ROOT)):
-                root = ET.parse(svg_path).getroot()
-                for element in root.iter():
-                    for attribute, value in element.attrib.items():
-                        self.assertNotEqual(
-                            "undefined",
-                            value.strip().lower(),
-                            f"{svg_path.relative_to(ROOT)} has unresolved {attribute}",
-                        )
+    def test_production_assets_contain_no_svg_files(self):
+        svg_files = list(ROOT.rglob("*.svg"))
+        self.assertEqual([], svg_files, f"SVG files remain: {svg_files}")
 
     def test_dynamic_catalogue_has_source_aware_photography_for_all_49_records(self):
         self.assertEqual(49, len(CATALOGUE["records"]))

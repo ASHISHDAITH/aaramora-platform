@@ -1659,3 +1659,10 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Route HTML review found one remaining SVG file used as a photographic/illustrative image outside the Library: the 404 page's safe-corner artwork. Replaced it with a credited real photograph of a supportive counselling conversation, consistent with the Get Help context.
 - Inline SVG footer brand marks and the check-in/yoga interaction diagrams were classified as interface/functional graphics, not photographic image assets. They remain pending a separate design decision because replacing an interaction diagram with a photo would remove its meaning.
 - The Library still has SVG artwork on a number of portal/resource cards. The six top-level category cards and several named relationship-book covers have been upgraded, but the complete Library image audit remains open.
+
+
+## Site-wide SVG retirement · 17 December 2026
+- Audited the repository tree and found 42 SVG assets, plus inline SVGs in check-ins, yoga/breath and three relationship-page footer brand marks, and a favicon/manifest dependency.
+- Removed SVG image use across all production routes. Existing first-party WebP photography now fills the check-in and breathing hero visual roles; the brand mark is a text glyph; the PWA icon uses a first-party WebP image.
+- Updated service-worker cache v46 → v47 and revised the homepage, health-topic and reading-library regression tests.
+- The SVG asset files are scheduled for deletion from the repository. A final post-commit source scan and CI run are required before declaring the migration complete.

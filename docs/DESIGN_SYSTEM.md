@@ -584,3 +584,10 @@ The 404 route now uses a real credited support-context photograph instead of the
 Use real photographs for visual storytelling throughout the production site. Use verified publisher covers or source scans only when they match the exact named publication or edition. If no exact cover is available, use contextual editorial photography with an explicit note that it is not the publication cover. Never create a fabricated jacket or substitute a generic SVG illustration.
 
 Functional interface icons and the browser favicon are separate from content imagery. Keep interface affordances accessible and restrained; do not use decorative vector artwork as a substitute for photography. The Library's dynamic catalogue fallback, Understand accordion cues and concept-report visuals use committed first-party WebP photographs. The service-worker cache is versioned with the asset change.
+
+
+## Site-wide SVG retirement · 17 December 2026
+
+The production asset policy is now photographic: real WebP photos for editorial imagery, exact edition covers or source scans for named publications, and no custom SVG image assets or inline SVG illustrations. The brand mark uses a text glyph. The check-in and breathing hero art use real first-party WebP photographs. The PWA icon uses the existing relaxation photograph. Native controls and CSS affordances remain functional and accessible; they are not replaced with decorative photos.
+
+The source tree is being cleared of all 42 SVG files. Production HTML, CSS, JavaScript, the web manifest and service-worker precache must contain no SVG image references. The regression suite enforces that no SVG files are present. The PWA cache was advanced to v47. Remote stock photographs remain subject to their source licence and visible attribution; they are not presented as actual AARAMORA users, staff, clinicians or partner facilities.
