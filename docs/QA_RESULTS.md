@@ -630,3 +630,6 @@ A follow-up CI attempt caught a literal escaped newline in the browser-test sour
 - Source fixes and build guards are committed separately from production deployment.
 - Build and Wrangler deploy must be run from the authenticated local checkout. After deploy, rerun the manual production browser QA and live discoverability audit.
 - Human keyboard, zoom, NVDA/VoiceOver/TalkBack, clinical, safeguarding, native-language, cultural and image-rights sign-offs remain open.
+
+### Build-guard follow-up
+The new asset scan found stale video filenames on the About page: the HTML used deleted `*-v1.mp4` aliases, while the actual Git-tracked files and the manifest use canonical `*-16x9.mp4` and `*-9x16.mp4` filenames. Updated the two video sources and their fallback link to the canonical assets. Also corrected manifest path resolution so a bare `assets/...` path in a JSON manifest is interpreted from the production root rather than relative to the manifest file.

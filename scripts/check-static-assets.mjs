@@ -22,8 +22,8 @@ async function walk(directory) {
         let decoded;
         try { decoded = decodeURIComponent(raw); }
         catch { decoded = raw; }
-        const target = decoded.startsWith("/")
-          ? resolve(root, "." + decoded)
+        const target = decoded.startsWith("/") || decoded.startsWith("assets/")
+          ? resolve(root, decoded.replace(/^\\//, ""))
           : resolve(dirname(fullPath), decoded);
         const rel = relative(root, target);
         if (rel === ".." || rel.startsWith(".." + sep) || isAbsolute(rel)) {
