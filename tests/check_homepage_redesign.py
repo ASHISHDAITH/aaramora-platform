@@ -973,8 +973,8 @@ class HomepageReleaseTests(unittest.TestCase):
         ):
             self.assertIn(token, shared)
 
-        self.assertEqual("#F4F7F2", manifest["background_color"])
-        self.assertEqual("#F4F7F2", manifest["theme_color"])
+        self.assertEqual("#F6F3EB", manifest["background_color"])
+        self.assertEqual("#F6F3EB", manifest["theme_color"])
         self.assertGreater(len(favicon), 10000)
         self.assertEqual("/assets/reading-library-book-still-life.webp", manifest["icons"][0]["src"])
         self.assertEqual("image/webp", manifest["icons"][0]["type"])
