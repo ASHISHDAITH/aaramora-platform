@@ -510,3 +510,7 @@ The shared visual language is refined as **Quiet Garden**: warm, low-glare paper
 The following chosen text/background pairs are tested in the homepage regression suite and meet WCAG AA's 4.5:1 normal-text minimum: pine on paper, muted green on paper, white on primary green, pine on sage, warm-white on night forest, night supporting text on night forest, and dark text on the night primary action. Continue to check every page-specific component state, focus indicator, form control and urgent message; palette tokens alone do not establish whole-site conformance.
 
 Respect `prefers-reduced-motion`. Motion is never required to understand hierarchy or action. Do not add autoplay, pulsing, parallax or ambient audio.
+
+### Cache release note · 17 December 2026
+
+The Quiet Garden CSS is included in the service-worker core precache. Its release increments the cache name to `aaramora-support-v35` so existing installations replace their cached shared stylesheet on activation.
