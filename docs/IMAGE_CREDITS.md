@@ -38,3 +38,13 @@ The two former generated local homepage photographs have been replaced with real
 Both photographs are stock imagery. They do not depict AARAMORA visitors, clinicians, employees, partners or verified service locations. Photographer names and source links are visible on the homepage. Pexels licence: https://www.pexels.com/license/.
 
 The website's photo-only requirement now excludes synthetic/AI-generated imagery as well as SVG/vector artwork. Use authentic photographs with clear provenance, or exact publisher/source images for named publications. Never invent or fabricate a cover for a real book.
+
+
+## Additional sitewide page photography · 17 December 2026
+
+- Check-ins hero — Thirdman, [a person watering a plant](https://www.pexels.com/photo/a-person-watering-a-plant-7659467/), Pexels photo ID 7659467.
+- Yoga & Breath hero — Cliff Booth, [a woman meditating alone](https://www.pexels.com/photo/photo-of-woman-meditating-alone-4057333/), Pexels photo ID 4057333.
+- Offline support visual — SHVETS production, [a psychologist consulting a patient](https://www.pexels.com/photo/concentrated-female-psychologist-consulting-patient-in-office-7176320/), Pexels photo ID 7176320.
+- Internal visual concept report — Nele Holemans, [a woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), Pexels photo ID 28806780.
+
+These are stock photographs used for visual context only. They do not depict AARAMORA visitors, staff, clinicians, providers, partners or verified service locations. The source links and photographer names are visible beside the relevant page images. Pexels licence: https://www.pexels.com/license/.
