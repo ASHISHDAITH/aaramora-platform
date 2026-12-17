@@ -980,7 +980,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertEqual("image/webp", manifest["icons"][0]["type"])
 
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('name="theme-color" content="#F4F7F2"', home)
+        self.assertIn('name="theme-color" content="#F6F3EB"', home)
 
 if __name__ == "__main__":
     unittest.main()
