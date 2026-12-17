@@ -1,0 +1,55 @@
+name: Discoverability audit
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+    paths:
+      - "**.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "llms.txt"
+      - "scripts/check-discoverability.mjs"
+      - "scripts/check-live-discoverability.mjs"
+      - "scripts/build-static-site.sh"
+      - ".github/workflows/discoverability-audit.yml"
+  pull_request:
+    paths:
+      - "**.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "llms.txt"
+      - "scripts/check-discoverability.mjs"
+      - "scripts/check-live-discoverability.mjs"
+      - "scripts/build-static-site.sh"
+      - ".github/workflows/discoverability-audit.yml"
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discoverability:
+    name: Metadata, crawl and structured-data checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax for both discoverability audits
+        run: |
+          node --check scripts/check-discoverability.mjs
+          node --check scripts/check-live-discoverability.mjs
+      - name: Check search and answer-engine discoverability
+        run: node scripts/check-discoverability.mjs
+      - name: Verify the static Cloudflare output includes llms.txt
+        run: |
+          bash scripts/build-static-site.sh /tmp/aaramora-discoverability-dist
+          test -s /tmp/aaramora-discoverability-dist/llms.txt
+      - name: Audit the published Cloudflare site
+        if: github.event_name == 'schedule'
+        run: node scripts/check-live-discoverability.mjs

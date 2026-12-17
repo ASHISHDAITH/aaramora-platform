@@ -26,6 +26,8 @@ Official references:
 
 ### AARAMORA-authored skills
 
+- `aaramora-seo-aeo-geo`: source-backed search, answer-engine and generative-engine discovery checks, structured-data boundaries and noindex safeguards.
+
 - `book-catalogue-research`: separates retailers, publishers, library catalogues, lending systems and archives; governs fair, source-backed benchmarking.
 - `book-cover-provenance`: exact-edition matching and five image types (publisher cover, title page, folio, original AARAMORA art, category illustration).
 - `reading-library-qa`: catalogue integrity, responsive layout, accessibility and deployment quality gate.
@@ -40,6 +42,9 @@ These are local original instructions, not copies of upstream repositories.
 | `book_cover_curator` | `.codex/agents/book-cover-curator.toml` | Image identity, edition matching, source/rights/alt-text audit | Read-only |
 | `reading_library_design_reviewer` | `.codex/agents/reading-library-design-reviewer.toml` | Visual system and bookstore UX critique | Read-only |
 | `reading_library_quality_gate` | `.codex/agents/reading-library-quality-gate.toml` | Catalogue, accessibility, cache and preview verification | Read-only |
+| `aaramora_discoverability_auditor` | `.codex/agents/aaramora-discoverability-auditor.toml` | Search, AEO/GEO, metadata, crawl and live-route audit | Read-only |
+
+The `aaramora_discoverability_auditor` subagent is a read-only SEO/AEO/GEO reviewer at `.codex/agents/aaramora-discoverability-auditor.toml`. Its GitHub Copilot profile is `.github/agents/aaramora-discoverability-auditor.agent.md`.
 
 The `.github/agents/*.agent.md` files provide equivalent named profiles for GitHub Copilot custom agents. They are not the Codex subagent configuration format.
 

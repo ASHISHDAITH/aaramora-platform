@@ -1543,3 +1543,15 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Relationship Corner tokens and Reading Library tokens are explicitly aligned; the Reading Library keeps its deeper literary hero. Emergency warnings remain warm rose and draft/review notes remain pale amber for semantic distinction.
 - Updated browser theme-color metadata, manifest colours and favicon. Added regression test in tests/check_homepage_redesign.py.
 - Advanced service-worker cache v33 → v34 and updated matching cache-version assertions. Deployment must wait for both GitHub workflows and then use the isolated Cloudflare release checkout.
+
+
+## Search, answer-engine and generative-engine discoverability · 17 December 2026
+
+- Created feature branch `feat/answer-engine-discovery-seo` from the merged Peaceful Sage release.
+- Revised the homepage title and social descriptions to state the India-focused mental-wellbeing and human-support purpose; added truthful Schema.org `WebSite` and `WebPage` JSON-LD only. No company registration, founder, clinician, address, reviews or ratings are asserted.
+- Added page-specific Twitter title, description and image metadata across all 16 public indexable pages; corrected the previously incomplete Gentle Activities social card.
+- Added root `llms.txt` with a canonical public-page map and explicit service/safety boundaries. It excludes the three noindex draft/future routes and makes no promise of indexing or AI citations.
+- Added source-level and scheduled production audits for 19 public/draft routes, unique title/description/H1 metadata, social parity, canonical URLs, sitemap/robots agreement, JSON-LD and llms.txt links.
+- Updated Cloudflare static build requirements so deployment fails if `llms.txt` is missing from `dist/`.
+- Added project-local read-only Codex skill `aaramora-seo-aeo-geo`, Codex subagent `aaramora_discoverability_auditor` and GitHub Copilot profile. Updated AGENTS.md, the agent inventory and setup regression tests.
+- Branch checks and PR review are pending; no merge or production deployment has been performed. Google Search Console and Bing Webmaster Tools remain unconnected, so no ranking/indexing/AI-citation improvement is claimed.
