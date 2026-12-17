@@ -1715,3 +1715,10 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Ran axe-core on the Cloudflare PR preview across 21 routes at 1365 × 900 CSS px, with WCAG 2.0/2.1/2.2 A/AA and best-practice rules. Four categories were reported: 245 contrast node instances (48 distinct color pairs, 20 routes), 9 label-content-name-mismatch nodes (Reading Library filters), 3 invalid `listitem` roles on homepage pathway anchors, and 2 heading-order nodes (Research and Offline pages).
 - Highest-priority repeated contrast issue: shared support verification text #5d7166 on #e8efe7 at 4.46:1. Other findings include service metadata, Reading Library captions/count pill, relationship editorial labels, women's health labels and tool cards. See `docs/ACCESSIBILITY_AUDIT.md` for examples and remediation priorities.
 - Automated results are not WCAG certification. Manual keyboard, zoom/reflow, screen-reader, mobile assistive technology and lived-experience review remain open. Re-run in both Day and Tonight themes after fixes.
+
+## Original AARAMORA colour palette restored · 17 December 2026
+
+- Restored the earlier warm ivory / forest-green Day Mode palette across shared styles: ivory `#F6F3EB`, soft white `#FFFEFA`, forest `#20483D`, deep ink `#203C34`, muted green `#53675D`, sage `#DFE9DE`, pale blue `#E2EBE9`, muted lilac `#E7E1EA`, warm clay `#EBD8CC`, and soft gold `#DDBA76`.
+- Preserved page layouts, content, routes, imagery, controls, and semantic urgent/safety colours. Tonight Mode remains dark with light readable text.
+- Updated the shared stylesheet and theme-colour metadata. Incremented the service-worker cache to `aaramora-support-v49` so existing visitors receive the new palette.
+- This change is on `design/restore-original-aaramora-palette`; production is unchanged until reviewed, merged and deployed. Contrast and visual checks are still required in both Day and Tonight modes.
