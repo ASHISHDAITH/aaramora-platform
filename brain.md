@@ -1679,3 +1679,13 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - First full Playwright run reached the live Tools route and exposed duplicate `id="tonight-toggle"` controls: the shared header toggle and the Tools-page in-content toggle. Updated the in-content ID and made both controls synchronise their theme and `aria-pressed` state. Added duplicate-ID detection and multi-control theme tests to the browser audit.
 
 - The first rerun exposed a literal escaped newline in the new browser test, so the browser test stopped at JavaScript parsing before visiting production. Corrected the line break and expanded the test to exercise both theme controls on pages that contain more than one.
+
+## Production image/CSP and deploy-build hardening · 17 December 2026
+
+- The first production Chromium sweep showed that the deployed CSP did not allow the image hosts explicitly used by the current Reading Library: Open Library Covers and Wikimedia Commons (including its upload host). Added these exact hosts to `img-src`; existing Unsplash/Pexels allowances remain.
+- The same run showed the production Worker still serves an older asset set: the live Reading Library attempted retired `/assets/home/*` paths, while the current `main` tree no longer contains an `assets/home/` directory and has newer first-party WebP covers. Treat this as a deployment/build mismatch, not as a reason to reintroduce retired images.
+- Added `scripts/check-static-assets.mjs`, which scans the actual deployable output for local `assets/` references and fails when a referenced file is missing or escapes the output directory. The static build runs this check before Wrangler can publish.
+- Added `.gitattributes` with LF checkout rules for shell scripts to prevent the Windows CRLF issue that previously broke `bash scripts/build-static-site.sh` under WSL.
+- The content CI workflow now runs the full Cloudflare static build, including SVG and local-asset guards.
+- Production browser QA and the live discoverability sweep now run on manual dispatch or schedule, not on every source push. This avoids comparing a new GitHub source commit with an older live deployment before the user deploys it.
+- The Cloudflare production release is still pending a successful local build and an explicit Wrangler deploy from the user's authenticated machine. Rerun the manual browser and discoverability audits after deployment.

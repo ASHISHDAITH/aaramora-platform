@@ -61,6 +61,9 @@ for directory in assets data js; do
   fi
 done
 
+# Check every local /assets/... reference in the actual deployable output.
+node "$ROOT_DIR/scripts/check-static-assets.mjs" "$OUTPUT_DIR"
+
 if [[ -e "$OUTPUT_DIR/vercel.json" || -e "$OUTPUT_DIR/wrangler.jsonc" ]]; then
   echo "Deployment configuration leaked into the public output." >&2
   exit 1

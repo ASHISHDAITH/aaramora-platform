@@ -1,14 +1,5 @@
 name: AARAMORA production browser QA
 on:
-  push:
-    branches: ["main"]
-    paths:
-      - "scripts/check-production-browser.mjs"
-      - ".github/workflows/production-browser-qa.yml"
-      - "**.html"
-      - "**.css"
-      - "**.js"
-      - "assets/**"
   workflow_dispatch:
   schedule:
     - cron: "41 3 * * *"

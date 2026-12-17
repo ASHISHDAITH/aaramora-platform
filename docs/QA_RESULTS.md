@@ -611,3 +611,22 @@ The first Chromium run stopped on the Tools route because the header theme butto
 
 ### Browser-test harness correction
 A follow-up CI attempt caught a literal escaped newline in the browser-test source before the browser launched. Corrected the syntax and expanded the theme test to exercise both controls on the Tools page. No production page was changed by this harness-only correction. The next CI run is the first valid full browser sweep after the theme-control fix.
+
+## Production image-policy and asset-build follow-up · 17 December 2026
+
+### Findings from the first production Chromium sweep
+- Current Reading Library markup referenced Open Library Covers and Wikimedia Commons image hosts that were not included in the served Content Security Policy `img-src`.
+- The live deployment also attempted to load retired `/assets/home/relaxation.webp` and `/assets/home/pathway-try.webp` paths. Those files are absent from the current `main` asset tree. The live site was therefore not serving the current repository asset set.
+- Multiple new first-party WebP cover files exist in GitHub `main` but failed to load from the live Worker. This is consistent with the previously recorded stale `dist` deployment; source changes are not live until a fresh static build and Wrangler deploy succeeds.
+
+### Fixes committed
+- Allowed only the image hosts currently referenced by the Reading Library: `covers.openlibrary.org`, `commons.wikimedia.org` and `upload.wikimedia.org`. Existing Unsplash and Pexels sources remain.
+- Added a deploy-output asset-reference checker and wired it into `scripts/build-static-site.sh`. Missing or unsafe local `assets/` references now fail the build.
+- Added a Cloudflare build to the content CI workflow, so missing local image assets are caught on every push/PR.
+- Added LF checkout attributes for shell scripts to prevent WSL/PowerShell CRLF failures.
+- Changed live browser/discoverability checks to run after an explicit manual request or on schedule, rather than immediately after source pushes that are not automatically deployed.
+
+### Release status
+- Source fixes and build guards are committed separately from production deployment.
+- Build and Wrangler deploy must be run from the authenticated local checkout. After deploy, rerun the manual production browser QA and live discoverability audit.
+- Human keyboard, zoom, NVDA/VoiceOver/TalkBack, clinical, safeguarding, native-language, cultural and image-rights sign-offs remain open.
