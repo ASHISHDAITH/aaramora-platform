@@ -597,6 +597,6 @@ This section supersedes all earlier illustration and vector-art guidance in this
 - Preserve photographer credits and source/licence links. Do not scrape or copy images from competitor sites, Pinterest, or unlicensed sources.
 - Keep real service maps, routes, evidence and safety information in semantic text or interactive data, not in photographs.
 - The browser favicon and PWA manifest use the first-party reading-room WebP photograph.
-- The site build, service worker and automated regression tests enforce the no-SVG rule. The current service-worker cache is `aaramora-support-v47`.
+- The site build, service worker and automated regression tests enforce the no-SVG rule. The current service-worker cache is `aaramora-support-v48`.
 
 Historical notes in this file describe earlier design iterations. They do not override this production policy.
