@@ -48,3 +48,18 @@ The website's photo-only requirement now excludes synthetic/AI-generated imagery
 - Internal visual concept report — Nele Holemans, [a woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), Pexels photo ID 28806780.
 
 These are stock photographs used for visual context only. They do not depict AARAMORA visitors, staff, clinicians, providers, partners or verified service locations. The source links and photographer names are visible beside the relevant page images. Pexels licence: https://www.pexels.com/license/.
+
+
+## Understand guides and Library fallback photography · 17 December 2026
+
+The former five local home WebP assets have been removed. Understand accordion cues and generic dynamic Library resource-type fallbacks now use the following credited Pexels photographs as decorative context. Exact publisher covers and historical source scans remain unchanged and source-matched.
+
+- Annushka Ahuja — [notebook writing](https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/) — journaling, article and reflection contexts.
+- Nele Holemans — [woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/) — calm interior, reflection and image-resource contexts.
+- SHVETS production — [supportive consultation](https://www.pexels.com/photo/concentrated-female-psychologist-consulting-patient-in-office-7176320/) — support and panic-related educational context.
+- Thirdman — [watering a plant](https://www.pexels.com/photo/a-person-watering-a-plant-7659467/) — gentle activity and stress-management context.
+- Vitaly Gariev — [couple speaking with a therapist](https://www.pexels.com/photo/a-couple-sitting-on-a-couch-talking-to-a-therapist-23496508/) — relationship and video-resource context.
+- Cliff Booth — [woman meditating](https://www.pexels.com/photo/photo-of-woman-meditating-alone-4057333/) — meditation and audio-resource context.
+- Laxman Khadka — [cozy reading nook](https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/) — sleep, reading and rest context.
+
+All are stock photographs and do not represent AARAMORA users, staff, clinicians, partners or services. Photographer/source links are retained in the relevant page or fallback metadata. Pexels licence: https://www.pexels.com/license/.
