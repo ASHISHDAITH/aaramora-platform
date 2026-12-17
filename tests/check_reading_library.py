@@ -397,7 +397,7 @@ class ReadingLibraryChecks(unittest.TestCase):
                 continue
             source = path.read_text(encoding="utf-8")
             with self.subTest(path=path.relative_to(ROOT)):
-                self.assertNotRegex(source, r"(?i)\\.svg\\b|<svg\\b|image/svg\\+xml|data:image/svg")
+                self.assertNotRegex(source, r"(?i)\.svg\b|<svg\b|image/svg\+xml|data:image/svg")
 
     def test_dynamic_catalogue_has_source_aware_photography_for_all_49_records(self):
         self.assertEqual(49, len(CATALOGUE["records"]))
