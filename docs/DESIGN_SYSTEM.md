@@ -574,3 +574,6 @@ Use authentic publication covers for named books, source scans for historic text
 
 
 The second Library pass replaces SVG artwork for named relationship titles with actual edition cover images from Open Library. Edition identifiers were checked against catalogue records before wiring the cover URLs. Open Library's cover guidance recommends direct Covers API image sources for public display; source credit and a catalogue link should remain available. Two generic portal thumbnails now use actual local publication title-page scans. Remaining portal imagery still needs a separate photographic pass.
+
+
+The 404 route now uses a real credited support-context photograph instead of the previous SVG safe-corner illustration. Inline brand marks and interactive diagrams are treated separately from photographic image content; they must not be replaced with unrelated stock photos. The remaining Library portal art still needs replacement with contextual photography.
