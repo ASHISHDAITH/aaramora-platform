@@ -21,7 +21,7 @@ Use this as the default for reading, health education, relationships, privacy, r
 - Warm paper canvas, forest-green headings, quiet sage surfaces and restrained turmeric highlights.
 - Georgia/serif editorial headlines paired with a system-first sans-serif body stack.
 - Measured whitespace, readable line lengths, fine borders, soft corners and low-elevation surfaces.
-- Botanical, bookish, human-scale visuals. Prefer a real, licensed, context-matched photograph when the page is about people, a local place or a real service; use an original illustration for an abstract concept or a page that must not imply a real person or facility.
+- Botanical, bookish, human-scale photography. Use real, licensed, context-matched photographs for every visual subject, including abstract concepts. Do not use SVG, vector illustrations, AI-generated images or synthetic artwork.
 - Clear content hierarchy rather than decorative density.
 
 ### Signal Editorial — the feature register
@@ -147,7 +147,7 @@ Every public page and utility page must have:
 2. The shared support ribbon with verified, direct `tel:` links.
 3. The site header, current navigation state, Quick Exit and a working menu on small screens.
 4. A short intro explaining the purpose and any meaningful limitation.
-5. At least one meaningful visual anchor: a relevant image, an original illustration, a real first-party media poster, or a source-matched collection image. A decorative icon alone does not count.
+5. At least one meaningful visual anchor: a relevant real photograph, a real first-party media poster, or a source-matched collection image. A decorative icon alone does not count.
 6. A clear content hierarchy with section headings and generous spacing.
 7. A next-step route and a way to return or seek human support.
 8. The shared footer, review status where relevant, and a real main landmark for the skip link.
@@ -158,51 +158,51 @@ No page should be a blank canvas, a wall of unbroken paragraphs, or an unlabelle
 
 | Page | Primary visual | Visual purpose |
 |---|---|---|
-| Home | Three original first-party pathway illustrations + existing brand film | Help visitors recognise the next route |
+| Home | Credited candid photography + brand-film poster | Help visitors recognise the next route |
 | About | AARAMORA brand-film still / book still-life | Show the project's own visual story |
-| Get Help | Open doorway / path illustration | Orient a visitor to support routes |
-| Access Map | Abstract Pune directory illustration | Explain directory purpose; not a map |
-| Check-ins | Journal illustration | Signal optional reflection |
-| Community | Linked-circle concept illustration | Clearly label the future concept; not an active community |
-| Gentle Activities | Garden/pause illustration | Optional low-pressure visual cue |
-| Offline / 404 | Safe-corner illustration | Make the return/help route visible |
-| Privacy | Folded-page / lock illustration | Explain privacy limits, not a security guarantee |
+| Get Help | Credited photograph of a supportive conversation | Orient a visitor to support routes without implying an AARAMORA service |
+| Access Map | Real Pune streetscape photograph | Give geographic context; never substitute for verified service listings or directions |
+| Check-ins | Credited journaling photograph | Signal optional reflection |
+| Community | Credited group-conversation photograph | Clearly label the future concept; not an active community |
+| Gentle Activities | Credited plant-care photograph | Optional low-pressure visual cue |
+| Offline / 404 | Credited supportive-conversation photograph | Make the return/help route visible |
+| Privacy | Real desk / reading-space photograph | Explain privacy limits, not a security guarantee |
 | Relationship Corner | Existing credited people photography and page-specific visuals | Keep lived experience contextual and respectful |
-| Relationship Glossary | Thought-river illustration | Describe concepts, not people |
-| Relationship Reflections | Journal illustration | Reinforce private, unscored reflection |
-| Research | Evidence shelf illustration | Reinforce sources, samples and limits |
-| Tools | Notebook / pencil illustration | Explain user-controlled worksheets |
-| Trust | Ledger illustration | Show review status and responsibility |
-| Wellbeing | Garden illustration | Explain at the visitor's pace |
-| Women's Health | Botanical illustration | Body awareness, not a medical claim |
-| Yoga and Breath | Garden/plant illustration | Optional practice cue |
+| Relationship Glossary | Credited conversation photograph | Describe concepts, not people |
+| Relationship Reflections | Credited journaling photograph | Reinforce private, unscored reflection |
+| Research | Real reading / research-space photograph | Reinforce sources, samples and limits |
+| Tools | Real notebook and desk photograph | Explain user-controlled worksheets |
+| Trust | Real records / reading-desk photograph | Show review status and responsibility |
+| Wellbeing | Credited outdoor or calm-interior photograph | Explain at the visitor's pace |
+| Women's Health | Credited woman-in-natural-light photograph | Body awareness, not a medical claim |
+| Yoga and Breath | Credited meditation photograph | Optional practice cue |
 | Reading Library | Authentic source-matched covers / title pages / folios | Book discovery and provenance |
 | Faith and Wisdom | Verified source-matched title pages and folios | Tradition-aware discovery |
 
 ---
 
-## 6. Image and illustration system
+## 6. Photography-only image system
 
 ### Selection rules
 
 1. Use an image only if it helps visitors understand the subject, recognise a real service context, or find the next step.
 2. Use authentic, licensed photography for real people, environments and human connection. Never imply a stock/model photograph depicts AARAMORA staff, users, clinicians or service providers.
-3. Use original vector illustration for abstractions such as privacy, research, support pathways, community concepts and personal reflection.
+3. Use real contextual photography of relevant objects, places and everyday environments for abstract concepts such as privacy, research, support pathways, community concepts and personal reflection. Do not draw or generate an illustration.
 4. Use official/source-matched artwork for book covers, title pages and manuscript folios. Never generate a fictional cover for a real title or edition.
-5. For directories, maps and service pages, illustrations must say clearly if they are abstract and not geographic proof.
+5. For directories, maps and service pages, photographs must be clearly labelled as contextual imagery and must never be presented as geographic proof or evidence that a service is operating.
 6. No image should imply that a service exists, is open, is staffed or is endorsed unless the source verifies it.
 7. No unlicensed images, scraped website imagery, Pinterest pins, brand logos or another company's illustrations may be copied into production.
 
 ### Technical standards
 
-- Host core images and illustrations locally in `/assets/`.
-- Prefer SVG for simple original vector illustrations; WebP/AVIF for photo assets when the build supports them.
+- Host licensed core photographs locally in `/assets/` where feasible; externally hosted Pexels photos must retain the photographer and source links.
+- Use real photographs in JPEG, WebP or AVIF formats. Never use SVG, inline vector artwork, generated illustrations or synthetic cover images in the public website.
 - Every informative image has descriptive alt text. Decorative images use empty alt only when the adjacent copy carries the meaning.
 - Supply intrinsic `width` and `height`; set `aspect-ratio`, `object-fit` and a deliberate `object-position`.
 - Use `loading="lazy"` for below-the-fold assets; do not lazy-load the primary LCP image.
 - Use `decoding="async"` and preserve useful placeholders/background colours.
 - Keep source/creator/rights/provenance in `docs/IMAGE_CREDITS.md`.
-- Precache only small, first-party, genuinely important illustrations. The service worker cache version must change whenever its precache list changes.
+- Precache only small, first-party photographs required for the offline experience. The service-worker cache version must change whenever its precache list changes.
 - Validate local file existence, alt text, width/height and video poster existence in CI.
 
 ### Never
@@ -242,10 +242,10 @@ No page should be a blank canvas, a wall of unbroken paragraphs, or an unlabelle
 
 ### Visual feature panel
 
-- Two-column layout on wide viewports: explanatory text + contextual illustration.
+- Two-column layout on wide viewports: explanatory text + contextual photograph.
 - Stack on mobile, preserving reading order.
 - Warm page sections and Signal panels may alternate, but the whole page should not become a continuous dark panel.
-- Image frames use one consistent radius and crop. Avoid random border radii.
+- Photo frames use one consistent radius and deliberate crop. Avoid random border radii.
 
 ### Forms and tools
 
@@ -302,7 +302,7 @@ The following references inform principles, not assets or brand copying.
 ### AARAMORA's own decisions
 
 - Retain the established warm paper / forest / sage / turmeric identity as the default.
-- Use original AARAMORA illustrations for privacy, help routing, research, tools and abstract concepts.
+- Use real, licensed, context-matched photographs for privacy, help routing, research, tools and abstract concepts.
 - Use verified, licensed photographs and source-matched book imagery where those are materially more accurate.
 - Maintain a distinct Signal Editorial treatment for feature panels, not as an all-page theme.
 - Keep the page task and safety message more prominent than decoration.
@@ -373,3 +373,17 @@ The Reading Library uses a Signal-gradient hero inside the Sandhya editorial pag
 - Reading Library catalogue pagination is progressive rendering only. Filters and search still operate over all 49 original metadata records; the initial visible subset does not delete or rewrite catalogue entries.
 - Keep duplicate visual assets out of the public build when their identical canonical source is already present. Preserve the original master and vertical film exports, their hashes and provenance manifest.
 - New shared release components live in assets/css/sitewide-release.css; site.css remains the foundation for shared tokens and existing site-wide layout. Page-specific stylesheets continue to own specialist compositions.
+
+
+## Production photo-only rule · 17 December 2026
+
+This is a strict production requirement, not a visual preference:
+
+- No SVG files, inline SVG markup, SVG sprites, SVG data URIs, vector illustrations or SVG favicon may be added to the repository or deployed website.
+- No AI-generated or synthetic photographs may be used as if they were documentary photography. Use real, licensed photographs with photographer/source provenance.
+- For named books, use the exact publisher cover, official edition title page or historical source scan. If no authentic image is available, use a real contextual photograph and label it as contextual imagery, not as the book cover.
+- Do not scrape competitor sites, Pinterest or other websites for images. Source photographs from providers whose licence permits the intended use, retain visible credits and avoid implying endorsement.
+- Use typographic brand marks and native HTML/CSS for controls. Do not replace removed SVGs with emoji, CSS drawings or text-based illustrations.
+- Build and CI must fail if any SVG file or SVG reference appears in public output.
+
+The current public site uses real Pexels photography for its homepage pause cards, source-matched publication imagery in the Library and the first-party reading-room photograph for the PWA icon. This rule supersedes earlier vector and illustration guidance in this file.
