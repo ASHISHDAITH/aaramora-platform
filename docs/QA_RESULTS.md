@@ -636,3 +636,15 @@ The new asset scan found stale video filenames on the About page: the HTML used 
 
 ### Asset checker syntax correction
 The first build-check CI run caught an incorrectly escaped regular expression in the checker before it could scan the output. Replaced that expression with straightforward leading-slash string handling. The next CI run validates both syntax and the asset paths.
+
+
+## Live Cloudflare QA follow-up · 17 December 2026
+
+- Source commit tested: `cf674fe864f3f4567cfd198951966df99140ab6b` on `main`.
+- GitHub Actions: Content checks and AARAMORA site checks both succeeded. The content job ran **198 Python tests**; the Cloudflare static build completed and the deploy-output checker verified **45 source files / 21 unique local asset references**. Reading Library catalogue validation passed for 49 records.
+- Live discoverability: **19/19** public routes returned HTML 200; **16** indexable pages and **3** noindex drafts. Canonical URLs, title/description/social metadata, sitemap, robots, homepage JSON-LD and `llms.txt` passed.
+- Chromium smoke: **21 routes × 5 widths** (320, 375, 768, 1280, 1440 CSS px; 105 navigations). No horizontal overflow, title/H1, duplicate-ID or in-page-fragment failures were observed. **22** Day/Tonight control checks passed.
+- The repository's first browser harness attempt timed out at Reading Library because it waited for `networkidle`. The harness is being corrected to use `domcontentloaded`, and only completed images with zero natural dimensions are treated as broken; still-loading lazy images are reported as warnings rather than false failures.
+- Confirmed live asset mismatch: `/assets/home/relaxation.webp` and `/assets/home/pathway-try.webp` both return HTTP 404, while the corresponding obsolete references are absent from current main. Direct HTTP checks of current first-party Reading Library WebP files return 200. This indicates production is still serving an older asset build.
+- Confirmed CSP redirect issue: current Reading Library source uses Wikimedia `Special:FilePath`, which redirects to `thumb.wikimedia.org`; the served `img-src` did not allow that host. The feature branch adds the confirmed redirect host. The stale live bundle also attempted `archive.org` image requests; those URLs are absent from current source and are not being allowlisted.
+- **Release status:** source CI/build passes, but production remains stale until the current main static build is deployed with authenticated Wrangler. No production deployment, WCAG certification, human assistive-technology sign-off, clinical/safeguarding approval, native-language review or rights sign-off is claimed.
