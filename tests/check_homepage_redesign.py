@@ -22,6 +22,21 @@ class HomepageReleaseTests(unittest.TestCase):
         for target in ("/get-help", "/wellbeing", "/tools", "/relationships", "/reading-library", "/trust"):
             self.assertIn(target, nav)
 
+    def test_homepage_trust_strip_has_explicit_day_and_night_contrast(self):
+        shared = (ROOT / "assets/css/sitewide-release.css").read_text(encoding="utf-8")
+        for rule in (
+            ".home-page .trust-summary{",
+            ".home-page .trust-strip h2{",
+            ".home-page .trust-points span{",
+            ".home-page .trust-cta{",
+            "background:#FCFDF9",
+            "color:#244B3A",
+            'body.home-page[data-theme="tonight"] .trust-strip h2{',
+            'body.home-page[data-theme="tonight"] .trust-points span{',
+            'body.home-page[data-theme="tonight"] .trust-cta{',
+        ):
+            self.assertIn(rule, shared)
+
     def test_homepage_hero_film_is_user_initiated_and_first_party(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('controls preload="none" playsinline', home)
