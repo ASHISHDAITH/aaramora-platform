@@ -1589,3 +1589,15 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Added narrow-screen single-column layout, wrapping trust chips, and a visible content-sized CTA.
 - Advanced service-worker cache v35 → v36 and updated the cache-version assertions in the four existing site regression suites.
 - GitHub source changes are committed, but production is NOT yet updated. Build, automated tests, visual review and a new Cloudflare deployment from the isolated release checkout remain required. Do not mark complete until the live homepage is visually checked in Day and Tonight modes on desktop and mobile.
+
+
+## Stillwater Night theme refinement · 17 December 2026
+
+- User requested a more peaceful, motivating and relaxing Tonight Mode across navigation, homepage and all pages.
+- Research direction: dark mode is not a black/white inversion. Adopted warm pine-charcoal surfaces, warm ivory reading text, muted eucalyptus secondary text, desaturated botanical action green and restrained brass.
+- Updated the final shared CSS layer with global page, navbar, mobile nav, homepage hero, pathway/discovery/support cards, controls, footer, trust panel, urgent states, focus, reduced-motion, high-contrast and forced-colors treatments.
+- Added explicit role-based colours and hover/active states. Homepage photography retains its content with restrained brightness/saturation.
+- Principal contrast calculations: #F1EEE4 on #171F1C = 14.48:1; #C5D0C4 on #171F1C = 10.56:1; #C5D0C4 on #202B25 = 9.20:1; #17251C on #A8C6AD = 8.61:1; #D7BE8A on #202B25 = 8.11:1. Palette calculations are not whole-site conformance.
+- Updated cache v36 → v37 and cache-version assertions in four regression suites.
+- Research references and design decisions are in docs/DESIGN_SYSTEM.md and docs/DESIGN_RESEARCH_AND_DIRECTION.md.
+- Source changes require tests, build, production desktop/mobile visual review, and a verified v37 deployment before release is complete.
