@@ -608,3 +608,12 @@ The former AI-generated local homepage photographs and unused home WebP assets w
 ## Original AARAMORA palette restored · 17 December 2026
 
 The original warm ivory and forest-green palette is the production Day Mode source of truth again: warm ivory `#F6F3EB`, soft white `#FFFEFA`, forest green `#20483D`, deep ink `#203C34`, muted green `#53675D`, soft sage `#DFE9DE`, pale blue `#E2EBE9`, muted lilac `#E7E1EA`, warm clay `#EBD8CC`, and soft gold `#DDBA76`. Layout, copy, photography, routes and product behaviour are unchanged. Semantic urgent/safety states retain their distinct warning colours. Tonight Mode remains dark with readable light text and uses the restored green/gold accent family. The service-worker cache is advanced to v49 so existing visitors receive the updated shared stylesheet. Recheck contrast for all component states and both themes; palette token checks do not establish whole-site WCAG conformance.
+
+## Day and Tonight colour refinement · 17 December 2026
+
+The palette uses shared semantic roles rather than assigning unrelated colours to components. Day Mode uses warm ivory `#F6F3EB`, soft white `#FFFEFA`, deep forest ink `#203C34`, forest actions `#20483D`, and quiet sage/blue/lilac/clay surfaces. Tonight Mode uses a deep green-charcoal canvas `#172820`, layered surfaces `#20372D` and `#294337`, warm off-white text `#F1F0E8`, muted text `#C3D0C4`, and soft sage actions `#B8D0B5` with dark text. Gold `#E3C18A` is reserved for small accents and focus, never long body copy. Warning, crisis and urgent states retain distinct semantic treatment in both modes.
+
+Design intent: quiet, warm, grounded, reassuring and gently encouraging. Use one primary action per section; keep large reading surfaces low-noise; reserve lilac and clay for occasional supportive callouts; use borders and tonal separation rather than heavy shadows. Avoid bright white on pure black, neon greens, saturated large surfaces and low-contrast muted text. Day and Tonight are separate tonal systems, not simple colour inversions.
+
+Accessibility checks are pair- and state-specific. Target at least 4.5:1 for normal text, 3:1 for meaningful component boundaries and graphical controls, visible keyboard focus in both modes, and never use colour alone to indicate meaning. These tokens do not constitute a complete WCAG conformance claim; run automated and manual checks across every route, interactive state and theme.
+
