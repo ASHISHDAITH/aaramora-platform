@@ -969,3 +969,23 @@ class HomepageReleaseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_whole_site_finish_has_readable_hierarchy_and_visible_focus_in_both_themes(self):
+        shared = (ROOT / "assets/css/sitewide-release.css").read_text(encoding="utf-8")
+        for marker in (
+            "AARAMORA · Whole-site finish pass",
+            'body[data-theme="day"] :is(a,button,input,select,textarea,summary):focus-visible',
+            'body[data-theme="tonight"] :is(a,button,input,select,textarea,summary):focus-visible',
+            "max-width:68ch",
+            "min-height:44px",
+            "prefers-reduced-motion:reduce",
+            "scroll-margin-top:7rem",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, shared)
+
+    def test_service_worker_cache_matches_final_visual_release(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('const CACHE_NAME="aaramora-support-v40"', worker)
+
