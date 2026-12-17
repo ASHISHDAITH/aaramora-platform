@@ -30,11 +30,11 @@
     </div>
     <div class="quick-browse-grid">
       <a class="quick-browse-card" href="#workbooks-and-articles">
-        <img src="/assets/reading-library/covers/workbook-resource-art.svg" alt="" width="600" height="900" aria-hidden="true">
+        <img src="/assets/reading-library/covers/who-doing-what-matters-cover.webp" alt="Cover of the World Health Organization guide Doing What Matters in Times of Stress" width="600" height="900" loading="lazy" decoding="async">
         <span class="quick-browse-count">01 · WELLBEING</span><strong>Mind &amp; wellbeing</strong><span>Workbooks, psychology and thoughtful research</span><span class="quick-browse-link">Explore shelf <span aria-hidden="true">↗</span></span>
       </a>
       <a class="quick-browse-card" href="#relationship-open-learning">
-        <img src="/assets/reading-library/covers/relationship-resource-art.svg" alt="" width="600" height="900" aria-hidden="true">
+        <img src="https://covers.openlibrary.org/b/olid/OL25540563M-L.jpg?default=false" alt="Cover of Attached by Amir Levine and Rachel Heller, 2010 edition" width="600" height="900" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <span class="quick-browse-count">02 · RELATIONSHIPS</span><strong>Relationships &amp; attachment</strong><span>Open learning modules and foundational books</span><span class="quick-browse-link">Explore shelf <span aria-hidden="true">↗</span></span>
       </a>
       <a class="quick-browse-card" href="/faith-and-wisdom#faith-wisdom">
@@ -46,11 +46,11 @@
         <span class="quick-browse-count">04 · OPEN BOOKS</span><strong>Read &amp; download</strong><span>Open textbooks and lawful source downloads</span><span class="quick-browse-link">Explore shelf <span aria-hidden="true">↗</span></span>
       </a>
       <a class="quick-browse-card" href="#novels-and-classics">
-        <img src="/assets/reading-library/covers/don-quijote-original-art.svg" alt="" width="600" height="900" aria-hidden="true">
+        <img src="https://covers.openlibrary.org/b/olid/OL7361001M-L.jpg?default=false" alt="Cover of Don Quixote by Miguel de Cervantes, Penguin Classics edition" width="600" height="900" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <span class="quick-browse-count">05 · LITERATURE</span><strong>Classics &amp; world literature</strong><span>Stories, poetry and Indic-language collections</span><span class="quick-browse-link">Explore shelf <span aria-hidden="true">↗</span></span>
       </a>
       <a class="quick-browse-card" href="#github-shelves">
-        <img src="/assets/reading-library/covers/source-library-art.svg" alt="" width="600" height="900" aria-hidden="true">
+        <img class="is-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Reading_Room_(241477141).jpeg?width=900" alt="Photograph of the La Trobe Reading Room at the State Library of Victoria, Melbourne" width="600" height="900" loading="lazy" decoding="async"><span class="image-credit">Photo: Nathaniel Watson · CC BY 3.0</span>
         <span class="quick-browse-count">06 · SOURCE COLLECTIONS</span><strong>Digital libraries</strong><span>Catalogues, archives and open research collections</span><span class="quick-browse-link">Explore shelf <span aria-hidden="true">↗</span></span>
       </a>
     </div>
@@ -261,4 +261,14 @@
 
 
 <script src="/js/reading-library.js" defer></script>
-<script src="/site.js" defer></script></body></html>
+<script src="/site.js" defer></script><script>
+document.querySelectorAll('.quick-browse-card img').forEach(function(image){
+  image.addEventListener('error',function(){
+    if(image.dataset.fallbackApplied)return;
+    image.dataset.fallbackApplied='true';
+    image.src='/assets/reading-library-book-still-life.webp';
+    image.classList.add('image-fallback');
+  },{once:true});
+});
+</script>
+</body></html>
