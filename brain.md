@@ -1580,3 +1580,12 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - The shared stylesheet is precached by the service worker. A palette-only CSS release therefore still requires a cache-name increment so existing visitors do not remain on the previous cached stylesheet.
 - Incremented the service-worker cache from `aaramora-support-v34` to `aaramora-support-v35`. Updated source regression expectations in all tests that assert the cache version.
 - This is a cache invalidation change only. The core precache routes and privacy/offline behaviour are unchanged.
+
+
+## Production trust-panel contrast repair · 17 December 2026
+
+- User-reported production screenshot still showed a dark-green homepage trust strip with unreadable trust-point labels and an apparently blank Trust Ledger CTA, despite the intended Quiet Garden palette in source.
+- Added a final high-specificity, page-scoped CSS guard for the homepage trust panel. Day Mode explicitly sets warm-paper outer section, pale-sage panel, deep-pine heading, readable supporting copy, white trust-point chips with pine text, and a deep-green CTA with a forced white label. Tonight Mode explicitly retains warm forest surfaces, pale text and a readable eucalyptus CTA.
+- Added narrow-screen single-column layout, wrapping trust chips, and a visible content-sized CTA.
+- Advanced service-worker cache v35 → v36 and updated the cache-version assertions in the four existing site regression suites.
+- GitHub source changes are committed, but production is NOT yet updated. Build, automated tests, visual review and a new Cloudflare deployment from the isolated release checkout remain required. Do not mark complete until the live homepage is visually checked in Day and Tonight modes on desktop and mobile.
