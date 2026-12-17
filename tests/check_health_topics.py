@@ -50,7 +50,7 @@ class HealthTopicPlacementTests(unittest.TestCase):
                 self.assertIn(f'id="{motif}"',sprite)
                 self.assertIn(f'.condition-accordion[id="{guide}"]>summary:before',SITE_CSS)
         self.assertIn("/assets/illustrations/wellbeing-guide-sprite.svg",SERVICE_WORKER)
-        self.assertIn('const CACHE_NAME="aaramora-support-v36"',SERVICE_WORKER)
+        self.assertIn('const CACHE_NAME="aaramora-support-v37"',SERVICE_WORKER)
 
     def test_understand_links_to_human_support(self):
         self.assertIn("Need a person now?", WELLBEING)
