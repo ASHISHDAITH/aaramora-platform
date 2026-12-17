@@ -98,8 +98,8 @@ class HomepageReleaseTests(unittest.TestCase):
         journey_position = section.index('class="steps-journey"')
         pause_position = section.index('id="moment-title"')
         self.assertLess(journey_position, pause_position)
-        self.assertLess(journey_position, section.index('src="/assets/home/relaxation.webp"'))
-        self.assertLess(journey_position, section.index('src="/assets/home/encouragement.webp"'))
+        self.assertLess(journey_position, section.index('photos/8055496/'))
+        self.assertLess(journey_position, section.index('photos/28806780/'))
         self.assertIn("There is no single right place to begin.", section)
         self.assertIn('aria-label="Three pathways"', section)
         self.assertIn("Find a person", section)
@@ -110,26 +110,28 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("Would a quiet moment help?", home)
         self.assertIn("You can try a gentle activity, browse something encouraging, or skip this section.", home)
 
-    def test_homepage_has_relaxation_and_motivation_photo_cards(self):
+    def test_homepage_optional_pause_cards_use_real_credited_photography(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        for route, asset, copy in (
-            ("/gentle-activities", "assets/home/relaxation.webp", "Rest &amp; relaxation"),
-            ("/reading-library", "assets/home/encouragement.webp", "Encouragement"),
+        for photo, photographer, source in (
+            ("photos/8055496/", "Annushka Ahuja", "a-woman-writing-on-the-notebook-8055496"),
+            ("photos/28806780/", "Nele Holemans", "casual-portrait-of-smiling-woman-by-window-28806780"),
         ):
-            self.assertIn(route, home)
-            self.assertIn(asset, home)
-            self.assertIn(copy, home)
-            self.assertTrue((ROOT / asset).is_file())
-        self.assertIn("Illustrative images", home)
+            with self.subTest(photo=photo):
+                self.assertIn(photo, home)
+                self.assertIn(photographer, home)
+                self.assertIn(source, home)
+        self.assertIn('srcset="https://images.pexels.com/photos/8055496/', home)
+        self.assertIn('srcset="https://images.pexels.com/photos/28806780/', home)
+        self.assertIn("Stock photographs used for visual context", home)
+        self.assertNotIn("/assets/home/relaxation.webp", home)
+        self.assertNotIn("/assets/home/encouragement.webp", home)
         self.assertIn('loading="lazy" decoding="async"', home)
 
-    def test_homepage_images_are_cached_for_repeat_and_offline_visits(self):
+    def test_homepage_remote_stock_photos_are_not_added_to_same_origin_precache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        for asset in (
-            '"/assets/home/relaxation.webp"',
-            '"/assets/home/encouragement.webp"',
-        ):
-            self.assertIn(asset, worker)
+        self.assertNotIn("images.pexels.com", worker)
+        self.assertNotIn("/assets/home/relaxation.webp", worker)
+        self.assertNotIn("/assets/home/encouragement.webp", worker)
 
     def test_homepage_pathways_use_credited_pexels_photography(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -238,7 +240,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(rule, shared)
 
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v47"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v48"', worker)
 
 
     def test_entire_production_source_has_no_svg_assets_or_markup(self):
@@ -493,7 +495,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertIn(responsive_rule, visual_css)
         self.assertNotIn("transition:all", visual_css.replace(" ", "").lower())
         self.assertIn('"/assets/css/relationship-visual-refresh.css"', worker)
-        self.assertIn('const CACHE_NAME="aaramora-support-v47"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v48"', worker)
         self.assertIn("images.pexels.com", security)
 
 
@@ -559,7 +561,7 @@ class HomepageReleaseTests(unittest.TestCase):
             self.assertNotIn(forbidden, script)
         self.assertIn('aria-live', page)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('aaramora-support-v47', worker)
+        self.assertIn('aaramora-support-v48', worker)
         self.assertIn('/js/relationship-problems.js', worker)
 
 
@@ -828,26 +830,26 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", stylesheet)
 
         design = (ROOT / "design.md").read_text(encoding="utf-8")
-        for standard in ("Sandhya Editorial", "Signal Editorial", "Image and illustration system",
+        for standard in ("Sandhya Editorial", "Signal Editorial", "Photography-only image system",
                          "Accessibility, privacy and content safety", "Route-to-visual map"):
             self.assertIn(standard, design)
 
     def test_sitewide_visual_assets_are_photographic_and_precached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v47";', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v48";', worker)
         for asset in (
-            "/assets/home/relaxation.webp",
-            "/assets/home/encouragement.webp",
-            "/assets/home/pathway-find.webp",
-            "/assets/home/pathway-try.webp",
-            "/assets/home/pathway-understand.webp",
+            "/assets/reading-library-book-still-life.webp",
+            "/assets/reading-library/covers/ramcharitmanas-illustrated-page.webp",
+            "/assets/reading-library/covers/openstax-psychology-2e-title-page.webp",
         ):
             self.assertIn('"' + asset + '"', worker)
             self.assertTrue((ROOT / asset.lstrip("/")).is_file())
+        self.assertNotIn("assets/home/relaxation.webp", worker)
+        self.assertNotIn("assets/home/encouragement.webp", worker)
         for page in ("index.html", "get-help.html", "wellbeing.html", "tools.html",
                      "relationships.html", "reading-library.html", "trust.html"):
             source = (ROOT / page).read_text(encoding="utf-8")
-            self.assertNotRegex(source, r'<img[^>]+src="[^"]+\.svg')
+            self.assertNotRegex(source, r'<img[^>]+src="[^"]+\\.svg')
 
     def test_root_design_system_tokens_match_production_css(self):
         design = (ROOT / "design.md").read_text(encoding="utf-8")
@@ -950,7 +952,7 @@ class HomepageReleaseTests(unittest.TestCase):
     def test_shared_peaceful_sage_palette_covers_day_night_and_navigation(self):
         shared = (ROOT / "assets/css/sitewide-release.css").read_text(encoding="utf-8")
         manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
-        favicon = (ROOT / "assets/home/relaxation.webp").read_bytes()
+        favicon = (ROOT / "assets/reading-library-book-still-life.webp").read_bytes()
 
         for token in (
             "--paper:#F4F7F2",
@@ -974,7 +976,7 @@ class HomepageReleaseTests(unittest.TestCase):
         self.assertEqual("#F4F7F2", manifest["background_color"])
         self.assertEqual("#F4F7F2", manifest["theme_color"])
         self.assertGreater(len(favicon), 10000)
-        self.assertEqual("/assets/home/relaxation.webp", manifest["icons"][0]["src"])
+        self.assertEqual("/assets/reading-library-book-still-life.webp", manifest["icons"][0]["src"])
         self.assertEqual("image/webp", manifest["icons"][0]["type"])
 
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -1000,5 +1002,5 @@ if __name__ == "__main__":
 
     def test_service_worker_cache_matches_final_visual_release(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v47"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v48"', worker)
 
