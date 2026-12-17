@@ -1731,3 +1731,10 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - Reserved gold for small accents/focus; kept urgent/crisis semantic colours distinct. Avoided pure black/white extremes, neon green, overuse of pastel panels and colour-only state indicators.
 - Updated shared stylesheet and design system in PR #89. Build and automated test suite must be rerun after this refinement; manual Day/Tonight review remains required before merge/deploy.
 
+## Distinct navigation and grid colour identity · 17 December 2026
+
+- Clarified that navigation links and destination cards must not all share one green surface. Added restrained category identities: Get help = warm clay, Understand = sage, Tools = pale blue, Relationships = muted lilac, Library = parchment/gold, Trust = eucalyptus-grey.
+- Added lower-luminance matching category colours for Tonight Mode. Homepage discovery cards and the two support choices echo their respective content category.
+- Kept active-page indication, labels, focus outlines, urgent states and semantic status cues separate from decorative category colour.
+- Verified the twelve nav text/background pairs in the authored palette at 6.06:1 to 9.31:1 contrast. This is a token-level calculation, not a full interface or WCAG audit.
+- Mobile navigation stacks the same colour-coded destinations. CSS and design-system documentation updated on PR #89; no production deployment performed.
