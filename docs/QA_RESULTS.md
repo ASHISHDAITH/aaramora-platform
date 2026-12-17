@@ -633,3 +633,6 @@ A follow-up CI attempt caught a literal escaped newline in the browser-test sour
 
 ### Build-guard follow-up
 The new asset scan found stale video filenames on the About page: the HTML used deleted `*-v1.mp4` aliases, while the actual Git-tracked files and the manifest use canonical `*-16x9.mp4` and `*-9x16.mp4` filenames. Updated the two video sources and their fallback link to the canonical assets. Also corrected manifest path resolution so a bare `assets/...` path in a JSON manifest is interpreted from the production root rather than relative to the manifest file.
+
+### Asset checker syntax correction
+The first build-check CI run caught an incorrectly escaped regular expression in the checker before it could scan the output. Replaced that expression with straightforward leading-slash string handling. The next CI run validates both syntax and the asset paths.

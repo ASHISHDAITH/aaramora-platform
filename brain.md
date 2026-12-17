@@ -1691,3 +1691,5 @@ Research baseline: WCAG 2.2 requires normal text contrast at least 4.5:1, large 
 - The Cloudflare production release is still pending a successful local build and an explicit Wrangler deploy from the user's authenticated machine. Rerun the manual browser and discoverability audits after deployment.
 
 - Follow-up build guard check found two About-page film URLs still used deleted `*-v1.mp4` aliases. Updated both to the canonical `*-16x9.mp4` and `*-9x16.mp4` Git-tracked video files. The manifest already named the canonical files; the checker now treats its bare `assets/...` paths as root-relative manifest paths (while keeping `../assets` page-relative).
+
+- The first asset-checker run uncovered a syntax error in a regex used to strip a leading slash. Replaced it with explicit string handling (`slice(1)`), avoiding regex escaping across the GitHub content API.

@@ -22,9 +22,11 @@ async function walk(directory) {
         let decoded;
         try { decoded = decodeURIComponent(raw); }
         catch { decoded = raw; }
-        const target = decoded.startsWith("/") || decoded.startsWith("assets/")
-          ? resolve(root, decoded.replace(/^\\//, ""))
-          : resolve(dirname(fullPath), decoded);
+        const target = decoded.startsWith("/")
+          ? resolve(root, decoded.slice(1))
+          : decoded.startsWith("assets/")
+            ? resolve(root, decoded)
+            : resolve(dirname(fullPath), decoded);
         const rel = relative(root, target);
         if (rel === ".." || rel.startsWith(".." + sep) || isAbsolute(rel)) {
           failures.push(fullPath + ": asset reference escapes the production directory: " + raw);
