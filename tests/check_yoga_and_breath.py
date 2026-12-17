@@ -117,7 +117,8 @@ class YogaAndBreathPageTests(unittest.TestCase):
 
     def test_no_external_runtime_assets_or_autoplay(self):
         self.assertEqual([], self.audit.remote_runtime_assets)
-        self.assertEqual(1, len(self.audit.remote_images))
+        self.assertEqual(2, len(self.audit.remote_images))
+        self.assertEqual(1, len(set(self.audit.remote_images)))
         self.assertTrue(all(url.startswith("https://images.pexels.com/photos/") for url in self.audit.remote_images))
         self.assertNotRegex(self.page, r"<audio\b[^>]*\bautoplay")
         self.assertNotRegex(self.page, r"<video\b[^>]*\bautoplay")
