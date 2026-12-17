@@ -261,14 +261,5 @@
 
 
 <script src="/js/reading-library.js" defer></script>
-<script src="/site.js" defer></script><script>
-document.querySelectorAll('.quick-browse-card img').forEach(function(image){
-  image.addEventListener('error',function(){
-    if(image.dataset.fallbackApplied)return;
-    image.dataset.fallbackApplied='true';
-    image.src='/assets/reading-library-book-still-life.webp';
-    image.classList.add('image-fallback');
-  },{once:true});
-});
-</script>
+<script src="/site.js" defer></script>
 </body></html>
