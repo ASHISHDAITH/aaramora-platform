@@ -1601,3 +1601,15 @@ This is the full reference-led follow-up implementation. It supersedes the earli
 - Updated cache v36 → v37 and cache-version assertions in four regression suites.
 - Research references and design decisions are in docs/DESIGN_SYSTEM.md and docs/DESIGN_RESEARCH_AND_DIRECTION.md.
 - Source changes require tests, build, production desktop/mobile visual review, and a verified v37 deployment before release is complete.
+
+
+## Daybreak Garden theme refinement · 17 December 2026
+
+- User requested a peaceful, motivating Day Mode across navbar, homepage and all pages.
+- Research baseline: W3C WCAG 2.2 contrast minimum and practical guidance from W3C Design System, MDN and GOV.UK.
+- New Daybreak Garden palette: parchment #F7F5EE, soft white #FFFEFA, pale eucalyptus #EEF2EA, deep pine ink #263B31, supporting text #56675C, forest actions #315B46, restrained brass #A77B2F and clay #985A4B.
+- Shared CSS layer scopes all day refinements to body[data-theme="day"], leaving Stillwater Night independent. It covers header, support ribbon, nav active/hover, mobile menu, homepage hero, support/pathway/discovery/trust sections, common cards, controls, footer, urgent/draft states, focus, reduced motion, high contrast and forced-colours.
+- Contrast spot checks: #263B31 on #F7F5EE = 10.8:1; #56675C on #F7F5EE = 5.7:1; #FFFFFF on #315B46 = 7.1:1; #294A37 on #E8EEE5 = 7.5:1; #80632F on #FFFEFA = 5.7:1. These are palette pair checks, not full WCAG conformance.
+- Updated service worker cache v37 → v38 and four regression test assertions.
+- Docs updated: docs/DESIGN_SYSTEM.md and docs/DESIGN_RESEARCH_AND_DIRECTION.md.
+- Source commit requires CI, local build, live deployment and browser review on desktop/mobile in Day and Tonight modes before production acceptance.
