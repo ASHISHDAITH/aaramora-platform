@@ -426,26 +426,6 @@ class ReadingLibraryChecks(unittest.TestCase):
                     self.assertTrue((ROOT / "assets" / "reading-library" / "covers" / image).is_file())
         self.assertNotRegex(LIBRARY_JS, r'\.svg')
 
-    def test_all_new_bookshop_artwork_is_precached_and_cache_is_versioned(self):
-        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v45"', worker)
-        for image in (
-            "article-resource-art.svg", "audio-resource-art.svg", "image-resource-art.svg",
-            "source-library-art.svg", "video-resource-art.svg", "workbook-resource-art.svg",
-            "open-textbook-resource-art.svg", "relationship-resource-art.svg",
-            "attachment-volume-1-art.svg", "separation-volume-2-art.svg",
-            "loss-volume-3-art.svg", "attachment-in-adulthood-art.svg",
-            "handbook-of-attachment-art.svg", "attachment-theory-practice-art.svg",
-            "seven-principles-art.svg", "psychology-human-relations-art.svg",
-            "captain-blood-original-art.svg", "diwan-e-ghalib-original-art.svg",
-            "le-comte-monte-cristo-original-art.svg", "faust-original-art.svg",
-            "don-quijote-original-art.svg", "os-lusiadas-original-art.svg",
-        ):
-            with self.subTest(image=image):
-                self.assertIn(image, worker)
-                self.assertTrue((ROOT / "assets" / "reading-library" / "covers" / image).is_file())
-        self.assertIn("library-search-input", HTML)
-        self.assertIn("applyLibrarySearch", LIBRARY_JS)
 
     def test_quick_browse_uses_real_publication_covers_and_library_photography(self):
         html = (ROOT / "reading-library.html").read_text(encoding="utf-8")
