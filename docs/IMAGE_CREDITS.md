@@ -15,7 +15,7 @@ Stock photographs are illustrative. They do not depict AARAMORA users, clinician
 
 ## SVG retirement · 17 December 2026
 
-All SVG image assets, inline SVG artwork and SVG favicon references are being retired from the production site. Real WebP photography replaces content imagery. The brand mark is a text glyph, and interaction affordances remain native HTML/CSS. Do not reintroduce SVG images, sprites, data-URI SVGs or fabricated publication artwork. Functional diagrams should be represented through accessible HTML/CSS and explanatory text, not decorative image files.
+All SVG image assets, inline SVG artwork and SVG favicon references have been removed from the production site. Real WebP photography replaces content imagery. The brand mark is a text glyph, and interaction affordances remain native HTML/CSS. Do not reintroduce SVG images, sprites, data-URI SVGs or fabricated publication artwork. Functional diagrams should be represented through accessible HTML/CSS and explanatory text, not decorative image files.
 
 The PWA icon now uses the first-party reading-room photograph at `/assets/reading-library-book-still-life.webp`. Service-worker cache version: `aaramora-support-v48`.
 
