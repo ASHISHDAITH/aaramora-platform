@@ -15,9 +15,9 @@ Stock photographs are illustrative. They do not depict AARAMORA users, clinician
 
 ## SVG retirement · 17 December 2026
 
-All SVG image assets, inline SVG artwork and SVG favicon references are being retired from the production site. Real WebP photography replaces content imagery. The brand mark is a text glyph, and interaction affordances remain native HTML/CSS. Do not reintroduce SVG images, sprites, data-URI SVGs or fabricated publication artwork. Functional diagrams should be represented through accessible HTML/CSS and explanatory text, not decorative image files.
+All SVG image assets, inline SVG artwork and SVG favicon references have been removed from the production site. Real WebP photography replaces content imagery. The brand mark is a text glyph, and interaction affordances remain native HTML/CSS. Do not reintroduce SVG images, sprites, data-URI SVGs or fabricated publication artwork. Functional diagrams should be represented through accessible HTML/CSS and explanatory text, not decorative image files.
 
-The PWA icon now uses the existing first-party WebP image at `/assets/home/relaxation.webp`. Service-worker cache version: `aaramora-support-v47`.
+The PWA icon now uses the first-party reading-room photograph at `/assets/reading-library-book-still-life.webp`. Service-worker cache version: `aaramora-support-v48`.
 
 
 ## Homepage discovery image credits retained · 17 December 2026
@@ -26,3 +26,40 @@ The PWA icon now uses the existing first-party WebP image at `/assets/home/relax
 - Reading Library — Laxman Khadka, [cozy reading nook with natural light and plants](https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/). Pexels photo page: https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/
 
 These are stock photographs for visual context only, not AARAMORA users, clinicians, providers or partners. They do not imply endorsement. Check the current [Pexels licence](https://www.pexels.com/license/) before reuse.
+
+
+## Homepage optional-pause photographs · 17 December 2026
+
+The two former generated local homepage photographs have been replaced with real Pexels photography. The unused generated/local home WebP assets have been removed from the repository and service-worker precache.
+
+- Rest & relaxation — Annushka Ahuja, [woman writing in a notebook](https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/), Pexels photo ID 8055496. Used as contextual imagery for an optional journaling/quiet-moment route.
+- Encouragement — Nele Holemans, [woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), Pexels photo ID 28806780. Used as contextual imagery for optional reading and reflection.
+
+Both photographs are stock imagery. They do not depict AARAMORA visitors, clinicians, employees, partners or verified service locations. Photographer names and source links are visible on the homepage. Pexels licence: https://www.pexels.com/license/.
+
+The website's photo-only requirement now excludes synthetic/AI-generated imagery as well as SVG/vector artwork. Use authentic photographs with clear provenance, or exact publisher/source images for named publications. Never invent or fabricate a cover for a real book.
+
+
+## Additional sitewide page photography · 17 December 2026
+
+- Check-ins hero — Thirdman, [a person watering a plant](https://www.pexels.com/photo/a-person-watering-a-plant-7659467/), Pexels photo ID 7659467.
+- Yoga & Breath hero — Cliff Booth, [a woman meditating alone](https://www.pexels.com/photo/photo-of-woman-meditating-alone-4057333/), Pexels photo ID 4057333.
+- Offline support visual — SHVETS production, [a psychologist consulting a patient](https://www.pexels.com/photo/concentrated-female-psychologist-consulting-patient-in-office-7176320/), Pexels photo ID 7176320.
+- Internal visual concept report — Nele Holemans, [a woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), Pexels photo ID 28806780.
+
+These are stock photographs used for visual context only. They do not depict AARAMORA visitors, staff, clinicians, providers, partners or verified service locations. The source links and photographer names are visible beside the relevant page images. Pexels licence: https://www.pexels.com/license/.
+
+
+## Understand guides and Library fallback photography · 17 December 2026
+
+The former five local home WebP assets have been removed. Understand accordion cues and generic dynamic Library resource-type fallbacks now use the following credited Pexels photographs as decorative context. Exact publisher covers and historical source scans remain unchanged and source-matched.
+
+- Annushka Ahuja — [notebook writing](https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/) — journaling, article and reflection contexts.
+- Nele Holemans — [woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/) — calm interior, reflection and image-resource contexts.
+- SHVETS production — [supportive consultation](https://www.pexels.com/photo/concentrated-female-psychologist-consulting-patient-in-office-7176320/) — support and panic-related educational context.
+- Thirdman — [watering a plant](https://www.pexels.com/photo/a-person-watering-a-plant-7659467/) — gentle activity and stress-management context.
+- Vitaly Gariev — [couple speaking with a therapist](https://www.pexels.com/photo/a-couple-sitting-on-a-couch-talking-to-a-therapist-23496508/) — relationship and video-resource context.
+- Cliff Booth — [woman meditating](https://www.pexels.com/photo/photo-of-woman-meditating-alone-4057333/) — meditation and audio-resource context.
+- Laxman Khadka — [cozy reading nook](https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/) — sleep, reading and rest context.
+
+All are stock photographs and do not represent AARAMORA users, staff, clinicians, partners or services. Photographer/source links are retained in the relevant page or fallback metadata. Pexels licence: https://www.pexels.com/license/.

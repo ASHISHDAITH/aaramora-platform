@@ -92,28 +92,37 @@
     if(exact)return exact;
     const types=record.contentTypes||[];
     let src="/assets/reading-library-book-still-life.webp";
-    let label="Editorial reading photograph · contextual image, not a publication cover";
+    let label="Real reading-room photograph · contextual image, not a publication cover";
+    let credit="AARAMORA contextual reading-room photograph";
+    let creditUrl="";
     if(types.includes("audiobook")||types.includes("audio")){
-      src="/assets/home/relaxation.webp";
-      label="Quiet listening-space photograph · not an audiobook cover";
+      src="https://images.pexels.com/photos/4057333/pexels-photo-4057333.jpeg?auto=compress&cs=tinysrgb&w=960";
+      label="Meditation photograph · not an audiobook cover";
+      credit="Cliff Booth on Pexels";
+      creditUrl="https://www.pexels.com/photo/photo-of-woman-meditating-alone-4057333/";
     }else if(types.includes("video")){
-      src="/assets/home/pathway-try.webp";
-      label="Editorial photograph · not a source video thumbnail";
+      src="https://images.pexels.com/photos/23496508/pexels-photo-23496508.jpeg?auto=compress&cs=tinysrgb&w=960";
+      label="Supportive-conversation photograph · not a source video thumbnail";
+      credit="Vitaly Gariev on Pexels";
+      creditUrl="https://www.pexels.com/photo/a-couple-sitting-on-a-couch-talking-to-a-therapist-23496508/";
     }else if(types.includes("article")||types.includes("blog")){
-      src="/assets/home/encouragement.webp";
-      label="Reading and reflection photograph · not a journal cover";
+      src="https://images.pexels.com/photos/8055496/pexels-photo-8055496.jpeg?auto=compress&cs=tinysrgb&w=960";
+      label="Journaling photograph · contextual image, not a journal cover";
+      credit="Annushka Ahuja on Pexels";
+      creditUrl="https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/";
     }else if(types.includes("image")){
-      src="/assets/home/pathway-understand.webp";
-      label="Editorial photograph · not an image from the source collection";
+      src="https://images.pexels.com/photos/28806780/pexels-photo-28806780.jpeg?auto=compress&cs=tinysrgb&w=960";
+      label="Editorial portrait photograph · not an image from the source collection";
+      credit="Nele Holemans on Pexels";
+      creditUrl="https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/";
     }
     return {
-      src,alt:"Editorial photograph used as contextual imagery for "+record.title+"; it is not a publisher cover or source-media thumbnail.",
-      label,
-      credit:"AARAMORA contextual editorial photography",
-      creditUrl:safeUrl(record.provenance?.sourceUrl)||safeUrl(record.access?.url)||"",
+      src,alt:"Real contextual photograph for "+record.title+"; it is not a publisher cover or source-media thumbnail.",
+      label,credit,creditUrl:creditUrl||safeUrl(record.provenance?.sourceUrl)||safeUrl(record.access?.url)||"",
       kind:"source"
     };
   }
+
   const kindButtons = Array.from(document.querySelectorAll("#catalogue-kind-filter [data-content-type]"));
 
   const normalise = value => String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();

@@ -42,11 +42,11 @@ class HealthTopicPlacementTests(unittest.TestCase):
         self.assertIn("MENTAL_WELLBEING_AND_WOMENS_HEALTH_RESEARCH.md", WELLBEING)
 
     def test_understand_guides_use_real_photographic_motifs(self):
-        for asset in ("relaxation", "encouragement", "pathway-find", "pathway-try", "pathway-understand"):
-            self.assertIn(f'url("/assets/home/{asset}.webp")', SITE_CSS)
+        for photo_id in ("8055496", "28806780", "7176320", "7659467", "23496508", "36051516"):
+            self.assertIn(f"images.pexels.com/photos/{photo_id}/", SITE_CSS)
         self.assertNotIn("wellbeing-guide-sprite.svg", SITE_CSS)
         self.assertNotIn("wellbeing-guide-sprite.svg", SERVICE_WORKER)
-        self.assertIn('const CACHE_NAME="aaramora-support-v47"', SERVICE_WORKER)
+        self.assertIn('const CACHE_NAME="aaramora-support-v48"', SERVICE_WORKER)
 
     def test_understand_links_to_human_support(self):
         self.assertIn("Need a person now?", WELLBEING)

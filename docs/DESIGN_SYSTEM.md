@@ -7,7 +7,7 @@
 
 ## Design idea
 
-**A little light along the way.** A quiet, editorial garden-path metaphor with one small static light character, provisionally named Kiran. The illustration helps orient visitors; it does not speak, assess them, collect information or signal progress.
+**A little light along the way.** A quiet, editorial photography-led visual language using real, licensed photographs of nature, books and human connection. No mascot or drawn character. Photographs do not speak, assess visitors, collect information or signal progress.
 
 ## Visual tokens
 
@@ -76,7 +76,7 @@ The homepage uses progressive disclosure so first-time visitors see fewer choice
 
 ## Character: Kiran (provisional)
 
-- Small abstract firefly/light, static vector illustration, non-human.
+- No mascot, character or vector illustration. Use the typographic brand mark and relevant real photography.
 - Optional decorative guide. Ignore it without losing information.
 - No chat, memory, notifications, personal questions, moods, streaks, badges or progress states.
 - Do not portray a visitor as broken, trapped, frightened or waiting to be rescued.
@@ -154,13 +154,14 @@ The homepage has been brought into line with the simple-first direction above:
 
 ## Homepage relaxation and encouragement photography · 10 December 2026
 
-- Added two original AI-generated illustrative photographs to the homepage: a quiet reading nook for optional rest activities, and a sunrise hillside walk for the Reading Library encouragement route.
-- Both cards are optional, image-led pathways below the three main destinations. They do not replace existing navigation, support information, or tools.
-- The images are labelled as illustrative and do not depict real AARAMORA users, clinicians, reviewers or service providers.
-- The images are optimized WebP files at approximately 1440 × 810 and are lazy-loaded. They are added to the service-worker core cache; the cache version is bumped so returning visitors receive the new assets.
+- The original AI-generated WebP visuals in this section were retired on 17 December 2026 and replaced with real, credited Pexels photographs.
+- Rest & relaxation uses Annushka Ahuja's notebook-writing photograph (Pexels photo ID 8055496).
+- Encouragement uses Nele Holemans' woman-by-window photograph (Pexels photo ID 28806780).
+- Both cards remain optional pathways below the three main destinations. They do not replace existing navigation, support information or tools.
+- Visible photographer/source credits identify both images as stock photography, not actual AARAMORA users, clinicians, reviewers or service providers.
+- The previous local generated WebP files were deleted and removed from the service-worker cache. The current PWA icon uses the first-party reading-room photograph.
 - The relaxation card links to Gentle Activities. The encouragement card links to the existing source-linked Reading Library. Copy avoids promising emotional or clinical outcomes.
 - Both cards support desktop, tablet, mobile and Tonight mode. Existing page styles remain unaffected.
-
 
 ## Homepage photo visibility adjustment · 10 December 2026
 
@@ -300,7 +301,7 @@ Imagery: only source-matched local covers, title pages and manuscript folios are
 - Page stylesheet `/assets/css/reading-library.css` retains AARAMORA warm paper `#F6F3EB`, deep ink `#203C34`, forest `#20483D`, sage `#E8EEE6`, parchment `#F7F0E4`, quiet border `#D9E1D8` and muted text `#536157`.
 - Hero now contains the global search control; below it, six image-backed browse cards link into the main shelves.
 - Static cards (`.grid`, `.books`, `.catalog-grid`) use 3 columns desktop, 2 tablet and 1 mobile. Quick browse uses the same 3/2/1 rhythm. Dynamic result cards use a large image-first stage and preserve source, edition, access and rights detail.
-- Image policy: authentic source title pages, covers and folios are identified as the specific source image; AARAMORA original art must explicitly say it is not a publisher cover; category illustrations must say they represent a directory/resource type and are not book covers. No generated art may be presented as a specific commercial edition.
+- Image policy: authentic source title pages, covers and folios are identified as the specific source image; contextual category photography is labelled as photography and never as a publisher cover. No generated or synthetic image may be presented as a specific commercial edition.
 - User journey: subject/shelf choice → search and relevant filters → image-led record → access method and licence/provenance. “Read”, “borrow” and “download” remain distinct from any purchase or redistribution permission.
 
 
@@ -362,11 +363,11 @@ All core site pages and 404/offline utilities load `site.css`; the shared layer 
 
 ## Sitewide visual system and image coverage · 16 December 2026
 
-The root `design.md` is the authoritative design-agent contract. It defines the Sandhya Editorial base identity, restrained Signal Editorial feature register, production palette, type hierarchy, spacing, route-to-visual map, first-party illustration rules, responsive breakpoints, accessibility and release gate.
+The root `design.md` is the authoritative design-agent contract. It defines the Sandhya Editorial base identity, restrained Signal Editorial feature register, production palette, type hierarchy, spacing, photo sourcing and provenance rules, responsive breakpoints, accessibility and release gate.
 
 - Shared `.site-visual` panels now provide a responsive text-plus-image anchor on help, directory, check-in, community concept, gentle activity, offline, privacy, relationship glossary/reflections, research, tools, trust, wellbeing, women's health and yoga pages.
 - About now uses the existing brand-film still-life image as an explicit visual introduction. Home, Reading Library, Faith and Wisdom, and Relationship Corner keep their page-specific film, photo and authentic catalogue image systems.
-- Nine new AARAMORA SVG illustrations are first-party local artwork and are documented in `docs/IMAGE_CREDITS.md`. They are not people, facilities, maps, treatment outcomes or endorsements.
+- The nine earlier AARAMORA SVG illustrations have been retired. Their replacement visuals are real, credited photographs; none is presented as a person, facility, map, treatment outcome or endorsement.
 - `scripts/check-public-site.js` now requires a meaningful image or video poster on every public route, checks local image/poster assets, and continues to enforce alt text and intrinsic dimensions.
 - Service-worker cache is `aaramora-support-v19`, precaching the added visual assets.
 - `tests/check_homepage_redesign.py` adds route-wide visual coverage and cache assertions.
@@ -404,32 +405,32 @@ Root `design.md` is the visual source of truth for every public route and utilit
 - Day and Tonight styles, focus indicators, reduced motion and forced-colour styles remain part of the review requirements.
 
 
-## Reading Library SVG artwork integrity · 17 December 2026
+## Reading Library photographic artwork integrity · 17 December 2026
 
-- First-party cover SVGs must be well-formed XML and must not contain unresolved paint values such as `stroke="undefined"`.
+- The former first-party cover SVGs have been removed. Named publications use source-matched covers or historical scans; generic entries use real contextual photography and never pretend a generic photo is a publisher cover.
 - Existing cover borders and rules use the Reading Library palette (`#C6D3C5`); keep them visible on both light and dark cover backgrounds.
 - Long cover titles and contributor credits must occupy separate baselines with adequate spacing. The Seven Principles cover now uses three title lines followed by a distinct author line.
 - The existing AARAMORA-authored artwork remains labelled as original art, not a publisher-issued cover. No new or externally sourced imagery was added.
 
 
-## Understand guide illustrations and page-art refinement · 17 December 2026
+## Understand guide photography and page-art refinement · 17 December 2026
 
-- Get Help, Tools, Trust and Understand use refined first-party SVG illustrations. Each keeps its explanatory text and does not imply a real facility, user record, accreditation or treatment outcome.
-- The ten native Understand accordions each use a different decorative cell from `assets/illustrations/wellbeing-guide-sprite.svg`. Keep the visible summary text as the accessible name; the CSS pseudo-element artwork is decorative.
+- Get Help, Tools, Trust and Understand use real contextual photography. Captions and nearby text make clear that stock photographs do not depict AARAMORA facilities, user records, accreditation or treatment outcomes.
+- The ten native Understand accordions use real photographic context rather than a vector sprite. Keep the visible summary text as the accessible name; the photographs are decorative and must not imply diagnosis or clinical status.
 - The sprite is local and included in service-worker cache `aaramora-support-v28`. Preserve the existing native `<details>` behavior, Tonight-mode treatment, responsive reflow and visible keyboard focus.
 - Open Meadows and Selfmora were checked as visual references; none of their licensed artwork was reused.
 
 
-## Homepage pathway illustration refresh · 17 December 2026
+## Homepage pathway photography refresh · 17 December 2026
 
-- The three primary homepage pathways now use original local SVG art for Understand, Try something small and Find a person instead of the earlier photo-style pathway images.
+- The three primary homepage pathways use credited Pexels photographs for Understand, Try something small and Find a person.
 - Keep each image decorative inside its existing labelled link; preserve the current 3-column desktop and stacked mobile reflow, hover/focus states, and Tonight palette.
-- The SVGs are included in service-worker cache `aaramora-support-v29`. Optional pause-card photography remains unchanged.
+- The former vector artwork has been removed from the service worker. Optional pause cards now use credited, real Pexels photographs.
 
 
 ## Sitewide photography and card-grid release · 17 December 2026
 
-Selected editorial hero visuals across Check-ins, Relationship Reflections, Relationship Glossary, Yoga & Breath, Gentle Activities, Pune Access Map, Women's Health (draft), Research (draft) and Community (future concept) now use credited Pexels photography. The image is contextual and never substitutes for support details, directions, evidence or clinical review. Captions identify the photographer and make clear when the scene is stock imagery. Existing SVGs remain appropriate for brand marks, small functional motifs, diagrams, privacy/offline/error illustrations and Reading Library's specially prepared resource-cover art.
+Selected editorial hero visuals across Check-ins, Relationship Reflections, Relationship Glossary, Yoga & Breath, Gentle Activities, Pune Access Map, Women's Health (draft), Research (draft) and Community (future concept) now use credited Pexels photography. The image is contextual and never substitutes for support details, directions, evidence or clinical review. Captions identify the photographer and make clear when the scene is stock imagery. All decorative SVG assets have been retired. Use real photographs for editorial context and exact source-matched scans for named publications; use native text and CSS for controls.
 
 Selected content-card grids share consistent gutters, equal-height rows, restrained borders and shadows, image crop ratios, and responsive 3/2/1-column breakpoints. Site-specific grids such as the Reading Library cover catalogue and the Relationships visual system keep their dedicated rules. Day and Tonight themes, keyboard focus, hover-only avoidance and reduced-motion support are included in the shared CSS. Pexels images use responsive width candidates and remain remote CDN requests; the Trust/Privacy disclosures and image-credit register document that dependency. This release does not claim a formal WCAG audit or user study.
 
@@ -570,24 +571,35 @@ Updated roles: canvas `#18221D`, card `#222F28`, raised card `#2B3A31`, primary 
 
 
 ## Real-image policy and Library category cards · 17 December 2026
-Use authentic publication covers for named books, source scans for historic texts, and real contextual photography for place/collection categories. Do not create fabricated book covers or use custom SVG artwork as publication imagery. The six Library discovery cards now use actual source assets and larger editorial image stages. Open Library cover endpoints link to their edition records; the State Library of Victoria reading-room photograph is credited to Nathaniel Watson under CC BY 3.0. External image failures fall back to the local reading-room still-life asset. This first pass does not complete the remaining shelf and site-wide illustration audit.
+Use authentic publication covers for named books, source scans for historic texts, and real contextual photography for place/collection categories. Do not create fabricated book covers or use custom SVG artwork as publication imagery. The six Library discovery cards and the remaining catalogue shelves use source-matched publication images or real contextual photography. Open Library cover endpoints link to their edition records; the State Library of Victoria reading-room photograph is credited to Nathaniel Watson under CC BY 3.0. External image failures fall back to the local reading-room still-life photograph. The sitewide photo-only audit is complete.
 
 
-The second Library pass replaces SVG artwork for named relationship titles with actual edition cover images from Open Library. Edition identifiers were checked against catalogue records before wiring the cover URLs. Open Library's cover guidance recommends direct Covers API image sources for public display; source credit and a catalogue link should remain available. Two generic portal thumbnails now use actual local publication title-page scans. Remaining portal imagery still needs a separate photographic pass.
+The second Library pass replaces SVG artwork for named relationship titles with actual edition cover images from Open Library. Edition identifiers were checked against catalogue records before wiring the cover URLs. Open Library's cover guidance recommends direct Covers API image sources for public display; source credit and a catalogue link should remain available. Generic portal entries use contextual photographs, clearly labelled as such. The portal imagery no longer uses vector artwork or fabricated publication covers.
 
 
-The 404 route now uses a real credited support-context photograph instead of the previous SVG safe-corner illustration. Inline brand marks and interactive diagrams are treated separately from photographic image content; they must not be replaced with unrelated stock photos. The remaining Library portal art still needs replacement with contextual photography.
+The 404 route now uses a real credited support-context photograph instead of the previous SVG safe-corner illustration. Inline brand marks use the typographic glyph; interactive controls remain native HTML/CSS. All Library portal art has been replaced with source-matched images or real contextual photography.
 
 
 ## Real photography policy · 17 December 2026
 
-Use real photographs for visual storytelling throughout the production site. Use verified publisher covers or source scans only when they match the exact named publication or edition. If no exact cover is available, use contextual editorial photography with an explicit note that it is not the publication cover. Never create a fabricated jacket or substitute a generic SVG illustration.
+Use real photographs for visual storytelling throughout the production site. Use verified publisher covers or source scans only when they match the exact named publication or edition. If no exact cover is available, use contextual editorial photography with an explicit note that it is not the publication cover. Never create a fabricated jacket or substitute vector artwork.
 
-Functional interface icons and the browser favicon are separate from content imagery. Keep interface affordances accessible and restrained; do not use decorative vector artwork as a substitute for photography. The Library's dynamic catalogue fallback, Understand accordion cues and concept-report visuals use committed first-party WebP photographs. The service-worker cache is versioned with the asset change.
+Functional interface icons and the browser favicon are separate from content imagery. Keep interface affordances accessible and restrained; do not use decorative vector artwork as a substitute for photography. The Library's dynamic catalogue fallback and Understand accordion cues use credited Pexels photographs; concept-report visuals use source-linked real photography. The service-worker cache is versioned with the asset change.
 
 
 ## Site-wide SVG retirement · 17 December 2026
 
-The production asset policy is now photographic: real WebP photos for editorial imagery, exact edition covers or source scans for named publications, and no custom SVG image assets or inline SVG illustrations. The brand mark uses a text glyph. The check-in and breathing hero art use real first-party WebP photographs. The PWA icon uses the existing relaxation photograph. Native controls and CSS affordances remain functional and accessible; they are not replaced with decorative photos.
+The production asset policy is now photographic: real WebP photos for editorial imagery, exact edition covers or source scans for named publications, and no custom SVG image assets or inline SVG illustrations. The brand mark uses a text glyph. The Check-ins and Yoga & Breath hero visuals use credited Pexels photographs. The PWA icon uses the real first-party reading-room photograph. Native controls and CSS affordances remain functional and accessible; they are not replaced with decorative photos.
 
-The source tree is being cleared of all 42 SVG files. Production HTML, CSS, JavaScript, the web manifest and service-worker precache must contain no SVG image references. The regression suite enforces that no SVG files are present. The PWA cache was advanced to v47. Remote stock photographs remain subject to their source licence and visible attribution; they are not presented as actual AARAMORA users, staff, clinicians or partner facilities.
+The source tree contains zero SVG files. Production HTML, CSS, JavaScript, the web manifest, static build and service-worker precache must contain no SVG image references. The regression suite and build script enforce this rule. The PWA cache was advanced to v48. Remote stock photographs remain subject to their source licence and visible attribution; they are not presented as actual AARAMORA users, staff, clinicians or partner facilities.
+
+
+## Real-photo-only production standard · 17 December 2026
+
+This standard supersedes all earlier vector and illustration guidance in this document. All production imagery must be a real, licensed photograph or an authentic source-matched publication cover, title page or historical scan. AI-generated/synthetic images, custom vector illustrations, SVGs, sprites, inline SVG, SVG data URIs and vector favicons are not permitted.
+
+The homepage optional-pause cards now use two credited Pexels photographs:
+- Annushka Ahuja, [woman writing in a notebook](https://www.pexels.com/photo/a-woman-writing-on-the-notebook-8055496/), used for Rest & relaxation.
+- Nele Holemans, [woman by a window](https://www.pexels.com/photo/casual-portrait-of-smiling-woman-by-window-28806780/), used for Encouragement.
+
+The former AI-generated local homepage photographs and unused home WebP assets were removed. The PWA icon now uses `assets/reading-library-book-still-life.webp`, a real first-party reading-room photograph. Keep Pexels photographer links visible and retain their source URLs in `docs/IMAGE_CREDITS.md`. Stock images are illustrative only and must never imply that the pictured people are AARAMORA users, staff, clinicians or partners.

@@ -736,16 +736,16 @@ body[data-theme="tonight"] .guide-accordion>summary:after{color:#C8DFCC}
 .condition-accordion>summary:after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.35rem;color:#688071}
 .condition-accordion[open]>summary{border-radius:18px 18px 0 0;border-bottom:0}
 .condition-accordion[open]>summary:after{content:"−"}
-.condition-accordion[id="depression"]>summary:before{background-image:url("/assets/home/relaxation.webp");}
-.condition-accordion[id="anxiety"]>summary:before{background-image:url("/assets/home/encouragement.webp");}
-.condition-accordion[id="panic"]>summary:before{background-image:url("/assets/home/pathway-find.webp");}
-.condition-accordion[id="stress"]>summary:before{background-image:url("/assets/home/pathway-try.webp");}
-.condition-accordion[id="trauma"]>summary:before{background-image:url("/assets/home/pathway-understand.webp");}
-.condition-accordion[id="rumination"]>summary:before{background-image:url("/assets/home/relaxation.webp");}
-.condition-accordion[id="sleep"]>summary:before{background-image:url("/assets/home/encouragement.webp");}
-.condition-accordion[id="burnout"]>summary:before{background-image:url("/assets/home/pathway-try.webp");}
-.condition-accordion[id="grief"]>summary:before{background-image:url("/assets/home/pathway-understand.webp");}
-.condition-accordion[id="ocd"]>summary:before{background-image:url("/assets/home/pathway-find.webp");}
+.condition-accordion[id="depression"]>summary:before{background-image:url("https://images.pexels.com/photos/8055496/pexels-photo-8055496.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="anxiety"]>summary:before{background-image:url("https://images.pexels.com/photos/28806780/pexels-photo-28806780.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="panic"]>summary:before{background-image:url("https://images.pexels.com/photos/7176320/pexels-photo-7176320.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="stress"]>summary:before{background-image:url("https://images.pexels.com/photos/7659467/pexels-photo-7659467.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="trauma"]>summary:before{background-image:url("https://images.pexels.com/photos/23496508/pexels-photo-23496508.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="rumination"]>summary:before{background-image:url("https://images.pexels.com/photos/8055496/pexels-photo-8055496.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="sleep"]>summary:before{background-image:url("https://images.pexels.com/photos/36051516/pexels-photo-36051516.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="burnout"]>summary:before{background-image:url("https://images.pexels.com/photos/36051516/pexels-photo-36051516.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="grief"]>summary:before{background-image:url("https://images.pexels.com/photos/28806780/pexels-photo-28806780.jpeg?auto=compress&cs=tinysrgb&w=640");}
+.condition-accordion[id="ocd"]>summary:before{background-image:url("https://images.pexels.com/photos/7176320/pexels-photo-7176320.jpeg?auto=compress&cs=tinysrgb&w=640");}
 .condition-accordion-title{font:500 1.35rem/1.2 var(--font-serif);color:#29483A}
 .condition-accordion-cue{font-size:0}
 .condition-accordion>.condition-card{margin:0;border-radius:0 0 18px 18px}

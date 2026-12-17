@@ -1,7 +1,7 @@
 "use strict";
-const CACHE_NAME="aaramora-support-v47";
+const CACHE_NAME="aaramora-support-v48";
 const CORE=[
-"/","/index.html","/get-help.html","/get-help","/check-ins.html","/check-ins","/tools.html","/tools","/offline.html","/site.css","/assets/css/sitewide-release.css","/assets/css/relationship-visual-refresh.css","/site.js","/assets/home/relaxation.webp","/manifest.webmanifest",
+"/","/index.html","/get-help.html","/get-help","/check-ins.html","/check-ins","/tools.html","/tools","/offline.html","/site.css","/assets/css/sitewide-release.css","/assets/css/relationship-visual-refresh.css","/site.js","/manifest.webmanifest",
 "/wellbeing","/relationships","/reading-library","/faith-and-wisdom","/yoga-and-breath","/gentle-activities","/womens-health","/access-map","/research","/trust","/privacy","/about","/community","/404.html",
 "/assets/reading-library-book-still-life.webp",
 "/assets/css/reading-library.css",
@@ -20,8 +20,8 @@ const CORE=[
 "/assets/reading-library/covers/buddhist-manuscript-folio.webp",
 "/assets/reading-library/covers/kalpa-sutra-jain-page.webp",
 "/assets/reading-library/covers/tanakh-jps-1917-title-page.webp",
-"/assets/home/encouragement.webp",
-"/assets/home/pathway-find.webp","/assets/home/pathway-try.webp","/assets/home/pathway-understand.webp",
+
+
 
 "/access-map.html","/access-map.js","/data/pune-services.json",
   "/js/check-ins.js",
