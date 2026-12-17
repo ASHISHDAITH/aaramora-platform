@@ -232,7 +232,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_cache_version_changes_with_catalogue_controller(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v45"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v46"', worker)
         self.assertIn('"/assets/css/reading-library.css"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
@@ -293,7 +293,7 @@ class ReadingLibraryChecks(unittest.TestCase):
 
     def test_service_worker_refreshes_spiritual_artwork_cache(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME="aaramora-support-v45"', worker)
+        self.assertIn('const CACHE_NAME="aaramora-support-v46"', worker)
         self.assertIn('"/js/reading-library.js"', worker)
 
     def test_internal_fragment_links_resolve(self):
