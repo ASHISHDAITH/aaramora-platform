@@ -571,3 +571,6 @@ Updated roles: canvas `#18221D`, card `#222F28`, raised card `#2B3A31`, primary 
 
 ## Real-image policy and Library category cards · 17 December 2026
 Use authentic publication covers for named books, source scans for historic texts, and real contextual photography for place/collection categories. Do not create fabricated book covers or use custom SVG artwork as publication imagery. The six Library discovery cards now use actual source assets and larger editorial image stages. Open Library cover endpoints link to their edition records; the State Library of Victoria reading-room photograph is credited to Nathaniel Watson under CC BY 3.0. External image failures fall back to the local reading-room still-life asset. This first pass does not complete the remaining shelf and site-wide illustration audit.
+
+
+The second Library pass replaces SVG artwork for named relationship titles with actual edition cover images from Open Library. Edition identifiers were checked against catalogue records before wiring the cover URLs. Open Library's cover guidance recommends direct Covers API image sources for public display; source credit and a catalogue link should remain available. Two generic portal thumbnails now use actual local publication title-page scans. Remaining portal imagery still needs a separate photographic pass.
