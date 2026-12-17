@@ -18,7 +18,8 @@ for (const route of ROUTES) {
   for (const width of VIEWPORTS) {
     await page.setViewportSize({width,height:900});
     await page.goto(ORIGIN+route,{waitUntil:"domcontentloaded",timeout:45000});
-    await page.waitForTimeout(750);\n    const result = await page.evaluate(() => {
+    await page.waitForTimeout(750);
+    const result = await page.evaluate(() => {
       const images=[...document.images].map(i=>({src:i.currentSrc||i.src,complete:i.complete,width:i.naturalWidth,alt:i.getAttribute("alt")}));
       const ids=[...document.querySelectorAll("[id]")].map(el=>el.id);
       const duplicateIds=[...new Set(ids.filter((id,index)=>ids.indexOf(id)!==index))];
@@ -30,7 +31,8 @@ for (const route of ROUTES) {
     if(!result.title) failures.push(route+" missing title");
     if(result.h1!==1) failures.push(route+" expected one H1, found "+result.h1);
     if(result.scrollWidth>result.clientWidth+1) failures.push(route+" horizontal overflow at "+width+"px");
-    for(const i of result.broken) failures.push(route+" broken image: "+i.src);\n    for(const i of result.incomplete) warnings.push(route+" image did not finish before the audit check: "+i.src);
+    for(const i of result.broken) failures.push(route+" broken image: "+i.src);
+    for(const i of result.incomplete) warnings.push(route+" image did not finish before the audit check: "+i.src);
     for(const i of result.emptyAlt) warnings.push(route+" image missing alt attribute: "+i.src);
     for(const h of result.missing) failures.push(route+" missing fragment target: "+h);
     for(const id of result.duplicateIds) failures.push(route+" duplicate id: "+id);
