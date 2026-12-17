@@ -500,3 +500,24 @@ The root `design.md` now acts as the design-agent source of truth. It is explici
 ### Release restrictions
 
 The Community page remains a non-live concept; Women's Health and Research remain draft/noindex until their existing content review gates are completed. No design work may imply that AARAMORA delivers a live service or clinical outcome that the product does not provide.
+
+## Quiet Garden palette review · 17 December 2026
+
+The palette refresh follows a role-based rather than decorative approach: neutral surfaces carry most of the page, the primary green is reserved for high-priority actions, sage is used for grouping, and the warm accent is limited to small details. This reduces competition between components and keeps the support route visually clear.
+
+### External references reviewed
+
+- W3C, WCAG 2.2, Success Criterion 1.4.3: normal text needs at least 4.5:1 contrast; large text needs at least 3:1. https://www.w3.org/TR/WCAG22/
+- W3C WAI, Understanding Contrast Minimum: low contrast can make text difficult to read for people with moderately low vision. https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- Android Developers, Material 3 theming: assign colour by role and hierarchy; primary roles should identify high-emphasis actions while neutral surfaces carry most of the interface. https://developer.android.com/codelabs/m3-design-theming
+- MDN, Colour contrast: verify foreground/background pairs, including interactive and non-text elements. https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
+
+### Design judgement
+
+The recording showed a coherent botanical/editorial base, but the same green was being used too broadly and some lower-page elements competed with the main actions. The refresh preserves the brand's serif typography and warm paper/forest identity while reducing visual noise in the header, section bands, cards and trust panel. It does not claim that any colour makes a visitor calm or treats a mental-health condition. It aims for a less cluttered, readable and predictable interface.
+
+### Release checks
+
+- Shared day/night palette and navigation states have source-level regression coverage.
+- Selected foreground/background pairs are checked programmatically against the 4.5:1 WCAG AA normal-text threshold.
+- Browser review is still required at desktop, tablet and mobile widths, in both themes, at 200% zoom and with keyboard focus.
