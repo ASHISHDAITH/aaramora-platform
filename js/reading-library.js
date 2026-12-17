@@ -366,3 +366,16 @@
       els.results.innerHTML = '<div class="catalogue-empty"><h3>The catalogue is temporarily unavailable.</h3><p>Use the original reading shelves below while the source list is checked.</p></div>';
     });
 })();
+
+
+// Keep Library category photography resilient without inline page scripts.
+(() => {
+  document.querySelectorAll(".quick-browse-card img").forEach(image => {
+    image.addEventListener("error", () => {
+      if (image.dataset.fallbackApplied) return;
+      image.dataset.fallbackApplied = "true";
+      image.src = "/assets/reading-library-book-still-life.webp";
+      image.classList.add("image-fallback");
+    }, { once: true });
+  });
+})();
