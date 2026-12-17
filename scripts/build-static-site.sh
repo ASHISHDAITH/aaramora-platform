@@ -16,7 +16,7 @@ mkdir -p -- "$OUTPUT_DIR"
 # Copy only public website files. Never publish hosting or repository config.
 shopt -s nullglob
 for file in "$ROOT_DIR"/*.html "$ROOT_DIR"/*.css "$ROOT_DIR"/*.js \
-            "$ROOT_DIR"/*.json "$ROOT_DIR"/*.svg "$ROOT_DIR"/*.txt \
+            "$ROOT_DIR"/*.json "$ROOT_DIR"/*.txt \
             "$ROOT_DIR"/*.xml "$ROOT_DIR"/*.webmanifest "$ROOT_DIR"/*.ico \
             "$ROOT_DIR"/*.png "$ROOT_DIR"/*.jpg "$ROOT_DIR"/*.jpeg \
             "$ROOT_DIR"/*.webp "$ROOT_DIR"/*.avif; do
@@ -34,6 +34,17 @@ done
 
 # Cloudflare Workers Static Assets applies this metadata at the edge.
 cp -p -- "$ROOT_DIR/_headers" "$OUTPUT_DIR/_headers"
+
+# Enforce the site-wide raster-only image policy before publishing.
+if find "$OUTPUT_DIR" -type f -iname '*.svg' -print -quit | grep -q .; then
+  echo "SVG assets are not permitted in the production output." >&2
+  exit 1
+fi
+if grep -RniE '\.svg([?#" ]|$)|<svg[[:space:]>]|image/svg\+xml' \
+    --include='*.html' --include='*.css' --include='*.js' --include='*.json' --include='*.webmanifest' "$OUTPUT_DIR"; then
+  echo "SVG references or inline SVG markup remain in production source." >&2
+  exit 1
+fi
 
 # Fail the build instead of deploying an incomplete site.
 for required in index.html 404.html offline.html site.css site.js service-worker.js manifest.webmanifest robots.txt sitemap.xml llms.txt _headers; do

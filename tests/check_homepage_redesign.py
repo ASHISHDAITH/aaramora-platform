@@ -240,6 +240,19 @@ class HomepageReleaseTests(unittest.TestCase):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn('const CACHE_NAME="aaramora-support-v47"', worker)
 
+
+    def test_entire_production_source_has_no_svg_assets_or_markup(self):
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or ".git" in path.parts or "dist" in path.parts:
+                continue
+            if path.suffix.lower() not in {".html", ".css", ".js", ".json", ".webmanifest"}:
+                continue
+            source = path.read_text(encoding="utf-8", errors="ignore")
+            with self.subTest(path=path.relative_to(ROOT)):
+                self.assertNotRegex(source, r"(?i)\.svg(?:[?#\s\"']|$)")
+                self.assertNotRegex(source, r"(?i)<svg[\s>]")
+                self.assertNotIn("image/svg+xml", source.lower())
+
     def test_homepage_has_open_graph_and_seo_assets(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         for tag in ('property="og:title"', 'property="og:description"', 'property="og:image"', 'name="twitter:card"'):
