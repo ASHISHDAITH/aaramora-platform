@@ -20,7 +20,7 @@ const CORE=[
 "/assets/reading-library/covers/buddhist-manuscript-folio.webp",
 "/assets/reading-library/covers/kalpa-sutra-jain-page.webp",
 "/assets/reading-library/covers/tanakh-jps-1917-title-page.webp",
-"/assets/home/relaxation.webp","/assets/home/encouragement.webp",
+"/assets/home/encouragement.webp",
 "/assets/home/pathway-find.webp","/assets/home/pathway-try.webp","/assets/home/pathway-understand.webp",
 
 "/access-map.html","/access-map.js","/data/pune-services.json",

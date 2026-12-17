@@ -18,3 +18,11 @@ Stock photographs are illustrative. They do not depict AARAMORA users, clinician
 All SVG image assets, inline SVG artwork and SVG favicon references are being retired from the production site. Real WebP photography replaces content imagery. The brand mark is a text glyph, and interaction affordances remain native HTML/CSS. Do not reintroduce SVG images, sprites, data-URI SVGs or fabricated publication artwork. Functional diagrams should be represented through accessible HTML/CSS and explanatory text, not decorative image files.
 
 The PWA icon now uses the existing first-party WebP image at `/assets/home/relaxation.webp`. Service-worker cache version: `aaramora-support-v47`.
+
+
+## Homepage discovery image credits retained · 17 December 2026
+
+- Relationship Corner — KATRIN BOLOVTSOVA, [two adults relaxing on a couch at home](https://www.pexels.com/photo/cheerful-young-diverse-couple-relaxing-on-couch-at-home-4049510/). Pexels photo page: https://www.pexels.com/photo/cheerful-young-diverse-couple-relaxing-on-couch-at-home-4049510/
+- Reading Library — Laxman Khadka, [cozy reading nook with natural light and plants](https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/). Pexels photo page: https://www.pexels.com/photo/cozy-reading-nook-with-natural-light-and-plants-36051516/
+
+These are stock photographs for visual context only, not AARAMORA users, clinicians, providers or partners. They do not imply endorsement. Check the current [Pexels licence](https://www.pexels.com/license/) before reuse.
